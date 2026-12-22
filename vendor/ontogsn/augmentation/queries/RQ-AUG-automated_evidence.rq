@@ -1,0 +1,14 @@
+PREFIX gsn:     <https://w3id.org/OntoGSN/ontology#>
+PREFIX gsnaug:  <https://w3id.org/OntoGSN/augmentation#>
+
+SELECT DISTINCT ?artefact ?mechanism ?source ?storage ?retrieval
+WHERE {
+  ?artefact gsnaug:generatedWith ?mechanism .
+  ?mechanism gsnaug:automated true .
+  ?solution a gsn:Solution ;
+            gsn:refersTo ?artefact .
+  OPTIONAL { ?artefact gsnaug:generatedFrom  ?source }
+  OPTIONAL { ?artefact gsnaug:storedIn       ?storage }
+  OPTIONAL { ?artefact gsnaug:retrievableWith ?retrieval }
+}
+ORDER BY ?artefact

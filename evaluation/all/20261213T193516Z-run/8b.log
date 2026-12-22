@@ -1,0 +1,101 @@
+# 2026-12-19T18:09:32Z  python tools/eval_catalog.py run --out evaluation/reasoners/20261219T180932Z-catalog
+the result folder: evaluation/reasoners/20261219T180932Z-catalog
+19:09:34  n1: 1949 triples, from 20261213T222733Z-run
+19:09:39  n5: 3891 triples, from 20261213T222733Z-run
+19:09:48  n10: 8606 triples, from 20261213T222733Z-run
+19:10:08  n20: 16640 triples, from 20261213T222733Z-run
+19:10:53  worst: 115786 triples, from 20261214T055735Z-run
+
+the reads, median engine ms                         n1     n5     n10     n20     worst
+-----------------------------------------------  -----  -----  ------  ------  --------
+RQ-GSN-assurance_case_inventory                   0.21   0.27    0.43    0.70      3.47
+RQ-GSN-assurance_claim_points                     0.21   0.22    0.22    0.22      0.20
+RQ-GSN-away_elements                              0.13   0.14    0.14    0.14      0.21
+RQ-GSN-case_summary_counts                        0.15   0.19    0.39    0.44      1.38
+RQ-GSN-challenges_and_their_targets               0.86   1.57    3.91    6.92     35.07
+RQ-GSN-claim_points_without_confidence_argument   0.15   0.15    0.16    0.15      0.15
+RQ-GSN-claims_awaiting_evidence                   2.14   3.93    8.90   15.32    103.50
+RQ-GSN-context_in_scope_for_goal                  0.24   0.25    0.26    0.24      0.23
+RQ-GSN-controls_ready_for_review                  0.39   0.70    1.55    2.68     22.32
+RQ-GSN-defeated_claims                            0.20   0.32    0.47    0.78      2.02
+RQ-GSN-duplicate_identifiers                      0.74   1.28    2.52    4.51     37.00
+RQ-GSN-element_by_identifier                      0.22   0.27    0.33    0.40      0.46
+RQ-GSN-element_status_flags                       0.30   0.61    1.54    2.83     20.80
+RQ-GSN-elements_in_doubt                          0.64   0.73    1.69    2.88      5.05
+RQ-GSN-elements_unreachable_from_top_goal         3.85   9.84   39.24  177.44   3496.86
+RQ-GSN-evidence_supporting_goal                   0.24   0.24    0.21    0.21      0.21
+RQ-GSN-goal_support_tree                          9.46  21.16   43.44   84.30    996.15
+RQ-GSN-goals_affected_by_challenge                0.72   1.40    2.74    4.64      6.93
+RQ-GSN-goals_resting_on_artefact                  0.21   0.19    0.18    0.20      0.18
+RQ-GSN-goals_without_support                      0.25   0.40    0.64    0.99      3.47
+RQ-GSN-invalid_elements                           1.68   3.62    7.90   13.50     76.32
+RQ-GSN-module_dependencies                        0.21   0.23    0.23    0.19      0.18
+RQ-GSN-pattern_instantiations                     0.30   0.47    0.81    1.80      6.48
+RQ-GSN-provided_evidence                          0.54   0.92    1.98    3.43     33.85
+RQ-GSN-public_elements_in_contract_modules        0.25   0.15    0.13    0.12      0.11
+RQ-GSN-relationship_decorators                    1.00   1.11    1.16    1.06      1.11
+RQ-GSN-solutions_without_artefact                 0.17   0.27    0.50    0.85      7.16
+RQ-GSN-stale_evidence                             2.83  12.12   57.16  222.31  25094.05
+RQ-GSN-support_cycles                             0.55   1.11    2.00    4.30     39.70
+RQ-GSN-top_goals                                  0.28   0.51    0.80    1.55      4.69
+RQ-GSN-undeveloped_claims_for_system              0.16   0.24    0.19    0.24      0.23
+RQ-GSN-undeveloped_elements                       0.11   0.14    0.12    0.13      0.12
+RQ-GSN-uninstantiated_elements                    0.39   0.50    0.52    0.72      1.77
+RQ-GSN-validated_elements                         0.17   0.19    0.17    0.17      0.17
+RQ-AUG-alternative_provision                      0.24   0.47    0.81    1.59     19.13
+RQ-AUG-artefacts_to_change                        0.25   0.43    0.64    1.12      7.88
+RQ-AUG-assured_system                             0.07   0.10    0.11    0.15      0.15
+RQ-AUG-automated_evidence                         0.17   0.24    0.25    0.36      0.33
+RQ-AUG-automation_feasibility                     0.25   0.46    0.82    1.54     17.28
+RQ-AUG-cannot_resolve                             0.15   0.23    0.23    0.34      0.39
+RQ-AUG-case_compliance                            0.14   0.19    0.20    0.29      0.37
+RQ-AUG-clarification_answers                      0.15   0.22    0.24    0.38      0.49
+RQ-AUG-context_revised                            0.40   0.91    1.55    3.02     19.20
+RQ-AUG-element_revisions                          0.33   0.56    1.06    2.96      6.67
+RQ-AUG-escalation_count                           0.11   0.17    0.16    0.20      0.24
+RQ-AUG-evidence_cannot_be_produced                0.11   0.15    0.14    0.17      0.17
+RQ-AUG-evidence_location                          0.32   0.64    1.16    2.20     25.99
+RQ-AUG-evidence_production                        0.31   0.60    1.07    2.11     22.98
+RQ-AUG-evidence_verification                      0.41   0.94    1.92    3.85     60.24
+RQ-AUG-inspectable_mechanisms                     0.58   1.15    1.98    3.73     55.68
+RQ-AUG-instantiated_elements                      1.20   2.90    6.71   14.35    235.00
+RQ-AUG-manual_evidence                            0.23   0.41    1.11    1.66     16.60
+RQ-AUG-open_clarifications                        0.19   0.29    0.40    0.60      0.73
+RQ-AUG-requirement_revised                        0.10   0.13    0.14    0.18      1.78
+RQ-AUG-requirement_source                         0.07   0.10    0.12    0.32      2.49
+RQ-AUG-resolution_state                           0.14   0.24    0.30    0.41      0.48
+RQ-AUG-revision_diff                              0.49   0.92    1.97    4.54     18.21
+RQ-AUG-revision_rounds                            0.19   0.24    0.39    0.62      0.83
+RQ-AUG-rounds_per_element                         0.16   0.29    0.53    0.95      1.29
+RQ-AUG-superseded_asks                            0.17   0.15    0.17    0.23      0.26
+RQ-AUG-system_revised                             0.44   0.76    1.61    3.30     40.12
+RQ-AUG-tagged_elements                            0.14   0.22    0.23    0.39     11.98
+RQ-AUG-term_impact                                0.46   0.88    1.74    4.18     32.99
+RQ-AUG-unresolved_at_audit                        0.28   0.33    0.39    0.57      0.63
+RQ-AUG-what_to_revise                             0.38   0.63    1.22    2.12     10.05
+RQ-AUG-who_answers_for_element                    1.93   2.62    5.47   10.06     90.72
+RQ-AUG-who_holds_the_ask                          0.30   0.46    0.78    1.33      1.77
+RQ-AUG-who_retrieves_evidence                     0.71   1.06    2.38    4.48     88.17
+all 68                                           41.57  85.54  220.59  630.65  30792.89
+
+the writes, median engine ms                           n1     n5    n10    n20   worst
+--------------------------------------------------  -----  -----  -----  -----  ------
+WQ-GSN-create_assurance_case_skeleton                0.32   0.28   0.28   0.32    0.49
+WQ-GSN-create_challenge_to_element                   0.48   0.53   0.42   0.44    0.68
+WQ-GSN-create_context_for_goal                       0.52   0.60   0.50   0.49    0.74
+WQ-GSN-create_goal_under_parent                      0.42   0.52   0.50   0.51    0.73
+WQ-GSN-create_solution_with_artefact                 0.54   0.68   0.63   0.61    0.80
+WQ-GSN-create_solutions_for_unreferenced_artefacts   0.77   1.77   1.48   2.48   19.88
+WQ-GSN-create_strategy_between_goals                 0.57   0.53   0.48   0.50    0.58
+WQ-GSN-delete_assurance_case                         2.95   6.41  12.80  28.38  134.99
+WQ-GSN-delete_challenge_and_its_effects              0.52   0.45   0.44   0.47    0.66
+WQ-GSN-delete_element_and_its_links                  0.44   0.32   0.32   0.38    0.55
+WQ-GSN-delete_materialised_inferences                0.41   0.46   0.51   0.78    1.30
+WQ-GSN-delete_support_link                           0.51   0.48   0.49   0.55    0.79
+WQ-GSN-delete_unreferenced_artefacts                 1.06   2.07   3.98   8.38   72.02
+WQ-GSN-update_element_statement                      0.26   0.25   0.23   0.24    0.48
+WQ-GSN-update_mark_element_invalid                   0.28   0.24   0.24   0.28    0.32
+WQ-GSN-update_solution_artefact                      0.31   0.35   0.31   0.33    0.54
+all 16                                              10.36  15.93  23.62  45.14  235.55
+
+# 2026-12-19T18:20:37Z  exit code 0

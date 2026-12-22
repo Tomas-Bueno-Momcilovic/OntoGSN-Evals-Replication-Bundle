@@ -1,0 +1,30 @@
+PREFIX dom: <https://w3id.org/OntoGSN/example/audit-domain#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+DELETE {
+  ?doc rdfs:label ?oldLabel ;
+    dom:location ?oldLocation .
+}
+INSERT {
+  ?doc a dom:EvidenceFile ;
+    dom:code ?file ;
+    rdfs:label ?file_label ;
+    dom:location ?location ;
+    dom:concerns ?product ;
+    dom:supports ?measure .
+  ?doc dom:source ?origin .
+}
+WHERE {
+  {
+    FILTER(BOUND(?namespace) && BOUND(?file) && REGEX(STR(?file), "^[A-Za-z0-9.]+$") && BOUND(?file_label))
+    BIND(IRI(CONCAT(?namespace, "File_", ?file)) AS ?doc)
+    BIND(IF(BOUND(?source), IRI(?source), ?none) AS ?origin)
+    BIND(IF(BOUND(?software), IRI(CONCAT(?namespace, "Software_", ?software)), ?none) AS ?product)
+    BIND(IF(BOUND(?control), IRI(CONCAT(?namespace, "Control_", ?control)), ?none) AS ?measure)
+    FILTER(BOUND(?doc) && BOUND(?product) = BOUND(?software) && BOUND(?measure) = BOUND(?control))
+  }
+  FILTER(!BOUND(?software) || EXISTS { ?product a dom:SoftwareProduct })
+  FILTER(!BOUND(?control) || EXISTS { ?measure a dom:Control })
+  OPTIONAL { ?doc rdfs:label ?oldLabel }
+  OPTIONAL { ?doc dom:location ?oldLocation FILTER(BOUND(?location)) }
+}

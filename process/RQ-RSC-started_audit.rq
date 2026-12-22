@@ -1,0 +1,13 @@
+PREFIX gsn: <https://w3id.org/OntoGSN/ontology#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX schema: <http://schema.org/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT DISTINCT ?audit ?cycle
+WHERE {
+  ?instantiation gsn:contains ?element .
+  ?element gsn:uninstantiated true ;
+    gsn:statement ?statement .
+  FILTER(BOUND(?argument) && BOUND(?audit) && BOUND(?cycle) && ?instantiation = IRI(CONCAT(STR(?argument), "_", ?audit)))
+}
+ORDER BY ?element ?audit ?cycle

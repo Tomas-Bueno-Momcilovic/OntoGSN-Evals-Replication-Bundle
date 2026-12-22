@@ -1,0 +1,294 @@
+{
+ "inputs": [
+  {
+   "world": "n1",
+   "call": [
+    "--world",
+    "n1",
+    "--seed",
+    "1"
+   ],
+   "size": 1,
+   "run": "2025",
+   "namespace": "https://w3id.org/OntoGSN/example/synthetic/mirsenhux/audit-domain/2025#",
+   "version": "sparql",
+   "audit": {
+    "folder": "20261213T222733Z-run",
+    "taken": true
+   },
+   "actions": 198,
+   "audit_triples": 1834,
+   "domain_triples": 123,
+   "close": {
+    "settled": 10,
+    "open": 0,
+    "failed": 0
+   },
+   "file": "n1.nt",
+   "triples": 1939,
+   "sha256_names_masked": "148c9aaa5ba0fc875ae78d2df6e9058d686c955fad59e1b10932047647a36df9",
+   "domain": {
+    "made_with": "tools/gen_world.py, tools/gen_cia_domain.py",
+    "file": "n1.domain.nt",
+    "triples": 491,
+    "world_triples": 226,
+    "around_triples": 261,
+    "link_triples": 4,
+    "items": {
+     "branches": 3,
+     "controls": 1,
+     "excerpts": 3,
+     "identities": 4,
+     "operations": 2,
+     "policies": 2,
+     "processes": 3,
+     "projects": 1,
+     "pull_requests": 6,
+     "review_tables": 1,
+     "votes": 9
+    },
+    "sha256": "e93434680077d9a985e4a7901418687f4426ef86ee4d2f46b71c6623f0e8feb6"
+   },
+   "targets": {
+    "control": 1,
+    "excerpt": 1,
+    "pull_request": 1,
+    "project_policy": 1,
+    "term": 2,
+    "goal": 1
+   }
+  },
+  {
+   "world": "n5",
+   "call": [
+    "--world",
+    "n5",
+    "--seed",
+    "1"
+   ],
+   "size": 5,
+   "run": "2025",
+   "namespace": "https://w3id.org/OntoGSN/example/synthetic/mirsenhux/audit-domain/2025#",
+   "version": "sparql",
+   "audit": {
+    "folder": "20261213T222733Z-run",
+    "taken": true
+   },
+   "actions": 452,
+   "audit_triples": 3552,
+   "domain_triples": 363,
+   "close": {
+    "settled": 36,
+    "open": 0,
+    "failed": 3
+   },
+   "file": "n5.nt",
+   "triples": 3858,
+   "sha256_names_masked": "16b730df662d30ff168fe7591b974de6574eae8533a4e4affc5d298665b1407f",
+   "domain": {
+    "made_with": "tools/gen_world.py, tools/gen_cia_domain.py",
+    "file": "n5.domain.nt",
+    "triples": 1819,
+    "world_triples": 611,
+    "around_triples": 1196,
+    "link_triples": 12,
+    "items": {
+     "branches": 16,
+     "controls": 5,
+     "excerpts": 12,
+     "identities": 14,
+     "operations": 7,
+     "policies": 10,
+     "processes": 16,
+     "projects": 5,
+     "pull_requests": 29,
+     "review_tables": 5,
+     "votes": 43
+    },
+    "sha256": "f873032a5bd1be23c2d26c9f52ba65ef5d168c7d19a549d6149c711d7fae7032"
+   },
+   "targets": {
+    "control": 5,
+    "excerpt": 4,
+    "pull_request": 4,
+    "project_policy": 5,
+    "term": 2,
+    "goal": 5
+   }
+  },
+  {
+   "world": "n10",
+   "call": [
+    "--world",
+    "n10",
+    "--seed",
+    "1"
+   ],
+   "size": 10,
+   "run": "2025",
+   "namespace": "https://w3id.org/OntoGSN/example/synthetic/mirsenhux/audit-domain/2025#",
+   "version": "sparql",
+   "audit": {
+    "folder": "20261213T222733Z-run",
+    "taken": true
+   },
+   "actions": 1073,
+   "audit_triples": 7967,
+   "domain_triples": 683,
+   "close": {
+    "settled": 71,
+    "open": 0,
+    "failed": 4
+   },
+   "file": "n10.nt",
+   "triples": 8539,
+   "sha256_names_masked": "57246bd0c33e5a7c3ce9222d113f4918d56487862582d5f07ea740f1dac2652b",
+   "domain": {
+    "made_with": "tools/gen_world.py, tools/gen_cia_domain.py",
+    "file": "n10.domain.nt",
+    "triples": 3691,
+    "world_triples": 1255,
+    "around_triples": 2414,
+    "link_triples": 22,
+    "items": {
+     "branches": 32,
+     "controls": 10,
+     "excerpts": 36,
+     "identities": 27,
+     "operations": 21,
+     "policies": 20,
+     "processes": 27,
+     "projects": 10,
+     "pull_requests": 55,
+     "review_tables": 10,
+     "votes": 83
+    },
+    "sha256": "f7fce58dcceff4170e1db723a6ca247747cbda443b796c93b2f809a8ae5c0f45"
+   },
+   "targets": {
+    "control": 10,
+    "excerpt": 10,
+    "pull_request": 8,
+    "project_policy": 10,
+    "term": 2,
+    "goal": 10
+   }
+  },
+  {
+   "world": "n20",
+   "call": [
+    "--world",
+    "n20",
+    "--seed",
+    "1"
+   ],
+   "size": 20,
+   "run": "2025",
+   "namespace": "https://w3id.org/OntoGSN/example/synthetic/mirsenhux/audit-domain/2025#",
+   "version": "sparql",
+   "audit": {
+    "folder": "20261213T222733Z-run",
+    "taken": true
+   },
+   "actions": 2146,
+   "audit_triples": 15416,
+   "domain_triples": 1308,
+   "close": {
+    "settled": 139,
+    "open": 0,
+    "failed": 8
+   },
+   "file": "n20.nt",
+   "triples": 16509,
+   "sha256_names_masked": "cc3d9eb625da2b185f2af8fdeed857f0b976c07cca5915c9dd83160ac2190aa2",
+   "domain": {
+    "made_with": "tools/gen_world.py, tools/gen_cia_domain.py",
+    "file": "n20.domain.nt",
+    "triples": 7345,
+    "world_triples": 2468,
+    "around_triples": 4835,
+    "link_triples": 42,
+    "items": {
+     "branches": 64,
+     "controls": 20,
+     "excerpts": 79,
+     "identities": 39,
+     "operations": 45,
+     "policies": 40,
+     "processes": 55,
+     "projects": 20,
+     "pull_requests": 109,
+     "review_tables": 20,
+     "votes": 168
+    },
+    "sha256": "3ff6a9c2dcb2a970de26e5751aa86924e79cc111868dac06e07bff216f7f4ff5"
+   },
+   "targets": {
+    "control": 20,
+    "excerpt": 20,
+    "pull_request": 16,
+    "project_policy": 20,
+    "term": 2,
+    "goal": 20
+   }
+  },
+  {
+   "world": "worst",
+   "call": [
+    "--world",
+    "worst",
+    "--seed",
+    "1"
+   ],
+   "size": 20,
+   "run": "2025",
+   "namespace": "https://w3id.org/OntoGSN/example/synthetic/mirsenhux/audit-domain/2025#",
+   "version": "sparql",
+   "audit": {
+    "folder": "20261214T055735Z-run",
+    "taken": true
+   },
+   "actions": 18471,
+   "audit_triples": 106452,
+   "domain_triples": 9418,
+   "close": {
+    "settled": 217,
+    "open": 0,
+    "failed": 11
+   },
+   "file": "worst.nt",
+   "triples": 115580,
+   "sha256_names_masked": "d2188910fcdc39cecf74c7c15c4e63692b8bbcaeae0fd415b2a67c8bdbc06bc2",
+   "domain": {
+    "made_with": "tools/gen_world.py, tools/gen_cia_domain.py",
+    "file": "worst.domain.nt",
+    "triples": 41619,
+    "world_triples": 22952,
+    "around_triples": 18625,
+    "link_triples": 42,
+    "items": {
+     "branches": 64,
+     "controls": 20,
+     "excerpts": 2837,
+     "identities": 39,
+     "operations": 45,
+     "policies": 40,
+     "processes": 55,
+     "projects": 20,
+     "pull_requests": 109,
+     "review_tables": 20,
+     "votes": 168
+    },
+    "sha256": "17d274fa742bd64adf62b61aa575824cd0b6e40e076fc59f421136b9b8c6b0c0"
+   },
+   "targets": {
+    "control": 20,
+    "excerpt": 797,
+    "pull_request": 20,
+    "project_policy": 20,
+    "term": 2,
+    "goal": 20
+   }
+  }
+ ]
+}

@@ -1,0 +1,9 @@
+# The exact versions of the packages of requirements.txt, on the machine of the evaluation runs.
+# The file environment.json of a result folder records the versions of owlready2, pyoxigraph, rdflib.
+# Python 3.12.2.
+rdflib==7.6.0
+pyshacl==0.40.2
+pyoxigraph==0.5.13
+matplotlib==3.10.6
+Pillow==11.2.1
+owlready2==0.47

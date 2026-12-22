@@ -1,0 +1,25 @@
+PREFIX gsn: <https://w3id.org/OntoGSN/ontology#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX schema: <http://schema.org/>
+
+DELETE {
+  ?copy gsn:uninstantiated true .
+}
+INSERT {
+  ?copy gsn:uninstantiated false .
+}
+WHERE {
+  ?argument gsn:contains ?element .
+  FILTER(BOUND(?audit) && BOUND(?cycle))
+  BIND(IRI(CONCAT(STR(?argument), "_", ?audit)) AS ?instantiation)
+  BIND(IRI(CONCAT(REPLACE(STR(?element), "[^#/]*$", "", ""), REPLACE(REPLACE(REPLACE(REPLACE(CONCAT("_", REPLACE(STR(?element), "^.*[#/]", "", ""), "_", "|audit=", REPLACE(?audit, "[^A-Za-z0-9_-]", "_", ""), "|cycle=", REPLACE(STR(?cycle), "[^A-Za-z0-9_-]", "_", "")), "^([^|]*_)a(_[^|]*)(.*)[|]audit=([^|]*)(.*)$", "$1$4$2$3$5", ""), "^([^|]*_)cy(_[^|]*)(.*)[|]cycle=([^|]*)(.*)$", "$1$4$2$3$5", ""), "[|][a-z]+=([^|]*)", "_$1_", ""), "^_(.*)_$", "$1", ""))) AS ?copy)
+  ?instantiation gsn:contains ?copy .
+  ?copy gsn:uninstantiated true ;
+    gsn:statement ?words .
+  FILTER(!REGEX(?words, "<[^>]+>"))
+  FILTER EXISTS {
+    ?copy gsn:supportedBy ?part .
+    ?part gsn:uninstantiated false .
+    ?instantiation gsn:contains ?part .
+  }
+}

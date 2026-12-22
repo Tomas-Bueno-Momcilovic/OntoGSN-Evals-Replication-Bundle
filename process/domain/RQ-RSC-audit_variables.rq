@@ -1,0 +1,11 @@
+PREFIX dom: <https://w3id.org/OntoGSN/example/audit-domain#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?variable
+WHERE {
+  ?exam a dom:Audit ;
+    dom:code ?audit ;
+    dom:mainVariable ?variable .
+  FILTER(BOUND(?audit))
+}
+ORDER BY ?variable

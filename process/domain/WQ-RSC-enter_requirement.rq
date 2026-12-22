@@ -1,0 +1,29 @@
+PREFIX dom: <https://w3id.org/OntoGSN/example/audit-domain#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+DELETE {
+  ?legal dom:text ?oldText ;
+    dom:part ?oldPart .
+}
+INSERT {
+  ?legal a dom:LegalRequirement ;
+    dom:code ?requirement ;
+    dom:text ?requirement_label ;
+    dom:part ?artefact_part ;
+    dom:partOf ?law .
+  ?law a dom:Regulation ;
+    dom:code ?regulation ;
+    rdfs:label ?regulation_label .
+  ?legal dom:source ?origin .
+}
+WHERE {
+  {
+    FILTER(BOUND(?namespace) && BOUND(?requirement) && REGEX(STR(?requirement), "^[A-Za-z0-9.]+$") && BOUND(?requirement_label))
+    BIND(IRI(CONCAT(?namespace, "Requirement_", ?requirement)) AS ?legal)
+    BIND(IF(BOUND(?source), IRI(?source), ?none) AS ?origin)
+    BIND(IF(BOUND(?regulation) && REGEX(STR(?regulation), "^[A-Za-z0-9.]+$"), IRI(CONCAT(?namespace, "Regulation_", ?regulation)), ?none) AS ?law)
+    FILTER(BOUND(?legal))
+  }
+  OPTIONAL { ?legal dom:text ?oldText }
+  OPTIONAL { ?legal dom:part ?oldPart FILTER(BOUND(?artefact_part)) }
+}

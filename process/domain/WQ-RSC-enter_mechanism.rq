@@ -1,0 +1,38 @@
+PREFIX dom: <https://w3id.org/OntoGSN/example/audit-domain#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+DELETE {
+  ?tool rdfs:label ?oldLabel ;
+    dom:purpose ?oldPurpose ;
+    dom:automated ?oldAutomated ;
+    dom:script ?oldScript .
+}
+INSERT {
+  ?tool a dom:Mechanism ;
+    dom:code ?mechanism ;
+    rdfs:label ?mechanism_label ;
+    dom:purpose ?purpose ;
+    dom:automated ?isAutomated ;
+    dom:script ?script ;
+    dom:concerns ?product ;
+    dom:supports ?measure .
+  ?tool dom:source ?origin .
+}
+WHERE {
+  {
+    FILTER(BOUND(?namespace) && BOUND(?mechanism) && REGEX(STR(?mechanism), "^[A-Za-z0-9.]+$") && BOUND(?mechanism_label) && BOUND(?purpose)
+           && ?purpose IN ("retrieval", "generation", "check"))
+    BIND(IRI(CONCAT(?namespace, "Mechanism_", ?mechanism)) AS ?tool)
+    BIND(IF(BOUND(?source), IRI(?source), ?none) AS ?origin)
+    BIND(COALESCE(STR(?automated) = "true", false) AS ?isAutomated)
+    BIND(IF(BOUND(?software), IRI(CONCAT(?namespace, "Software_", ?software)), ?none) AS ?product)
+    BIND(IF(BOUND(?control), IRI(CONCAT(?namespace, "Control_", ?control)), ?none) AS ?measure)
+    FILTER(BOUND(?tool) && BOUND(?product) = BOUND(?software) && BOUND(?measure) = BOUND(?control))
+  }
+  FILTER(!BOUND(?software) || EXISTS { ?product a dom:SoftwareProduct })
+  FILTER(!BOUND(?control) || EXISTS { ?measure a dom:Control })
+  OPTIONAL { ?tool rdfs:label ?oldLabel }
+  OPTIONAL { ?tool dom:purpose ?oldPurpose }
+  OPTIONAL { ?tool dom:automated ?oldAutomated }
+  OPTIONAL { ?tool dom:script ?oldScript FILTER(BOUND(?script)) }
+}

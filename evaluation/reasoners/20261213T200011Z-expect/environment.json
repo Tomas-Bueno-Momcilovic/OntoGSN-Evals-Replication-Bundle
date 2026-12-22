@@ -1,0 +1,192 @@
+{
+ "schema_version": 1,
+ "utc": "2026-12-13T20:00:11Z",
+ "machine": {
+  "system": "Windows-11-10.0.26200-SP0",
+  "processor": "Intel64 Family 6 Model 140 Stepping 1, GenuineIntel",
+  "logical_cpus": 8,
+  "memory_gb": 15.7
+ },
+ "python": "3.12.2",
+ "packages": {
+  "rdflib": "7.6.0",
+  "pyoxigraph": "0.5.13",
+  "owlready2": "0.47"
+ },
+ "java": "java version \"18.0.2.1\" 2022-08-18\nJava(TM) SE Runtime Environment (build 18.0.2.1+1-1)\nJava HotSpot(TM) 64-Bit Server VM (build 18.0.2.1+1-1, mixed mode, sharing)",
+ "libraries": {
+  "swrlapi": {
+   "drools-core": "7.74.1.Final",
+   "swrlapi": "2.1.4",
+   "swrlapi-drools-engine": "2.1.4"
+  },
+  "openllet": {
+   "openllet-owlapi": "2.6.5",
+   "owlapi-distribution": "5.5.1"
+  },
+  "hermit": {
+   "org.semanticweb.hermit": "1.4.5.519",
+   "owlapi-distribution": "5.1.9"
+  }
+ },
+ "graphdb": "10.5.0",
+ "git": {
+  "commit": "a4c2d8134f3036a7a685eaa829328adfd1ea10a1",
+  "changed_files": 0
+ },
+ "options": {
+  "verb": "expect",
+  "modes": [
+   "rules"
+  ],
+  "lines": [
+   "swrlapi",
+   "openllet",
+   "hermit",
+   "graphdb",
+   "sparql"
+  ],
+  "profiles": [
+   "rules"
+  ],
+  "sets": [],
+  "rule_sets": {},
+  "inputs": [],
+  "k": 0,
+  "n": 1,
+  "timeout_s": 600,
+  "heap": "8g",
+  "java_flags": [
+   "-Xmx8g"
+  ],
+  "seed": 1,
+  "order": "size",
+  "database": "oxigraph",
+  "full_sets": null,
+  "full_rule_sets": [],
+  "rule_inputs": [
+   "own-k1"
+  ],
+  "rules": null,
+  "together": false,
+  "single_rules": [
+   "RL-GSN-assumption_invalidation",
+   "RL-GSN-contextual_relation",
+   "RL-GSN-evidential_relation",
+   "RL-GSN-inferential_relation",
+   "RL-GSN-inferential_relation_goal",
+   "RL-GSN-goal_top_flag",
+   "RL-GSN-goal_top_flag_challenge",
+   "RL-GSN-contradictory_goal_truth",
+   "RL-GSN-solution_propagation_true",
+   "RL-GSN-solution_propagation_false",
+   "RL-GSN-mixed_support_invalidation",
+   "RL-GSN-relation_false_propagation",
+   "RL-GSN-assumption_false_propagation",
+   "RL-GSN-context_inheritance",
+   "RL-GSN-context_scope",
+   "RL-GSN-context_scope_inheritance",
+   "RL-GSN-support_relation_creation",
+   "RL-GSN-context_relation_creation",
+   "RL-GSN-final_pattern_invalidation",
+   "RL-GSN-template_undeveloped_invalidation_a",
+   "RL-GSN-template_undeveloped_invalidation_b",
+   "RL-GSN-cross_module_away_support",
+   "RL-GSN-cross_module_away_context",
+   "RL-GSN-duplicate_identifier_invalidation",
+   "RL-GSN-contract_violation_relation",
+   "RL-GSN-context_contract_invalidation",
+   "RL-GSN-contract_support_invalidation",
+   "RL-GSN-away_goal_invalidation",
+   "RL-GSN-contract_activation",
+   "RL-GSN-contract_relation_invalidation",
+   "RL-GSN-context_consistency",
+   "RL-GSN-substitution_invalidation",
+   "RL-GSN-module_support_propagation",
+   "RL-GSN-module_context_propagation",
+   "RL-GSN-cross_module_support",
+   "RL-GSN-public_context_propagation",
+   "RL-GSN-public_contract_invalidation",
+   "RL-GSN-confidence_relation_creation",
+   "RL-GSN-duplicate_acp_identifier_invalidation",
+   "RL-GSN-strategy_confidence_relation",
+   "RL-GSN-goal_strategy_confidence",
+   "RL-GSN-solution_confidence_relation",
+   "RL-GSN-goal_confidence_relation",
+   "RL-GSN-challenge_defeat",
+   "RL-GSN-defeated_invalidation",
+   "RL-GSN-challenge_doubt",
+   "RL-GSN-undeveloped_defeat",
+   "RL-GSN-challenge_relation_creation",
+   "RL-GSN-challenge_chain_invalidation",
+   "RL-GSN-defeater_declaration",
+   "RL-GSN-module_membership",
+   "RL-GSN-nested_module_membership",
+   "RL-GSN-support_closure",
+   "RL-GSN-support_cycle_invalidation",
+   "RL-GSN-support_cycle_relationship_invalidation",
+   "RL-GSN-module_context_closure",
+   "RL-GSN-module_context_cycle_invalidation",
+   "RL-GSN-module_context_cycle_relationship_invalidation",
+   "RL-GSN-challenge_closure",
+   "RL-GSN-challenge_cycle_invalidation",
+   "RL-GSN-challenge_cycle_relationship_invalidation",
+   "RL-GSN-support_doubt_propagation",
+   "RL-GSN-context_doubt_propagation",
+   "RL-AUG-revise_issue_challenges_goal",
+   "RL-AUG-revise_issue_challenges_solution",
+   "RL-AUG-resolve_issue_defeats_goal",
+   "RL-AUG-resolve_issue_defeats_solution",
+   "RL-AUG-part_inherits_checkable_with",
+   "RL-AUG-conforming_report_confirms_solution",
+   "RL-AUG-failing_report_refutes_solution",
+   "RL-AUG-conforming_part_report_confirms_solution",
+   "RL-AUG-failing_part_report_refutes_solution",
+   "RL-AUG-conforming_report_validates_solution",
+   "RL-AUG-failing_report_invalidates_solution",
+   "RL-AUG-conforming_part_report_validates_solution",
+   "RL-AUG-failing_part_report_invalidates_solution",
+   "RL-AUG-issue_goal_statement",
+   "RL-AUG-issue_goal_context",
+   "RL-AUG-issue_goal_context_from_solution",
+   "RL-AUG-uninstantiated_invalid",
+   "RL-AUG-invalid_context",
+   "RL-AUG-invalid_support"
+  ],
+  "twin_reads": [
+   "RL-GSN-challenge_chain_invalidation",
+   "RL-GSN-challenge_relation_creation",
+   "RL-GSN-confidence_relation_creation",
+   "RL-GSN-context_relation_creation",
+   "RL-GSN-goal_confidence_relation",
+   "RL-GSN-goal_strategy_confidence",
+   "RL-GSN-solution_confidence_relation",
+   "RL-GSN-strategy_confidence_relation",
+   "RL-GSN-support_relation_creation"
+  ]
+ },
+ "calls": [
+  {
+   "utc": "2026-12-13T20:00:11Z",
+   "lines": [
+    "swrlapi",
+    "openllet",
+    "hermit",
+    "graphdb",
+    "sparql"
+   ],
+   "rule_inputs": [
+    "own-k1"
+   ],
+   "resume": false,
+   "redo": [],
+   "cells": 410,
+   "cells_again": 0,
+   "git": {
+    "commit": "a4c2d8134f3036a7a685eaa829328adfd1ea10a1",
+    "changed_files": 0
+   },
+   "graphdb": "10.5.0"
+  }
+ ]
+}

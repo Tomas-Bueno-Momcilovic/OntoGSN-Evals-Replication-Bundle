@@ -1,0 +1,28 @@
+# 2026-12-19T19:15:34Z  python tools/eval_cia.py inputs
+domain     is there: 1229 files, 20 regulations, 40 requirements, 20 products, 44 people, 20 controls, 20 policies, 800 procedures, 1216 evidence files, 50 issues, 50 responses, 36 questions, 36 answers, 20 scripts, 21 findings, 12 resolutions, 9 refusals, 2 losses, 22 mechanisms
+n1         is there: 36 files, 1 regulations, 2 requirements, 1 products, 6 people, 1 controls, 1 policies, 2 procedures, 3 evidence files, 3 issues, 3 responses, 4 questions, 4 answers, 1 scripts, 1 findings, 1 resolutions, 0 refusals, 0 losses, 3 mechanisms
+n5         is there: 44 files, 5 regulations, 10 requirements, 5 products, 14 people, 5 controls, 5 policies, 10 procedures, 11 evidence files, 5 issues, 5 responses, 6 questions, 6 answers, 5 scripts, 4 findings, 2 resolutions, 2 refusals, 1 losses, 7 mechanisms
+n10        is there: 58 files, 10 regulations, 20 requirements, 10 products, 24 people, 10 controls, 10 policies, 20 procedures, 25 evidence files, 15 issues, 15 responses, 12 questions, 12 answers, 10 scripts, 7 findings, 4 resolutions, 3 refusals, 1 losses, 12 mechanisms
+n20        is there: 83 files, 20 regulations, 40 requirements, 20 products, 44 people, 20 controls, 20 policies, 40 procedures, 50 evidence files, 30 issues, 30 responses, 24 questions, 24 answers, 20 scripts, 14 findings, 8 resolutions, 6 refusals, 2 losses, 22 mechanisms
+worst      is there: 1249 files, 20 regulations, 40 requirements, 20 products, 44 people, 20 controls, 20 policies, 800 procedures, 1216 evidence files, 50 issues, 50 responses, 36 questions, 36 answers, 20 scripts, 21 findings, 12 resolutions, 9 refusals, 2 losses, 22 mechanisms
+20:15:39  n1: the graph at the end of its play in 20261213T222733Z-run
+    198 actions, 1939 triples of the audit and its domain, 10 triples settled at the close, 0 controls that failed
+    the domain data: 226 triples of the world, 261 of the part that a change enters, 4 of links: 3 branches, 1 controls, 3 excerpts, 4 identities, 2 operations, 2 policies, 3 processes, 1 projects, 6 pull_requests, 1 review_tables, 9 votes
+    the targets of a change: control 1, excerpt 1, pull_request 1, project_policy 1, term 2, goal 1
+20:15:40  n5: the graph at the end of its play in 20261213T222733Z-run
+    452 actions, 3858 triples of the audit and its domain, 36 triples settled at the close, 3 controls that failed
+    the domain data: 611 triples of the world, 1196 of the part that a change enters, 12 of links: 16 branches, 5 controls, 12 excerpts, 14 identities, 7 operations, 10 policies, 16 processes, 5 projects, 29 pull_requests, 5 review_tables, 43 votes
+    the targets of a change: control 5, excerpt 4, pull_request 4, project_policy 5, term 2, goal 5
+20:15:41  n10: the graph at the end of its play in 20261213T222733Z-run
+    1073 actions, 8539 triples of the audit and its domain, 71 triples settled at the close, 4 controls that failed
+    the domain data: 1255 triples of the world, 2414 of the part that a change enters, 22 of links: 32 branches, 10 controls, 36 excerpts, 27 identities, 21 operations, 20 policies, 27 processes, 10 projects, 55 pull_requests, 10 review_tables, 83 votes
+    the targets of a change: control 10, excerpt 10, pull_request 8, project_policy 10, term 2, goal 10
+20:15:44  n20: the graph at the end of its play in 20261213T222733Z-run
+    2146 actions, 16509 triples of the audit and its domain, 139 triples settled at the close, 8 controls that failed
+    the domain data: 2468 triples of the world, 4835 of the part that a change enters, 42 of links: 64 branches, 20 controls, 79 excerpts, 39 identities, 45 operations, 40 policies, 55 processes, 20 projects, 109 pull_requests, 20 review_tables, 168 votes
+    the targets of a change: control 20, excerpt 20, pull_request 16, project_policy 20, term 2, goal 20
+20:15:52  worst: the graph at the end of its play in 20261214T055735Z-run
+    18471 actions, 115580 triples of the audit and its domain, 217 triples settled at the close, 11 controls that failed
+    the domain data: 22952 triples of the world, 18625 of the part that a change enters, 42 of links: 64 branches, 20 controls, 2837 excerpts, 39 identities, 45 operations, 40 policies, 55 processes, 20 projects, 109 pull_requests, 20 review_tables, 168 votes
+    the targets of a change: control 20, excerpt 797, pull_request 20, project_policy 20, term 2, goal 20
+# 2026-12-19T19:17:12Z  exit code 0

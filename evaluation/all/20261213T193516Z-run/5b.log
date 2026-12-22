@@ -1,0 +1,600 @@
+# 2026-12-13T20:00:08Z  python tools/eval_reasoners.py expect
+2026-12-13T20:00:12Z: evaluation run of 410 cells of the lines swrlapi, openllet, hermit, graphdb, sparql in evaluation/reasoners/20261213T200011Z-expect
+[1/410, 0 min] rules  sparql       -     rule:RL-GSN-challenge_closure rule-RL-GSN-challenge_closure-k1 1 passes, median 1 ms, 1 rule triples, all 1 expected triples
+[2/410, 0 min] rules  openllet     rules rule:RL-GSN-defeater_declaration rule-RL-GSN-defeater_declaration-k1 1 passes, median 89 ms, 1 rule triples, all 1 expected triples
+[3/410, 0 min] rules  openllet     rules rule:RL-GSN-module_context_cycle_invalidation rule-RL-GSN-module_context_cycle_invalidation-k1 1 passes, median 46 ms, 1 rule triples, all 1 expected triples
+[4/410, 0 min] rules  hermit       rules rule:RL-GSN-challenge_cycle_invalidation rule-RL-GSN-challenge_cycle_invalidation-k1 1 passes, median 40 ms, 1 rule triples, all 1 expected triples
+[5/410, 0 min] rules  swrlapi      rules rule:RL-GSN-challenge_cycle_invalidation rule-RL-GSN-challenge_cycle_invalidation-k1 1 passes, median 1473 ms, 1 rule triples, all 1 expected triples
+[6/410, 0 min] rules  sparql       -     rule:RL-GSN-challenge_cycle_invalidation rule-RL-GSN-challenge_cycle_invalidation-k1 1 passes, median 1 ms, 1 rule triples, all 1 expected triples
+[7/410, 0 min] rules  openllet     rules rule:RL-GSN-challenge_cycle_invalidation rule-RL-GSN-challenge_cycle_invalidation-k1 1 passes, median 48 ms, 1 rule triples, all 1 expected triples
+[8/410, 0 min] rules  hermit       rules rule:RL-GSN-defeated_invalidation rule-RL-GSN-defeated_invalidation-k1 1 passes, median 50 ms, 1 rule triples, all 1 expected triples
+[9/410, 0 min] rules  openllet     rules rule:RL-GSN-challenge_closure rule-RL-GSN-challenge_closure-k1 1 passes, median 51 ms, 1 rule triples, all 1 expected triples
+[10/410, 0 min] rules  sparql       -     rule:RL-GSN-support_cycle_invalidation rule-RL-GSN-support_cycle_invalidation-k1 1 passes, median 1 ms, 1 rule triples, all 1 expected triples
+[11/410, 0 min] rules  swrlapi      rules rule:RL-GSN-challenge_closure rule-RL-GSN-challenge_closure-k1 1 passes, median 1386 ms, 1 rule triples, all 1 expected triples
+[12/410, 0 min] rules  hermit       rules rule:RL-GSN-challenge_closure rule-RL-GSN-challenge_closure-k1 1 passes, median 87 ms, 1 rule triples, all 1 expected triples
+[13/410, 0 min] rules  sparql       -     rule:RL-GSN-defeater_declaration rule-RL-GSN-defeater_declaration-k1 1 passes, median 1 ms, 1 rule triples, all 1 expected triples
+[14/410, 0 min] rules  hermit       rules rule:RL-GSN-support_cycle_invalidation rule-RL-GSN-support_cycle_invalidation-k1 1 passes, median 52 ms, 1 rule triples, all 1 expected triples
+[15/410, 0 min] rules  hermit       rules rule:RL-GSN-module_context_cycle_invalidation rule-RL-GSN-module_context_cycle_invalidation-k1 1 passes, median 42 ms, 1 rule triples, all 1 expected triples
+[16/410, 0 min] rules  openllet     rules rule:RL-GSN-defeated_invalidation rule-RL-GSN-defeated_invalidation-k1 1 passes, median 45 ms, 1 rule triples, all 1 expected triples
+[17/410, 0 min] rules  swrlapi      rules rule:RL-GSN-defeater_declaration rule-RL-GSN-defeater_declaration-k1 1 passes, median 1479 ms, 1 rule triples, all 1 expected triples
+[18/410, 0 min] rules  openllet     rules rule:RL-GSN-support_closure rule-RL-GSN-support_closure-k1 1 passes, median 48 ms, 1 rule triples, all 1 expected triples
+[19/410, 0 min] rules  graphdb      rules rule:RL-GSN-challenge_closure rule-RL-GSN-challenge_closure-k1 1 passes, median 203 ms, 1 rule triples, all 1 expected triples
+[20/410, 0 min] rules  sparql       -     rule:RL-GSN-defeated_invalidation rule-RL-GSN-defeated_invalidation-k1 1 passes, median 1 ms, 1 rule triples, all 1 expected triples
+[21/410, 0 min] rules  swrlapi      rules rule:RL-GSN-support_cycle_invalidation rule-RL-GSN-support_cycle_invalidation-k1 1 passes, median 1547 ms, 1 rule triples, all 1 expected triples
+[22/410, 0 min] rules  graphdb      rules rule:RL-GSN-defeated_invalidation rule-RL-GSN-defeated_invalidation-k1 1 passes, median 216 ms, 1 rule triples, all 1 expected triples
+[23/410, 0 min] rules  openllet     rules rule:RL-GSN-support_cycle_invalidation rule-RL-GSN-support_cycle_invalidation-k1 1 passes, median 51 ms, 1 rule triples, all 1 expected triples
+[24/410, 0 min] rules  graphdb      rules rule:RL-GSN-support_cycle_invalidation rule-RL-GSN-support_cycle_invalidation-k1 1 passes, median 185 ms, 1 rule triples, all 1 expected triples
+[25/410, 0 min] rules  swrlapi      rules rule:RL-GSN-module_context_cycle_invalidation rule-RL-GSN-module_context_cycle_invalidation-k1 1 passes, median 1496 ms, 1 rule triples, all 1 expected triples
+[26/410, 1 min] rules  graphdb      rules rule:RL-GSN-support_closure rule-RL-GSN-support_closure-k1 1 passes, median 204 ms, 1 rule triples, all 1 expected triples
+[27/410, 1 min] rules  sparql       -     rule:RL-GSN-module_context_cycle_invalidation rule-RL-GSN-module_context_cycle_invalidation-k1 1 passes, median 1 ms, 1 rule triples, all 1 expected triples
+[28/410, 1 min] rules  graphdb      rules rule:RL-GSN-challenge_cycle_invalidation rule-RL-GSN-challenge_cycle_invalidation-k1 1 passes, median 186 ms, 1 rule triples, all 1 expected triples
+[29/410, 1 min] rules  graphdb      rules rule:RL-GSN-defeater_declaration rule-RL-GSN-defeater_declaration-k1 1 passes, median 191 ms, 1 rule triples, all 1 expected triples
+[30/410, 1 min] rules  sparql       -     rule:RL-GSN-support_closure rule-RL-GSN-support_closure-k1 1 passes, median 1 ms, 1 rule triples, all 1 expected triples
+[31/410, 1 min] rules  swrlapi      rules rule:RL-GSN-defeated_invalidation rule-RL-GSN-defeated_invalidation-k1 1 passes, median 1543 ms, 1 rule triples, all 1 expected triples
+[32/410, 1 min] rules  hermit       rules rule:RL-GSN-defeater_declaration rule-RL-GSN-defeater_declaration-k1 1 passes, median 53 ms, 1 rule triples, all 1 expected triples
+[33/410, 1 min] rules  hermit       rules rule:RL-GSN-support_closure rule-RL-GSN-support_closure-k1 1 passes, median 89 ms, 1 rule triples, all 1 expected triples
+[34/410, 1 min] rules  swrlapi      rules rule:RL-GSN-support_closure rule-RL-GSN-support_closure-k1 1 passes, median 1402 ms, 1 rule triples, all 1 expected triples
+[35/410, 1 min] rules  graphdb      rules rule:RL-GSN-module_context_cycle_invalidation rule-RL-GSN-module_context_cycle_invalidation-k1 1 passes, median 178 ms, 1 rule triples, all 1 expected triples
+[36/410, 1 min] rules  graphdb      rules rule:RL-AUG-invalid_context rule-RL-AUG-invalid_context-k1 1 passes, median 246 ms, 1 rule triples, all 1 expected triples
+[37/410, 1 min] rules  hermit       rules rule:RL-AUG-invalid_context rule-RL-AUG-invalid_context-k1 skipped: the engine does not run the rule
+[38/410, 1 min] rules  sparql       -     rule:RL-AUG-uninstantiated_invalid rule-RL-AUG-uninstantiated_invalid-k1 1 passes, median 1 ms, 1 rule triples, all 1 expected triples
+[39/410, 1 min] rules  swrlapi      rules rule:RL-AUG-invalid_context rule-RL-AUG-invalid_context-k1 1 passes, median 1515 ms, 1 rule triples, all 1 expected triples
+[40/410, 1 min] rules  swrlapi      rules rule:RL-AUG-invalid_support rule-RL-AUG-invalid_support-k1 1 passes, median 1408 ms, 1 rule triples, all 1 expected triples
+[41/410, 1 min] rules  sparql       -     rule:RL-GSN-goal_top_flag_challenge rule-RL-GSN-goal_top_flag_challenge-k1 1 passes, median 1 ms, 1 rule triples, all 1 expected triples
+[42/410, 1 min] rules  openllet     rules rule:RL-AUG-invalid_support rule-RL-AUG-invalid_support-k1 1 passes, median 50 ms, 1 rule triples, all 1 expected triples
+[43/410, 1 min] rules  sparql       -     rule:RL-AUG-invalid_context rule-RL-AUG-invalid_context-k1 1 passes, median 1 ms, 1 rule triples, all 1 expected triples
+[44/410, 1 min] rules  graphdb      rules rule:RL-GSN-goal_top_flag_challenge rule-RL-GSN-goal_top_flag_challenge-k1 1 passes, median 203 ms, 1 rule triples, all 1 expected triples
+[45/410, 1 min] rules  sparql       -     rule:RL-AUG-invalid_support rule-RL-AUG-invalid_support-k1 1 passes, median 1 ms, 1 rule triples, all 1 expected triples
+[46/410, 1 min] rules  graphdb      rules rule:RL-AUG-invalid_support rule-RL-AUG-invalid_support-k1 1 passes, median 212 ms, 1 rule triples, all 1 expected triples
+[47/410, 1 min] rules  hermit       rules rule:RL-GSN-context_scope rule-RL-GSN-context_scope-k1 1 passes, median 81 ms, 1 rule triples, all 1 expected triples
+[48/410, 1 min] rules  openllet     rules rule:RL-GSN-context_scope rule-RL-GSN-context_scope-k1 1 passes, median 56 ms, 1 rule triples, all 1 expected triples
+[49/410, 1 min] rules  graphdb      rules rule:RL-AUG-uninstantiated_invalid rule-RL-AUG-uninstantiated_invalid-k1 1 passes, median 193 ms, 1 rule triples, all 1 expected triples
+[50/410, 1 min] rules  graphdb      rules rule:RL-GSN-goal_top_flag rule-RL-GSN-goal_top_flag-k1 1 passes, median 185 ms, 1 rule triples, all 1 expected triples
+[51/410, 1 min] rules  graphdb      rules rule:RL-GSN-context_scope_inheritance rule-RL-GSN-context_scope_inheritance-k1 1 passes, median 203 ms, 1 rule triples, all 1 expected triples
+[52/410, 2 min] rules  openllet     rules rule:RL-AUG-uninstantiated_invalid rule-RL-AUG-uninstantiated_invalid-k1 1 passes, median 51 ms, 1 rule triples, all 1 expected triples
+[53/410, 2 min] rules  swrlapi      rules rule:RL-GSN-goal_top_flag rule-RL-GSN-goal_top_flag-k1 1 passes, median 1524 ms, 1 rule triples, all 1 expected triples
+[54/410, 2 min] rules  sparql       -     rule:RL-GSN-context_scope rule-RL-GSN-context_scope-k1 1 passes, median 1 ms, 1 rule triples, all 1 expected triples
+[55/410, 2 min] rules  swrlapi      rules rule:RL-AUG-uninstantiated_invalid rule-RL-AUG-uninstantiated_invalid-k1 1 passes, median 1532 ms, 1 rule triples, all 1 expected triples
+[56/410, 2 min] rules  hermit       rules rule:RL-GSN-context_scope_inheritance rule-RL-GSN-context_scope_inheritance-k1 1 passes, median 89 ms, 1 rule triples, all 1 expected triples
+[57/410, 2 min] rules  hermit       rules rule:RL-AUG-uninstantiated_invalid rule-RL-AUG-uninstantiated_invalid-k1 1 passes, median 52 ms, 1 rule triples, all 1 expected triples
+[58/410, 2 min] rules  hermit       rules rule:RL-GSN-goal_top_flag rule-RL-GSN-goal_top_flag-k1 1 passes, median 54 ms, 1 rule triples, all 1 expected triples
+[59/410, 2 min] rules  swrlapi      rules rule:RL-GSN-goal_top_flag_challenge rule-RL-GSN-goal_top_flag_challenge-k1 1 passes, median 1485 ms, 1 rule triples, all 1 expected triples
+[60/410, 2 min] rules  openllet     rules rule:RL-GSN-goal_top_flag rule-RL-GSN-goal_top_flag-k1 1 passes, median 58 ms, 1 rule triples, all 1 expected triples
+[61/410, 2 min] rules  graphdb      rules rule:RL-GSN-context_scope rule-RL-GSN-context_scope-k1 1 passes, median 183 ms, 1 rule triples, all 1 expected triples
+[62/410, 2 min] rules  openllet     rules rule:RL-GSN-goal_top_flag_challenge rule-RL-GSN-goal_top_flag_challenge-k1 1 passes, median 70 ms, 1 rule triples, all 1 expected triples
+[63/410, 2 min] rules  hermit       rules rule:RL-AUG-invalid_support rule-RL-AUG-invalid_support-k1 skipped: the engine does not run the rule
+[64/410, 2 min] rules  openllet     rules rule:RL-GSN-context_scope_inheritance rule-RL-GSN-context_scope_inheritance-k1 1 passes, median 56 ms, 1 rule triples, all 1 expected triples
+[65/410, 2 min] rules  sparql       -     rule:RL-GSN-context_scope_inheritance rule-RL-GSN-context_scope_inheritance-k1 1 passes, median 1 ms, 1 rule triples, all 1 expected triples
+[66/410, 2 min] rules  hermit       rules rule:RL-GSN-goal_top_flag_challenge rule-RL-GSN-goal_top_flag_challenge-k1 1 passes, median 46 ms, 1 rule triples, all 1 expected triples
+[67/410, 2 min] rules  swrlapi      rules rule:RL-GSN-context_scope_inheritance rule-RL-GSN-context_scope_inheritance-k1 1 passes, median 1410 ms, 1 rule triples, all 1 expected triples
+[68/410, 2 min] rules  openllet     rules rule:RL-AUG-invalid_context rule-RL-AUG-invalid_context-k1 1 passes, median 54 ms, 1 rule triples, all 1 expected triples
+[69/410, 2 min] rules  swrlapi      rules rule:RL-GSN-context_scope rule-RL-GSN-context_scope-k1 1 passes, median 2504 ms, 1 rule triples, all 1 expected triples
+[70/410, 2 min] rules  sparql       -     rule:RL-GSN-goal_top_flag rule-RL-GSN-goal_top_flag-k1 1 passes, median 1 ms, 1 rule triples, all 1 expected triples
+[71/410, 2 min] rules  swrlapi      rules rule:RL-GSN-challenge_doubt rule-RL-GSN-challenge_doubt-k1 1 passes, median 1754 ms, 1 rule triples, all 1 expected triples
+[72/410, 3 min] rules  graphdb      rules rule:RL-GSN-challenge_defeat rule-RL-GSN-challenge_defeat-k1 1 passes, median 224 ms, 1 rule triples, all 1 expected triples
+[73/410, 3 min] rules  hermit       rules rule:RL-GSN-public_contract_invalidation rule-RL-GSN-public_contract_invalidation-k1 1 passes, median 53 ms, 1 rule triples, all 1 expected triples
+[74/410, 3 min] rules  hermit       rules rule:RL-GSN-assumption_invalidation rule-RL-GSN-assumption_invalidation-k1 skipped: the engine does not run the rule
+[75/410, 3 min] rules  sparql       -     rule:RL-GSN-assumption_false_propagation rule-RL-GSN-assumption_false_propagation-k1 1 passes, median 2 ms, 1 rule triples, all 1 expected triples
+[76/410, 3 min] rules  hermit       rules rule:RL-GSN-context_relation_creation rule-RL-GSN-context_relation_creation-k1 skipped: the engine does not run the rule
+[77/410, 3 min] rules  sparql       -     rule:RL-GSN-module_context_closure rule-RL-GSN-module_context_closure-k1 1 passes, median 1 ms, 1 rule triples, all 1 expected triples
+[78/410, 3 min] rules  sparql       -     rule:RL-GSN-public_contract_invalidation rule-RL-GSN-public_contract_invalidation-k1 1 passes, median 1 ms, 1 rule triples, all 1 expected triples
+[79/410, 3 min] rules  swrlapi      rules rule:RL-GSN-public_context_propagation rule-RL-GSN-public_context_propagation-k1 1 passes, median 1644 ms, 1 rule triples, all 1 expected triples
+[80/410, 3 min] rules  graphdb      rules rule:RL-GSN-public_context_propagation rule-RL-GSN-public_context_propagation-k1 1 passes, median 229 ms, 1 rule triples, all 1 expected triples
+[81/410, 3 min] rules  openllet     rules rule:RL-AUG-issue_goal_statement rule-RL-AUG-issue_goal_statement-k1 1 passes, median 78 ms, 1 rule triples, all 1 expected triples
+[82/410, 3 min] rules  hermit       rules rule:RL-GSN-module_context_closure rule-RL-GSN-module_context_closure-k1 1 passes, median 88 ms, 1 rule triples, all 1 expected triples
+[83/410, 3 min] rules  graphdb      rules rule:RL-GSN-solution_propagation_true rule-RL-GSN-solution_propagation_true-k1 1 passes, median 242 ms, 1 rule triples, all 1 expected triples
+[84/410, 3 min] rules  openllet     rules rule:RL-GSN-solution_propagation_false rule-RL-GSN-solution_propagation_false-k1 1 passes, median 61 ms, 1 rule triples, all 1 expected triples
+[85/410, 3 min] rules  swrlapi      rules rule:RL-GSN-challenge_relation_creation rule-RL-GSN-challenge_relation_creation-k1 1 passes, median 1808 ms, 4 rule triples, all 4 expected triples
+[86/410, 3 min] rules  openllet     rules rule:RL-GSN-challenge_defeat rule-RL-GSN-challenge_defeat-k1 1 passes, median 63 ms, 1 rule triples, all 1 expected triples
+[87/410, 3 min] rules  sparql       -     rule:RL-AUG-issue_goal_statement rule-RL-AUG-issue_goal_statement-k1 1 passes, median 1 ms, 1 rule triples, all 1 expected triples
+[88/410, 3 min] rules  sparql       -     rule:RL-GSN-support_relation_creation rule-RL-GSN-support_relation_creation-k1 1 passes, median 2 ms, 3 rule triples, all 3 expected triples
+[89/410, 3 min] rules  graphdb      rules rule:RL-GSN-public_contract_invalidation rule-RL-GSN-public_contract_invalidation-k1 1 passes, median 215 ms, 1 rule triples, all 1 expected triples
+[90/410, 3 min] rules  sparql       -     rule:RL-GSN-challenge_doubt rule-RL-GSN-challenge_doubt-k1 1 passes, median 1 ms, 1 rule triples, all 1 expected triples
+[91/410, 3 min] rules  openllet     rules rule:RL-GSN-context_relation_creation rule-RL-GSN-context_relation_creation-k1 skipped: the engine does not run the rule
+[92/410, 3 min] rules  graphdb      rules rule:RL-GSN-contextual_relation rule-RL-GSN-contextual_relation-k1 1 passes, median 188 ms, 1 rule triples, all 1 expected triples
+[93/410, 3 min] rules  graphdb      rules rule:RL-GSN-challenge_relation_creation rule-RL-GSN-challenge_relation_creation-k1 1 passes, median 169 ms, 4 rule triples, all 4 expected triples
+[94/410, 3 min] rules  sparql       -     rule:RL-GSN-contextual_relation rule-RL-GSN-contextual_relation-k1 1 passes, median 1 ms, 1 rule triples, all 1 expected triples
+[95/410, 3 min] rules  swrlapi      rules rule:RL-GSN-assumption_false_propagation rule-RL-GSN-assumption_false_propagation-k1 1 passes, median 1620 ms, 1 rule triples, all 1 expected triples
+[96/410, 3 min] rules  swrlapi      rules rule:RL-AUG-issue_goal_statement rule-RL-AUG-issue_goal_statement-k1 1 passes, median 1793 ms, 1 rule triples, all 1 expected triples
+[97/410, 4 min] rules  sparql       -     rule:RL-GSN-solution_propagation_true rule-RL-GSN-solution_propagation_true-k1 1 passes, median 2 ms, 1 rule triples, all 1 expected triples
+[98/410, 4 min] rules  hermit       rules rule:RL-GSN-solution_propagation_true rule-RL-GSN-solution_propagation_true-k1 skipped: the engine does not run the rule
+[99/410, 4 min] rules  hermit       rules rule:RL-GSN-solution_propagation_false rule-RL-GSN-solution_propagation_false-k1 skipped: the engine does not run the rule
+[100/410, 4 min] rules  openllet     rules rule:RL-GSN-challenge_relation_creation rule-RL-GSN-challenge_relation_creation-k1 skipped: the engine does not run the rule
+[101/410, 4 min] rules  swrlapi      rules rule:RL-GSN-solution_propagation_false rule-RL-GSN-solution_propagation_false-k1 1 passes, median 1756 ms, 1 rule triples, all 1 expected triples
+[102/410, 4 min] rules  swrlapi      rules rule:RL-GSN-confidence_relation_creation rule-RL-GSN-confidence_relation_creation-k1 1 passes, median 1742 ms, 3 rule triples, all 3 expected triples
+[103/410, 4 min] rules  sparql       -     rule:RL-GSN-challenge_relation_creation rule-RL-GSN-challenge_relation_creation-k1 1 passes, median 2 ms, 4 rule triples, all 4 expected triples
+[104/410, 4 min] rules  hermit       rules rule:RL-GSN-challenge_doubt rule-RL-GSN-challenge_doubt-k1 1 passes, median 53 ms, 1 rule triples, all 1 expected triples
+[105/410, 4 min] rules  sparql       -     rule:RL-GSN-confidence_relation_creation rule-RL-GSN-confidence_relation_creation-k1 1 passes, median 2 ms, 3 rule triples, all 3 expected triples
+[106/410, 4 min] rules  openllet     rules rule:RL-GSN-support_relation_creation rule-RL-GSN-support_relation_creation-k1 skipped: the engine does not run the rule
+[107/410, 4 min] rules  sparql       -     rule:RL-GSN-context_relation_creation rule-RL-GSN-context_relation_creation-k1 1 passes, median 2 ms, 3 rule triples, all 3 expected triples
+[108/410, 4 min] rules  openllet     rules rule:RL-GSN-assumption_invalidation rule-RL-GSN-assumption_invalidation-k1 1 passes, median 58 ms, 1 rule triples, all 1 expected triples
+[109/410, 4 min] rules  hermit       rules rule:RL-GSN-contextual_relation rule-RL-GSN-contextual_relation-k1 1 passes, median 47 ms, 1 rule triples, all 1 expected triples
+[110/410, 4 min] rules  swrlapi      rules rule:RL-GSN-challenge_defeat rule-RL-GSN-challenge_defeat-k1 1 passes, median 1684 ms, 1 rule triples, all 1 expected triples
+[111/410, 4 min] rules  openllet     rules rule:RL-GSN-assumption_false_propagation rule-RL-GSN-assumption_false_propagation-k1 1 passes, median 66 ms, 1 rule triples, all 1 expected triples
+[112/410, 4 min] rules  openllet     rules rule:RL-GSN-challenge_doubt rule-RL-GSN-challenge_doubt-k1 1 passes, median 59 ms, 1 rule triples, all 1 expected triples
+[113/410, 4 min] rules  swrlapi      rules rule:RL-GSN-solution_propagation_true rule-RL-GSN-solution_propagation_true-k1 1 passes, median 1696 ms, 1 rule triples, all 1 expected triples
+[114/410, 4 min] rules  swrlapi      rules rule:RL-GSN-public_contract_invalidation rule-RL-GSN-public_contract_invalidation-k1 1 passes, median 1759 ms, 1 rule triples, all 1 expected triples
+[115/410, 4 min] rules  swrlapi      rules rule:RL-GSN-support_relation_creation rule-RL-GSN-support_relation_creation-k1 1 passes, median 1775 ms, 3 rule triples, all 3 expected triples
+[116/410, 4 min] rules  openllet     rules rule:RL-GSN-solution_propagation_true rule-RL-GSN-solution_propagation_true-k1 1 passes, median 59 ms, 1 rule triples, all 1 expected triples
+[117/410, 4 min] rules  swrlapi      rules rule:RL-GSN-assumption_invalidation rule-RL-GSN-assumption_invalidation-k1 1 passes, median 1917 ms, 1 rule triples, all 1 expected triples
+[118/410, 5 min] rules  hermit       rules rule:RL-GSN-challenge_relation_creation rule-RL-GSN-challenge_relation_creation-k1 skipped: the engine does not run the rule
+[119/410, 5 min] rules  graphdb      rules rule:RL-GSN-assumption_invalidation rule-RL-GSN-assumption_invalidation-k1 1 passes, median 213 ms, 1 rule triples, all 1 expected triples
+[120/410, 5 min] rules  graphdb      rules rule:RL-GSN-support_relation_creation rule-RL-GSN-support_relation_creation-k1 1 passes, median 245 ms, 3 rule triples, all 3 expected triples
+[121/410, 5 min] rules  openllet     rules rule:RL-GSN-module_context_closure rule-RL-GSN-module_context_closure-k1 1 passes, median 61 ms, 1 rule triples, all 1 expected triples
+[122/410, 5 min] rules  hermit       rules rule:RL-GSN-support_relation_creation rule-RL-GSN-support_relation_creation-k1 skipped: the engine does not run the rule
+[123/410, 5 min] rules  sparql       -     rule:RL-GSN-public_context_propagation rule-RL-GSN-public_context_propagation-k1 1 passes, median 1 ms, 1 rule triples, all 1 expected triples
+[124/410, 5 min] rules  graphdb      rules rule:RL-GSN-context_relation_creation rule-RL-GSN-context_relation_creation-k1 1 passes, median 192 ms, 3 rule triples, all 3 expected triples
+[125/410, 5 min] rules  hermit       rules rule:RL-GSN-challenge_defeat rule-RL-GSN-challenge_defeat-k1 1 passes, median 50 ms, 1 rule triples, all 1 expected triples
+[126/410, 5 min] rules  hermit       rules rule:RL-AUG-issue_goal_statement rule-RL-AUG-issue_goal_statement-k1 1 passes, median 179 ms, 1 rule triples, all 1 expected triples
+[127/410, 5 min] rules  sparql       -     rule:RL-GSN-solution_propagation_false rule-RL-GSN-solution_propagation_false-k1 1 passes, median 1 ms, 1 rule triples, all 1 expected triples
+[128/410, 5 min] rules  openllet     rules rule:RL-GSN-contextual_relation rule-RL-GSN-contextual_relation-k1 1 passes, median 71 ms, 1 rule triples, all 1 expected triples
+[129/410, 5 min] rules  swrlapi      rules rule:RL-GSN-module_context_closure rule-RL-GSN-module_context_closure-k1 1 passes, median 1585 ms, 1 rule triples, all 1 expected triples
+[130/410, 5 min] rules  swrlapi      rules rule:RL-GSN-context_relation_creation rule-RL-GSN-context_relation_creation-k1 1 passes, median 1781 ms, 3 rule triples, all 3 expected triples
+[131/410, 5 min] rules  graphdb      rules rule:RL-GSN-module_context_closure rule-RL-GSN-module_context_closure-k1 1 passes, median 212 ms, 1 rule triples, all 1 expected triples
+[132/410, 5 min] rules  hermit       rules rule:RL-GSN-confidence_relation_creation rule-RL-GSN-confidence_relation_creation-k1 skipped: the engine does not run the rule
+[133/410, 5 min] rules  graphdb      rules rule:RL-GSN-assumption_false_propagation rule-RL-GSN-assumption_false_propagation-k1 1 passes, median 237 ms, 1 rule triples, all 1 expected triples
+[134/410, 5 min] rules  graphdb      rules rule:RL-GSN-solution_propagation_false rule-RL-GSN-solution_propagation_false-k1 1 passes, median 213 ms, 1 rule triples, all 1 expected triples
+[135/410, 5 min] rules  sparql       -     rule:RL-GSN-challenge_defeat rule-RL-GSN-challenge_defeat-k1 1 passes, median 1 ms, 1 rule triples, all 1 expected triples
+[136/410, 5 min] rules  graphdb      rules rule:RL-AUG-issue_goal_statement rule-RL-AUG-issue_goal_statement-k1 1 passes, median 159 ms, 1 rule triples, all 1 expected triples
+[137/410, 5 min] rules  sparql       -     rule:RL-GSN-assumption_invalidation rule-RL-GSN-assumption_invalidation-k1 1 passes, median 1 ms, 1 rule triples, all 1 expected triples
+[138/410, 5 min] rules  openllet     rules rule:RL-GSN-public_contract_invalidation rule-RL-GSN-public_contract_invalidation-k1 1 passes, median 50 ms, 1 rule triples, all 1 expected triples
+[139/410, 5 min] rules  hermit       rules rule:RL-GSN-assumption_false_propagation rule-RL-GSN-assumption_false_propagation-k1 skipped: the engine does not run the rule
+[140/410, 5 min] rules  openllet     rules rule:RL-GSN-confidence_relation_creation rule-RL-GSN-confidence_relation_creation-k1 skipped: the engine does not run the rule
+[141/410, 5 min] rules  graphdb      rules rule:RL-GSN-confidence_relation_creation rule-RL-GSN-confidence_relation_creation-k1 1 passes, median 220 ms, 3 rule triples, all 3 expected triples
+[142/410, 5 min] rules  openllet     rules rule:RL-GSN-public_context_propagation rule-RL-GSN-public_context_propagation-k1 1 passes, median 56 ms, 1 rule triples, all 1 expected triples
+[143/410, 6 min] rules  swrlapi      rules rule:RL-GSN-contextual_relation rule-RL-GSN-contextual_relation-k1 1 passes, median 1586 ms, 1 rule triples, all 1 expected triples
+[144/410, 6 min] rules  hermit       rules rule:RL-GSN-public_context_propagation rule-RL-GSN-public_context_propagation-k1 skipped: the engine does not run the rule
+[145/410, 6 min] rules  graphdb      rules rule:RL-GSN-challenge_doubt rule-RL-GSN-challenge_doubt-k1 1 passes, median 207 ms, 1 rule triples, all 1 expected triples
+[146/410, 6 min] rules  hermit       rules rule:RL-GSN-mixed_support_invalidation rule-RL-GSN-mixed_support_invalidation-k1 skipped: the engine does not run the rule
+[147/410, 6 min] rules  sparql       -     rule:RL-GSN-undeveloped_defeat rule-RL-GSN-undeveloped_defeat-k1 1 passes, median 1 ms, 1 rule triples, all 1 expected triples
+[148/410, 6 min] rules  swrlapi      rules rule:RL-AUG-part_inherits_checkable_with rule-RL-AUG-part_inherits_checkable_with-k1 1 passes, median 1607 ms, 1 rule triples, all 1 expected triples
+[149/410, 6 min] rules  swrlapi      rules rule:RL-GSN-inferential_relation rule-RL-GSN-inferential_relation-k1 1 passes, median 1752 ms, 1 rule triples, all 1 expected triples
+[150/410, 6 min] rules  swrlapi      rules rule:RL-GSN-duplicate_acp_identifier_invalidation rule-RL-GSN-duplicate_acp_identifier_invalidation-k1 1 passes, median 1687 ms, 2 rule triples, all 2 expected triples
+[151/410, 6 min] rules  hermit       rules rule:RL-GSN-undeveloped_defeat rule-RL-GSN-undeveloped_defeat-k1 1 passes, median 52 ms, 1 rule triples, all 1 expected triples
+[152/410, 6 min] rules  hermit       rules rule:RL-GSN-inferential_relation rule-RL-GSN-inferential_relation-k1 1 passes, median 48 ms, 1 rule triples, all 1 expected triples
+[153/410, 6 min] rules  openllet     rules rule:RL-GSN-contract_support_invalidation rule-RL-GSN-contract_support_invalidation-k1 1 passes, median 61 ms, 1 rule triples, all 1 expected triples
+[154/410, 6 min] rules  openllet     rules rule:RL-GSN-inferential_relation rule-RL-GSN-inferential_relation-k1 1 passes, median 60 ms, 1 rule triples, all 1 expected triples
+[155/410, 6 min] rules  swrlapi      rules rule:RL-AUG-revise_issue_challenges_goal rule-RL-AUG-revise_issue_challenges_goal-k1 1 passes, median 1776 ms, 3 rule triples, all 3 expected triples
+[156/410, 6 min] rules  graphdb      rules rule:RL-AUG-resolve_issue_defeats_solution rule-RL-AUG-resolve_issue_defeats_solution-k1 1 passes, median 199 ms, 3 rule triples, all 3 expected triples
+[157/410, 6 min] rules  openllet     rules rule:RL-GSN-evidential_relation rule-RL-GSN-evidential_relation-k1 1 passes, median 57 ms, 1 rule triples, all 1 expected triples
+[158/410, 6 min] rules  sparql       -     rule:RL-AUG-resolve_issue_defeats_goal rule-RL-AUG-resolve_issue_defeats_goal-k1 1 passes, median 2 ms, 3 rule triples, all 3 expected triples
+[159/410, 6 min] rules  hermit       rules rule:RL-GSN-duplicate_acp_identifier_invalidation rule-RL-GSN-duplicate_acp_identifier_invalidation-k1 1 passes, median 52 ms, 2 rule triples, all 2 expected triples
+[160/410, 6 min] rules  openllet     rules rule:RL-GSN-contradictory_goal_truth rule-RL-GSN-contradictory_goal_truth-k1 1 passes, median 60 ms, 1 rule triples, all 1 expected triples
+[161/410, 6 min] rules  openllet     rules rule:RL-GSN-duplicate_acp_identifier_invalidation rule-RL-GSN-duplicate_acp_identifier_invalidation-k1 1 passes, median 70 ms, 2 rule triples, all 2 expected triples
+[162/410, 6 min] rules  openllet     rules rule:RL-GSN-undeveloped_defeat rule-RL-GSN-undeveloped_defeat-k1 1 passes, median 60 ms, 1 rule triples, all 1 expected triples
+[163/410, 6 min] rules  graphdb      rules rule:RL-GSN-undeveloped_defeat rule-RL-GSN-undeveloped_defeat-k1 1 passes, median 180 ms, 1 rule triples, all 1 expected triples
+[164/410, 7 min] rules  sparql       -     rule:RL-GSN-template_undeveloped_invalidation_a rule-RL-GSN-template_undeveloped_invalidation_a-k1 1 passes, median 1 ms, 2 rule triples, all 2 expected triples
+[165/410, 7 min] rules  hermit       rules rule:RL-GSN-template_undeveloped_invalidation_a rule-RL-GSN-template_undeveloped_invalidation_a-k1 1 passes, median 52 ms, 2 rule triples, all 2 expected triples
+[166/410, 7 min] rules  openllet     rules rule:RL-AUG-part_inherits_checkable_with rule-RL-AUG-part_inherits_checkable_with-k1 1 passes, median 61 ms, 1 rule triples, all 1 expected triples
+[167/410, 7 min] rules  hermit       rules rule:RL-AUG-resolve_issue_defeats_goal rule-RL-AUG-resolve_issue_defeats_goal-k1 1 passes, median 78 ms, 3 rule triples, all 3 expected triples
+[168/410, 7 min] rules  hermit       rules rule:RL-GSN-nested_module_membership rule-RL-GSN-nested_module_membership-k1 1 passes, median 87 ms, 1 rule triples, all 1 expected triples
+[169/410, 7 min] rules  graphdb      rules rule:RL-GSN-contract_support_invalidation rule-RL-GSN-contract_support_invalidation-k1 1 passes, median 185 ms, 1 rule triples, all 1 expected triples
+[170/410, 7 min] rules  hermit       rules rule:RL-GSN-cross_module_support rule-RL-GSN-cross_module_support-k1 1 passes, median 110 ms, 1 rule triples, all 1 expected triples
+[171/410, 7 min] rules  openllet     rules rule:RL-GSN-nested_module_membership rule-RL-GSN-nested_module_membership-k1 1 passes, median 60 ms, 1 rule triples, all 1 expected triples
+[172/410, 7 min] rules  hermit       rules rule:RL-AUG-revise_issue_challenges_goal rule-RL-AUG-revise_issue_challenges_goal-k1 1 passes, median 79 ms, 3 rule triples, all 3 expected triples
+[173/410, 7 min] rules  sparql       -     rule:RL-AUG-part_inherits_checkable_with rule-RL-AUG-part_inherits_checkable_with-k1 1 passes, median 1 ms, 1 rule triples, all 1 expected triples
+[174/410, 7 min] rules  sparql       -     rule:RL-GSN-duplicate_acp_identifier_invalidation rule-RL-GSN-duplicate_acp_identifier_invalidation-k1 1 passes, median 2 ms, 2 rule triples, all 2 expected triples
+[175/410, 7 min] rules  swrlapi      rules rule:RL-GSN-mixed_support_invalidation rule-RL-GSN-mixed_support_invalidation-k1 1 passes, median 1711 ms, 1 rule triples, all 1 expected triples
+[176/410, 7 min] rules  hermit       rules rule:RL-GSN-contract_support_invalidation rule-RL-GSN-contract_support_invalidation-k1 1 passes, median 64 ms, 1 rule triples, all 1 expected triples
+[177/410, 7 min] rules  graphdb      rules rule:RL-AUG-revise_issue_challenges_goal rule-RL-AUG-revise_issue_challenges_goal-k1 1 passes, median 226 ms, 3 rule triples, all 3 expected triples
+[178/410, 7 min] rules  swrlapi      rules rule:RL-GSN-cross_module_support rule-RL-GSN-cross_module_support-k1 1 passes, median 1720 ms, 1 rule triples, all 1 expected triples
+[179/410, 7 min] rules  swrlapi      rules rule:RL-GSN-contract_support_invalidation rule-RL-GSN-contract_support_invalidation-k1 1 passes, median 1820 ms, 1 rule triples, all 1 expected triples
+[180/410, 7 min] rules  sparql       -     rule:RL-AUG-revise_issue_challenges_solution rule-RL-AUG-revise_issue_challenges_solution-k1 1 passes, median 1 ms, 3 rule triples, all 3 expected triples
+[181/410, 7 min] rules  openllet     rules rule:RL-AUG-revise_issue_challenges_solution rule-RL-AUG-revise_issue_challenges_solution-k1 1 passes, median 90 ms, 3 rule triples, all 3 expected triples
+[182/410, 7 min] rules  sparql       -     rule:RL-GSN-evidential_relation rule-RL-GSN-evidential_relation-k1 1 passes, median 1 ms, 1 rule triples, all 1 expected triples
+[183/410, 7 min] rules  hermit       rules rule:RL-GSN-contradictory_goal_truth rule-RL-GSN-contradictory_goal_truth-k1 1 passes, median 49 ms, 1 rule triples, all 1 expected triples
+[184/410, 7 min] rules  sparql       -     rule:RL-GSN-context_inheritance rule-RL-GSN-context_inheritance-k1 1 passes, median 1 ms, 1 rule triples, all 1 expected triples
+[185/410, 7 min] rules  swrlapi      rules rule:RL-GSN-template_undeveloped_invalidation_a rule-RL-GSN-template_undeveloped_invalidation_a-k1 1 passes, median 1793 ms, 2 rule triples, all 2 expected triples
+[186/410, 7 min] rules  openllet     rules rule:RL-AUG-resolve_issue_defeats_goal rule-RL-AUG-resolve_issue_defeats_goal-k1 1 passes, median 83 ms, 3 rule triples, all 3 expected triples
+[187/410, 7 min] rules  hermit       rules rule:RL-GSN-evidential_relation rule-RL-GSN-evidential_relation-k1 1 passes, median 47 ms, 1 rule triples, all 1 expected triples
+[188/410, 7 min] rules  graphdb      rules rule:RL-GSN-nested_module_membership rule-RL-GSN-nested_module_membership-k1 1 passes, median 210 ms, 1 rule triples, all 1 expected triples
+[189/410, 7 min] rules  openllet     rules rule:RL-GSN-template_undeveloped_invalidation_a rule-RL-GSN-template_undeveloped_invalidation_a-k1 1 passes, median 57 ms, 2 rule triples, all 2 expected triples
+[190/410, 7 min] rules  swrlapi      rules rule:RL-AUG-revise_issue_challenges_solution rule-RL-AUG-revise_issue_challenges_solution-k1 1 passes, median 1684 ms, 3 rule triples, all 3 expected triples
+[191/410, 8 min] rules  graphdb      rules rule:RL-AUG-revise_issue_challenges_solution rule-RL-AUG-revise_issue_challenges_solution-k1 1 passes, median 215 ms, 3 rule triples, all 3 expected triples
+[192/410, 8 min] rules  hermit       rules rule:RL-GSN-inferential_relation_goal rule-RL-GSN-inferential_relation_goal-k1 1 passes, median 49 ms, 1 rule triples, all 1 expected triples
+[193/410, 8 min] rules  swrlapi      rules rule:RL-AUG-resolve_issue_defeats_goal rule-RL-AUG-resolve_issue_defeats_goal-k1 1 passes, median 1815 ms, 3 rule triples, all 3 expected triples
+[194/410, 8 min] rules  sparql       -     rule:RL-GSN-contradictory_goal_truth rule-RL-GSN-contradictory_goal_truth-k1 1 passes, median 1 ms, 1 rule triples, all 1 expected triples
+[195/410, 8 min] rules  swrlapi      rules rule:RL-GSN-contradictory_goal_truth rule-RL-GSN-contradictory_goal_truth-k1 1 passes, median 1765 ms, 1 rule triples, all 1 expected triples
+[196/410, 8 min] rules  hermit       rules rule:RL-AUG-part_inherits_checkable_with rule-RL-AUG-part_inherits_checkable_with-k1 1 passes, median 79 ms, 1 rule triples, all 1 expected triples
+[197/410, 8 min] rules  swrlapi      rules rule:RL-GSN-undeveloped_defeat rule-RL-GSN-undeveloped_defeat-k1 1 passes, median 1709 ms, 1 rule triples, all 1 expected triples
+[198/410, 8 min] rules  openllet     rules rule:RL-GSN-mixed_support_invalidation rule-RL-GSN-mixed_support_invalidation-k1 1 passes, median 50 ms, 1 rule triples, all 1 expected triples
+[199/410, 8 min] rules  hermit       rules rule:RL-GSN-context_inheritance rule-RL-GSN-context_inheritance-k1 1 passes, median 95 ms, 1 rule triples, all 1 expected triples
+[200/410, 8 min] rules  sparql       -     rule:RL-GSN-inferential_relation rule-RL-GSN-inferential_relation-k1 1 passes, median 1 ms, 1 rule triples, all 1 expected triples
+[201/410, 8 min] rules  graphdb      rules rule:RL-GSN-evidential_relation rule-RL-GSN-evidential_relation-k1 1 passes, median 223 ms, 1 rule triples, all 1 expected triples
+[202/410, 8 min] rules  sparql       -     rule:RL-GSN-mixed_support_invalidation rule-RL-GSN-mixed_support_invalidation-k1 1 passes, median 1 ms, 1 rule triples, all 1 expected triples
+[203/410, 8 min] rules  graphdb      rules rule:RL-GSN-template_undeveloped_invalidation_a rule-RL-GSN-template_undeveloped_invalidation_a-k1 1 passes, median 181 ms, 2 rule triples, all 2 expected triples
+[204/410, 8 min] rules  swrlapi      rules rule:RL-AUG-resolve_issue_defeats_solution rule-RL-AUG-resolve_issue_defeats_solution-k1 1 passes, median 1672 ms, 3 rule triples, all 3 expected triples
+[205/410, 8 min] rules  swrlapi      rules rule:RL-GSN-evidential_relation rule-RL-GSN-evidential_relation-k1 1 passes, median 1686 ms, 1 rule triples, all 1 expected triples
+[206/410, 8 min] rules  graphdb      rules rule:RL-AUG-part_inherits_checkable_with rule-RL-AUG-part_inherits_checkable_with-k1 1 passes, median 248 ms, 1 rule triples, all 1 expected triples
+[207/410, 8 min] rules  sparql       -     rule:RL-GSN-cross_module_support rule-RL-GSN-cross_module_support-k1 1 passes, median 1 ms, 1 rule triples, all 1 expected triples
+[208/410, 8 min] rules  sparql       -     rule:RL-GSN-contract_support_invalidation rule-RL-GSN-contract_support_invalidation-k1 1 passes, median 1 ms, 1 rule triples, all 1 expected triples
+[209/410, 8 min] rules  openllet     rules rule:RL-GSN-cross_module_support rule-RL-GSN-cross_module_support-k1 1 passes, median 80 ms, 1 rule triples, all 1 expected triples
+[210/410, 9 min] rules  openllet     rules rule:RL-GSN-inferential_relation_goal rule-RL-GSN-inferential_relation_goal-k1 1 passes, median 55 ms, 1 rule triples, all 1 expected triples
+[211/410, 9 min] rules  graphdb      rules rule:RL-GSN-inferential_relation_goal rule-RL-GSN-inferential_relation_goal-k1 1 passes, median 262 ms, 1 rule triples, all 1 expected triples
+[212/410, 9 min] rules  graphdb      rules rule:RL-GSN-cross_module_support rule-RL-GSN-cross_module_support-k1 1 passes, median 189 ms, 1 rule triples, all 1 expected triples
+[213/410, 9 min] rules  openllet     rules rule:RL-AUG-revise_issue_challenges_goal rule-RL-AUG-revise_issue_challenges_goal-k1 1 passes, median 87 ms, 3 rule triples, all 3 expected triples
+[214/410, 9 min] rules  graphdb      rules rule:RL-GSN-context_inheritance rule-RL-GSN-context_inheritance-k1 1 passes, median 197 ms, 1 rule triples, all 1 expected triples
+[215/410, 9 min] rules  graphdb      rules rule:RL-GSN-mixed_support_invalidation rule-RL-GSN-mixed_support_invalidation-k1 1 passes, median 258 ms, 1 rule triples, all 1 expected triples
+[216/410, 9 min] rules  openllet     rules rule:RL-GSN-context_inheritance rule-RL-GSN-context_inheritance-k1 1 passes, median 56 ms, 1 rule triples, all 1 expected triples
+[217/410, 9 min] rules  swrlapi      rules rule:RL-GSN-nested_module_membership rule-RL-GSN-nested_module_membership-k1 1 passes, median 1637 ms, 1 rule triples, all 1 expected triples
+[218/410, 9 min] rules  graphdb      rules rule:RL-GSN-duplicate_acp_identifier_invalidation rule-RL-GSN-duplicate_acp_identifier_invalidation-k1 1 passes, median 212 ms, 2 rule triples, all 2 expected triples
+[219/410, 9 min] rules  sparql       -     rule:RL-GSN-nested_module_membership rule-RL-GSN-nested_module_membership-k1 1 passes, median 1 ms, 1 rule triples, all 1 expected triples
+[220/410, 9 min] rules  openllet     rules rule:RL-AUG-resolve_issue_defeats_solution rule-RL-AUG-resolve_issue_defeats_solution-k1 1 passes, median 88 ms, 3 rule triples, all 3 expected triples
+[221/410, 9 min] rules  sparql       -     rule:RL-AUG-resolve_issue_defeats_solution rule-RL-AUG-resolve_issue_defeats_solution-k1 1 passes, median 1 ms, 3 rule triples, all 3 expected triples
+[222/410, 9 min] rules  swrlapi      rules rule:RL-GSN-inferential_relation_goal rule-RL-GSN-inferential_relation_goal-k1 1 passes, median 1718 ms, 1 rule triples, all 1 expected triples
+[223/410, 9 min] rules  sparql       -     rule:RL-GSN-inferential_relation_goal rule-RL-GSN-inferential_relation_goal-k1 1 passes, median 1 ms, 1 rule triples, all 1 expected triples
+[224/410, 9 min] rules  swrlapi      rules rule:RL-GSN-context_inheritance rule-RL-GSN-context_inheritance-k1 1 passes, median 1565 ms, 1 rule triples, all 1 expected triples
+[225/410, 9 min] rules  hermit       rules rule:RL-AUG-revise_issue_challenges_solution rule-RL-AUG-revise_issue_challenges_solution-k1 1 passes, median 84 ms, 3 rule triples, all 3 expected triples
+[226/410, 9 min] rules  graphdb      rules rule:RL-AUG-resolve_issue_defeats_goal rule-RL-AUG-resolve_issue_defeats_goal-k1 1 passes, median 194 ms, 3 rule triples, all 3 expected triples
+[227/410, 9 min] rules  graphdb      rules rule:RL-GSN-inferential_relation rule-RL-GSN-inferential_relation-k1 1 passes, median 172 ms, 1 rule triples, all 1 expected triples
+[228/410, 9 min] rules  hermit       rules rule:RL-AUG-resolve_issue_defeats_solution rule-RL-AUG-resolve_issue_defeats_solution-k1 1 passes, median 74 ms, 3 rule triples, all 3 expected triples
+[229/410, 9 min] rules  graphdb      rules rule:RL-GSN-contradictory_goal_truth rule-RL-GSN-contradictory_goal_truth-k1 1 passes, median 214 ms, 1 rule triples, all 1 expected triples
+[230/410, 9 min] rules  sparql       -     rule:RL-AUG-revise_issue_challenges_goal rule-RL-AUG-revise_issue_challenges_goal-k1 1 passes, median 1 ms, 3 rule triples, all 3 expected triples
+[231/410, 9 min] rules  openllet     rules rule:RL-GSN-challenge_cycle_relationship_invalidation rule-RL-GSN-challenge_cycle_relationship_invalidation-k1 1 passes, median 54 ms, 1 rule triples, all 1 expected triples
+[232/410, 9 min] rules  swrlapi      rules rule:RL-GSN-duplicate_identifier_invalidation rule-RL-GSN-duplicate_identifier_invalidation-k1 1 passes, median 1646 ms, 2 rule triples, all 2 expected triples
+[233/410, 10 min] rules  openllet     rules rule:RL-GSN-cross_module_away_support rule-RL-GSN-cross_module_away_support-k1 1 passes, median 70 ms, 1 rule triples, all 1 expected triples
+[234/410, 10 min] rules  openllet     rules rule:RL-GSN-final_pattern_invalidation rule-RL-GSN-final_pattern_invalidation-k1 1 passes, median 74 ms, 1 rule triples, all 1 expected triples
+[235/410, 10 min] rules  sparql       -     rule:RL-GSN-challenge_cycle_relationship_invalidation rule-RL-GSN-challenge_cycle_relationship_invalidation-k1 1 passes, median 2 ms, 1 rule triples, all 1 expected triples
+[236/410, 10 min] rules  sparql       -     rule:RL-GSN-cross_module_away_support rule-RL-GSN-cross_module_away_support-k1 1 passes, median 1 ms, 1 rule triples, all 1 expected triples
+[237/410, 10 min] rules  swrlapi      rules rule:RL-GSN-template_undeveloped_invalidation_b rule-RL-GSN-template_undeveloped_invalidation_b-k1 1 passes, median 1757 ms, 2 rule triples, all 2 expected triples
+[238/410, 10 min] rules  graphdb      rules rule:RL-GSN-duplicate_identifier_invalidation rule-RL-GSN-duplicate_identifier_invalidation-k1 1 passes, median 257 ms, 2 rule triples, all 2 expected triples
+[239/410, 10 min] rules  openllet     rules rule:RL-GSN-relation_false_propagation rule-RL-GSN-relation_false_propagation-k1 1 passes, median 64 ms, 1 rule triples, all 1 expected triples
+[240/410, 10 min] rules  openllet     rules rule:RL-GSN-cross_module_away_context rule-RL-GSN-cross_module_away_context-k1 1 passes, median 85 ms, 1 rule triples, all 1 expected triples
+[241/410, 10 min] rules  hermit       rules rule:RL-GSN-module_context_propagation rule-RL-GSN-module_context_propagation-k1 1 passes, median 103 ms, 1 rule triples, all 1 expected triples
+[242/410, 10 min] rules  swrlapi      rules rule:RL-GSN-module_membership rule-RL-GSN-module_membership-k1 1 passes, median 1839 ms, 1 rule triples, all 1 expected triples
+[243/410, 10 min] rules  sparql       -     rule:RL-GSN-module_context_cycle_relationship_invalidation rule-RL-GSN-module_context_cycle_relationship_invalidation-k1 1 passes, median 1 ms, 1 rule triples, all 1 expected triples
+[244/410, 10 min] rules  graphdb      rules rule:RL-GSN-cross_module_away_context rule-RL-GSN-cross_module_away_context-k1 1 passes, median 213 ms, 1 rule triples, all 1 expected triples
+[245/410, 10 min] rules  sparql       -     rule:RL-GSN-relation_false_propagation rule-RL-GSN-relation_false_propagation-k1 1 passes, median 2 ms, 1 rule triples, all 1 expected triples
+[246/410, 10 min] rules  graphdb      rules rule:RL-GSN-module_context_propagation rule-RL-GSN-module_context_propagation-k1 1 passes, median 199 ms, 1 rule triples, all 1 expected triples
+[247/410, 10 min] rules  sparql       -     rule:RL-GSN-module_membership rule-RL-GSN-module_membership-k1 1 passes, median 1 ms, 1 rule triples, all 1 expected triples
+[248/410, 10 min] rules  swrlapi      rules rule:RL-GSN-context_doubt_propagation rule-RL-GSN-context_doubt_propagation-k1 1 passes, median 1676 ms, 1 rule triples, all 1 expected triples
+[249/410, 10 min] rules  swrlapi      rules rule:RL-AUG-issue_goal_context rule-RL-AUG-issue_goal_context-k1 1 passes, median 1737 ms, 1 rule triples, all 1 expected triples
+[250/410, 10 min] rules  sparql       -     rule:RL-GSN-module_support_propagation rule-RL-GSN-module_support_propagation-k1 1 passes, median 1 ms, 1 rule triples, all 1 expected triples
+[251/410, 10 min] rules  hermit       rules rule:RL-GSN-support_doubt_propagation rule-RL-GSN-support_doubt_propagation-k1 skipped: the engine does not run the rule
+[252/410, 10 min] rules  hermit       rules rule:RL-GSN-relation_false_propagation rule-RL-GSN-relation_false_propagation-k1 skipped: the engine does not run the rule
+[253/410, 10 min] rules  swrlapi      rules rule:RL-GSN-cross_module_away_support rule-RL-GSN-cross_module_away_support-k1 1 passes, median 1670 ms, 1 rule triples, all 1 expected triples
+[254/410, 10 min] rules  hermit       rules rule:RL-GSN-cross_module_away_support rule-RL-GSN-cross_module_away_support-k1 1 passes, median 54 ms, 1 rule triples, all 1 expected triples
+[255/410, 11 min] rules  sparql       -     rule:RL-GSN-template_undeveloped_invalidation_b rule-RL-GSN-template_undeveloped_invalidation_b-k1 1 passes, median 2 ms, 2 rule triples, all 2 expected triples
+[256/410, 11 min] rules  sparql       -     rule:RL-GSN-support_cycle_relationship_invalidation rule-RL-GSN-support_cycle_relationship_invalidation-k1 1 passes, median 1 ms, 1 rule triples, all 1 expected triples
+[257/410, 11 min] rules  openllet     rules rule:RL-AUG-issue_goal_context rule-RL-AUG-issue_goal_context-k1 1 passes, median 77 ms, 1 rule triples, all 1 expected triples
+[258/410, 11 min] rules  graphdb      rules rule:RL-AUG-issue_goal_context rule-RL-AUG-issue_goal_context-k1 1 passes, median 191 ms, 1 rule triples, all 1 expected triples
+[259/410, 11 min] rules  sparql       -     rule:RL-GSN-cross_module_away_context rule-RL-GSN-cross_module_away_context-k1 1 passes, median 1 ms, 1 rule triples, all 1 expected triples
+[260/410, 11 min] rules  hermit       rules rule:RL-GSN-module_membership rule-RL-GSN-module_membership-k1 1 passes, median 82 ms, 1 rule triples, all 1 expected triples
+[261/410, 11 min] rules  swrlapi      rules rule:RL-GSN-module_context_propagation rule-RL-GSN-module_context_propagation-k1 1 passes, median 1715 ms, 1 rule triples, all 1 expected triples
+[262/410, 11 min] rules  hermit       rules rule:RL-GSN-context_doubt_propagation rule-RL-GSN-context_doubt_propagation-k1 skipped: the engine does not run the rule
+[263/410, 11 min] rules  openllet     rules rule:RL-GSN-context_doubt_propagation rule-RL-GSN-context_doubt_propagation-k1 1 passes, median 69 ms, 1 rule triples, all 1 expected triples
+[264/410, 11 min] rules  swrlapi      rules rule:RL-GSN-final_pattern_invalidation rule-RL-GSN-final_pattern_invalidation-k1 1 passes, median 1688 ms, 1 rule triples, all 1 expected triples
+[265/410, 11 min] rules  swrlapi      rules rule:RL-GSN-support_cycle_relationship_invalidation rule-RL-GSN-support_cycle_relationship_invalidation-k1 1 passes, median 1750 ms, 1 rule triples, all 1 expected triples
+[266/410, 11 min] rules  sparql       -     rule:RL-GSN-module_context_propagation rule-RL-GSN-module_context_propagation-k1 1 passes, median 1 ms, 1 rule triples, all 1 expected triples
+[267/410, 11 min] rules  openllet     rules rule:RL-GSN-module_context_propagation rule-RL-GSN-module_context_propagation-k1 1 passes, median 77 ms, 1 rule triples, all 1 expected triples
+[268/410, 11 min] rules  openllet     rules rule:RL-GSN-module_membership rule-RL-GSN-module_membership-k1 1 passes, median 70 ms, 1 rule triples, all 1 expected triples
+[269/410, 11 min] rules  graphdb      rules rule:RL-GSN-context_doubt_propagation rule-RL-GSN-context_doubt_propagation-k1 1 passes, median 227 ms, 1 rule triples, all 1 expected triples
+[270/410, 11 min] rules  openllet     rules rule:RL-GSN-module_context_cycle_relationship_invalidation rule-RL-GSN-module_context_cycle_relationship_invalidation-k1 1 passes, median 57 ms, 1 rule triples, all 1 expected triples
+[271/410, 11 min] rules  openllet     rules rule:RL-GSN-module_support_propagation rule-RL-GSN-module_support_propagation-k1 1 passes, median 74 ms, 1 rule triples, all 1 expected triples
+[272/410, 11 min] rules  hermit       rules rule:RL-GSN-template_undeveloped_invalidation_b rule-RL-GSN-template_undeveloped_invalidation_b-k1 1 passes, median 61 ms, 2 rule triples, all 2 expected triples
+[273/410, 11 min] rules  swrlapi      rules rule:RL-GSN-module_context_cycle_relationship_invalidation rule-RL-GSN-module_context_cycle_relationship_invalidation-k1 1 passes, median 1818 ms, 1 rule triples, all 1 expected triples
+[274/410, 11 min] rules  graphdb      rules rule:RL-GSN-cross_module_away_support rule-RL-GSN-cross_module_away_support-k1 1 passes, median 204 ms, 1 rule triples, all 1 expected triples
+[275/410, 11 min] rules  graphdb      rules rule:RL-GSN-challenge_cycle_relationship_invalidation rule-RL-GSN-challenge_cycle_relationship_invalidation-k1 1 passes, median 201 ms, 1 rule triples, all 1 expected triples
+[276/410, 11 min] rules  graphdb      rules rule:RL-GSN-support_doubt_propagation rule-RL-GSN-support_doubt_propagation-k1 1 passes, median 197 ms, 1 rule triples, all 1 expected triples
+[277/410, 11 min] rules  graphdb      rules rule:RL-GSN-module_support_propagation rule-RL-GSN-module_support_propagation-k1 1 passes, median 251 ms, 1 rule triples, all 1 expected triples
+[278/410, 12 min] rules  graphdb      rules rule:RL-GSN-final_pattern_invalidation rule-RL-GSN-final_pattern_invalidation-k1 1 passes, median 221 ms, 1 rule triples, all 1 expected triples
+[279/410, 12 min] rules  openllet     rules rule:RL-GSN-support_doubt_propagation rule-RL-GSN-support_doubt_propagation-k1 1 passes, median 85 ms, 1 rule triples, all 1 expected triples
+[280/410, 12 min] rules  sparql       -     rule:RL-AUG-issue_goal_context rule-RL-AUG-issue_goal_context-k1 1 passes, median 2 ms, 1 rule triples, all 1 expected triples
+[281/410, 12 min] rules  hermit       rules rule:RL-GSN-final_pattern_invalidation rule-RL-GSN-final_pattern_invalidation-k1 1 passes, median 64 ms, 1 rule triples, all 1 expected triples
+[282/410, 12 min] rules  hermit       rules rule:RL-GSN-cross_module_away_context rule-RL-GSN-cross_module_away_context-k1 1 passes, median 69 ms, 1 rule triples, all 1 expected triples
+[283/410, 12 min] rules  hermit       rules rule:RL-GSN-support_cycle_relationship_invalidation rule-RL-GSN-support_cycle_relationship_invalidation-k1 1 passes, median 52 ms, 1 rule triples, all 1 expected triples
+[284/410, 12 min] rules  openllet     rules rule:RL-GSN-duplicate_identifier_invalidation rule-RL-GSN-duplicate_identifier_invalidation-k1 1 passes, median 91 ms, 2 rule triples, all 2 expected triples
+[285/410, 12 min] rules  hermit       rules rule:RL-GSN-module_support_propagation rule-RL-GSN-module_support_propagation-k1 1 passes, median 105 ms, 1 rule triples, all 1 expected triples
+[286/410, 12 min] rules  openllet     rules rule:RL-GSN-template_undeveloped_invalidation_b rule-RL-GSN-template_undeveloped_invalidation_b-k1 1 passes, median 58 ms, 2 rule triples, all 2 expected triples
+[287/410, 12 min] rules  graphdb      rules rule:RL-GSN-relation_false_propagation rule-RL-GSN-relation_false_propagation-k1 1 passes, median 199 ms, 1 rule triples, all 1 expected triples
+[288/410, 12 min] rules  graphdb      rules rule:RL-GSN-module_membership rule-RL-GSN-module_membership-k1 1 passes, median 252 ms, 1 rule triples, all 1 expected triples
+[289/410, 12 min] rules  graphdb      rules rule:RL-GSN-module_context_cycle_relationship_invalidation rule-RL-GSN-module_context_cycle_relationship_invalidation-k1 1 passes, median 196 ms, 1 rule triples, all 1 expected triples
+[290/410, 12 min] rules  swrlapi      rules rule:RL-GSN-cross_module_away_context rule-RL-GSN-cross_module_away_context-k1 1 passes, median 1718 ms, 1 rule triples, all 1 expected triples
+[291/410, 12 min] rules  graphdb      rules rule:RL-GSN-template_undeveloped_invalidation_b rule-RL-GSN-template_undeveloped_invalidation_b-k1 1 passes, median 238 ms, 2 rule triples, all 2 expected triples
+[292/410, 12 min] rules  hermit       rules rule:RL-GSN-duplicate_identifier_invalidation rule-RL-GSN-duplicate_identifier_invalidation-k1 1 passes, median 59 ms, 2 rule triples, all 2 expected triples
+[293/410, 12 min] rules  graphdb      rules rule:RL-GSN-support_cycle_relationship_invalidation rule-RL-GSN-support_cycle_relationship_invalidation-k1 1 passes, median 231 ms, 1 rule triples, all 1 expected triples
+[294/410, 12 min] rules  swrlapi      rules rule:RL-GSN-support_doubt_propagation rule-RL-GSN-support_doubt_propagation-k1 1 passes, median 1679 ms, 1 rule triples, all 1 expected triples
+[295/410, 12 min] rules  sparql       -     rule:RL-GSN-final_pattern_invalidation rule-RL-GSN-final_pattern_invalidation-k1 1 passes, median 1 ms, 1 rule triples, all 1 expected triples
+[296/410, 12 min] rules  hermit       rules rule:RL-GSN-challenge_cycle_relationship_invalidation rule-RL-GSN-challenge_cycle_relationship_invalidation-k1 1 passes, median 47 ms, 1 rule triples, all 1 expected triples
+[297/410, 12 min] rules  sparql       -     rule:RL-GSN-duplicate_identifier_invalidation rule-RL-GSN-duplicate_identifier_invalidation-k1 1 passes, median 1 ms, 2 rule triples, all 2 expected triples
+[298/410, 12 min] rules  swrlapi      rules rule:RL-GSN-relation_false_propagation rule-RL-GSN-relation_false_propagation-k1 1 passes, median 1684 ms, 1 rule triples, all 1 expected triples
+[299/410, 12 min] rules  openllet     rules rule:RL-GSN-support_cycle_relationship_invalidation rule-RL-GSN-support_cycle_relationship_invalidation-k1 1 passes, median 56 ms, 1 rule triples, all 1 expected triples
+[300/410, 12 min] rules  sparql       -     rule:RL-GSN-context_doubt_propagation rule-RL-GSN-context_doubt_propagation-k1 1 passes, median 1 ms, 1 rule triples, all 1 expected triples
+[301/410, 12 min] rules  hermit       rules rule:RL-GSN-module_context_cycle_relationship_invalidation rule-RL-GSN-module_context_cycle_relationship_invalidation-k1 1 passes, median 48 ms, 1 rule triples, all 1 expected triples
+[302/410, 12 min] rules  hermit       rules rule:RL-AUG-issue_goal_context rule-RL-AUG-issue_goal_context-k1 1 passes, median 88 ms, 1 rule triples, all 1 expected triples
+[303/410, 12 min] rules  sparql       -     rule:RL-GSN-support_doubt_propagation rule-RL-GSN-support_doubt_propagation-k1 1 passes, median 1 ms, 1 rule triples, all 1 expected triples
+[304/410, 12 min] rules  swrlapi      rules rule:RL-GSN-challenge_cycle_relationship_invalidation rule-RL-GSN-challenge_cycle_relationship_invalidation-k1 1 passes, median 1862 ms, 1 rule triples, all 1 expected triples
+[305/410, 13 min] rules  swrlapi      rules rule:RL-GSN-module_support_propagation rule-RL-GSN-module_support_propagation-k1 1 passes, median 1750 ms, 1 rule triples, all 1 expected triples
+[306/410, 13 min] rules  openllet     rules rule:RL-AUG-issue_goal_context_from_solution rule-RL-AUG-issue_goal_context_from_solution-k1 1 passes, median 60 ms, 1 rule triples, all 1 expected triples
+[307/410, 13 min] rules  hermit       rules rule:RL-AUG-issue_goal_context_from_solution rule-RL-AUG-issue_goal_context_from_solution-k1 1 passes, median 105 ms, 1 rule triples, all 1 expected triples
+[308/410, 13 min] rules  graphdb      rules rule:RL-AUG-issue_goal_context_from_solution rule-RL-AUG-issue_goal_context_from_solution-k1 1 passes, median 171 ms, 1 rule triples, all 1 expected triples
+[309/410, 13 min] rules  swrlapi      rules rule:RL-AUG-issue_goal_context_from_solution rule-RL-AUG-issue_goal_context_from_solution-k1 1 passes, median 1701 ms, 1 rule triples, all 1 expected triples
+[310/410, 13 min] rules  sparql       -     rule:RL-AUG-issue_goal_context_from_solution rule-RL-AUG-issue_goal_context_from_solution-k1 1 passes, median 1 ms, 1 rule triples, all 1 expected triples
+[311/410, 13 min] rules  swrlapi      rules rule:RL-GSN-substitution_invalidation rule-RL-GSN-substitution_invalidation-k1 1 passes, median 1709 ms, 1 rule triples, all 1 expected triples
+[312/410, 13 min] rules  graphdb      rules rule:RL-GSN-contract_relation_invalidation rule-RL-GSN-contract_relation_invalidation-k1 1 passes, median 211 ms, 1 rule triples, all 1 expected triples
+[313/410, 13 min] rules  graphdb      rules rule:RL-GSN-contract_activation rule-RL-GSN-contract_activation-k1 1 passes, median 232 ms, 1 rule triples, all 1 expected triples
+[314/410, 13 min] rules  hermit       rules rule:RL-GSN-contract_activation rule-RL-GSN-contract_activation-k1 1 passes, median 67 ms, 1 rule triples, all 1 expected triples
+[315/410, 13 min] rules  sparql       -     rule:RL-GSN-contract_relation_invalidation rule-RL-GSN-contract_relation_invalidation-k1 1 passes, median 2 ms, 1 rule triples, all 1 expected triples
+[316/410, 13 min] rules  hermit       rules rule:RL-GSN-contract_relation_invalidation rule-RL-GSN-contract_relation_invalidation-k1 1 passes, median 56 ms, 1 rule triples, all 1 expected triples
+[317/410, 13 min] rules  sparql       -     rule:RL-GSN-contract_violation_relation rule-RL-GSN-contract_violation_relation-k1 1 passes, median 2 ms, 1 rule triples, all 1 expected triples
+[318/410, 13 min] rules  openllet     rules rule:RL-GSN-contract_relation_invalidation rule-RL-GSN-contract_relation_invalidation-k1 1 passes, median 61 ms, 1 rule triples, all 1 expected triples
+[319/410, 13 min] rules  swrlapi      rules rule:RL-GSN-context_consistency rule-RL-GSN-context_consistency-k1 1 passes, median 1548 ms, 1 rule triples, all 1 expected triples
+[320/410, 13 min] rules  sparql       -     rule:RL-GSN-context_consistency rule-RL-GSN-context_consistency-k1 1 passes, median 2 ms, 1 rule triples, all 1 expected triples
+[321/410, 13 min] rules  swrlapi      rules rule:RL-GSN-contract_violation_relation rule-RL-GSN-contract_violation_relation-k1 1 passes, median 1720 ms, 1 rule triples, all 1 expected triples
+[322/410, 13 min] rules  swrlapi      rules rule:RL-GSN-context_contract_invalidation rule-RL-GSN-context_contract_invalidation-k1 1 passes, median 1681 ms, 1 rule triples, all 1 expected triples
+[323/410, 14 min] rules  sparql       -     rule:RL-GSN-context_contract_invalidation rule-RL-GSN-context_contract_invalidation-k1 1 passes, median 1 ms, 1 rule triples, all 1 expected triples
+[324/410, 14 min] rules  graphdb      rules rule:RL-GSN-context_contract_invalidation rule-RL-GSN-context_contract_invalidation-k1 1 passes, median 216 ms, 1 rule triples, all 1 expected triples
+[325/410, 14 min] rules  openllet     rules rule:RL-GSN-contract_violation_relation rule-RL-GSN-contract_violation_relation-k1 1 passes, median 60 ms, 1 rule triples, all 1 expected triples
+[326/410, 14 min] rules  hermit       rules rule:RL-GSN-contract_violation_relation rule-RL-GSN-contract_violation_relation-k1 1 passes, median 66 ms, 1 rule triples, all 1 expected triples
+[327/410, 14 min] rules  swrlapi      rules rule:RL-GSN-contract_relation_invalidation rule-RL-GSN-contract_relation_invalidation-k1 1 passes, median 1738 ms, 1 rule triples, all 1 expected triples
+[328/410, 14 min] rules  swrlapi      rules rule:RL-GSN-contract_activation rule-RL-GSN-contract_activation-k1 1 passes, median 1812 ms, 1 rule triples, all 1 expected triples
+[329/410, 14 min] rules  sparql       -     rule:RL-GSN-substitution_invalidation rule-RL-GSN-substitution_invalidation-k1 1 passes, median 1 ms, 1 rule triples, all 1 expected triples
+[330/410, 14 min] rules  graphdb      rules rule:RL-GSN-context_consistency rule-RL-GSN-context_consistency-k1 1 passes, median 252 ms, 1 rule triples, all 1 expected triples
+[331/410, 14 min] rules  hermit       rules rule:RL-GSN-context_contract_invalidation rule-RL-GSN-context_contract_invalidation-k1 1 passes, median 56 ms, 1 rule triples, all 1 expected triples
+[332/410, 14 min] rules  openllet     rules rule:RL-GSN-context_consistency rule-RL-GSN-context_consistency-k1 1 passes, median 60 ms, 1 rule triples, all 1 expected triples
+[333/410, 14 min] rules  openllet     rules rule:RL-GSN-substitution_invalidation rule-RL-GSN-substitution_invalidation-k1 1 passes, median 77 ms, 1 rule triples, all 1 expected triples
+[334/410, 14 min] rules  graphdb      rules rule:RL-GSN-contract_violation_relation rule-RL-GSN-contract_violation_relation-k1 1 passes, median 218 ms, 1 rule triples, all 1 expected triples
+[335/410, 14 min] rules  openllet     rules rule:RL-GSN-contract_activation rule-RL-GSN-contract_activation-k1 1 passes, median 74 ms, 1 rule triples, all 1 expected triples
+[336/410, 14 min] rules  hermit       rules rule:RL-GSN-substitution_invalidation rule-RL-GSN-substitution_invalidation-k1 1 passes, median 72 ms, 1 rule triples, all 1 expected triples
+[337/410, 14 min] rules  graphdb      rules rule:RL-GSN-substitution_invalidation rule-RL-GSN-substitution_invalidation-k1 1 passes, median 186 ms, 1 rule triples, all 1 expected triples
+[338/410, 14 min] rules  sparql       -     rule:RL-GSN-contract_activation rule-RL-GSN-contract_activation-k1 1 passes, median 2 ms, 1 rule triples, all 1 expected triples
+[339/410, 14 min] rules  openllet     rules rule:RL-GSN-context_contract_invalidation rule-RL-GSN-context_contract_invalidation-k1 1 passes, median 63 ms, 1 rule triples, all 1 expected triples
+[340/410, 14 min] rules  hermit       rules rule:RL-GSN-context_consistency rule-RL-GSN-context_consistency-k1 1 passes, median 78 ms, 1 rule triples, all 1 expected triples
+[341/410, 14 min] rules  graphdb      rules rule:RL-GSN-challenge_chain_invalidation rule-RL-GSN-challenge_chain_invalidation-k1 1 passes, median 242 ms, 8 rule triples, all 8 expected triples
+[342/410, 14 min] rules  sparql       -     rule:RL-GSN-challenge_chain_invalidation rule-RL-GSN-challenge_chain_invalidation-k1 1 passes, median 3 ms, 8 rule triples, all 8 expected triples
+[343/410, 14 min] rules  graphdb      rules rule:RL-GSN-away_goal_invalidation rule-RL-GSN-away_goal_invalidation-k1 1 passes, median 182 ms, 1 rule triples, all 1 expected triples
+[344/410, 14 min] rules  sparql       -     rule:RL-GSN-away_goal_invalidation rule-RL-GSN-away_goal_invalidation-k1 1 passes, median 2 ms, 1 rule triples, all 1 expected triples
+[345/410, 14 min] rules  openllet     rules rule:RL-GSN-away_goal_invalidation rule-RL-GSN-away_goal_invalidation-k1 1 passes, median 58 ms, 1 rule triples, all 1 expected triples
+[346/410, 14 min] rules  swrlapi      rules rule:RL-GSN-away_goal_invalidation rule-RL-GSN-away_goal_invalidation-k1 1 passes, median 1775 ms, 1 rule triples, all 1 expected triples
+[347/410, 15 min] rules  hermit       rules rule:RL-GSN-away_goal_invalidation rule-RL-GSN-away_goal_invalidation-k1 1 passes, median 72 ms, 1 rule triples, all 1 expected triples
+[348/410, 15 min] rules  hermit       rules rule:RL-GSN-challenge_chain_invalidation rule-RL-GSN-challenge_chain_invalidation-k1 skipped: the engine does not run the rule
+[349/410, 15 min] rules  swrlapi      rules rule:RL-GSN-challenge_chain_invalidation rule-RL-GSN-challenge_chain_invalidation-k1 1 passes, median 1761 ms, 8 rule triples, all 8 expected triples
+[350/410, 15 min] rules  openllet     rules rule:RL-GSN-challenge_chain_invalidation rule-RL-GSN-challenge_chain_invalidation-k1 skipped: the engine does not run the rule
+[351/410, 15 min] rules  openllet     rules rule:RL-AUG-conforming_report_validates_solution rule-RL-AUG-conforming_report_validates_solution-k1 1 passes, median 60 ms, 1 rule triples, all 1 expected triples
+[352/410, 15 min] rules  hermit       rules rule:RL-AUG-conforming_report_confirms_solution rule-RL-AUG-conforming_report_confirms_solution-k1 1 passes, median 59 ms, 1 rule triples, all 1 expected triples
+[353/410, 15 min] rules  graphdb      rules rule:RL-AUG-failing_report_refutes_solution rule-RL-AUG-failing_report_refutes_solution-k1 1 passes, median 197 ms, 1 rule triples, all 1 expected triples
+[354/410, 15 min] rules  graphdb      rules rule:RL-AUG-conforming_report_validates_solution rule-RL-AUG-conforming_report_validates_solution-k1 1 passes, median 260 ms, 1 rule triples, all 1 expected triples
+[355/410, 15 min] rules  hermit       rules rule:RL-AUG-conforming_report_validates_solution rule-RL-AUG-conforming_report_validates_solution-k1 1 passes, median 71 ms, 1 rule triples, all 1 expected triples
+[356/410, 15 min] rules  hermit       rules rule:RL-AUG-failing_report_invalidates_solution rule-RL-AUG-failing_report_invalidates_solution-k1 1 passes, median 58 ms, 1 rule triples, all 1 expected triples
+[357/410, 15 min] rules  graphdb      rules rule:RL-AUG-failing_report_invalidates_solution rule-RL-AUG-failing_report_invalidates_solution-k1 1 passes, median 207 ms, 1 rule triples, all 1 expected triples
+[358/410, 15 min] rules  sparql       -     rule:RL-AUG-failing_report_invalidates_solution rule-RL-AUG-failing_report_invalidates_solution-k1 1 passes, median 2 ms, 1 rule triples, all 1 expected triples
+[359/410, 15 min] rules  swrlapi      rules rule:RL-AUG-failing_report_invalidates_solution rule-RL-AUG-failing_report_invalidates_solution-k1 1 passes, median 1910 ms, 1 rule triples, all 1 expected triples
+[360/410, 15 min] rules  openllet     rules rule:RL-AUG-conforming_report_confirms_solution rule-RL-AUG-conforming_report_confirms_solution-k1 1 passes, median 67 ms, 1 rule triples, all 1 expected triples
+[361/410, 15 min] rules  hermit       rules rule:RL-AUG-failing_report_refutes_solution rule-RL-AUG-failing_report_refutes_solution-k1 1 passes, median 63 ms, 1 rule triples, all 1 expected triples
+[362/410, 15 min] rules  sparql       -     rule:RL-AUG-conforming_report_validates_solution rule-RL-AUG-conforming_report_validates_solution-k1 1 passes, median 2 ms, 1 rule triples, all 1 expected triples
+[363/410, 15 min] rules  graphdb      rules rule:RL-AUG-conforming_report_confirms_solution rule-RL-AUG-conforming_report_confirms_solution-k1 1 passes, median 254 ms, 1 rule triples, all 1 expected triples
+[364/410, 15 min] rules  swrlapi      rules rule:RL-AUG-conforming_report_validates_solution rule-RL-AUG-conforming_report_validates_solution-k1 1 passes, median 1854 ms, 1 rule triples, all 1 expected triples
+[365/410, 15 min] rules  sparql       -     rule:RL-AUG-conforming_report_confirms_solution rule-RL-AUG-conforming_report_confirms_solution-k1 1 passes, median 4 ms, 1 rule triples, all 1 expected triples
+[366/410, 15 min] rules  sparql       -     rule:RL-AUG-failing_report_refutes_solution rule-RL-AUG-failing_report_refutes_solution-k1 1 passes, median 2 ms, 1 rule triples, all 1 expected triples
+[367/410, 15 min] rules  swrlapi      rules rule:RL-AUG-failing_report_refutes_solution rule-RL-AUG-failing_report_refutes_solution-k1 1 passes, median 1660 ms, 1 rule triples, all 1 expected triples
+[368/410, 15 min] rules  openllet     rules rule:RL-AUG-failing_report_invalidates_solution rule-RL-AUG-failing_report_invalidates_solution-k1 1 passes, median 56 ms, 1 rule triples, all 1 expected triples
+[369/410, 15 min] rules  openllet     rules rule:RL-AUG-failing_report_refutes_solution rule-RL-AUG-failing_report_refutes_solution-k1 1 passes, median 67 ms, 1 rule triples, all 1 expected triples
+[370/410, 16 min] rules  swrlapi      rules rule:RL-AUG-conforming_report_confirms_solution rule-RL-AUG-conforming_report_confirms_solution-k1 1 passes, median 1880 ms, 1 rule triples, all 1 expected triples
+[371/410, 16 min] rules  openllet     rules rule:RL-GSN-solution_confidence_relation rule-RL-GSN-solution_confidence_relation-k1 skipped: the engine does not run the rule
+[372/410, 16 min] rules  hermit       rules rule:RL-GSN-solution_confidence_relation rule-RL-GSN-solution_confidence_relation-k1 skipped: the engine does not run the rule
+[373/410, 16 min] rules  swrlapi      rules rule:RL-GSN-strategy_confidence_relation rule-RL-GSN-strategy_confidence_relation-k1 1 passes, median 1847 ms, 5 rule triples, all 5 expected triples
+[374/410, 16 min] rules  sparql       -     rule:RL-GSN-goal_strategy_confidence rule-RL-GSN-goal_strategy_confidence-k1 1 passes, median 3 ms, 5 rule triples, all 5 expected triples
+[375/410, 16 min] rules  graphdb      rules rule:RL-GSN-goal_confidence_relation rule-RL-GSN-goal_confidence_relation-k1 1 passes, median 197 ms, 5 rule triples, all 5 expected triples
+[376/410, 16 min] rules  openllet     rules rule:RL-AUG-conforming_part_report_confirms_solution rule-RL-AUG-conforming_part_report_confirms_solution-k1 1 passes, median 66 ms, 1 rule triples, all 1 expected triples
+[377/410, 16 min] rules  swrlapi      rules rule:RL-AUG-failing_part_report_refutes_solution rule-RL-AUG-failing_part_report_refutes_solution-k1 1 passes, median 1865 ms, 1 rule triples, all 1 expected triples
+[378/410, 16 min] rules  sparql       -     rule:RL-AUG-conforming_part_report_validates_solution rule-RL-AUG-conforming_part_report_validates_solution-k1 1 passes, median 2 ms, 1 rule triples, all 1 expected triples
+[379/410, 16 min] rules  openllet     rules rule:RL-GSN-goal_strategy_confidence rule-RL-GSN-goal_strategy_confidence-k1 skipped: the engine does not run the rule
+[380/410, 16 min] rules  graphdb      rules rule:RL-GSN-strategy_confidence_relation rule-RL-GSN-strategy_confidence_relation-k1 1 passes, median 197 ms, 5 rule triples, all 5 expected triples
+[381/410, 16 min] rules  openllet     rules rule:RL-AUG-conforming_part_report_validates_solution rule-RL-AUG-conforming_part_report_validates_solution-k1 1 passes, median 59 ms, 1 rule triples, all 1 expected triples
+[382/410, 16 min] rules  swrlapi      rules rule:RL-AUG-conforming_part_report_confirms_solution rule-RL-AUG-conforming_part_report_confirms_solution-k1 1 passes, median 1751 ms, 1 rule triples, all 1 expected triples
+[383/410, 16 min] rules  openllet     rules rule:RL-AUG-failing_part_report_refutes_solution rule-RL-AUG-failing_part_report_refutes_solution-k1 1 passes, median 63 ms, 1 rule triples, all 1 expected triples
+[384/410, 16 min] rules  graphdb      rules rule:RL-AUG-conforming_part_report_confirms_solution rule-RL-AUG-conforming_part_report_confirms_solution-k1 1 passes, median 240 ms, 1 rule triples, all 1 expected triples
+[385/410, 16 min] rules  graphdb      rules rule:RL-AUG-failing_part_report_invalidates_solution rule-RL-AUG-failing_part_report_invalidates_solution-k1 1 passes, median 176 ms, 1 rule triples, all 1 expected triples
+[386/410, 16 min] rules  sparql       -     rule:RL-AUG-failing_part_report_refutes_solution rule-RL-AUG-failing_part_report_refutes_solution-k1 1 passes, median 3 ms, 1 rule triples, all 1 expected triples
+[387/410, 16 min] rules  sparql       -     rule:RL-AUG-conforming_part_report_confirms_solution rule-RL-AUG-conforming_part_report_confirms_solution-k1 1 passes, median 5 ms, 1 rule triples, all 1 expected triples
+[388/410, 16 min] rules  hermit       rules rule:RL-AUG-conforming_part_report_validates_solution rule-RL-AUG-conforming_part_report_validates_solution-k1 1 passes, median 68 ms, 1 rule triples, all 1 expected triples
+[389/410, 16 min] rules  graphdb      rules rule:RL-AUG-failing_part_report_refutes_solution rule-RL-AUG-failing_part_report_refutes_solution-k1 1 passes, median 199 ms, 1 rule triples, all 1 expected triples
+[390/410, 16 min] rules  hermit       rules rule:RL-GSN-goal_strategy_confidence rule-RL-GSN-goal_strategy_confidence-k1 skipped: the engine does not run the rule
+[391/410, 16 min] rules  hermit       rules rule:RL-AUG-failing_part_report_invalidates_solution rule-RL-AUG-failing_part_report_invalidates_solution-k1 1 passes, median 61 ms, 1 rule triples, all 1 expected triples
+[392/410, 16 min] rules  graphdb      rules rule:RL-GSN-goal_strategy_confidence rule-RL-GSN-goal_strategy_confidence-k1 1 passes, median 186 ms, 5 rule triples, all 5 expected triples
+[393/410, 17 min] rules  swrlapi      rules rule:RL-GSN-solution_confidence_relation rule-RL-GSN-solution_confidence_relation-k1 1 passes, median 1729 ms, 5 rule triples, all 5 expected triples
+[394/410, 17 min] rules  hermit       rules rule:RL-GSN-strategy_confidence_relation rule-RL-GSN-strategy_confidence_relation-k1 skipped: the engine does not run the rule
+[395/410, 17 min] rules  openllet     rules rule:RL-GSN-strategy_confidence_relation rule-RL-GSN-strategy_confidence_relation-k1 skipped: the engine does not run the rule
+[396/410, 17 min] rules  swrlapi      rules rule:RL-AUG-failing_part_report_invalidates_solution rule-RL-AUG-failing_part_report_invalidates_solution-k1 1 passes, median 1709 ms, 1 rule triples, all 1 expected triples
+[397/410, 17 min] rules  swrlapi      rules rule:RL-GSN-goal_strategy_confidence rule-RL-GSN-goal_strategy_confidence-k1 1 passes, median 1720 ms, 5 rule triples, all 5 expected triples
+[398/410, 17 min] rules  swrlapi      rules rule:RL-AUG-conforming_part_report_validates_solution rule-RL-AUG-conforming_part_report_validates_solution-k1 1 passes, median 1859 ms, 1 rule triples, all 1 expected triples
+[399/410, 17 min] rules  swrlapi      rules rule:RL-GSN-goal_confidence_relation rule-RL-GSN-goal_confidence_relation-k1 1 passes, median 1768 ms, 5 rule triples, all 5 expected triples
+[400/410, 17 min] rules  sparql       -     rule:RL-GSN-goal_confidence_relation rule-RL-GSN-goal_confidence_relation-k1 1 passes, median 3 ms, 5 rule triples, all 5 expected triples
+[401/410, 17 min] rules  hermit       rules rule:RL-AUG-conforming_part_report_confirms_solution rule-RL-AUG-conforming_part_report_confirms_solution-k1 1 passes, median 63 ms, 1 rule triples, all 1 expected triples
+[402/410, 17 min] rules  graphdb      rules rule:RL-GSN-solution_confidence_relation rule-RL-GSN-solution_confidence_relation-k1 1 passes, median 212 ms, 5 rule triples, all 5 expected triples
+[403/410, 17 min] rules  graphdb      rules rule:RL-AUG-conforming_part_report_validates_solution rule-RL-AUG-conforming_part_report_validates_solution-k1 1 passes, median 207 ms, 1 rule triples, all 1 expected triples
+[404/410, 17 min] rules  openllet     rules rule:RL-AUG-failing_part_report_invalidates_solution rule-RL-AUG-failing_part_report_invalidates_solution-k1 1 passes, median 61 ms, 1 rule triples, all 1 expected triples
+[405/410, 17 min] rules  sparql       -     rule:RL-GSN-strategy_confidence_relation rule-RL-GSN-strategy_confidence_relation-k1 1 passes, median 3 ms, 5 rule triples, all 5 expected triples
+[406/410, 17 min] rules  hermit       rules rule:RL-GSN-goal_confidence_relation rule-RL-GSN-goal_confidence_relation-k1 skipped: the engine does not run the rule
+[407/410, 17 min] rules  openllet     rules rule:RL-GSN-goal_confidence_relation rule-RL-GSN-goal_confidence_relation-k1 skipped: the engine does not run the rule
+[408/410, 17 min] rules  hermit       rules rule:RL-AUG-failing_part_report_refutes_solution rule-RL-AUG-failing_part_report_refutes_solution-k1 1 passes, median 62 ms, 1 rule triples, all 1 expected triples
+[409/410, 17 min] rules  sparql       -     rule:RL-AUG-failing_part_report_invalidates_solution rule-RL-AUG-failing_part_report_invalidates_solution-k1 1 passes, median 2 ms, 1 rule triples, all 1 expected triples
+[410/410, 17 min] rules  sparql       -     rule:RL-GSN-solution_confidence_relation rule-RL-GSN-solution_confidence_relation-k1 1 passes, median 2 ms, 5 rule triples, all 5 expected triples
+Result folder: evaluation/reasoners/20261213T200011Z-expect
+410 records, written on 2026-12-13T20:00:11Z. Timeout 600 s, heap 8g, K = 0, N = 1, order size, seed 1.
+Intel64 Family 6 Model 140 Stepping 1, GenuineIntel. 8 logical CPUs, 15.7 GB. Java: java version "18.0.2.1" 2022-08-18. GraphDB 10.5.0.
+
+The reasoning phase of each line. The engines do not split a pass in the same way, so two lines do not show the same work.
+
+| line     | the reasoning phase                                                                                                                                       |
+| -------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| swrlapi  | `ms_reason`: the run of Drools. The creation of the rule engine of the pass (`ms_engine`) is not part of it                                               |
+| openllet | `ms_consistency` + `ms_reason` + `ms_extract`. The reasoner can reason while it answers the questions, so the phase also holds the reading of the answers |
+| hermit   | As openllet. HermiT derives a data value only in an entailment test of `ms_extract`                                                                       |
+| sparql   | `ms_reason`: the time of Oxigraph in the rule updates                                                                                                     |
+
+Each rule alone: the median of the measured passes in ms, and next to it the reasoning phase of the same passes. The data of each rule itself (`own-k1`): 1 witness of its body. The pass with all rules gets the data of all rules. Profile `rules`. The sum of the single rules and the pass with all rules need not be equal.
+
+| rule                                                  | name                                           | triples | swrlapi | swrlapi: reasoning | openllet | openllet: reasoning | hermit  | hermit: reasoning | graphdb | sparql | sparql: reasoning |
+| ----------------------------------------------------- | ---------------------------------------------- | ------- | ------- | ------------------ | -------- | ------------------- | ------- | ----------------- | ------- | ------ | ----------------- |
+| RL-GSN-assumption_invalidation                        | Assumption Invalidation                        | 3       | 1,917   | 66.8               | 58.3     | 36.3                | skipped |                   | 213     | 1.4    | 0.8               |
+| RL-GSN-contextual_relation                            | Contextual Relation                            | 3       | 1,586   | 40.9               | 71.0     | 49.5                | 46.9    | 31.1              | 188     | 1.2    | 0.8               |
+| RL-GSN-evidential_relation                            | Evidential Relation                            | 4       | 1,686   | 66.6               | 57.3     | 36.4                | 46.8    | 30.0              | 223     | 1.2    | 0.8               |
+| RL-GSN-inferential_relation                           | Inferential Relation                           | 4       | 1,752   | 52.1               | 59.9     | 38.3                | 47.6    | 30.9              | 172     | 1.3    | 0.8               |
+| RL-GSN-inferential_relation_goal                      | Inferential Relation (Goal)                    | 4       | 1,718   | 62.0               | 55.4     | 34.6                | 49.4    | 31.3              | 262     | 1.3    | 0.8               |
+| RL-GSN-goal_top_flag                                  | Goal Top Flag                                  | 2       | 1,524   | 41.8               | 57.6     | 36.0                | 54.0    | 33.8              | 185     | 1.3    | 0.8               |
+| RL-GSN-goal_top_flag_challenge                        | Goal Top Flag (Challenge)                      | 2       | 1,485   | 55.5               | 70.3     | 46.1                | 45.7    | 30.0              | 203     | 1.1    | 0.7               |
+| RL-GSN-contradictory_goal_truth                       | Contradictory Goal Truth                       | 4       | 1,765   | 58.9               | 60.3     | 38.0                | 48.7    | 32.0              | 214     | 1.3    | 0.7               |
+| RL-GSN-solution_propagation_true                      | Solution Propagation (True)                    | 3       | 1,696   | 67.9               | 59.1     | 35.4                | skipped |                   | 242     | 1.5    | 1.0               |
+| RL-GSN-solution_propagation_false                     | Solution Propagation (False)                   | 3       | 1,756   | 63.0               | 60.9     | 37.5                | skipped |                   | 213     | 1.3    | 0.7               |
+| RL-GSN-mixed_support_invalidation                     | Mixed Support Invalidation                     | 4       | 1,711   | 57.6               | 50.0     | 32.4                | skipped |                   | 258     | 1.4    | 0.8               |
+| RL-GSN-relation_false_propagation                     | Relation False Propagation                     | 5       | 1,684   | 51.6               | 64.2     | 39.2                | skipped |                   | 199     | 1.5    | 0.8               |
+| RL-GSN-assumption_false_propagation                   | Assumption False Propagation                   | 3       | 1,620   | 78.2               | 66.0     | 41.7                | skipped |                   | 237     | 1.9    | 1.1               |
+| RL-GSN-context_inheritance                            | Context Inheritance                            | 4       | 1,565   | 52.7               | 56.3     | 34.2                | 94.6    | 75.0              | 197     | 1.3    | 0.8               |
+| RL-GSN-context_scope                                  | Context Scope                                  | 2       | 2,504   | 46.4               | 55.9     | 35.1                | 81.3    | 62.0              | 183     | 1.0    | 0.6               |
+| RL-GSN-context_scope_inheritance                      | Context Scope Inheritance                      | 2       | 1,410   | 43.0               | 55.8     | 39.6                | 89.3    | 71.0              | 203     | 1.0    | 0.6               |
+| RL-GSN-support_relation_creation                      | Support Relation Creation                      | 3       | 1,775   | 104                | skipped  |                     | skipped |                   | 245     | 2.1    | 1.5               |
+| RL-GSN-context_relation_creation                      | Context Relation Creation                      | 3       | 1,781   | 62.2               | skipped  |                     | skipped |                   | 192     | 2.2    | 1.7               |
+| RL-GSN-final_pattern_invalidation                     | Final Pattern Invalidation                     | 5       | 1,688   | 64.7               | 74.5     | 46.3                | 64.5    | 44.0              | 221     | 1.4    | 0.8               |
+| RL-GSN-template_undeveloped_invalidation_a            | Template Undeveloped Invalidation (A)          | 4       | 1,793   | 58.4               | 57.1     | 34.3                | 51.8    | 33.8              | 181     | 1.4    | 0.9               |
+| RL-GSN-template_undeveloped_invalidation_b            | Template Undeveloped Invalidation (B)          | 5       | 1,757   | 55.0               | 57.6     | 35.0                | 60.7    | 40.3              | 238     | 1.6    | 1.0               |
+| RL-GSN-cross_module_away_support                      | Cross-Module Away Support                      | 5       | 1,670   | 48.4               | 69.5     | 43.4                | 54.4    | 34.5              | 204     | 1.2    | 0.7               |
+| RL-GSN-cross_module_away_context                      | Cross-Module Away Context                      | 5       | 1,718   | 47.1               | 84.9     | 58.2                | 68.9    | 44.6              | 213     | 1.2    | 0.7               |
+| RL-GSN-duplicate_identifier_invalidation              | Duplicate Identifier Invalidation              | 5       | 1,646   | 50.6               | 91.0     | 59.4                | 59.0    | 37.5              | 257     | 1.4    | 0.9               |
+| RL-GSN-contract_violation_relation                    | Contract Violation Relation                    | 7       | 1,720   | 72.2               | 60.4     | 38.1                | 66.5    | 46.0              | 218     | 1.6    | 0.9               |
+| RL-GSN-context_contract_invalidation                  | Context Contract Invalidation                  | 7       | 1,681   | 54.4               | 62.8     | 36.2                | 56.2    | 35.9              | 216     | 1.4    | 0.8               |
+| RL-GSN-contract_support_invalidation                  | Contract Support Invalidation                  | 4       | 1,820   | 63.8               | 60.9     | 36.1                | 63.7    | 41.0              | 185     | 1.4    | 0.8               |
+| RL-GSN-away_goal_invalidation                         | Away Goal Invalidation                         | 9       | 1,775   | 76.2               | 58.5     | 35.1                | 71.8    | 44.1              | 182     | 1.6    | 0.9               |
+| RL-GSN-contract_activation                            | Contract Activation                            | 7       | 1,812   | 53.7               | 73.8     | 46.0                | 67.3    | 45.0              | 232     | 1.5    | 0.9               |
+| RL-GSN-contract_relation_invalidation                 | Contract Relation Invalidation                 | 7       | 1,738   | 63.4               | 61.2     | 37.6                | 56.2    | 36.9              | 211     | 1.5    | 0.9               |
+| RL-GSN-context_consistency                            | Context Consistency                            | 7       | 1,548   | 50.0               | 59.5     | 39.0                | 78.4    | 59.8              | 252     | 1.5    | 0.9               |
+| RL-GSN-substitution_invalidation                      | Substitution Invalidation                      | 7       | 1,709   | 57.1               | 76.8     | 47.2                | 71.8    | 41.1              | 186     | 1.2    | 0.8               |
+| RL-GSN-module_support_propagation                     | Module Support Propagation                     | 5       | 1,750   | 47.4               | 74.4     | 47.8                | 105     | 77.6              | 251     | 1.1    | 0.7               |
+| RL-GSN-module_context_propagation                     | Module Context Propagation                     | 5       | 1,715   | 46.2               | 77.4     | 50.9                | 103     | 79.5              | 199     | 1.2    | 0.7               |
+| RL-GSN-cross_module_support                           | Cross-Module Support                           | 4       | 1,720   | 58.4               | 80.2     | 48.5                | 110     | 79.8              | 189     | 1.1    | 0.6               |
+| RL-GSN-public_context_propagation                     | Public Context Propagation                     | 3       | 1,644   | 60.7               | 56.5     | 33.2                | skipped |                   | 229     | 1.3    | 0.8               |
+| RL-GSN-public_contract_invalidation                   | Public Contract Invalidation                   | 3       | 1,759   | 49.2               | 50.3     | 34.4                | 52.8    | 35.8              | 215     | 1.4    | 0.8               |
+| RL-GSN-confidence_relation_creation                   | Confidence Relation Creation                   | 3       | 1,742   | 72.2               | skipped  |                     | skipped |                   | 220     | 2.0    | 1.4               |
+| RL-GSN-duplicate_acp_identifier_invalidation          | Duplicate ACP Identifier Invalidation          | 4       | 1,687   | 69.1               | 69.6     | 46.7                | 52.2    | 35.2              | 212     | 1.6    | 1.0               |
+| RL-GSN-strategy_confidence_relation                   | Strategy Confidence Relation                   | 12      | 1,847   | 78.3               | skipped  |                     | skipped |                   | 197     | 2.9    | 2.1               |
+| RL-GSN-goal_strategy_confidence                       | Goal-Strategy Confidence                       | 12      | 1,720   | 86.8               | skipped  |                     | skipped |                   | 186     | 2.6    | 1.9               |
+| RL-GSN-solution_confidence_relation                   | Solution Confidence Relation                   | 12      | 1,729   | 83.0               | skipped  |                     | skipped |                   | 212     | 2.5    | 1.8               |
+| RL-GSN-goal_confidence_relation                       | Goal Confidence Relation                       | 12      | 1,768   | 87.4               | skipped  |                     | skipped |                   | 197     | 2.8    | 2.0               |
+| RL-GSN-challenge_defeat                               | Challenge Defeat                               | 3       | 1,684   | 48.0               | 63.0     | 38.7                | 50.5    | 33.2              | 224     | 1.3    | 0.8               |
+| RL-GSN-defeated_invalidation                          | Defeated Invalidation                          | 1       | 1,543   | 41.3               | 44.9     | 30.6                | 49.8    | 35.9              | 216     | 1.2    | 0.7               |
+| RL-GSN-challenge_doubt                                | Challenge Doubt                                | 3       | 1,754   | 82.3               | 58.6     | 36.2                | 53.0    | 33.2              | 207     | 1.2    | 0.7               |
+| RL-GSN-undeveloped_defeat                             | Undeveloped Defeat                             | 4       | 1,709   | 79.0               | 59.8     | 36.3                | 51.6    | 32.4              | 180     | 1.3    | 0.8               |
+| RL-GSN-challenge_relation_creation                    | Challenge Relation Creation                    | 3       | 1,808   | 68.4               | skipped  |                     | skipped |                   | 169     | 2.2    | 1.7               |
+| RL-GSN-challenge_chain_invalidation                   | Challenge Chain Invalidation                   | 9       | 1,761   | 72.4               | skipped  |                     | skipped |                   | 242     | 2.8    | 2.1               |
+| RL-GSN-defeater_declaration                           | Defeater Declaration                           | 1       | 1,479   | 34.5               | 89.0     | 73.7                | 53.3    | 36.9              | 191     | 0.9    | 0.5               |
+| RL-GSN-module_membership                              | Module Membership                              | 5       | 1,839   | 53.7               | 70.0     | 47.6                | 81.7    | 63.7              | 252     | 1.2    | 0.7               |
+| RL-GSN-nested_module_membership                       | Nested Module Membership                       | 4       | 1,637   | 50.5               | 59.9     | 36.9                | 86.7    | 66.1              | 210     | 1.0    | 0.6               |
+| RL-GSN-support_closure                                | Support Closure                                | 1       | 1,402   | 29.1               | 47.8     | 32.8                | 88.8    | 71.7              | 204     | 0.9    | 0.6               |
+| RL-GSN-support_cycle_invalidation                     | Support Cycle Invalidation                     | 1       | 1,547   | 35.5               | 51.4     | 35.4                | 52.4    | 37.2              | 185     | 1.0    | 0.6               |
+| RL-GSN-support_cycle_relationship_invalidation        | Support Cycle Relationship Invalidation        | 5       | 1,750   | 64.1               | 55.8     | 33.8                | 52.1    | 34.0              | 231     | 1.3    | 0.8               |
+| RL-GSN-module_context_closure                         | Module Context Closure                         | 3       | 1,585   | 60.1               | 60.7     | 36.4                | 88.5    | 67.5              | 212     | 1.1    | 0.7               |
+| RL-GSN-module_context_cycle_invalidation              | Module Context Cycle Invalidation              | 1       | 1,496   | 36.3               | 45.9     | 30.5                | 42.2    | 28.5              | 178     | 1.0    | 0.6               |
+| RL-GSN-module_context_cycle_relationship_invalidation | Module Context Cycle Relationship Invalidation | 5       | 1,818   | 57.2               | 57.1     | 34.7                | 47.8    | 30.8              | 196     | 1.3    | 0.9               |
+| RL-GSN-challenge_closure                              | Challenge Closure                              | 1       | 1,386   | 30.4               | 51.3     | 34.7                | 86.9    | 69.1              | 203     | 0.9    | 0.5               |
+| RL-GSN-challenge_cycle_invalidation                   | Challenge Cycle Invalidation                   | 1       | 1,473   | 31.2               | 48.5     | 33.1                | 40.3    | 27.4              | 186     | 1.3    | 0.9               |
+| RL-GSN-challenge_cycle_relationship_invalidation      | Challenge Cycle Relationship Invalidation      | 5       | 1,862   | 50.4               | 53.6     | 33.6                | 46.6    | 30.1              | 201     | 1.9    | 1.2               |
+| RL-GSN-support_doubt_propagation                      | Support Doubt Propagation                      | 5       | 1,679   | 63.1               | 84.8     | 50.3                | skipped |                   | 197     | 1.4    | 0.9               |
+| RL-GSN-context_doubt_propagation                      | Context Doubt Propagation                      | 5       | 1,676   | 51.6               | 68.7     | 39.0                | skipped |                   | 227     | 1.4    | 0.8               |
+| RL-AUG-revise_issue_challenges_goal                   | Revise Issue Challenges Goal                   | 4       | 1,776   | 56.0               | 87.2     | 66.1                | 79.0    | 62.5              | 226     | 1.1    | 0.7               |
+| RL-AUG-revise_issue_challenges_solution               | Revise Issue Challenges Solution               | 4       | 1,684   | 63.1               | 90.4     | 69.0                | 84.2    | 64.3              | 215     | 1.2    | 0.7               |
+| RL-AUG-resolve_issue_defeats_goal                     | Resolve Issue Defeats Goal                     | 4       | 1,815   | 53.3               | 82.9     | 62.0                | 77.6    | 61.0              | 194     | 1.5    | 1.0               |
+| RL-AUG-resolve_issue_defeats_solution                 | Resolve Issue Defeats Solution                 | 4       | 1,672   | 66.8               | 87.9     | 65.0                | 74.0    | 57.9              | 199     | 1.4    | 0.9               |
+| RL-AUG-part_inherits_checkable_with                   | Part Inherits Checkable With                   | 4       | 1,607   | 59.4               | 61.4     | 40.3                | 78.9    | 61.2              | 248     | 1.1    | 0.7               |
+| RL-AUG-conforming_report_confirms_solution            | Conforming Report Confirms Solution            | 10      | 1,880   | 84.2               | 67.3     | 38.9                | 58.7    | 40.0              | 254     | 4.5    | 3.8               |
+| RL-AUG-failing_report_refutes_solution                | Failing Report Refutes Solution                | 10      | 1,660   | 56.3               | 67.0     | 40.7                | 62.9    | 44.0              | 197     | 1.8    | 1.2               |
+| RL-AUG-conforming_part_report_confirms_solution       | Conforming Part Report Confirms Solution       | 12      | 1,751   | 68.3               | 65.5     | 38.4                | 63.4    | 41.3              | 240     | 4.9    | 4.1               |
+| RL-AUG-failing_part_report_refutes_solution           | Failing Part Report Refutes Solution           | 12      | 1,865   | 75.1               | 63.0     | 37.2                | 62.0    | 41.5              | 199     | 2.8    | 1.9               |
+| RL-AUG-conforming_report_validates_solution           | Conforming Report Validates Solution           | 10      | 1,854   | 87.9               | 59.9     | 34.1                | 71.1    | 49.5              | 260     | 2.1    | 1.3               |
+| RL-AUG-failing_report_invalidates_solution            | Failing Report Invalidates Solution            | 10      | 1,910   | 61.9               | 56.1     | 34.3                | 57.7    | 38.3              | 207     | 2.1    | 1.4               |
+| RL-AUG-conforming_part_report_validates_solution      | Conforming Part Report Validates Solution      | 12      | 1,859   | 89.4               | 59.3     | 35.2                | 68.1    | 46.6              | 207     | 2.0    | 1.3               |
+| RL-AUG-failing_part_report_invalidates_solution       | Failing Part Report Invalidates Solution       | 12      | 1,709   | 58.6               | 60.6     | 35.3                | 60.7    | 39.7              | 176     | 2.2    | 1.5               |
+| RL-AUG-issue_goal_statement                           | Issue Goal Statement                           | 3       | 1,793   | 57.3               | 78.2     | 55.0                | 179     | 159               | 159     | 1.1    | 0.6               |
+| RL-AUG-issue_goal_context                             | Issue Goal Context                             | 5       | 1,737   | 56.9               | 76.7     | 52.7                | 88.2    | 68.4              | 191     | 1.5    | 0.9               |
+| RL-AUG-issue_goal_context_from_solution               | Issue Goal Context From Solution               | 6       | 1,701   | 52.4               | 59.7     | 38.5                | 105     | 82.7              | 171     | 1.3    | 0.8               |
+| RL-AUG-uninstantiated_invalid                         | Uninstantiated Invalid                         | 2       | 1,532   | 71.6               | 51.3     | 33.4                | 52.3    | 36.1              | 193     | 1.4    | 0.7               |
+| RL-AUG-invalid_context                                | Invalid Context                                | 2       | 1,515   | 50.3               | 54.4     | 37.2                | skipped |                   | 246     | 1.1    | 0.6               |
+| RL-AUG-invalid_support                                | Invalid Support                                | 2       | 1,408   | 50.7               | 50.5     | 34.3                | skipped |                   | 212     | 1.1    | 0.6               |
+| sum                                                   | the sum of the single rules that finished      |         | 139,710 | 4,884              | 4,665    | 3,006               | 4,214   | 3,011             | 17,235  | 128    | 83.3              |
+
+The expected triples of each rule, for the same passes: what the head of the rule gives for its witnesses. "x" means that the line derived all of them. Another cell says how many are missing, or why the line has no pass.
+
+| rule                                                  | name                                           | expected | swrlapi | openllet | hermit  | graphdb | sparql |
+| ----------------------------------------------------- | ---------------------------------------------- | -------- | ------- | -------- | ------- | ------- | ------ |
+| RL-GSN-assumption_invalidation                        | Assumption Invalidation                        | 1        | x       | x        | skipped | x       | x      |
+| RL-GSN-contextual_relation                            | Contextual Relation                            | 1        | x       | x        | x       | x       | x      |
+| RL-GSN-evidential_relation                            | Evidential Relation                            | 1        | x       | x        | x       | x       | x      |
+| RL-GSN-inferential_relation                           | Inferential Relation                           | 1        | x       | x        | x       | x       | x      |
+| RL-GSN-inferential_relation_goal                      | Inferential Relation (Goal)                    | 1        | x       | x        | x       | x       | x      |
+| RL-GSN-goal_top_flag                                  | Goal Top Flag                                  | 1        | x       | x        | x       | x       | x      |
+| RL-GSN-goal_top_flag_challenge                        | Goal Top Flag (Challenge)                      | 1        | x       | x        | x       | x       | x      |
+| RL-GSN-contradictory_goal_truth                       | Contradictory Goal Truth                       | 1        | x       | x        | x       | x       | x      |
+| RL-GSN-solution_propagation_true                      | Solution Propagation (True)                    | 1        | x       | x        | skipped | x       | x      |
+| RL-GSN-solution_propagation_false                     | Solution Propagation (False)                   | 1        | x       | x        | skipped | x       | x      |
+| RL-GSN-mixed_support_invalidation                     | Mixed Support Invalidation                     | 1        | x       | x        | skipped | x       | x      |
+| RL-GSN-relation_false_propagation                     | Relation False Propagation                     | 1        | x       | x        | skipped | x       | x      |
+| RL-GSN-assumption_false_propagation                   | Assumption False Propagation                   | 1        | x       | x        | skipped | x       | x      |
+| RL-GSN-context_inheritance                            | Context Inheritance                            | 1        | x       | x        | x       | x       | x      |
+| RL-GSN-context_scope                                  | Context Scope                                  | 1        | x       | x        | x       | x       | x      |
+| RL-GSN-context_scope_inheritance                      | Context Scope Inheritance                      | 1        | x       | x        | x       | x       | x      |
+| RL-GSN-support_relation_creation                      | Support Relation Creation                      | 3        | x       | skipped  | skipped | x       | x      |
+| RL-GSN-context_relation_creation                      | Context Relation Creation                      | 3        | x       | skipped  | skipped | x       | x      |
+| RL-GSN-final_pattern_invalidation                     | Final Pattern Invalidation                     | 1        | x       | x        | x       | x       | x      |
+| RL-GSN-template_undeveloped_invalidation_a            | Template Undeveloped Invalidation (A)          | 2        | x       | x        | x       | x       | x      |
+| RL-GSN-template_undeveloped_invalidation_b            | Template Undeveloped Invalidation (B)          | 2        | x       | x        | x       | x       | x      |
+| RL-GSN-cross_module_away_support                      | Cross-Module Away Support                      | 1        | x       | x        | x       | x       | x      |
+| RL-GSN-cross_module_away_context                      | Cross-Module Away Context                      | 1        | x       | x        | x       | x       | x      |
+| RL-GSN-duplicate_identifier_invalidation              | Duplicate Identifier Invalidation              | 2        | x       | x        | x       | x       | x      |
+| RL-GSN-contract_violation_relation                    | Contract Violation Relation                    | 1        | x       | x        | x       | x       | x      |
+| RL-GSN-context_contract_invalidation                  | Context Contract Invalidation                  | 1        | x       | x        | x       | x       | x      |
+| RL-GSN-contract_support_invalidation                  | Contract Support Invalidation                  | 1        | x       | x        | x       | x       | x      |
+| RL-GSN-away_goal_invalidation                         | Away Goal Invalidation                         | 1        | x       | x        | x       | x       | x      |
+| RL-GSN-contract_activation                            | Contract Activation                            | 1        | x       | x        | x       | x       | x      |
+| RL-GSN-contract_relation_invalidation                 | Contract Relation Invalidation                 | 1        | x       | x        | x       | x       | x      |
+| RL-GSN-context_consistency                            | Context Consistency                            | 1        | x       | x        | x       | x       | x      |
+| RL-GSN-substitution_invalidation                      | Substitution Invalidation                      | 1        | x       | x        | x       | x       | x      |
+| RL-GSN-module_support_propagation                     | Module Support Propagation                     | 1        | x       | x        | x       | x       | x      |
+| RL-GSN-module_context_propagation                     | Module Context Propagation                     | 1        | x       | x        | x       | x       | x      |
+| RL-GSN-cross_module_support                           | Cross-Module Support                           | 1        | x       | x        | x       | x       | x      |
+| RL-GSN-public_context_propagation                     | Public Context Propagation                     | 1        | x       | x        | skipped | x       | x      |
+| RL-GSN-public_contract_invalidation                   | Public Contract Invalidation                   | 1        | x       | x        | x       | x       | x      |
+| RL-GSN-confidence_relation_creation                   | Confidence Relation Creation                   | 3        | x       | skipped  | skipped | x       | x      |
+| RL-GSN-duplicate_acp_identifier_invalidation          | Duplicate ACP Identifier Invalidation          | 2        | x       | x        | x       | x       | x      |
+| RL-GSN-strategy_confidence_relation                   | Strategy Confidence Relation                   | 5        | x       | skipped  | skipped | x       | x      |
+| RL-GSN-goal_strategy_confidence                       | Goal-Strategy Confidence                       | 5        | x       | skipped  | skipped | x       | x      |
+| RL-GSN-solution_confidence_relation                   | Solution Confidence Relation                   | 5        | x       | skipped  | skipped | x       | x      |
+| RL-GSN-goal_confidence_relation                       | Goal Confidence Relation                       | 5        | x       | skipped  | skipped | x       | x      |
+| RL-GSN-challenge_defeat                               | Challenge Defeat                               | 1        | x       | x        | x       | x       | x      |
+| RL-GSN-defeated_invalidation                          | Defeated Invalidation                          | 1        | x       | x        | x       | x       | x      |
+| RL-GSN-challenge_doubt                                | Challenge Doubt                                | 1        | x       | x        | x       | x       | x      |
+| RL-GSN-undeveloped_defeat                             | Undeveloped Defeat                             | 1        | x       | x        | x       | x       | x      |
+| RL-GSN-challenge_relation_creation                    | Challenge Relation Creation                    | 4        | x       | skipped  | skipped | x       | x      |
+| RL-GSN-challenge_chain_invalidation                   | Challenge Chain Invalidation                   | 8        | x       | skipped  | skipped | x       | x      |
+| RL-GSN-defeater_declaration                           | Defeater Declaration                           | 1        | x       | x        | x       | x       | x      |
+| RL-GSN-module_membership                              | Module Membership                              | 1        | x       | x        | x       | x       | x      |
+| RL-GSN-nested_module_membership                       | Nested Module Membership                       | 1        | x       | x        | x       | x       | x      |
+| RL-GSN-support_closure                                | Support Closure                                | 1        | x       | x        | x       | x       | x      |
+| RL-GSN-support_cycle_invalidation                     | Support Cycle Invalidation                     | 1        | x       | x        | x       | x       | x      |
+| RL-GSN-support_cycle_relationship_invalidation        | Support Cycle Relationship Invalidation        | 1        | x       | x        | x       | x       | x      |
+| RL-GSN-module_context_closure                         | Module Context Closure                         | 1        | x       | x        | x       | x       | x      |
+| RL-GSN-module_context_cycle_invalidation              | Module Context Cycle Invalidation              | 1        | x       | x        | x       | x       | x      |
+| RL-GSN-module_context_cycle_relationship_invalidation | Module Context Cycle Relationship Invalidation | 1        | x       | x        | x       | x       | x      |
+| RL-GSN-challenge_closure                              | Challenge Closure                              | 1        | x       | x        | x       | x       | x      |
+| RL-GSN-challenge_cycle_invalidation                   | Challenge Cycle Invalidation                   | 1        | x       | x        | x       | x       | x      |
+| RL-GSN-challenge_cycle_relationship_invalidation      | Challenge Cycle Relationship Invalidation      | 1        | x       | x        | x       | x       | x      |
+| RL-GSN-support_doubt_propagation                      | Support Doubt Propagation                      | 1        | x       | x        | skipped | x       | x      |
+| RL-GSN-context_doubt_propagation                      | Context Doubt Propagation                      | 1        | x       | x        | skipped | x       | x      |
+| RL-AUG-revise_issue_challenges_goal                   | Revise Issue Challenges Goal                   | 3        | x       | x        | x       | x       | x      |
+| RL-AUG-revise_issue_challenges_solution               | Revise Issue Challenges Solution               | 3        | x       | x        | x       | x       | x      |
+| RL-AUG-resolve_issue_defeats_goal                     | Resolve Issue Defeats Goal                     | 3        | x       | x        | x       | x       | x      |
+| RL-AUG-resolve_issue_defeats_solution                 | Resolve Issue Defeats Solution                 | 3        | x       | x        | x       | x       | x      |
+| RL-AUG-part_inherits_checkable_with                   | Part Inherits Checkable With                   | 1        | x       | x        | x       | x       | x      |
+| RL-AUG-conforming_report_confirms_solution            | Conforming Report Confirms Solution            | 1        | x       | x        | x       | x       | x      |
+| RL-AUG-failing_report_refutes_solution                | Failing Report Refutes Solution                | 1        | x       | x        | x       | x       | x      |
+| RL-AUG-conforming_part_report_confirms_solution       | Conforming Part Report Confirms Solution       | 1        | x       | x        | x       | x       | x      |
+| RL-AUG-failing_part_report_refutes_solution           | Failing Part Report Refutes Solution           | 1        | x       | x        | x       | x       | x      |
+| RL-AUG-conforming_report_validates_solution           | Conforming Report Validates Solution           | 1        | x       | x        | x       | x       | x      |
+| RL-AUG-failing_report_invalidates_solution            | Failing Report Invalidates Solution            | 1        | x       | x        | x       | x       | x      |
+| RL-AUG-conforming_part_report_validates_solution      | Conforming Part Report Validates Solution      | 1        | x       | x        | x       | x       | x      |
+| RL-AUG-failing_part_report_invalidates_solution       | Failing Part Report Invalidates Solution       | 1        | x       | x        | x       | x       | x      |
+| RL-AUG-issue_goal_statement                           | Issue Goal Statement                           | 1        | x       | x        | x       | x       | x      |
+| RL-AUG-issue_goal_context                             | Issue Goal Context                             | 1        | x       | x        | x       | x       | x      |
+| RL-AUG-issue_goal_context_from_solution               | Issue Goal Context From Solution               | 1        | x       | x        | x       | x       | x      |
+| RL-AUG-uninstantiated_invalid                         | Uninstantiated Invalid                         | 1        | x       | x        | x       | x       | x      |
+| RL-AUG-invalid_context                                | Invalid Context                                | 1        | x       | x        | skipped | x       | x      |
+| RL-AUG-invalid_support                                | Invalid Support                                | 1        | x       | x        | skipped | x       | x      |
+# 2026-12-13T20:18:05Z  exit code 0

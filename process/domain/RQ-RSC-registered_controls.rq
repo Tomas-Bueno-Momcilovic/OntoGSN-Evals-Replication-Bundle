@@ -1,0 +1,18 @@
+PREFIX dom: <https://w3id.org/OntoGSN/example/audit-domain#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX gsn: <https://w3id.org/OntoGSN/ontology#>
+PREFIX gsnaug: <https://w3id.org/OntoGSN/augmentation#>
+
+SELECT DISTINCT ?control ?control_label ?measure
+WHERE {
+  ?reference a gsn:InstantiationDataReference ;
+    gsnaug:instantiatedWith ?mechanism .
+  FILTER(BOUND(?audit) && BOUND(?cycle) && CONTAINS(STR(?reference), CONCAT("_", ?audit, "-", STR(?cycle), "-IDR-")))
+  ?mechanism gsnaug:readsTerm ?class .
+  ?copy gsnaug:instantiatedFrom ?measure .
+  ?measure a ?class .
+  ?measure a dom:Control ;
+    dom:code ?control ;
+    rdfs:label ?control_label .
+}
+ORDER BY ?control

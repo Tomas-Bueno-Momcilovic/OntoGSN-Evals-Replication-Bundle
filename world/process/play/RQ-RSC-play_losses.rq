@@ -1,0 +1,19 @@
+PREFIX rdf:   <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs:  <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX nf: <https://w3id.org/OntoGSN/example/n-financials/nf#>
+SELECT DISTINCT ?issue ?issueDoc ?software ?control ?evidence
+WHERE {
+  ?l a nf:Loss ;
+    rdfs:label ?llabel ;
+    nf:concernsFile ?nfFile ;
+    nf:raisedAgainst ?procedure .
+  ?procedure nf:controls ?product ;
+    nf:implements ?ctrl .
+  ?product rdfs:label ?software .
+  FILTER(LANG(?software) = "en")
+  BIND(REPLACE(STRAFTER(STR(?ctrl), "#"), "[^A-Za-z0-9.]", "") AS ?control)
+  BIND(SUBSTR(STRAFTER(STR(?nfFile), "#File_"), 1, 8) AS ?evidence)
+  BIND(REPLACE(STR(?llabel), "[^A-Za-z0-9.]", "") AS ?issue)
+  BIND(STRAFTER(STR(?l), "#") AS ?issueDoc)
+}
+ORDER BY ?issue

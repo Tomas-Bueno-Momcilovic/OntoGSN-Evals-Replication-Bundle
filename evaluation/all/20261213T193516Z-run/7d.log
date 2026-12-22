@@ -1,0 +1,134 @@
+# 2026-12-14T05:57:35Z  python tools/eval_audit.py run --worlds worst --repeat 1 --limit 1200 --out evaluation/audit/20261214T055735Z-run
+domain     is there: 1229 files, 20 regulations, 40 requirements, 20 products, 44 people, 20 controls, 20 policies, 800 procedures, 1216 evidence files, 50 issues, 50 responses, 36 questions, 36 answers, 20 scripts, 21 findings, 12 resolutions, 9 refusals, 2 losses, 22 mechanisms
+worst      is there: 1249 files, 20 regulations, 40 requirements, 20 products, 44 people, 20 controls, 20 policies, 800 procedures, 1216 evidence files, 50 issues, 50 responses, 36 questions, 36 answers, 20 scripts, 21 findings, 12 resolutions, 9 refusals, 2 losses, 22 mechanisms
+the result folder: evaluation/audit/20261214T055735Z-run
+06:57:41  worst under sparql, play 1 of 1
+    sparql  ok  18471 actions, 106452 triples, queries 19376625.3 ms, rules 11835738.5 ms, runner 4808814.4 ms, play 36045.1 s  the reference
+16:59:50  worst under swrl, play 1 of 1
+Traceback (most recent call last):
+  File "<hub>\tools\eval_audit.py", line 609, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "<hub>\tools\eval_audit.py", line 602, in main
+    return run(_list(args.worlds), versions, args.repeat, args.limit, args.out, args.verbose)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<hub>\tools\eval_audit.py", line 429, in run
+    record, entries, lines, facts, named = play_cell(world, version, limit, verbose)
+                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<hub>\tools\eval_audit.py", line 235, in play_cell
+    record['entries'] = len(loader.load(run))
+                            ^^^^^^^^^^^^^^^^
+  File "<hub>\tools\ac\loader.py", line 132, in load
+    entries = plan(run, spec_path)
+              ^^^^^^^^^^^^^^^^^^^^
+  File "<hub>\tools\ac\loader.py", line 92, in plan
+    rows = _select(graph, text)
+           ^^^^^^^^^^^^^^^^^^^^
+  File "<hub>\tools\ac\loader.py", line 64, in _select
+    return [{str(v): str(r[i]) for i, v in enumerate(res.vars) if r[i] is not None} for r in res]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<home>\AppData\Local\Programs\Python\Python312\Lib\site-packages\rdflib\query.py", line 372, in __iter__
+    for b in self._genbindings:
+  File "<home>\AppData\Local\Programs\Python\Python312\Lib\site-packages\rdflib\plugins\sparql\evaluate.py", line 562, in evalDistinct
+    res = evalPart(ctx, part.p)
+          ^^^^^^^^^^^^^^^^^^^^^
+  File "<home>\AppData\Local\Programs\Python\Python312\Lib\site-packages\rdflib\plugins\sparql\evaluate.py", line 311, in evalPart
+    return evalProject(ctx, part)
+           ^^^^^^^^^^^^^^^^^^^^^^
+  File "<home>\AppData\Local\Programs\Python\Python312\Lib\site-packages\rdflib\plugins\sparql\evaluate.py", line 572, in evalProject
+    res = evalPart(ctx, project.p)
+          ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<home>\AppData\Local\Programs\Python\Python312\Lib\site-packages\rdflib\plugins\sparql\evaluate.py", line 320, in evalPart
+    return evalOrderBy(ctx, part)
+           ^^^^^^^^^^^^^^^^^^^^^^
+  File "<home>\AppData\Local\Programs\Python\Python312\Lib\site-packages\rdflib\plugins\sparql\evaluate.py", line 502, in evalOrderBy
+    res = sorted(
+          ^^^^^^^
+  File "<home>\AppData\Local\Programs\Python\Python312\Lib\site-packages\rdflib\plugins\sparql\evaluate.py", line 129, in evalExtend
+    for c in evalPart(ctx, extend.p):
+  File "<home>\AppData\Local\Programs\Python\Python312\Lib\site-packages\rdflib\plugins\sparql\evaluate.py", line 129, in evalExtend
+    for c in evalPart(ctx, extend.p):
+  File "<home>\AppData\Local\Programs\Python\Python312\Lib\site-packages\rdflib\plugins\sparql\evaluate.py", line 129, in evalExtend
+    for c in evalPart(ctx, extend.p):
+  [Previous line repeated 1 more time]
+  File "<home>\AppData\Local\Programs\Python\Python312\Lib\site-packages\rdflib\plugins\sparql\evaluate.py", line 120, in evalBGP
+    for x in evalBGP(c, bgp[1:]):
+  File "<home>\AppData\Local\Programs\Python\Python312\Lib\site-packages\rdflib\plugins\sparql\evaluate.py", line 120, in evalBGP
+    for x in evalBGP(c, bgp[1:]):
+  File "<home>\AppData\Local\Programs\Python\Python312\Lib\site-packages\rdflib\plugins\sparql\evaluate.py", line 120, in evalBGP
+    for x in evalBGP(c, bgp[1:]):
+  [Previous line repeated 3 more times]
+KeyboardInterrupt
+# 2026-12-14T16:00:05Z  a break
+# 2026-12-17T19:46:02Z  python tools/eval_audit.py run --worlds worst --repeat 1 --limit 2400 --out evaluation/audit/20261214T055735Z-run
+domain     is there: 1229 files, 20 regulations, 40 requirements, 20 products, 44 people, 20 controls, 20 policies, 800 procedures, 1216 evidence files, 50 issues, 50 responses, 36 questions, 36 answers, 20 scripts, 21 findings, 12 resolutions, 9 refusals, 2 losses, 22 mechanisms
+worst      is there: 1249 files, 20 regulations, 40 requirements, 20 products, 44 people, 20 controls, 20 policies, 800 procedures, 1216 evidence files, 50 issues, 50 responses, 36 questions, 36 answers, 20 scripts, 21 findings, 12 resolutions, 9 refusals, 2 losses, 22 mechanisms
+the result folder: evaluation/audit/20261214T055735Z-run
+to pause: python tools/eval_audit.py pause evaluation/audit/20261214T055735Z-run
+20:46:07  worst under sparql, play 1 of 1: in the folder already
+20:46:07  worst under swrl, play 1 of 1
+    swrl    ok  18471 actions, 106381 triples, queries 22221791.9 ms, rules 16144703.3 ms, runner 6209841.1 ms, play 44603.2 s  the graph differs in 52 and 123 lines
+
+The whole play. A time is the median of the plays that ended, with the shortest and the longest.
+"runner" is the time of the actions that is neither a query nor a rule: the comparison of the graph,
+once per round of the rules, the steps of the runner and the warm-up of the reasoners.
+| world | version | plays | not ended | actions | triples | play s  | queries s | rules s | runner s | graph against the reference |
+| ----- | ------- | ----- | --------- | ------- | ------- | ------- | --------- | ------- | -------- | --------------------------- |
+| worst | sparql  | 1     | 0         | 18471   | 106452  | 36045.1 | 19376.6   | 11835.7 | 4808.8   | the reference               |
+| worst | swrl    | 1     | 0         | 18471   | 106381  | 44603.2 | 22221.8   | 16144.7 | 6209.8   | differs in 175 lines        |
+
+The plays with checkpoints. A segment is the part of a play from one start to its pause or its end.
+The time of the checkpoints is in no action, and not in the play time.
+  worst under swrl, play 1: 1 segments, 24 checkpoints, 125.7 s of checkpoints
+
+The version swrl: the reasoners and the guards. Medians of the plays.
+"outside the engine" is the part of the passes in which Python prepares the data and moves it.
+"stated" counts what told the runner what a write states: the move of a staged write, or a read.
+| world | reasoner           | passes | pass s  | outside the engine s | warm-up s | kept out | overtaken | rebuilds | taken back | read % | stated | stated s |
+| ----- | ------------------ | ------ | ------- | -------------------- | --------- | -------- | --------- | -------- | ---------- | ------ | ------ | -------- |
+| worst | openllet           | 21103  | 10318.4 | 3959.4               | 1.8       |          |           | 12075    | 210        | 31     | 18865  | 2161.0   |
+| worst | openllet (guarded) | 13999  | 5826.3  | 1842.3               | 1.5       | 854713   | 0         |          |            |        |        |          |
+
+Per box in the world worst: the median time of one action in ms, as the median of the plays.
+| box                             | actions | sparql ms | swrl ms  | triples |
+| ------------------------------- | ------- | --------- | -------- | ------- |
+| provide-evidence-3              | 1313    | 5517.4    | 5661.1   | 81220   |
+| provide-evidence-2              | 1324    | 5249.0    | 5250.0   | 70446   |
+| provide-evidence                | 1339    | 3272.9    | 4138.7   | 53846   |
+| check-control-compliance        | 416     | 6425.9    | 12157.8  | 102083  |
+| check-3                         | 1313    | 2192.8    | 2587.0   | 86853   |
+| check-2                         | 1324    | 2006.6    | 2238.1   | 75745   |
+| retrieve-evidence               | 1383    | 1151.7    | 1661.6   | 45402   |
+| check-1                         | 1335    | 1268.3    | 1651.2   | 63590   |
+| interpret-evidence-request      | 1294    | 283.9     | 596.7    | 25447   |
+| generate-evidence               | 155     | 2449.2    | 3544.9   | 99095   |
+| end                             | 1       | 285176.9  | 292928.7 | 106452  |
+| fail-cannot-resolve             | 9       | 12988.8   | 23227.6  | 109080  |
+| request-evidence                | 422     | 77.6      | 200.3    | 12746   |
+| generate-clarification-4        | 12      | 7054.1    | 12374.2  | 52500   |
+| generate-clarification-3        | 18      | 5251.2    | 5800.9   | 36360   |
+| revise-evidence-generation      | 33      | 2580.6    | 3937.0   | 99095   |
+| request-revision-3              | 27      | 4498.2    | 3406.3   | 91294   |
+| interpret-resolution-request-1  | 28      | 2481.3    | 3958.2   | 107210  |
+| automate-evidence-generation    | 48      | 2361.1    | 3343.1   | 95382   |
+| request-resolution              | 28      | 4684.8    | 3919.4   | 107084  |
+| request-revision-1              | 33      | 2542.2    | 3490.3   | 93366   |
+| implement-resolution            | 22      | 5412.6    | 4912.4   | 108189  |
+| interpret-resolution-request-2  | 25      | 2458.1    | 3873.3   | 107197  |
+| request-clarification-1         | 12      | 5303.8    | 6548.6   | 103151  |
+| generate-clarification-1        | 6       | 12150.9   | 13207.8  | 103150  |
+| interpret-clarification-1       | 12      | 5248.9    | 6457.8   | 103151  |
+| request-revision-2              | 22      | 3466.7    | 3497.2   | 92703   |
+| interpret-clarification-2       | 12      | 5266.5    | 6401.1   | 103150  |
+| revise-controls                 | 16      | 3103.8    | 4245.7   | 95305   |
+| request-clarification-3         | 18      | 1656.6    | 2152.9   | 36182   |
+| request-clarification-4         | 12      | 2235.1    | 3902.9   | 52295   |
+| generate-clarification-2        | 12      | 3051.6    | 3411.4   | 24294   |
+| define-control                  | 32      | 624.7     | 1191.8   | 10521   |
+| generate-report-entry           | 2       | 17504.5   | 10782.1  | 108994  |
+| request-clarification-2         | 12      | 981.2     | 1366.9   | 24276   |
+| fail-missing-evidence           | 2       | 2609.0    | 3760.3   | 52522   |
+| start                           | 1       | 170.5     | 3689.7   | 606     |
+| provide-interpreted-requirement | 1       | 661.0     | 883.9    | 1849    |
+| interpret-law                   | 1       | 338.8     | 527.1    | 1007    |
+# 2026-12-18T08:12:57Z  exit code 0

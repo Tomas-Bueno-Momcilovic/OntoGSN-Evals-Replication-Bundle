@@ -1,0 +1,1 @@
+SELECT ?d WHERE { ?e gsn:supportedBy+ ?d }

@@ -1,0 +1,16 @@
+PREFIX gsn: <https://w3id.org/OntoGSN/ontology#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX schema: <http://schema.org/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT DISTINCT ?audit ?cycle
+WHERE {
+  ?instantiation gsn:contains ?claim .
+  ?claim a gsn:Goal ;
+    gsn:statement ?statement .
+  FILTER(EXISTS { ?claim gsn:supportedBy ?decided . ?decided a gsn:Solution ; gsn:true ?any }
+         || EXISTS { ?claim gsn:true ?own } || EXISTS { ?claim gsn:defeated true })
+  FILTER NOT EXISTS { ?claim gsn:challenges ?challenged }
+  FILTER(BOUND(?argument) && BOUND(?audit) && BOUND(?cycle) && ?instantiation = IRI(CONCAT(STR(?argument), "_", ?audit)))
+}
+ORDER BY ?claim ?audit ?cycle

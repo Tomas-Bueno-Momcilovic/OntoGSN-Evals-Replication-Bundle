@@ -1,0 +1,21 @@
+# expect: delete
+
+PREFIX gsn:    <https://w3id.org/OntoGSN/ontology#>
+PREFIX schema: <http://schema.org/>
+
+DELETE {
+  ?node ?outgoing ?object .
+  ?subject ?incoming ?node .
+}
+WHERE {
+  VALUES ?caseId { "AC1" }
+  ?case a gsn:AssuranceCase ;
+        schema:identifier ?caseId .
+  ?case (gsn:contains|gsn:supportedBy|gsn:inContextOf|gsn:challenges)* ?node .
+  FILTER NOT EXISTS { ?node a gsn:Artefact }
+  {
+    ?node ?outgoing ?object .
+  } UNION {
+    ?subject ?incoming ?node .
+  }
+}

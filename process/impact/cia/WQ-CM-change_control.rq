@@ -1,0 +1,38 @@
+PREFIX gsn: <https://w3id.org/OntoGSN/ontology#>
+PREFIX gsnaug: <https://w3id.org/OntoGSN/augmentation#>
+PREFIX dom: <https://w3id.org/OntoGSN/example/audit-domain#>
+PREFIX ado: <https://w3id.org/OntoGSN/example/n-financials/ado#>
+PREFIX nf: <https://w3id.org/OntoGSN/example/n-financials/nf#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX schema: <http://schema.org/>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+DELETE {
+  ?target nf:hasVersion ?version .
+}
+INSERT {
+  ?target nf:hasVersion ?next .
+  ?procedure nf:groundedBy ?file .
+  ?file a nf:File ;
+    rdfs:label ?name ;
+    nf:hasPath ?path ;
+    nf:storedIn ?folder ;
+    nf:createdOn ?time .
+}
+WHERE {
+  ?target a nf:Control ;
+    nf:hasVersion ?version ;
+    nf:hasRefNum ?number .
+  ?procedure nf:implements ?target ;
+    nf:facilitates nf:testOfEffectiveness ;
+    nf:controls ?product ;
+    nf:groundedBy ?old .
+  ?old nf:storedIn ?folder .
+  BIND(?version + 1 AS ?next)
+  BIND(REPLACE(STR(?product), "^.*[#/]", "") AS ?local)
+  BIND(CONCAT(LCASE(?local), "-", STR(?label)) AS ?name)
+  BIND(CONCAT("sites/next-cycle/", ?local, "/", STR(?number), "/ToE/", ?name) AS ?path)
+  BIND(IRI(CONCAT(REPLACE(STR(?target), "[^#/]*$", ""), "File_", ENCODE_FOR_URI(STR(?number)), "_", ?local, "_v", STR(?next))) AS ?file)
+}

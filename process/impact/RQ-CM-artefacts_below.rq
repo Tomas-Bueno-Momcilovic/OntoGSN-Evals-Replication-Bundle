@@ -1,0 +1,5 @@
+SELECT ?a WHERE {
+  ?e gsn:supportedBy* ?d .
+  { ?d gsn:refersTo ?a } UNION { ?idr gsn:attachedTo ?d ; gsn:refersTo ?a }
+  ?a a gsn:Artefact
+}

@@ -1,0 +1,16 @@
+PREFIX dom: <https://w3id.org/OntoGSN/example/audit-domain#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?mechanism_label ?script ?manual
+WHERE {
+  ?tool a dom:Mechanism ;
+    rdfs:label ?mechanism_label ;
+    dom:purpose "check" .
+  OPTIONAL { ?tool dom:script ?script }
+  OPTIONAL { ?tool dom:automated ?manual }
+  OPTIONAL { ?tool dom:concerns ?product . ?product dom:code ?forSoftware }
+  OPTIONAL { ?tool dom:supports ?measure . ?measure dom:code ?forControl }
+  FILTER(!BOUND(?forSoftware) || !BOUND(?software) || ?forSoftware = ?software)
+  FILTER(!BOUND(?forControl) || !BOUND(?control) || ?forControl = ?control)
+}
+ORDER BY ?mechanism_label

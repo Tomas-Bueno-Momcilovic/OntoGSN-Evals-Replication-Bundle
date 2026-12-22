@@ -1,0 +1,29 @@
+PREFIX gsn: <https://w3id.org/OntoGSN/ontology#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX schema: <http://schema.org/>
+
+DELETE {
+  ?element ?p ?o .
+  ?s ?q ?element .
+  ?keyRef ?kp ?ko .
+}
+WHERE {
+  {
+    SELECT DISTINCT ?element
+    WHERE {
+      {
+        ?element gsn:uninstantiated true ;
+          gsn:instantiationOf ?template .
+        FILTER(BOUND(?audit) && BOUND(?cycle))
+      }
+      BIND(IRI(CONCAT(STR(?argument), "_", ?audit)) AS ?instantiation)
+      ?instantiation gsn:contains ?element .
+      FILTER EXISTS {
+        ?instantiation gsn:contains ?instance .
+        ?instance gsn:uninstantiated false ;
+          gsn:instantiationOf ?template .
+      }
+    }
+  }
+  { ?element ?p ?o } UNION { ?s ?q ?element } UNION { ?keyRef gsn:attachedTo ?element ; ?kp ?ko . FILTER NOT EXISTS { ?keyRef gsn:attachedTo ?keeper FILTER(?keeper != ?element) } }
+}

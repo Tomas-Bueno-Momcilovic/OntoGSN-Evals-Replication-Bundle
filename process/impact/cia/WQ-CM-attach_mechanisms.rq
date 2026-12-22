@@ -1,0 +1,35 @@
+PREFIX gsn: <https://w3id.org/OntoGSN/ontology#>
+PREFIX gsnaug: <https://w3id.org/OntoGSN/augmentation#>
+PREFIX dom: <https://w3id.org/OntoGSN/example/audit-domain#>
+PREFIX ado: <https://w3id.org/OntoGSN/example/n-financials/ado#>
+PREFIX nf: <https://w3id.org/OntoGSN/example/n-financials/nf#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX schema: <http://schema.org/>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+INSERT {
+  ?mechanism a gsnaug:Mechanism ;
+    schema:identifier ?id ;
+    rdfs:label ?rules ;
+    gsnaug:automated true ;
+    gsnaug:readsTerm ?term ;
+    gsnaug:decides ?decides .
+  ?artefact gsnaug:checkableWith ?mechanism .
+}
+WHERE {
+  VALUES (?kind ?key ?term ?rules) {
+    (nf:Control "control_version" nf:Control "impact/cia/RL-CM-control_revised_claim.rq, impact/cia/RL-CM-control_revised_evidence.rq")
+    (nf:Excerpt "excerpt_text" nf:Excerpt "impact/cia/RL-CM-excerpt_changed_report.rq")
+    (ado:ADOBranch "review_of_changes" ado:ADOPullRequest "impact/cia/RL-CM-self_approval_counterevidence.rq, impact/cia/RL-CM-counterevidence_challenges_claim.rq")
+    (ado:ADOPolicy "policy_revision" ado:ADOPolicy "impact/cia/RL-CM-configuration_revised.rq")
+  }
+  ?artefact a gsn:Artefact ;
+    prov:wasDerivedFrom ?item .
+  ?item a ?kind .
+  ?cycle a gsnaug:AuditCycle .
+  BIND(IF(?key = "excerpt_text", "validity", ?none) AS ?decides)
+  BIND(CONCAT("CIA-check-", ?key) AS ?id)
+  BIND(IRI(CONCAT(REPLACE(STR(?cycle), "[^#/]*$", ""), ?id)) AS ?mechanism)
+}

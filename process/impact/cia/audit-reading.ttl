@@ -1,0 +1,50 @@
+# What the change impact analysis adds to the audit ontology
+# (process/domain/domain.ttl): the period that an audit cycle audits,
+# what an artefact of the case read from its source, when a term was defined
+# again, and the claim of a control that failed in the cycle. With them, a rule
+# tells a change after the audit from the state that the audit read. The
+# terms are in the namespace of that ontology. tools/eval_cia.py gives the
+# file to the reasoners.
+
+@prefix dom:    <https://w3id.org/OntoGSN/example/audit-domain#> .
+@prefix gsn:    <https://w3id.org/OntoGSN/ontology#> .
+@prefix gsnaug: <https://w3id.org/OntoGSN/augmentation#> .
+@prefix rdfs:   <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl:    <http://www.w3.org/2002/07/owl#> .
+@prefix xsd:    <http://www.w3.org/2001/XMLSchema#> .
+
+<https://w3id.org/OntoGSN/example/audit-domain/reading> a owl:Ontology ;
+    rdfs:label "Audit domain: the audited period, and what an artefact read"@en ;
+    rdfs:comment "The period that an audit cycle audits, and the revision or the checksum of the source of an artefact at the time of the audit."@en .
+
+# ---- the audited period
+
+dom:auditedFrom a owl:DatatypeProperty ; rdfs:label "audited from"@en ;
+    rdfs:domain gsnaug:AuditCycle ; rdfs:range xsd:dateTime ;
+    rdfs:comment "The start of the period that the audit cycle audits. The cycle itself runs from prov:startedAtTime to prov:endedAtTime."@en .
+
+dom:auditedUntil a owl:DatatypeProperty ; rdfs:label "audited until"@en ;
+    rdfs:domain gsnaug:AuditCycle ; rdfs:range xsd:dateTime ;
+    rdfs:comment "The end of the period that the audit cycle audits."@en .
+
+# ---- what an artefact read
+
+dom:sourceRevision a owl:DatatypeProperty ; rdfs:label "source revision"@en ;
+    rdfs:domain gsn:Artefact ; rdfs:range xsd:integer ;
+    rdfs:comment "The revision or the version of the item that the artefact was derived from, as the audit read it."@en .
+
+dom:sourceChecksum a owl:DatatypeProperty ; rdfs:label "source checksum"@en ;
+    rdfs:domain gsn:Artefact ; rdfs:range xsd:string ;
+    rdfs:comment "The checksum of the text that the artefact was derived from, as the audit read it."@en .
+
+# ---- a term that was defined again
+
+dom:revisedAt a owl:DatatypeProperty ; rdfs:label "revised at"@en ;
+    rdfs:range xsd:dateTime ;
+    rdfs:comment "The time at which a term of a domain ontology got its current definition. An ontology records that time with dcterms:modified, which OntoGSN declares as an annotation property, and a SWRL rule reads no annotation. So the change of a term states the time with this property too, as a data value."@en .
+
+# ---- a control that failed
+
+dom:settledAgainst a owl:ObjectProperty ; rdfs:label "settled against"@en ;
+    rdfs:domain gsnaug:Issue ; rdfs:range gsn:Goal ;
+    rdfs:comment "The claim of a control that failed in the audit cycle: the issue was raised against it or challenges it, and the issue ended as declined or as infeasible. The close of the cycle replaces gsnaug:raisedAgainst and gsn:challenges of the issue on the current claim with this property. So the failure stays on record, and no rule defeats the claim again before the next cycle audits the control."@en .

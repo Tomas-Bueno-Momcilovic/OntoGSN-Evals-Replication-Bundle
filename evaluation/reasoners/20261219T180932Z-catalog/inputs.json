@@ -1,0 +1,39 @@
+{
+ "inputs": [
+  {
+   "world": "n1",
+   "audit": "20261213T222733Z-run",
+   "triples": 1949,
+   "actions": 198,
+   "sha256_names_masked": "84a9a5011aa7f0b869044292a10c9e0391f047682f4ef6f44dbcbc21de7c82d5"
+  },
+  {
+   "world": "n5",
+   "audit": "20261213T222733Z-run",
+   "triples": 3891,
+   "actions": 452,
+   "sha256_names_masked": "b6f20cccf682311407e955b8a756a1d201a9505a996868499ff29039b7239d41"
+  },
+  {
+   "world": "n10",
+   "audit": "20261213T222733Z-run",
+   "triples": 8606,
+   "actions": 1073,
+   "sha256_names_masked": "2a815bdee2873d25e594b7d12f49fe941baa65fcee6fe795d5c618912140dc62"
+  },
+  {
+   "world": "n20",
+   "audit": "20261213T222733Z-run",
+   "triples": 16640,
+   "actions": 2146,
+   "sha256_names_masked": "c69d2b971bff0500ce9bca3ce3cfa84cefc84787064ff5e83a08b4c7433cb7bf"
+  },
+  {
+   "world": "worst",
+   "audit": "20261214T055735Z-run",
+   "triples": 115786,
+   "actions": 18471,
+   "sha256_names_masked": "cd556fa6e04ae14445749b21119a5a0efb6ea44f5b2e5f94e32aab425a078f1a"
+  }
+ ]
+}

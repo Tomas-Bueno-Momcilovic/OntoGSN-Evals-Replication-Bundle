@@ -1,0 +1,9 @@
+PREFIX gsnaug:  <https://w3id.org/OntoGSN/augmentation#>
+PREFIX schema:  <http://schema.org/>
+
+SELECT ?elementId ?source
+WHERE {
+  ?element gsnaug:requiredBy ?source .
+  OPTIONAL { ?element schema:identifier ?elementId }
+}
+ORDER BY ?elementId ?source

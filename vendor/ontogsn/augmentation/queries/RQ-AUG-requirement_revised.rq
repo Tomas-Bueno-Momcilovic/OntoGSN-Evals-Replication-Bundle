@@ -1,0 +1,14 @@
+PREFIX gsn:     <https://w3id.org/OntoGSN/ontology#>
+PREFIX gsnaug:  <https://w3id.org/OntoGSN/augmentation#>
+PREFIX prov:    <http://www.w3.org/ns/prov#>
+PREFIX schema:  <http://schema.org/>
+
+SELECT ?elementId ?requirement ?newerRequirement ?owner
+WHERE {
+  ?newerRequirement prov:wasRevisionOf+ ?requirement .
+  ?element gsnaug:requiredBy ?requirement ;
+           schema:identifier ?elementId .
+  FILTER NOT EXISTS { ?element gsnaug:requiredBy ?newerRequirement }
+  OPTIONAL { ?element gsnaug:ownedBy ?owner }
+}
+ORDER BY ?elementId ?requirement

@@ -1,0 +1,59 @@
+PREFIX gsn: <https://w3id.org/OntoGSN/ontology#>
+PREFIX gsnaug: <https://w3id.org/OntoGSN/augmentation#>
+PREFIX dom: <https://w3id.org/OntoGSN/example/audit-domain#>
+PREFIX ado: <https://w3id.org/OntoGSN/example/n-financials/ado#>
+PREFIX nf: <https://w3id.org/OntoGSN/example/n-financials/nf#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX schema: <http://schema.org/>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT DISTINCT ?item ?kind ?reason
+WHERE {
+  {
+    ?item a gsnaug:Issue .
+    FILTER NOT EXISTS { ?item gsnaug:issueOutcome ?outcome }
+    BIND(gsnaug:Issue AS ?kind)
+    BIND("has no outcome" AS ?reason)
+  }
+  UNION
+  {
+    VALUES (?flag ?value ?reason) {
+      (gsn:inDoubt true "is in doubt")
+      (gsn:true false "is false")
+      (gsn:valid false "is not valid")
+      (gsn:defeated true "is defeated")
+    }
+    ?item a gsn:Goal ;
+      gsnaug:requiredBy ?requirement ;
+      ?flag ?value .
+    FILTER NOT EXISTS {
+      ?failed dom:settledAgainst ?item .
+    }
+    BIND(gsn:Goal AS ?kind)
+  }
+  UNION
+  {
+    ?item a gsn:Goal ;
+      gsnaug:requiredBy ?requirement .
+    FILTER NOT EXISTS { ?item gsn:true true }
+    FILTER NOT EXISTS {
+      ?failed dom:settledAgainst ?item .
+    }
+    BIND(gsn:Goal AS ?kind)
+    BIND("is not true" AS ?reason)
+  }
+  UNION
+  {
+    VALUES (?flag ?value ?reason) {
+      (nf:suspended true "is suspended")
+      (nf:atRisk true "is at risk")
+      (nf:underReview true "is under review")
+    }
+    ?item ?flag ?value ;
+      a ?kind .
+    FILTER(?kind IN (nf:Operation, nf:Licence, nf:BusinessProcess))
+  }
+}
+ORDER BY ?kind ?reason ?item

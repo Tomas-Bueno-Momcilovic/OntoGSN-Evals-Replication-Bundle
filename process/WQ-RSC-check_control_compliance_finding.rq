@@ -1,0 +1,27 @@
+PREFIX gsn: <https://w3id.org/OntoGSN/ontology#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX schema: <http://schema.org/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+INSERT {
+  ?case gsn:contains ?artefact .
+  ?artefact a gsn:Artefact ;
+    schema:identifier ?id ;
+    rdfs:label ?issue_label .
+  ?solution gsn:refersTo ?artefact .
+}
+WHERE {
+  ?argument gsn:contains ?element .
+  ?element a gsn:Solution .
+  FILTER(BOUND(?audit) && BOUND(?cycle) && BOUND(?software) && BOUND(?control) && BOUND(?compliant) && !?compliant && BOUND(?issue) && BOUND(?issue_label))
+  BIND(IRI(CONCAT(STR(?argument), "_", ?audit)) AS ?instantiation)
+  BIND(IRI(CONCAT(STR(?argument), "_", ?audit, "-case")) AS ?case)
+  BIND(IRI(CONCAT(REPLACE(STR(?element), "[^#/]*$", "", ""), REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(CONCAT("_", REPLACE(STR(?element), "^.*[#/]", "", ""), "_", "|audit=", REPLACE(?audit, "[^A-Za-z0-9_-]", "_", ""), "|cycle=", REPLACE(STR(?cycle), "[^A-Za-z0-9_-]", "_", ""), "|software=", REPLACE(?software, "[^A-Za-z0-9_-]", "_", ""), "|control=", REPLACE(?control, "[^A-Za-z0-9_-]", "_", ""), "|issue=", REPLACE(?issue, "[^A-Za-z0-9_-]", "_", "")), "^([^|]*_)a(_[^|]*)(.*)[|]audit=([^|]*)(.*)$", "$1$4$2$3$5", ""), "^([^|]*_)cy(_[^|]*)(.*)[|]cycle=([^|]*)(.*)$", "$1$4$2$3$5", ""), "^([^|]*_)s(_[^|]*)(.*)[|]software=([^|]*)(.*)$", "$1$4$2$3$5", ""), "^([^|]*_)ct(_[^|]*)(.*)[|]control=([^|]*)(.*)$", "$1$4$2$3$5", ""), "^([^|]*_)i(_[^|]*)(.*)[|]issue=([^|]*)(.*)$", "$1$4$2$3$5", ""), "[|][a-z]+=([^|]*)", "_$1_", ""), "^_(.*)_$", "$1", ""))) AS ?solution)
+  ?instantiation gsn:contains ?solution .
+  ?challenger gsn:supportedBy ?solution ;
+    gsn:challenges ?target .
+  FILTER EXISTS { ?case gsn:contains ?instantiation }
+  ?solution schema:identifier ?sid .
+  BIND(CONCAT(?sid, "-artefact") AS ?id)
+  BIND(IRI(CONCAT(STR(?solution), "-artefact")) AS ?artefact)
+}

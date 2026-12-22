@@ -1,0 +1,21 @@
+PREFIX dom: <https://w3id.org/OntoGSN/example/audit-domain#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+DELETE {
+  ?product rdfs:label ?oldLabel .
+}
+INSERT {
+  ?product a dom:SoftwareProduct ;
+    dom:code ?software ;
+    rdfs:label ?software_label .
+  ?product dom:source ?origin .
+}
+WHERE {
+  {
+    FILTER(BOUND(?namespace) && BOUND(?software) && REGEX(STR(?software), "^[A-Za-z0-9.]+$") && BOUND(?software_label))
+    BIND(IRI(CONCAT(?namespace, "Software_", ?software)) AS ?product)
+    BIND(IF(BOUND(?source), IRI(?source), ?none) AS ?origin)
+    FILTER(BOUND(?product))
+  }
+  OPTIONAL { ?product rdfs:label ?oldLabel }
+}

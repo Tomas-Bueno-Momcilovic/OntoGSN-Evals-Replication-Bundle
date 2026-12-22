@@ -1,0 +1,123 @@
+PREFIX gsn: <https://w3id.org/OntoGSN/ontology#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX schema: <http://schema.org/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX gsnaug: <https://w3id.org/OntoGSN/augmentation#>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX sh: <http://www.w3.org/ns/shacl#>
+
+CONSTRUCT {
+  ?instantiation gsn:contains ?copy .
+  ?copy a ?type ;
+    schema:identifier ?id ;
+    gsn:statement ?statement ;
+    gsn:uninstantiated ?uninstantiated ;
+    gsnaug:instantiatedFrom ?row ;
+    gsn:instantiationOf ?sourceTemplate .
+  ?kref a gsn:InstantiationDataReference ;
+    schema:identifier ?kid ;
+    rdfs:label ?placeholder ;
+    gsn:refersTo ?row ;
+    gsn:attachedTo ?copy .
+  ?row a gsn:Artefact , gsnaug:ArtefactPart ;
+    schema:identifier ?code ;
+    gsnaug:partOf ?data .
+  ?data gsnaug:generatedWith ?selection .
+  ?parent ?relation ?child .
+  ?reference gsnaug:instantiatedWith ?mechanism .
+}
+WHERE {
+  {
+    FILTER(BOUND(?audit) && BOUND(?cycle))
+    BIND(IRI(CONCAT(STR(?argument), "_", ?audit)) AS ?instantiation)
+    BIND(IRI(CONCAT(STR(?argument), "_", ?audit, "-", STR(?cycle), "-IDR-", ?variable)) AS ?reference)
+    ?reference a gsn:InstantiationDataReference ;
+      rdfs:label ?placeholder ;
+      gsn:attachedTo ?element ;
+      gsnaug:instantiableWith ?mechanism .
+    FILTER(?placeholder = CONCAT("<", ?variable, ">"))
+    BIND(IRI(CONCAT(REPLACE(STR(?element), "[^#/]*$", ""), REPLACE(REPLACE(REPLACE(REPLACE(CONCAT("_", REPLACE(STR(?element), "^.*[#/]", ""), "_", "|audit=", REPLACE(?audit, "[^A-Za-z0-9_-]", "_"), "|cycle=", REPLACE(STR(?cycle), "[^A-Za-z0-9_-]", "_")), "^([^|]*_)a(_[^|]*)(.*)[|]audit=([^|]*)(.*)$", "$1$4$2$3$5"), "^([^|]*_)cy(_[^|]*)(.*)[|]cycle=([^|]*)(.*)$", "$1$4$2$3$5"), "[|][a-z]+=([^|]*)", "_$1_"), "^_(.*)_$", "$1"))) AS ?target)
+    ?instantiation gsn:contains ?target .
+    ?target schema:identifier ?targetId .
+    ?mechanism gsnaug:readsTerm ?class .
+    ?row a ?class .
+    BIND(REPLACE(REPLACE(REPLACE(STR(?row), "^.*[#/]", ""), "^[^_]*_", ""), "[^A-Za-z0-9.]", "") AS ?code)
+    FILTER(?code != "")
+    BIND(IF(?variable = "audit", "<a>", IF(?variable = "cycle", "<cy>", IF(?variable = "software", "<s>", IF(?variable = "control", "<ct>", IF(?variable = "evidence", "<e>", IF(?variable = "issue", "<i>", IF(?variable = "response", "<r>", ?none))))))) AS ?mark)
+    BIND(IRI(CONCAT(REPLACE(STR(?target), "[^#/]*$", ""), REPLACE(REPLACE(IF(CONTAINS(?targetId, ?mark), REPLACE(?targetId, ?mark, ?code), CONCAT(?targetId, ".", ?code)), "[<>]", ""), "[^A-Za-z0-9_-]", "_"))) AS ?done)
+    FILTER NOT EXISTS { ?instantiation gsn:contains ?done }
+    OPTIONAL {
+      ?reference gsn:refersTo ?data .
+      OPTIONAL { ?data gsnaug:generableWith ?selection }
+    }
+    OPTIONAL { ?row rdfs:label ?rowLabel }
+    BIND(COALESCE(?rowLabel, ?code) AS ?words)
+    ?target gsn:supportedBy* ?level .
+    ?level gsn:instantiationOf ?levelTemplate .
+    FILTER(?level = IRI(CONCAT(REPLACE(STR(?levelTemplate), "[^#/]*$", ""), REPLACE(REPLACE(REPLACE(REPLACE(CONCAT("_", REPLACE(STR(?levelTemplate), "^.*[#/]", ""), "_", "|audit=", REPLACE(?audit, "[^A-Za-z0-9_-]", "_"), "|cycle=", REPLACE(STR(?cycle), "[^A-Za-z0-9_-]", "_")), "^([^|]*_)a(_[^|]*)(.*)[|]audit=([^|]*)(.*)$", "$1$4$2$3$5"), "^([^|]*_)cy(_[^|]*)(.*)[|]cycle=([^|]*)(.*)$", "$1$4$2$3$5"), "[|][a-z]+=([^|]*)", "_$1_"), "^_(.*)_$", "$1"))))
+    FILTER NOT EXISTS {
+      ?target gsn:supportedBy+ ?stop .
+      ?stop gsn:supportedBy* ?level ;
+        gsn:instantiationOf ?stopElement .
+      ?other gsn:attachedTo ?stopElement ;
+        gsnaug:instantiableWith ?otherMechanism .
+      FILTER(STRSTARTS(STR(?other), CONCAT(STR(?argument), "_", ?audit, "-", STR(?cycle), "-IDR-")))
+    }
+    ?level gsn:inContextOf? ?source .
+    ?source gsn:instantiationOf ?sourceTemplate .
+    FILTER(?source = IRI(CONCAT(REPLACE(STR(?sourceTemplate), "[^#/]*$", ""), REPLACE(REPLACE(REPLACE(REPLACE(CONCAT("_", REPLACE(STR(?sourceTemplate), "^.*[#/]", ""), "_", "|audit=", REPLACE(?audit, "[^A-Za-z0-9_-]", "_"), "|cycle=", REPLACE(STR(?cycle), "[^A-Za-z0-9_-]", "_")), "^([^|]*_)a(_[^|]*)(.*)[|]audit=([^|]*)(.*)$", "$1$4$2$3$5"), "^([^|]*_)cy(_[^|]*)(.*)[|]cycle=([^|]*)(.*)$", "$1$4$2$3$5"), "[|][a-z]+=([^|]*)", "_$1_"), "^_(.*)_$", "$1"))))
+    FILTER NOT EXISTS { ?source a gsn:Justification }
+    ?source a ?type ;
+      schema:identifier ?sid ;
+      gsn:statement ?pattern .
+    BIND(IF(CONTAINS(?sid, ?mark), REPLACE(?sid, ?mark, ?code), CONCAT(?sid, ".", ?code)) AS ?id)
+    BIND(IRI(CONCAT(REPLACE(STR(?source), "[^#/]*$", ""), REPLACE(REPLACE(?id, "[<>]", ""), "[^A-Za-z0-9_-]", "_"))) AS ?copy)
+    BIND(IRI(CONCAT(REPLACE(STR(?argument), "[^#/]*$", ""), "IDR-", ?variable, "-", REPLACE(?code, "[^A-Za-z0-9_-]", "_"))) AS ?kref)
+    BIND(CONCAT("IDR.", ?variable, ".", ?code) AS ?kid)
+    BIND(REPLACE(?pattern, ?placeholder, ?words) AS ?statement)
+    BIND(REGEX(?statement, "<[^>]+>") AS ?uninstantiated)
+  }
+  UNION
+  {
+    FILTER(BOUND(?audit) && BOUND(?cycle))
+    BIND(IRI(CONCAT(STR(?argument), "_", ?audit)) AS ?instantiation)
+    BIND(IRI(CONCAT(STR(?argument), "_", ?audit, "-", STR(?cycle), "-IDR-", ?variable)) AS ?reference)
+    ?reference a gsn:InstantiationDataReference ;
+      rdfs:label ?placeholder ;
+      gsn:attachedTo ?element ;
+      gsnaug:instantiableWith ?mechanism .
+    FILTER(?placeholder = CONCAT("<", ?variable, ">"))
+    BIND(IRI(CONCAT(REPLACE(STR(?element), "[^#/]*$", ""), REPLACE(REPLACE(REPLACE(REPLACE(CONCAT("_", REPLACE(STR(?element), "^.*[#/]", ""), "_", "|audit=", REPLACE(?audit, "[^A-Za-z0-9_-]", "_"), "|cycle=", REPLACE(STR(?cycle), "[^A-Za-z0-9_-]", "_")), "^([^|]*_)a(_[^|]*)(.*)[|]audit=([^|]*)(.*)$", "$1$4$2$3$5"), "^([^|]*_)cy(_[^|]*)(.*)[|]cycle=([^|]*)(.*)$", "$1$4$2$3$5"), "[|][a-z]+=([^|]*)", "_$1_"), "^_(.*)_$", "$1"))) AS ?target)
+    ?instantiation gsn:contains ?target .
+    ?target schema:identifier ?targetId .
+    ?mechanism gsnaug:readsTerm ?class .
+    ?row a ?class .
+    BIND(REPLACE(REPLACE(REPLACE(STR(?row), "^.*[#/]", ""), "^[^_]*_", ""), "[^A-Za-z0-9.]", "") AS ?code)
+    FILTER(?code != "")
+    BIND(IF(?variable = "audit", "<a>", IF(?variable = "cycle", "<cy>", IF(?variable = "software", "<s>", IF(?variable = "control", "<ct>", IF(?variable = "evidence", "<e>", IF(?variable = "issue", "<i>", IF(?variable = "response", "<r>", ?none))))))) AS ?mark)
+    BIND(IRI(CONCAT(REPLACE(STR(?target), "[^#/]*$", ""), REPLACE(REPLACE(IF(CONTAINS(?targetId, ?mark), REPLACE(?targetId, ?mark, ?code), CONCAT(?targetId, ".", ?code)), "[<>]", ""), "[^A-Za-z0-9_-]", "_"))) AS ?done)
+    FILTER NOT EXISTS { ?instantiation gsn:contains ?done }
+    ?target gsn:supportedBy* ?under .
+    ?under gsn:instantiationOf ?underTemplate .
+    FILTER(?under = IRI(CONCAT(REPLACE(STR(?underTemplate), "[^#/]*$", ""), REPLACE(REPLACE(REPLACE(REPLACE(CONCAT("_", REPLACE(STR(?underTemplate), "^.*[#/]", ""), "_", "|audit=", REPLACE(?audit, "[^A-Za-z0-9_-]", "_"), "|cycle=", REPLACE(STR(?cycle), "[^A-Za-z0-9_-]", "_")), "^([^|]*_)a(_[^|]*)(.*)[|]audit=([^|]*)(.*)$", "$1$4$2$3$5"), "^([^|]*_)cy(_[^|]*)(.*)[|]cycle=([^|]*)(.*)$", "$1$4$2$3$5"), "[|][a-z]+=([^|]*)", "_$1_"), "^_(.*)_$", "$1"))))
+    FILTER NOT EXISTS {
+      ?target gsn:supportedBy+ ?stop .
+      ?stop gsn:supportedBy* ?under ;
+        gsn:instantiationOf ?stopElement .
+      ?other gsn:attachedTo ?stopElement ;
+        gsnaug:instantiableWith ?otherMechanism .
+      FILTER(STRSTARTS(STR(?other), CONCAT(STR(?argument), "_", ?audit, "-", STR(?cycle), "-IDR-")))
+    }
+    ?under gsn:inContextOf? ?below .
+    ?below gsn:instantiationOf ?belowTemplate .
+    FILTER(?below = IRI(CONCAT(REPLACE(STR(?belowTemplate), "[^#/]*$", ""), REPLACE(REPLACE(REPLACE(REPLACE(CONCAT("_", REPLACE(STR(?belowTemplate), "^.*[#/]", ""), "_", "|audit=", REPLACE(?audit, "[^A-Za-z0-9_-]", "_"), "|cycle=", REPLACE(STR(?cycle), "[^A-Za-z0-9_-]", "_")), "^([^|]*_)a(_[^|]*)(.*)[|]audit=([^|]*)(.*)$", "$1$4$2$3$5"), "^([^|]*_)cy(_[^|]*)(.*)[|]cycle=([^|]*)(.*)$", "$1$4$2$3$5"), "[|][a-z]+=([^|]*)", "_$1_"), "^_(.*)_$", "$1"))))
+    FILTER NOT EXISTS { ?below a gsn:Justification }
+    ?above ?relation ?below .
+    FILTER(?relation IN (gsn:supportedBy, gsn:inContextOf))
+    ?below schema:identifier ?belowId .
+    OPTIONAL { ?above schema:identifier ?aboveId }
+    BIND(IRI(CONCAT(REPLACE(STR(?below), "[^#/]*$", ""), REPLACE(REPLACE(IF(CONTAINS(?belowId, ?mark), REPLACE(?belowId, ?mark, ?code), CONCAT(?belowId, ".", ?code)), "[<>]", ""), "[^A-Za-z0-9_-]", "_"))) AS ?child)
+    BIND(IF(?below = ?target, ?above, IRI(CONCAT(REPLACE(STR(?above), "[^#/]*$", ""), REPLACE(REPLACE(IF(CONTAINS(?aboveId, ?mark), REPLACE(?aboveId, ?mark, ?code), CONCAT(?aboveId, ".", ?code)), "[<>]", ""), "[^A-Za-z0-9_-]", "_")))) AS ?parent)
+  }
+}

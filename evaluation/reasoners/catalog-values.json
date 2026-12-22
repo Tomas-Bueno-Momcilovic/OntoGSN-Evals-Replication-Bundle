@@ -1,0 +1,82 @@
+{
+  "about": "The values of the queries with parameters of the catalog of OntoGSN, for tools/eval_catalog.py. A pick is a read over the graph of a world: its first row gives the values. A parameter takes a column of a pick (`pick`, and `column` when the pick has more than one), or a fixed term in the form of SPARQL (`value`). A pick takes no element of a pattern, which has `<` in its identifier. The pick of a system prefers a system that a context above an undeveloped goal names, so that the read of the undeveloped claims of a system has a claim to find. The cutoff of the stale evidence is a time, because the audit dates an artefact with a time. The pick of the goal to invalidate takes a goal that is not yet invalid, so that the write has a value to change, and it prefers a goal with evidence. An identifier that starts with CAT- names an element that no world holds.",
+  "prefixes": {
+    "gsn": "https://w3id.org/OntoGSN/ontology#",
+    "gsnaug": "https://w3id.org/OntoGSN/augmentation#",
+    "schema": "http://schema.org/",
+    "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
+    "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#"
+  },
+  "picks": {
+    "goal": "SELECT ?id WHERE { ?goal a gsn:Goal ; schema:identifier ?id FILTER(!CONTAINS(?id, \"<\")) } ORDER BY ?id LIMIT 1",
+    "goal_with_evidence": "SELECT ?id WHERE { ?goal a gsn:Goal ; schema:identifier ?id ; gsn:supportedBy ?solution . ?solution a gsn:Solution ; gsn:refersTo ?artefact FILTER(!CONTAINS(?id, \"<\")) } ORDER BY ?id LIMIT 1",
+    "goal_to_invalidate": "SELECT ?id WHERE { ?goal a gsn:Goal ; schema:identifier ?id FILTER(!CONTAINS(?id, \"<\")) FILTER NOT EXISTS { ?goal gsn:valid false } BIND(EXISTS { ?goal gsn:supportedBy ?solution . ?solution a gsn:Solution ; gsn:refersTo ?artefact } AS ?evidence) } ORDER BY DESC(?evidence) ?id LIMIT 1",
+    "goal_with_context": "SELECT ?id WHERE { ?goal a gsn:Goal ; schema:identifier ?id ; gsn:inContextOf ?context ; gsn:supportedBy ?below FILTER(!CONTAINS(?id, \"<\")) } ORDER BY ?id LIMIT 1",
+    "goal_with_support": "SELECT ?id WHERE { ?goal a gsn:Goal ; schema:identifier ?id ; gsn:top true ; gsn:supportedBy ?below FILTER(!CONTAINS(?id, \"<\")) } ORDER BY ?id LIMIT 1",
+    "artefact_in_use": "SELECT ?id WHERE { ?solution a gsn:Solution ; gsn:refersTo ?artefact . ?artefact a gsn:Artefact ; schema:identifier ?id } ORDER BY ?id LIMIT 1",
+    "solution_and_artefact": "SELECT ?solution ?artefact WHERE { { SELECT ?s ?solution WHERE { ?s a gsn:Solution ; schema:identifier ?solution ; gsn:refersTo ?old } ORDER BY ?solution LIMIT 1 } ?a a gsn:Artefact ; schema:identifier ?artefact . FILTER NOT EXISTS { ?s gsn:refersTo ?a } } ORDER BY ?artefact LIMIT 1",
+    "challenge": "SELECT ?id WHERE { ?challenge gsn:challenges ?target ; schema:identifier ?id FILTER(!CONTAINS(?id, \"<\")) } ORDER BY ?id LIMIT 1",
+    "case": "SELECT ?id WHERE { ?case a gsn:AssuranceCase ; schema:identifier ?id } ORDER BY ?id LIMIT 1",
+    "support_link": "SELECT ?from ?to WHERE { ?a gsn:supportedBy ?b . ?a a gsn:Goal ; schema:identifier ?from . ?b a gsn:Solution ; schema:identifier ?to FILTER(!CONTAINS(?from, \"<\")) } ORDER BY ?from ?to LIMIT 1",
+    "system": "SELECT ?name WHERE { ?system a gsnaug:System ; schema:identifier ?name BIND(EXISTS { ?goal a gsn:Goal ; gsn:undeveloped true ; (^gsn:supportedBy)* ?above . ?above gsn:inContextOf ?context . ?context gsn:statement ?words FILTER(CONTAINS(LCASE(?words), LCASE(?name))) } AS ?open) } ORDER BY DESC(?open) ?name LIMIT 1",
+    "term": "SELECT ?term WHERE { ?mechanism gsnaug:readsTerm ?term } ORDER BY ?term LIMIT 1"
+  },
+  "queries": {
+    "RQ-GSN-context_in_scope_for_goal": {"goalId": {"pick": "goal_with_context"}},
+    "RQ-GSN-element_by_identifier": {"elementId": {"pick": "goal"}},
+    "RQ-GSN-evidence_supporting_goal": {"goalId": {"pick": "goal_with_evidence"}},
+    "RQ-GSN-goal_support_tree": {"rootId": {"pick": "goal_with_support"}},
+    "RQ-GSN-goals_resting_on_artefact": {"artefactId": {"pick": "artefact_in_use"}},
+    "RQ-GSN-stale_evidence": {"cutoff": {"value": "\"2100-01-01T00:00:00Z\"^^xsd:dateTime"}},
+    "RQ-GSN-undeveloped_claims_for_system": {"system": {"pick": "system"}},
+    "RQ-AUG-term_impact": {"term": {"pick": "term"}},
+    "WQ-GSN-create_challenge_to_element": {
+      "targetId": {"pick": "goal"},
+      "challengeId": {"value": "\"CAT-CG1\""},
+      "challengeType": {"value": "gsn:Goal"},
+      "challengeStatement": {"value": "\"A challenge that the evaluation of the catalog adds.\""}
+    },
+    "WQ-GSN-create_context_for_goal": {
+      "elementId": {"pick": "goal"},
+      "contextId": {"value": "\"CAT-C1\""},
+      "contextStatement": {"value": "\"A context that the evaluation of the catalog adds.\""},
+      "artefactId": {"pick": "artefact_in_use"}
+    },
+    "WQ-GSN-create_goal_under_parent": {
+      "parentId": {"pick": "goal"},
+      "newId": {"value": "\"CAT-G1\""},
+      "newStatement": {"value": "\"A goal that the evaluation of the catalog adds.\""}
+    },
+    "WQ-GSN-create_solution_with_artefact": {
+      "goalId": {"pick": "goal"},
+      "solutionId": {"value": "\"CAT-Sn1\""},
+      "solutionStatement": {"value": "\"A solution that the evaluation of the catalog adds.\""},
+      "artefactId": {"value": "\"CAT-Ev1\""},
+      "artefactLabel": {"value": "\"CAT-EVIDENCE-1\""},
+      "created": {"value": "\"2026-01-01\"^^xsd:date"}
+    },
+    "WQ-GSN-create_strategy_between_goals": {
+      "parentId": {"pick": "goal_with_support"},
+      "strategyId": {"value": "\"CAT-S1\""},
+      "strategyStatement": {"value": "\"A strategy that the evaluation of the catalog adds.\""}
+    },
+    "WQ-GSN-delete_assurance_case": {"caseId": {"pick": "case"}},
+    "WQ-GSN-delete_challenge_and_its_effects": {"challengeId": {"pick": "challenge"}},
+    "WQ-GSN-delete_element_and_its_links": {"elementId": {"pick": "goal_with_evidence"}},
+    "WQ-GSN-delete_support_link": {
+      "fromId": {"pick": "support_link", "column": "from"},
+      "toId": {"pick": "support_link", "column": "to"},
+      "predicate": {"value": "gsn:supportedBy"}
+    },
+    "WQ-GSN-update_element_statement": {
+      "elementId": {"pick": "goal"},
+      "new": {"value": "\"A statement that the evaluation of the catalog writes.\""}
+    },
+    "WQ-GSN-update_mark_element_invalid": {"elementId": {"pick": "goal_to_invalidate"}},
+    "WQ-GSN-update_solution_artefact": {
+      "solutionId": {"pick": "solution_and_artefact", "column": "solution"},
+      "newArtefactId": {"pick": "solution_and_artefact", "column": "artefact"}
+    }
+  }
+}

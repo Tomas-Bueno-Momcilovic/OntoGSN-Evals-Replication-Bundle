@@ -1,0 +1,23 @@
+PREFIX dom: <https://w3id.org/OntoGSN/example/audit-domain#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+DELETE {
+  ?exam rdfs:label ?oldLabel .
+}
+INSERT {
+  ?exam a dom:Audit ;
+    dom:code ?audit ;
+    rdfs:label ?audit_label ;
+    ?holds ?variable .
+  ?exam dom:source ?origin .
+}
+WHERE {
+  {
+    FILTER(BOUND(?namespace) && BOUND(?audit) && REGEX(STR(?audit), "^[A-Za-z0-9.]+$") && BOUND(?audit_label))
+    BIND(IRI(CONCAT(?namespace, "Audit_", ?audit)) AS ?exam)
+    BIND(IF(BOUND(?source), IRI(?source), ?none) AS ?origin)
+    BIND(IF(BOUND(?variable) && BOUND(?branch), IRI(CONCAT(STR(dom:), ?branch, "Variable")), ?none) AS ?holds)
+    FILTER(BOUND(?exam))
+  }
+  OPTIONAL { ?exam rdfs:label ?oldLabel }
+}

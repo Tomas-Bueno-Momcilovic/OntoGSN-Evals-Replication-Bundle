@@ -1,0 +1,10 @@
+PREFIX gsn: <https://w3id.org/OntoGSN/ontology#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX schema: <http://schema.org/>
+
+SELECT ?argument ?id
+WHERE {
+  ?argument a gsn:Template ;
+    schema:identifier ?id .
+}
+ORDER BY ?id

@@ -1,0 +1,36 @@
+PREFIX gsn: <https://w3id.org/OntoGSN/ontology#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX schema: <http://schema.org/>
+
+INSERT {
+  ?instantiation gsn:contains ?copy .
+  ?copy a ?type ;
+    schema:identifier ?id ;
+    gsn:statement ?statement ;
+    gsn:top ?top ;
+    gsn:uninstantiated ?uninstantiated ;
+    gsn:instantiationOf ?element .
+}
+WHERE {
+  ?argument gsn:contains ?element .
+  ?element a ?type ;
+    schema:identifier ?eid ;
+    gsn:statement ?pattern .
+  OPTIONAL { ?element gsn:top ?top }
+  OPTIONAL { ?element gsn:uninstantiated ?was }
+  FILTER(BOUND(?audit) && BOUND(?cycle))
+  BIND(IRI(CONCAT(STR(?argument), "_", ?audit)) AS ?instantiation)
+  BIND(EXISTS {
+      ?argument gsn:contains ?y .
+      ?y gsn:statement ?ys .
+      FILTER(CONTAINS(?ys, "<cycle>"))
+      ?y (gsn:supportedBy|gsn:challenges)* ?level .
+      ?level gsn:inContextOf? ?element .
+    } AS ?inCycle)
+  BIND(REPLACE(REPLACE(REPLACE(?pattern, "<audit>", COALESCE(?audit_label, ?audit), ""), "<cycle>", STR(?cycle), ""),
+               "<organization>", COALESCE(?organization, "<organization>"), "") AS ?statement)
+  BIND(IF(REGEX(?pattern, "<[^>]+>"), REGEX(?statement, "<[^>]+>"), COALESCE(?was, false)) AS ?uninstantiated)
+  BIND(IF(?inCycle, REPLACE(REPLACE(REPLACE(CONCAT(?eid, "|audit=", ?audit, "|cycle=", STR(?cycle)), "^([^|]*)<a>([^|]*)(.*)[|]audit=([^|]*)(.*)$", "$1$4$2$3$5", ""), "^([^|]*)<cy>([^|]*)(.*)[|]cycle=([^|]*)(.*)$", "$1$4$2$3$5", ""), "[|][a-z]+=", ".", ""),
+          REPLACE(REPLACE(CONCAT(?eid, "|audit=", ?audit), "^([^|]*)<a>([^|]*)(.*)[|]audit=([^|]*)(.*)$", "$1$4$2$3$5", ""), "[|][a-z]+=", ".", "")) AS ?id)
+  BIND(IF(?inCycle, IRI(CONCAT(REPLACE(STR(?element), "[^#/]*$", "", ""), REPLACE(REPLACE(REPLACE(REPLACE(CONCAT("_", REPLACE(STR(?element), "^.*[#/]", "", ""), "_", "|audit=", REPLACE(?audit, "[^A-Za-z0-9_-]", "_", ""), "|cycle=", REPLACE(STR(?cycle), "[^A-Za-z0-9_-]", "_", "")), "^([^|]*_)a(_[^|]*)(.*)[|]audit=([^|]*)(.*)$", "$1$4$2$3$5", ""), "^([^|]*_)cy(_[^|]*)(.*)[|]cycle=([^|]*)(.*)$", "$1$4$2$3$5", ""), "[|][a-z]+=([^|]*)", "_$1_", ""), "^_(.*)_$", "$1", ""))), IRI(CONCAT(REPLACE(STR(?element), "[^#/]*$", "", ""), REPLACE(REPLACE(REPLACE(CONCAT("_", REPLACE(STR(?element), "^.*[#/]", "", ""), "_", "|audit=", REPLACE(?audit, "[^A-Za-z0-9_-]", "_", "")), "^([^|]*_)a(_[^|]*)(.*)[|]audit=([^|]*)(.*)$", "$1$4$2$3$5", ""), "[|][a-z]+=([^|]*)", "_$1_", ""), "^_(.*)_$", "$1", "")))) AS ?copy)
+}

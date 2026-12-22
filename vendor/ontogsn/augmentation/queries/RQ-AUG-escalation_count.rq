@@ -1,0 +1,15 @@
+PREFIX gsnaug:  <https://w3id.org/OntoGSN/augmentation#>
+PREFIX schema:  <http://schema.org/>
+
+SELECT ?originalId (COUNT(DISTINCT ?later) AS ?escalations)
+WHERE {
+  ?original a gsnaug:Issue ;
+            schema:identifier ?originalId .
+  FILTER NOT EXISTS { ?original gsnaug:supersedes ?earlier }
+
+  ?later gsnaug:supersedes+ ?original ;
+         gsnaug:supersedes ?predecessor .
+  ?predecessor gsnaug:issueOutcome "cannot answer" .
+}
+GROUP BY ?originalId
+ORDER BY DESC(?escalations)

@@ -1,0 +1,30 @@
+{
+ "system": "Windows-11-10.0.26200-SP0",
+ "processor": "Intel64 Family 6 Model 140 Stepping 1, GenuineIntel",
+ "python": "3.12.2",
+ "rdflib": "7.6.0",
+ "started": "2026-12-13T20:35:45+00:00",
+ "verb": "run",
+ "stores": [
+  "rdflib",
+  "oxigraph",
+  "graphdb"
+ ],
+ "worlds": [
+  "n1",
+  "n5",
+  "n10"
+ ],
+ "repeat": 1,
+ "limit_minutes": 120,
+ "clock": {
+  "start": "2025-06-01T08:00:00+00:00",
+  "step_seconds": 60
+ },
+ "pyoxigraph": "0.5.13",
+ "cores": 8,
+ "platform": "Windows-11-10.0.26200-SP0",
+ "commit": "a4c2d8134f3036a7a685eaa829328adfd1ea10a1",
+ "dirty": false,
+ "finished": "2026-12-13T22:24:20+00:00"
+}

@@ -1,0 +1,23 @@
+# What the change impact analysis adds to the Azure DevOps ontology
+# (world/kg/ado/ado.ttl): two facts about the scope of a
+# policy that the export does not write. The terms are in the namespace of
+# that ontology. tools/eval_cia.py gives the file to the reasoners.
+
+@prefix ado: <https://w3id.org/OntoGSN/example/n-financials/ado#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+
+<https://w3id.org/OntoGSN/example/n-financials/ado/extension> a owl:Ontology ;
+    owl:imports <https://w3id.org/OntoGSN/example/n-financials/ado> ;
+    rdfs:label "Azure DevOps: the scope of a policy"@en ;
+    rdfs:comment "A policy of a project, and the branch policy that it overrides."@en .
+
+ado:scopedToProject a owl:ObjectProperty ;
+    rdfs:domain ado:ADOPolicy ; rdfs:range ado:ADOProject ;
+    rdfs:label "scopedToProject"@en ;
+    rdfs:comment "The policy names no repository in its scope: it holds for the default branch of every repository of the project."@en .
+
+ado:overrides a owl:ObjectProperty ;
+    rdfs:domain ado:ADOPolicy ; rdfs:range ado:ADOPolicy ;
+    rdfs:label "overrides"@en ;
+    rdfs:comment "A policy of a project holds in the place of the policy of the same type of a branch."@en .

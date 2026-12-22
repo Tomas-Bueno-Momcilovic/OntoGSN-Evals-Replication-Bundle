@@ -1,0 +1,22 @@
+PREFIX gsn: <https://w3id.org/OntoGSN/ontology#>
+PREFIX gsnaug: <https://w3id.org/OntoGSN/augmentation#>
+PREFIX dom: <https://w3id.org/OntoGSN/example/audit-domain#>
+PREFIX ado: <https://w3id.org/OntoGSN/example/n-financials/ado#>
+PREFIX nf: <https://w3id.org/OntoGSN/example/n-financials/nf#>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX schema: <http://schema.org/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX sh: <http://www.w3.org/ns/shacl#>
+
+# name:      Suspension Reviews Licence
+DELETE { ?l nf:underReview ?old }
+INSERT {
+  ?l nf:underReview true .
+}
+WHERE {
+  ?o a nf:Operation .
+  ?o nf:suspended true .
+  ?o nf:underLicence ?l .
+  OPTIONAL { ?l nf:underReview ?old }
+  FILTER(!BOUND(?old) || STR(?old) != "true")
+}

@@ -1,0 +1,35 @@
+PREFIX gsn: <https://w3id.org/OntoGSN/ontology#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX schema: <http://schema.org/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX gsnaug: <https://w3id.org/OntoGSN/augmentation#>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX sh: <http://www.w3.org/ns/shacl#>
+
+DELETE {
+  ?asked gsnaug:heldBy ?holder .
+}
+INSERT {
+  ?asked gsnaug:heldBy ?agent .
+}
+WHERE {
+  {
+    ?argument gsn:contains ?goal , ?element .
+    ?goal gsn:inContextOf ?element .
+    ?element a gsn:Justification .
+    FILTER(BOUND(?audit) && BOUND(?cycle) && BOUND(?software) && BOUND(?control) && BOUND(?clarification) && BOUND(?issue) && !BOUND(?new_issue) && BOUND(?role))
+  }
+  BIND(IRI(CONCAT(STR(?argument), "_", ?audit)) AS ?instantiation)
+  BIND(IRI(CONCAT(REPLACE(STR(?element), "[^#/]*$", "", ""), REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(CONCAT("_", REPLACE(STR(?element), "^.*[#/]", "", ""), "_", "|audit=", REPLACE(?audit, "[^A-Za-z0-9_-]", "_", ""), "|cycle=", REPLACE(STR(?cycle), "[^A-Za-z0-9_-]", "_", ""), "|software=", REPLACE(?software, "[^A-Za-z0-9_-]", "_", ""), "|control=", REPLACE(?control, "[^A-Za-z0-9_-]", "_", ""), "|clarification=", REPLACE(?clarification, "[^A-Za-z0-9_-]", "_", "")), "^([^|]*_)a(_[^|]*)(.*)[|]audit=([^|]*)(.*)$", "$1$4$2$3$5", ""), "^([^|]*_)cy(_[^|]*)(.*)[|]cycle=([^|]*)(.*)$", "$1$4$2$3$5", ""), "^([^|]*_)s(_[^|]*)(.*)[|]software=([^|]*)(.*)$", "$1$4$2$3$5", ""), "^([^|]*_)ct(_[^|]*)(.*)[|]control=([^|]*)(.*)$", "$1$4$2$3$5", ""), "[|](?:clarification)=([^|]*)", "$1_", ""), "[|][a-z]+=([^|]*)", "_$1_", ""), "^_(.*)_$", "$1", ""))) AS ?justification)
+  BIND(IRI(CONCAT(REPLACE(STR(?goal), "[^#/]*$", "", ""), REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(CONCAT("_", REPLACE(STR(?goal), "^.*[#/]", "", ""), "_", "|audit=", REPLACE(?audit, "[^A-Za-z0-9_-]", "_", ""), "|cycle=", REPLACE(STR(?cycle), "[^A-Za-z0-9_-]", "_", ""), "|software=", REPLACE(?software, "[^A-Za-z0-9_-]", "_", ""), "|control=", REPLACE(?control, "[^A-Za-z0-9_-]", "_", "")), "^([^|]*_)a(_[^|]*)(.*)[|]audit=([^|]*)(.*)$", "$1$4$2$3$5", ""), "^([^|]*_)cy(_[^|]*)(.*)[|]cycle=([^|]*)(.*)$", "$1$4$2$3$5", ""), "^([^|]*_)s(_[^|]*)(.*)[|]software=([^|]*)(.*)$", "$1$4$2$3$5", ""), "^([^|]*_)ct(_[^|]*)(.*)[|]control=([^|]*)(.*)$", "$1$4$2$3$5", ""), "[|][a-z]+=([^|]*)", "_$1_", ""), "^_(.*)_$", "$1", ""))) AS ?X)
+  ?instantiation gsn:contains ?justification , ?X .
+  BIND(IRI(CONCAT(STR(?justification), "-", ?issue)) AS ?asked)
+  ?asked a gsnaug:Issue .
+  FILTER NOT EXISTS { ?asked gsnaug:issueOutcome ?ended }
+  FILTER NOT EXISTS { ?answer gsnaug:respondsTo ?asked }
+  ?responsible gsn:supportedBy* ?X ;
+    gsnaug:ownedBy|gsnaug:reviewedBy ?agent .
+  ?agent gsnaug:hasRole ?role .
+  OPTIONAL { ?asked gsnaug:heldBy ?holder }
+}

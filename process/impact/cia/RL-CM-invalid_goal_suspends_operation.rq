@@ -1,0 +1,25 @@
+PREFIX gsn: <https://w3id.org/OntoGSN/ontology#>
+PREFIX gsnaug: <https://w3id.org/OntoGSN/augmentation#>
+PREFIX dom: <https://w3id.org/OntoGSN/example/audit-domain#>
+PREFIX ado: <https://w3id.org/OntoGSN/example/n-financials/ado#>
+PREFIX nf: <https://w3id.org/OntoGSN/example/n-financials/nf#>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX schema: <http://schema.org/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX sh: <http://www.w3.org/ns/shacl#>
+
+# name:      Invalid Goal Suspends Operation
+DELETE { ?o nf:suspended ?old }
+INSERT {
+  ?o nf:suspended true .
+}
+WHERE {
+  ?g a gsn:Goal .
+  ?g gsn:valid false .
+  ?g gsnaug:assures ?sw .
+  ?sw dom:source ?p .
+  ?o a nf:Operation .
+  ?o nf:ofProduct ?p .
+  OPTIONAL { ?o nf:suspended ?old }
+  FILTER(!BOUND(?old) || STR(?old) != "true")
+}

@@ -1,0 +1,42 @@
+# The third-party Python dependencies. The CLI core — hub.py, app/hublib.py,
+# app/core/ — stays stdlib-only on purpose; these are needed by the
+# assurance-case toolchain:
+#
+#   rdflib      the graphs of a run of the auditing process, its queries and
+#               its rules (tools/ac/runner.py, tools/ac/rules.py)
+#   pyshacl     a check against the OntoGSN shapes (tools/ac/checks.py), for
+#               the builder of the OntoGSN Workbench
+#
+# Floors are the versions the hub was built against; anything newer is expected
+# to work. rdflib 7.3.0 is the first version that applies an update as the
+# standard says: it collects all solutions of the WHERE clause before it
+# writes. The runner and ten process queries rely on that.
+#
+#   pyoxigraph  the database of a run of the auditing process (hub.json,
+#               process.database). GraphDB as a
+#               database needs no package: the store talks to a running
+#               GraphDB over HTTP.
+rdflib>=7.3.0
+pyshacl>=0.30.0
+pyoxigraph>=0.5.13
+
+# Three more packages, each for the tools that its line names. The hub and
+# the runner import none of them. The floors are the versions that
+# these tools ran with.
+#
+#   matplotlib  The four plot tools (tools/plot_*.py) draw the charts of the
+#               evaluations with it.
+#   Pillow      tools/diagrams_domain.py measures the text of a figure with it.
+#   owlready2   The line `owlready` of tools/eval_reasoners.py runs Pellet
+#               through it.
+matplotlib>=3.10.6
+Pillow>=11.2.1
+owlready2>=0.47
+
+# Optional, and only for the reasoner modules (tools/reasoners/, see its
+# README): a JDK 11 or newer for the SWRLAPI, Openllet and HermiT, a running
+# GraphDB for the GraphDB module, and owlready2 (in the list above) for its
+# Pellet. The hub imports none of them. The runner starts the
+# SWRLAPI only for a run under the engine `swrl` (hub.py run new --rules swrl),
+# so such a run needs the JDK. Without it, the run stops with a message that
+# says what to install.

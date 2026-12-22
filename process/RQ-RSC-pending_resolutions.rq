@@ -1,0 +1,30 @@
+PREFIX gsn: <https://w3id.org/OntoGSN/ontology#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX schema: <http://schema.org/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT DISTINCT ?audit ?cycle ?software ?control ?issue
+WHERE {
+  ?instantiation gsn:contains ?issueGoal .
+  ?issueGoal gsn:challenges ?target ;
+    gsn:supportedBy ?issueSolution ;
+    gsn:uninstantiated false .
+  ?target a gsn:Goal .
+  FILTER NOT EXISTS { ?target gsn:challenges ?challenged }
+  ?issueSolution gsn:statement ?issueStatement .
+  FILTER NOT EXISTS { ?issueSolution gsn:true ?any }
+  ?kref_issueGoal_software gsn:attachedTo ?issueGoal ;
+    rdfs:label "<software>" ;
+    gsn:refersTo ?kitem_issueGoal_software .
+  ?kitem_issueGoal_software schema:identifier ?software .
+  ?kref_issueGoal_control gsn:attachedTo ?issueGoal ;
+    rdfs:label "<control>" ;
+    gsn:refersTo ?kitem_issueGoal_control .
+  ?kitem_issueGoal_control schema:identifier ?control .
+  ?kref_issueGoal_issue gsn:attachedTo ?issueGoal ;
+    rdfs:label "<issue>" ;
+    gsn:refersTo ?kitem_issueGoal_issue .
+  ?kitem_issueGoal_issue schema:identifier ?issue .
+  FILTER(BOUND(?argument) && BOUND(?audit) && BOUND(?cycle) && BOUND(?software) && BOUND(?control) && BOUND(?issue) && ?instantiation = IRI(CONCAT(STR(?argument), "_", ?audit)))
+}
+ORDER BY ?issueGoal ?audit ?cycle ?software ?control ?issue

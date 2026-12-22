@@ -1,0 +1,8 @@
+# 2026-12-13T19:36:49Z  python tools/eval_databases.py worlds
+domain     written: 1229 files, 20 regulations, 40 requirements, 20 products, 44 people, 20 controls, 20 policies, 800 procedures, 1216 evidence files, 50 issues, 50 responses, 36 questions, 36 answers, 20 scripts, 21 findings, 12 resolutions, 9 refusals, 2 losses, 22 mechanisms
+n1         written: 36 files, 1 regulations, 2 requirements, 1 products, 6 people, 1 controls, 1 policies, 2 procedures, 3 evidence files, 3 issues, 3 responses, 4 questions, 4 answers, 1 scripts, 1 findings, 1 resolutions, 0 refusals, 0 losses, 3 mechanisms
+n5         written: 44 files, 5 regulations, 10 requirements, 5 products, 14 people, 5 controls, 5 policies, 10 procedures, 11 evidence files, 5 issues, 5 responses, 6 questions, 6 answers, 5 scripts, 4 findings, 2 resolutions, 2 refusals, 1 losses, 7 mechanisms
+n10        written: 58 files, 10 regulations, 20 requirements, 10 products, 24 people, 10 controls, 10 policies, 20 procedures, 25 evidence files, 15 issues, 15 responses, 12 questions, 12 answers, 10 scripts, 7 findings, 4 resolutions, 3 refusals, 1 losses, 12 mechanisms
+n20        written: 83 files, 20 regulations, 40 requirements, 20 products, 44 people, 20 controls, 20 policies, 40 procedures, 50 evidence files, 30 issues, 30 responses, 24 questions, 24 answers, 20 scripts, 14 findings, 8 resolutions, 6 refusals, 2 losses, 22 mechanisms
+worst      written: 1249 files, 20 regulations, 40 requirements, 20 products, 44 people, 20 controls, 20 policies, 800 procedures, 1216 evidence files, 50 issues, 50 responses, 36 questions, 36 answers, 20 scripts, 21 findings, 12 resolutions, 9 refusals, 2 losses, 22 mechanisms
+# 2026-12-13T19:38:13Z  exit code 0

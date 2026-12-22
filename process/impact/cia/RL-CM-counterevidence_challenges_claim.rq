@@ -1,0 +1,45 @@
+PREFIX gsn: <https://w3id.org/OntoGSN/ontology#>
+PREFIX gsnaug: <https://w3id.org/OntoGSN/augmentation#>
+PREFIX dom: <https://w3id.org/OntoGSN/example/audit-domain#>
+PREFIX ado: <https://w3id.org/OntoGSN/example/n-financials/ado#>
+PREFIX nf: <https://w3id.org/OntoGSN/example/n-financials/nf#>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX schema: <http://schema.org/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX sh: <http://www.w3.org/ns/shacl#>
+
+# name:      Counterevidence Challenges Claim
+INSERT {
+  ?c a gsn:Solution .
+  ?c gsn:refersTo ?e .
+  ?c gsn:challenges ?g .
+  ?c gsn:valid true .
+  ?c schema:identifier ?id .
+  ?c gsn:statement ?stm .
+}
+WHERE {
+  ?x a ado:ADOPullRequest .
+  ?x ado:targetBranch ?b .
+  ?a prov:wasDerivedFrom ?b .
+  ?s a gsn:Solution .
+  ?s gsn:refersTo ?a .
+  ?g gsn:supportedBy ?s .
+  ?g a gsn:Goal .
+  ?g gsnaug:requiredBy ?rq .
+  ?e prov:wasDerivedFrom ?x .
+  ?e a gsn:Artefact .
+  ?x ado:pullRequestId ?n .
+  ?x ado:title ?tt .
+  ?g schema:identifier ?gid .
+  BIND(CONCAT(STR(?gid), ".counter.PR-", STR(?n)) AS ?id)
+  BIND(CONCAT("Pull request ", STR(?n), ", which its creator approved after the audited period: ", STR(?tt)) AS ?stm)
+  BIND(CONCAT("Sn-", REPLACE(STR(?e), "^.*[#/]", ""), "-", REPLACE(STR(?g), "^.*[#/]", "")) AS ?iriKey)
+  BIND(IRI(CONCAT(REPLACE(STR(?g), "[^#/]*$", ""),
+                  ENCODE_FOR_URI(?iriKey))) AS ?c)
+  FILTER NOT EXISTS {
+    ?known a gsn:Solution .
+    ?known gsn:refersTo ?e .
+    ?known gsn:challenges ?g .
+    ?known gsn:valid true .
+  }
+}

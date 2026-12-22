@@ -1,0 +1,21 @@
+PREFIX gsn:     <https://w3id.org/OntoGSN/ontology#>
+PREFIX gsnaug:  <https://w3id.org/OntoGSN/augmentation#>
+PREFIX prov:    <http://www.w3.org/ns/prov#>
+PREFIX schema:  <http://schema.org/>
+
+SELECT DISTINCT ?artefact ?source ?newerSource ?solutionId ?goalId
+WHERE {
+  ?newerSource prov:wasRevisionOf+ ?source .
+  ?artefact gsnaug:generatedFrom ?source .
+  FILTER NOT EXISTS {
+    ?replacement gsnaug:replaces+ ?artefact ;
+                 gsnaug:generatedFrom ?newerSource .
+  }
+  OPTIONAL {
+    ?solution a gsn:Solution ;
+              schema:identifier ?solutionId ;
+              gsn:refersTo ?artefact .
+    OPTIONAL { ?goal gsn:supportedBy+ ?solution ; schema:identifier ?goalId }
+  }
+}
+ORDER BY ?artefact ?solutionId ?goalId

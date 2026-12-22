@@ -1,0 +1,9 @@
+PREFIX gsnaug:  <https://w3id.org/OntoGSN/augmentation#>
+PREFIX schema:  <http://schema.org/>
+
+SELECT ?subjectId ?system
+WHERE {
+  ?subject gsnaug:assures ?system .
+  OPTIONAL { ?subject schema:identifier ?subjectId }
+}
+ORDER BY ?subjectId ?system

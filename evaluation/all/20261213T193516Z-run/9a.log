@@ -1,0 +1,5 @@
+# 2026-12-19T19:15:33Z  a call of eval_all.py
+SUCCESS: The process with PID 15104 (child process of PID 23260) has been terminated.
+SUCCESS: The process with PID 23260 (child process of PID 15140) has been terminated.
+GraphDB does not answer any more
+# 2026-12-19T19:15:34Z  exit code 0

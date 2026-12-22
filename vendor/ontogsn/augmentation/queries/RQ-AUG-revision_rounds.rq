@@ -1,0 +1,17 @@
+PREFIX gsnaug:  <https://w3id.org/OntoGSN/augmentation#>
+PREFIX schema:  <http://schema.org/>
+
+SELECT ?targetId (COUNT(DISTINCT ?issue) AS ?rounds)
+       (GROUP_CONCAT(DISTINCT STR(?response); separator=", ") AS ?responses)
+WHERE {
+  ?issue a gsnaug:Issue ;
+         gsnaug:issueType gsnaug:revise ;
+         gsnaug:raisedAgainst ?target .
+  ?target schema:identifier ?targetId .
+  OPTIONAL {
+    ?response a gsnaug:Response ;
+              gsnaug:respondsTo ?issue
+  }
+}
+GROUP BY ?targetId
+ORDER BY DESC(?rounds)

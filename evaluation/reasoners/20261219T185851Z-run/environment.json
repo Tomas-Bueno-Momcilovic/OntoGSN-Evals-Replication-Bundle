@@ -1,0 +1,149 @@
+{
+ "schema_version": 1,
+ "utc": "2026-12-19T18:58:53Z",
+ "machine": {
+  "system": "Windows-11-10.0.26200-SP0",
+  "processor": "Intel64 Family 6 Model 140 Stepping 1, GenuineIntel",
+  "logical_cpus": 8,
+  "memory_gb": 15.7
+ },
+ "python": "3.12.2",
+ "packages": {
+  "rdflib": "7.6.0",
+  "pyoxigraph": "0.5.13",
+  "owlready2": "0.47"
+ },
+ "java": "java version \"18.0.2.1\" 2022-08-18\nJava(TM) SE Runtime Environment (build 18.0.2.1+1-1)\nJava HotSpot(TM) 64-Bit Server VM (build 18.0.2.1+1-1, mixed mode, sharing)",
+ "libraries": {
+  "swrlapi": {
+   "drools-core": "7.74.1.Final",
+   "swrlapi": "2.1.4",
+   "swrlapi-drools-engine": "2.1.4"
+  },
+  "openllet": {
+   "openllet-owlapi": "2.6.5",
+   "owlapi-distribution": "5.5.1"
+  },
+  "hermit": {
+   "org.semanticweb.hermit": "1.4.5.519",
+   "owlapi-distribution": "5.1.9"
+  }
+ },
+ "graphdb": "10.5.0",
+ "git": {
+  "commit": "7bb01e755d0170dba5d2e1fef092f5cf7b1d7930",
+  "changed_files": 0
+ },
+ "options": {
+  "verb": "run",
+  "modes": [
+   "warm"
+  ],
+  "lines": [
+   "swrlapi",
+   "openllet",
+   "graphdb",
+   "graphdb-load",
+   "sparql"
+  ],
+  "profiles": [
+   "rules"
+  ],
+  "sets": [
+   "A",
+   "B"
+  ],
+  "rule_sets": {
+   "A": [
+    "RL-AUG-revise_issue_challenges_goal",
+    "RL-AUG-revise_issue_challenges_solution",
+    "RL-AUG-resolve_issue_defeats_goal",
+    "RL-AUG-resolve_issue_defeats_solution",
+    "RL-AUG-issue_goal_statement",
+    "RL-AUG-issue_goal_context",
+    "RL-AUG-issue_goal_context_from_solution",
+    "RL-AUG-part_inherits_checkable_with",
+    "RL-AUG-conforming_report_confirms_solution",
+    "RL-AUG-failing_report_refutes_solution",
+    "RL-AUG-conforming_part_report_confirms_solution",
+    "RL-AUG-failing_part_report_refutes_solution",
+    "RL-GSN-solution_propagation_true",
+    "RL-GSN-solution_propagation_false",
+    "RL-GSN-contradictory_goal_truth",
+    "RL-GSN-challenge_doubt",
+    "RL-GSN-defeated_invalidation",
+    "RL-GSN-defeater_declaration"
+   ],
+   "B": [
+    "RL-AUG-revise_issue_challenges_goal",
+    "RL-AUG-revise_issue_challenges_solution",
+    "RL-AUG-resolve_issue_defeats_goal",
+    "RL-AUG-resolve_issue_defeats_solution",
+    "RL-AUG-issue_goal_statement",
+    "RL-AUG-issue_goal_context",
+    "RL-AUG-issue_goal_context_from_solution",
+    "RL-AUG-part_inherits_checkable_with",
+    "RL-AUG-conforming_report_confirms_solution",
+    "RL-AUG-failing_report_refutes_solution",
+    "RL-AUG-conforming_part_report_confirms_solution",
+    "RL-AUG-failing_part_report_refutes_solution",
+    "RL-GSN-challenge_doubt",
+    "RL-GSN-defeater_declaration"
+   ]
+  },
+  "inputs": [
+   "world-n1",
+   "world-n5",
+   "world-n10",
+   "world-n20",
+   "world-worst"
+  ],
+  "k": 2,
+  "n": 5,
+  "timeout_s": 600,
+  "heap": "8g",
+  "java_flags": [
+   "-Xmx8g"
+  ],
+  "seed": 1,
+  "order": "size",
+  "database": "oxigraph",
+  "full_sets": null,
+  "full_rule_sets": [
+   "A",
+   "B"
+  ],
+  "rule_inputs": [
+   "own-k1",
+   "own-k10",
+   "own-k100",
+   "own-k1000"
+  ],
+  "rules": null,
+  "together": true,
+  "single_rules": [],
+  "twin_reads": []
+ },
+ "calls": [
+  {
+   "utc": "2026-12-19T18:58:53Z",
+   "lines": [
+    "swrlapi",
+    "openllet",
+    "graphdb",
+    "graphdb-load",
+    "sparql"
+   ],
+   "rule_inputs": [],
+   "resume": false,
+   "redo": [],
+   "cells": 45,
+   "cells_again": 0,
+   "git": {
+    "commit": "7bb01e755d0170dba5d2e1fef092f5cf7b1d7930",
+    "changed_files": 0
+   },
+   "graphdb": "10.5.0"
+  }
+ ]
+}

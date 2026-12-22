@@ -1,0 +1,17 @@
+# expect: delete
+
+PREFIX gsn:    <https://w3id.org/OntoGSN/ontology#>
+
+DELETE {
+  ?artefact ?property ?value .
+  ?subject ?incoming ?artefact .
+}
+WHERE {
+  ?artefact a gsn:Artefact .
+  FILTER NOT EXISTS { ?reference gsn:refersTo ?artefact }
+  {
+    ?artefact ?property ?value .
+  } UNION {
+    ?subject ?incoming ?artefact .
+  }
+}

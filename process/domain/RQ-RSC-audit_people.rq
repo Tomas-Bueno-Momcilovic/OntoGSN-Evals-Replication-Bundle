@@ -1,0 +1,13 @@
+PREFIX dom: <https://w3id.org/OntoGSN/example/audit-domain#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX gsnaug: <https://w3id.org/OntoGSN/augmentation#>
+
+SELECT ?agent ?agent_name ?role ?responsibility
+WHERE {
+  ?agent a dom:Person ;
+    rdfs:label ?agent_name ;
+    dom:role ?role .
+  FILTER(?role IN ("Compliance Officer", "Auditor"))
+  BIND(IF(?role = "Auditor", gsnaug:reviewedBy, gsnaug:ownedBy) AS ?responsibility)
+}
+ORDER BY ?agent

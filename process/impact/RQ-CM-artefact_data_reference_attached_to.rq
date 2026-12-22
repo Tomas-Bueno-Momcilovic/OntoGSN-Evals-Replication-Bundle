@@ -1,0 +1,5 @@
+SELECT ?e WHERE {
+  ?idr a gsn:InstantiationDataReference ;
+       gsn:refersTo ?a ;
+       gsn:attachedTo ?e
+}

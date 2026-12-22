@@ -1,0 +1,46 @@
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX gsn: <https://w3id.org/OntoGSN/ontology#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX schema: <http://schema.org/>
+
+INSERT {
+  ?instantiation gsn:contains ?copy .
+  ?copy a ?type ;
+    schema:identifier ?id ;
+    gsn:statement ?statement ;
+    gsn:uninstantiated ?uninstantiated .
+  ?copy gsn:instantiationOf ?element .
+  ?kref_control a gsn:InstantiationDataReference ;
+    schema:identifier ?kid_control ;
+    rdfs:label "<control>" ;
+    gsn:refersTo ?kitem_control ;
+    gsn:attachedTo ?copy .
+  ?kitem_control a gsn:Artefact ;
+    schema:identifier ?control .
+}
+WHERE {
+  ?argument gsn:contains ?element , ?level .
+  ?element schema:identifier ?eid .
+  ?level gsn:inContextOf? ?element .
+  FILTER NOT EXISTS { ?element a gsn:Justification }
+  FILTER EXISTS {
+    ?parent gsn:supportedBy ?controlGoal ;
+      gsn:statement ?ps .
+    ?controlGoal gsn:supportedBy* ?level ;
+      gsn:statement ?cs .
+    FILTER(CONTAINS(?cs, "<control>") && !CONTAINS(?ps, "<control>"))
+  }
+  FILTER(BOUND(?audit) && BOUND(?cycle) && BOUND(?control) && BOUND(?control_label))
+  BIND(IRI(CONCAT(STR(?argument), "_", ?audit)) AS ?instantiation)
+  BIND(IRI(CONCAT(REPLACE(STR(?element), "[^#/]*$", "", ""), REPLACE(REPLACE(REPLACE(REPLACE(CONCAT("_", REPLACE(STR(?element), "^.*[#/]", "", ""), "_", "|audit=", REPLACE(?audit, "[^A-Za-z0-9_-]", "_", ""), "|cycle=", REPLACE(STR(?cycle), "[^A-Za-z0-9_-]", "_", "")), "^([^|]*_)a(_[^|]*)(.*)[|]audit=([^|]*)(.*)$", "$1$4$2$3$5", ""), "^([^|]*_)cy(_[^|]*)(.*)[|]cycle=([^|]*)(.*)$", "$1$4$2$3$5", ""), "[|][a-z]+=([^|]*)", "_$1_", ""), "^_(.*)_$", "$1", ""))) AS ?source)
+  ?instantiation gsn:contains ?source .
+  ?source a ?type ;
+    gsn:statement ?pattern .
+  BIND(REPLACE(?pattern, "<control>", ?control_label, "") AS ?statement)
+  BIND(REGEX(?statement, "<[^>]+>") AS ?uninstantiated)
+  BIND(REPLACE(REPLACE(REPLACE(REPLACE(CONCAT(?eid, "|audit=", ?audit, "|cycle=", STR(?cycle), "|control=", ?control), "^([^|]*)<a>([^|]*)(.*)[|]audit=([^|]*)(.*)$", "$1$4$2$3$5", ""), "^([^|]*)<cy>([^|]*)(.*)[|]cycle=([^|]*)(.*)$", "$1$4$2$3$5", ""), "^([^|]*)<ct>([^|]*)(.*)[|]control=([^|]*)(.*)$", "$1$4$2$3$5", ""), "[|][a-z]+=", ".", "") AS ?id)
+  BIND(IRI(CONCAT(REPLACE(STR(?element), "[^#/]*$", "", ""), REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(CONCAT("_", REPLACE(STR(?element), "^.*[#/]", "", ""), "_", "|audit=", REPLACE(?audit, "[^A-Za-z0-9_-]", "_", ""), "|cycle=", REPLACE(STR(?cycle), "[^A-Za-z0-9_-]", "_", ""), "|control=", REPLACE(?control, "[^A-Za-z0-9_-]", "_", "")), "^([^|]*_)a(_[^|]*)(.*)[|]audit=([^|]*)(.*)$", "$1$4$2$3$5", ""), "^([^|]*_)cy(_[^|]*)(.*)[|]cycle=([^|]*)(.*)$", "$1$4$2$3$5", ""), "^([^|]*_)ct(_[^|]*)(.*)[|]control=([^|]*)(.*)$", "$1$4$2$3$5", ""), "[|][a-z]+=([^|]*)", "_$1_", ""), "^_(.*)_$", "$1", ""))) AS ?copy)
+  BIND(IRI(CONCAT(?namespace, "Control_", ?control)) AS ?kitem_control)
+  BIND(IRI(CONCAT(REPLACE(STR(?argument), "[^#/]*$", "", ""), "IDR-control-", REPLACE(STR(?control), "[^A-Za-z0-9_-]", "_", ""))) AS ?kref_control)
+  BIND(CONCAT("IDR.control.", STR(?control)) AS ?kid_control)
+}

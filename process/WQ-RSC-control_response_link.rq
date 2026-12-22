@@ -1,0 +1,22 @@
+PREFIX gsn: <https://w3id.org/OntoGSN/ontology#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX schema: <http://schema.org/>
+
+INSERT {
+  ?parent ?relation ?child .
+}
+WHERE {
+  {
+    ?argument gsn:contains ?p , ?c .
+    ?p ?relation ?c .
+    FILTER(?relation IN (gsn:supportedBy, gsn:inContextOf, gsn:challenges))
+    FILTER(BOUND(?audit) && BOUND(?cycle) && BOUND(?software) && BOUND(?control) && BOUND(?issue) && BOUND(?response))
+  }
+  BIND(IRI(CONCAT(STR(?argument), "_", ?audit)) AS ?instantiation)
+  BIND(IRI(CONCAT(REPLACE(STR(?p), "[^#/]*$", "", ""), REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(CONCAT("_", REPLACE(STR(?p), "^.*[#/]", "", ""), "_", "|audit=", REPLACE(?audit, "[^A-Za-z0-9_-]", "_", ""), "|cycle=", REPLACE(STR(?cycle), "[^A-Za-z0-9_-]", "_", ""), "|software=", REPLACE(?software, "[^A-Za-z0-9_-]", "_", ""), "|control=", REPLACE(?control, "[^A-Za-z0-9_-]", "_", ""), "|issue=", REPLACE(?issue, "[^A-Za-z0-9_-]", "_", ""), "|response=", REPLACE(?response, "[^A-Za-z0-9_-]", "_", "")), "^([^|]*_)a(_[^|]*)(.*)[|]audit=([^|]*)(.*)$", "$1$4$2$3$5", ""), "^([^|]*_)cy(_[^|]*)(.*)[|]cycle=([^|]*)(.*)$", "$1$4$2$3$5", ""), "^([^|]*_)s(_[^|]*)(.*)[|]software=([^|]*)(.*)$", "$1$4$2$3$5", ""), "^([^|]*_)ct(_[^|]*)(.*)[|]control=([^|]*)(.*)$", "$1$4$2$3$5", ""), "^([^|]*_)i(_[^|]*)(.*)[|]issue=([^|]*)(.*)$", "$1$4$2$3$5", ""), "^([^|]*_)r(_[^|]*)(.*)[|]response=([^|]*)(.*)$", "$1$4$2$3$5", ""), "[|][a-z]+=([^|]*)", "_$1_", ""), "^_(.*)_$", "$1", ""))) AS ?pResponse)
+  BIND(IRI(CONCAT(REPLACE(STR(?c), "[^#/]*$", "", ""), REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(CONCAT("_", REPLACE(STR(?c), "^.*[#/]", "", ""), "_", "|audit=", REPLACE(?audit, "[^A-Za-z0-9_-]", "_", ""), "|cycle=", REPLACE(STR(?cycle), "[^A-Za-z0-9_-]", "_", ""), "|software=", REPLACE(?software, "[^A-Za-z0-9_-]", "_", ""), "|control=", REPLACE(?control, "[^A-Za-z0-9_-]", "_", ""), "|issue=", REPLACE(?issue, "[^A-Za-z0-9_-]", "_", ""), "|response=", REPLACE(?response, "[^A-Za-z0-9_-]", "_", "")), "^([^|]*_)a(_[^|]*)(.*)[|]audit=([^|]*)(.*)$", "$1$4$2$3$5", ""), "^([^|]*_)cy(_[^|]*)(.*)[|]cycle=([^|]*)(.*)$", "$1$4$2$3$5", ""), "^([^|]*_)s(_[^|]*)(.*)[|]software=([^|]*)(.*)$", "$1$4$2$3$5", ""), "^([^|]*_)ct(_[^|]*)(.*)[|]control=([^|]*)(.*)$", "$1$4$2$3$5", ""), "^([^|]*_)i(_[^|]*)(.*)[|]issue=([^|]*)(.*)$", "$1$4$2$3$5", ""), "^([^|]*_)r(_[^|]*)(.*)[|]response=([^|]*)(.*)$", "$1$4$2$3$5", ""), "[|][a-z]+=([^|]*)", "_$1_", ""), "^_(.*)_$", "$1", ""))) AS ?cResponse)
+  BIND(IF(EXISTS { ?instantiation gsn:contains ?pResponse }, ?pResponse, IRI(CONCAT(REPLACE(STR(?p), "[^#/]*$", "", ""), REPLACE(REPLACE(REPLACE(REPLACE(CONCAT("_", REPLACE(STR(?p), "^.*[#/]", "", ""), "_", "|audit=", REPLACE(?audit, "[^A-Za-z0-9_-]", "_", ""), "|cycle=", REPLACE(STR(?cycle), "[^A-Za-z0-9_-]", "_", "")), "^([^|]*_)a(_[^|]*)(.*)[|]audit=([^|]*)(.*)$", "$1$4$2$3$5", ""), "^([^|]*_)cy(_[^|]*)(.*)[|]cycle=([^|]*)(.*)$", "$1$4$2$3$5", ""), "[|][a-z]+=([^|]*)", "_$1_", ""), "^_(.*)_$", "$1", "")))) AS ?parent)
+  BIND(IF(EXISTS { ?instantiation gsn:contains ?cResponse }, ?cResponse, IRI(CONCAT(REPLACE(STR(?c), "[^#/]*$", "", ""), REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(CONCAT("_", REPLACE(STR(?c), "^.*[#/]", "", ""), "_", "|audit=", REPLACE(?audit, "[^A-Za-z0-9_-]", "_", ""), "|cycle=", REPLACE(STR(?cycle), "[^A-Za-z0-9_-]", "_", ""), "|software=", REPLACE(?software, "[^A-Za-z0-9_-]", "_", ""), "|control=", REPLACE(?control, "[^A-Za-z0-9_-]", "_", ""), "|issue=", REPLACE(?issue, "[^A-Za-z0-9_-]", "_", "")), "^([^|]*_)a(_[^|]*)(.*)[|]audit=([^|]*)(.*)$", "$1$4$2$3$5", ""), "^([^|]*_)cy(_[^|]*)(.*)[|]cycle=([^|]*)(.*)$", "$1$4$2$3$5", ""), "^([^|]*_)s(_[^|]*)(.*)[|]software=([^|]*)(.*)$", "$1$4$2$3$5", ""), "^([^|]*_)ct(_[^|]*)(.*)[|]control=([^|]*)(.*)$", "$1$4$2$3$5", ""), "^([^|]*_)i(_[^|]*)(.*)[|]issue=([^|]*)(.*)$", "$1$4$2$3$5", ""), "[|][a-z]+=([^|]*)", "_$1_", ""), "^_(.*)_$", "$1", "")))) AS ?child)
+  FILTER(?parent = ?pResponse || ?child = ?cResponse)
+  FILTER EXISTS { ?instantiation gsn:contains ?parent , ?child }
+}

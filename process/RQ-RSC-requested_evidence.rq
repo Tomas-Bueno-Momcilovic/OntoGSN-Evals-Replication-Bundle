@@ -1,0 +1,24 @@
+PREFIX gsn: <https://w3id.org/OntoGSN/ontology#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX schema: <http://schema.org/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT DISTINCT ?audit ?cycle ?software ?control
+WHERE {
+  ?instantiation gsn:contains ?solution .
+  ?solution a gsn:Solution ;
+    gsn:uninstantiated true ;
+    gsn:statement ?statement .
+  ?claim gsn:supportedBy ?solution ;
+    gsn:uninstantiated false .
+  ?kref_claim_software gsn:attachedTo ?claim ;
+    rdfs:label "<software>" ;
+    gsn:refersTo ?kitem_claim_software .
+  ?kitem_claim_software schema:identifier ?software .
+  ?kref_claim_control gsn:attachedTo ?claim ;
+    rdfs:label "<control>" ;
+    gsn:refersTo ?kitem_claim_control .
+  ?kitem_claim_control schema:identifier ?control .
+  FILTER(BOUND(?argument) && BOUND(?audit) && BOUND(?cycle) && BOUND(?software) && BOUND(?control) && ?instantiation = IRI(CONCAT(STR(?argument), "_", ?audit)))
+}
+ORDER BY ?claim ?audit ?cycle ?software ?control

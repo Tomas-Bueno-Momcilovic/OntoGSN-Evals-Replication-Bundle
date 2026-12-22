@@ -1,0 +1,11 @@
+# 2026-12-13T19:59:21Z  a call of eval_all.py
+[master a4c2d81] Record the proofs and the manifests before the evaluation runs
+ 7 files changed, 3455 insertions(+), 2 deletions(-)
+ create mode 100644 docs/CQ-CIA.md
+ create mode 100644 docs/CQ-GSN.md
+ create mode 100644 docs/cq-audit-proof.json
+ create mode 100644 docs/cq-cia-proof.json
+ create mode 100644 docs/cq-gsn-proof.json
+ create mode 100644 evaluation/databases/worlds/worlds.json
+the commit is a4c2d81, with 0 changed files
+# 2026-12-13T19:59:22Z  exit code 0

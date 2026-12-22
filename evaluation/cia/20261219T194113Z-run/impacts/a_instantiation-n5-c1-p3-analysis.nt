@@ -1,0 +1,3 @@
+<https://w3id.org/OntoGSN/example/rsc-audit#RSC_2025_G1_1_Lodvekgan_PIM05> <https://w3id.org/OntoGSN/ontology#uninstantiated> "true"^^<http://www.w3.org/2001/XMLSchema#boolean> .
+# removed
+<https://w3id.org/OntoGSN/example/rsc-audit#RSC_2025_G1_1_Lodvekgan_PIM05> <https://w3id.org/OntoGSN/ontology#uninstantiated> "false"^^<http://www.w3.org/2001/XMLSchema#boolean> .

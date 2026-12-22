@@ -1,0 +1,49 @@
+PREFIX gsn: <https://w3id.org/OntoGSN/ontology#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX schema: <http://schema.org/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+INSERT {
+  ?solution gsn:refersTo ?artefact .
+}
+WHERE {
+  ?argument gsn:contains ?element .
+  ?element a gsn:Solution .
+  FILTER(BOUND(?audit) && BOUND(?cycle) && BOUND(?software) && BOUND(?control) && BOUND(?evidence) && BOUND(?evidence_label))
+  BIND(IRI(CONCAT(STR(?argument), "_", ?audit)) AS ?instantiation)
+  BIND(IRI(CONCAT(STR(?argument), "_", ?audit, "-case")) AS ?case)
+  BIND(IRI(CONCAT(REPLACE(STR(?element), "[^#/]*$", "", ""), REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(CONCAT("_", REPLACE(STR(?element), "^.*[#/]", "", ""), "_", "|audit=", REPLACE(?audit, "[^A-Za-z0-9_-]", "_", ""), "|cycle=", REPLACE(STR(?cycle), "[^A-Za-z0-9_-]", "_", ""), "|software=", REPLACE(?software, "[^A-Za-z0-9_-]", "_", ""), "|control=", REPLACE(?control, "[^A-Za-z0-9_-]", "_", ""), "|evidence=", REPLACE(CONCAT(?evidence, COALESCE(CONCAT("-", ?test), "")), "[^A-Za-z0-9_-]", "_", "")), "^([^|]*_)a(_[^|]*)(.*)[|]audit=([^|]*)(.*)$", "$1$4$2$3$5", ""), "^([^|]*_)cy(_[^|]*)(.*)[|]cycle=([^|]*)(.*)$", "$1$4$2$3$5", ""), "^([^|]*_)s(_[^|]*)(.*)[|]software=([^|]*)(.*)$", "$1$4$2$3$5", ""), "^([^|]*_)ct(_[^|]*)(.*)[|]control=([^|]*)(.*)$", "$1$4$2$3$5", ""), "^([^|]*_)e(_[^|]*)(.*)[|]evidence=([^|]*)(.*)$", "$1$4$2$3$5", ""), "[|][a-z]+=([^|]*)", "_$1_", ""), "^_(.*)_$", "$1", ""))) AS ?solution)
+  FILTER EXISTS {
+    ?instantiation gsn:contains ?solution .
+    ?claim gsn:supportedBy ?solution ;
+      gsn:inContextOf ?description .
+    ?description gsn:refersTo ?legalStatement .
+  }
+  BIND(CONCAT("Ev.", ?file) AS ?keyed)
+  BIND(COALESCE(?keyed, REPLACE(REPLACE(COALESCE(?evidence_file, ?evidence_label), "[^A-Za-z0-9._-]+", "_", ""), "^_+|_+$", "", "")) AS ?name)
+  BIND(IRI(CONCAT(REPLACE(STR(?argument), "[^#/]*$", "", ""), COALESCE(REPLACE(?keyed, "[^A-Za-z0-9_-]", "_", ""), ?name))) AS ?named)
+  BIND(?name = "" || EXISTS { ?named a ?namedType . FILTER(?namedType != gsn:Artefact) }
+       || (NOT EXISTS {
+         ?current a gsn:Solution ;
+           gsn:refersTo ?named .
+         ?currentIn gsn:contains ?current .
+         FILTER(?currentIn = IRI(CONCAT(STR(?argument), "_", ?audit)))
+       }
+       && (EXISTS {
+         ?withdrawnBy gsn:challenges ?withdrawnFrom ;
+           gsn:inContextOf ?withdrawnIn .
+         ?withdrawnIn gsn:refersTo ?named .
+       }
+       || EXISTS {
+         ?archived a gsn:Solution ;
+           gsn:refersTo ?named .
+         ?archivedIn gsn:contains ?archived .
+         FILTER(?archivedIn = IRI(CONCAT(STR(?argument), "_", ?audit, "-archive")))
+       })) AS ?fallback)
+  ?case gsn:contains ?artefact .
+  ?artefact a gsn:Artefact .
+  FILTER((!?fallback && ?artefact = ?named)
+         || (?fallback && STRSTARTS(STR(?artefact), CONCAT(REPLACE(STR(?argument), "[^#/]*$", "", ""), "Artefact_"))
+             && EXISTS { ?artefact rdfs:label ?evidence_label }
+             && (NOT EXISTS { ?anyReference gsn:refersTo ?artefact } || EXISTS { ?solution gsn:refersTo ?artefact })))
+}

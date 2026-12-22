@@ -1,0 +1,16 @@
+# 2026-12-13T19:38:13Z  python tools/eval_reasoners.py inputs
+playing n5 (gen_world.py --world n5 --seed 1)
+state-1         602 triples,   103 individuals,   90 removed,   86 put back, the reference derives 4
+state-2        1786 triples,   282 individuals,  186 removed,  182 put back, the reference derives 4
+state-3        2387 triples,   355 individuals,  268 removed,  229 put back, the reference derives 54
+state-4        2746 triples,   396 individuals,  312 removed,  264 put back, the reference derives 73
+state-5        3174 triples,   453 individuals,  366 removed,  303 put back, the reference derives 94
+state-6        3461 triples,   488 individuals,  388 removed,  297 put back, the reference derives 145
+no folder of the audit evaluation holds the graph of n1, n5, n10, n20, worst. After its play (python tools/eval_audit.py run), add it with: python tools/eval_reasoners.py inputs --only-worlds
+k = 1     82 rules, 1 to 12 triples for one rule, 411 triples for all, 126 expected triples
+k = 10    82 rules, 10 to 120 triples for one rule, 4110 triples for all, 1116 expected triples
+k = 100   82 rules, 100 to 1200 triples for one rule, 41100 triples for all, 11016 expected triples
+k = 1000  82 rules, 1000 to 12000 triples for one rule, 411000 triples for all, 110016 expected triples
+the inputs are in tools/reasoners/.cache/inputs
+338 inputs (6 state, 328 rule, 4 rules), 1 to 411000 triples: the manifest lists every file, each sum is right, and the reference gives back the removed triples
+# 2026-12-13T19:46:43Z  exit code 0

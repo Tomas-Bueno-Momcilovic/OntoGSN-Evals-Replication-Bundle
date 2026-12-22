@@ -1,0 +1,52 @@
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX gsn: <https://w3id.org/OntoGSN/ontology#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX schema: <http://schema.org/>
+
+INSERT {
+  ?instantiation gsn:contains ?copy .
+  ?copy a ?type ;
+    schema:identifier ?id ;
+    gsn:statement ?statement ;
+    gsn:uninstantiated ?uninstantiated .
+  ?copy gsn:instantiationOf ?element .
+  ?kref_software a gsn:InstantiationDataReference ;
+    schema:identifier ?kid_software ;
+    rdfs:label "<software>" ;
+    gsn:refersTo ?kitem_software ;
+    gsn:attachedTo ?copy .
+  ?kitem_software a gsn:Artefact ;
+    schema:identifier ?software .
+  ?kref_control a gsn:InstantiationDataReference ;
+    schema:identifier ?kid_control ;
+    rdfs:label "<control>" ;
+    gsn:refersTo ?kitem_control ;
+    gsn:attachedTo ?copy .
+  ?kitem_control a gsn:Artefact ;
+    schema:identifier ?control .
+}
+WHERE {
+  ?argument gsn:contains ?element .
+  ?element schema:identifier ?eid .
+  FILTER EXISTS {
+    ?above gsn:supportedBy* ?element ;
+      gsn:statement ?words .
+    FILTER(CONTAINS(?words, "<software>"))
+  }
+  FILTER(BOUND(?audit) && BOUND(?cycle) && BOUND(?software) && BOUND(?control) && BOUND(?software_label))
+  BIND(IRI(CONCAT(STR(?argument), "_", ?audit)) AS ?instantiation)
+  BIND(IRI(CONCAT(REPLACE(STR(?element), "[^#/]*$", "", ""), REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(CONCAT("_", REPLACE(STR(?element), "^.*[#/]", "", ""), "_", "|audit=", REPLACE(?audit, "[^A-Za-z0-9_-]", "_", ""), "|cycle=", REPLACE(STR(?cycle), "[^A-Za-z0-9_-]", "_", ""), "|control=", REPLACE(?control, "[^A-Za-z0-9_-]", "_", "")), "^([^|]*_)a(_[^|]*)(.*)[|]audit=([^|]*)(.*)$", "$1$4$2$3$5", ""), "^([^|]*_)cy(_[^|]*)(.*)[|]cycle=([^|]*)(.*)$", "$1$4$2$3$5", ""), "^([^|]*_)ct(_[^|]*)(.*)[|]control=([^|]*)(.*)$", "$1$4$2$3$5", ""), "[|][a-z]+=([^|]*)", "_$1_", ""), "^_(.*)_$", "$1", ""))) AS ?source)
+  ?instantiation gsn:contains ?source .
+  ?source a ?type ;
+    gsn:statement ?pattern .
+  BIND(REPLACE(?pattern, "<software>", ?software_label, "") AS ?statement)
+  BIND(REGEX(?statement, "<[^>]+>") AS ?uninstantiated)
+  BIND(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(CONCAT(?eid, "|audit=", ?audit, "|cycle=", STR(?cycle), "|software=", ?software, "|control=", ?control), "^([^|]*)<a>([^|]*)(.*)[|]audit=([^|]*)(.*)$", "$1$4$2$3$5", ""), "^([^|]*)<cy>([^|]*)(.*)[|]cycle=([^|]*)(.*)$", "$1$4$2$3$5", ""), "^([^|]*)<s>([^|]*)(.*)[|]software=([^|]*)(.*)$", "$1$4$2$3$5", ""), "^([^|]*)<ct>([^|]*)(.*)[|]control=([^|]*)(.*)$", "$1$4$2$3$5", ""), "[|][a-z]+=", ".", "") AS ?id)
+  BIND(IRI(CONCAT(REPLACE(STR(?element), "[^#/]*$", "", ""), REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(CONCAT("_", REPLACE(STR(?element), "^.*[#/]", "", ""), "_", "|audit=", REPLACE(?audit, "[^A-Za-z0-9_-]", "_", ""), "|cycle=", REPLACE(STR(?cycle), "[^A-Za-z0-9_-]", "_", ""), "|software=", REPLACE(?software, "[^A-Za-z0-9_-]", "_", ""), "|control=", REPLACE(?control, "[^A-Za-z0-9_-]", "_", "")), "^([^|]*_)a(_[^|]*)(.*)[|]audit=([^|]*)(.*)$", "$1$4$2$3$5", ""), "^([^|]*_)cy(_[^|]*)(.*)[|]cycle=([^|]*)(.*)$", "$1$4$2$3$5", ""), "^([^|]*_)s(_[^|]*)(.*)[|]software=([^|]*)(.*)$", "$1$4$2$3$5", ""), "^([^|]*_)ct(_[^|]*)(.*)[|]control=([^|]*)(.*)$", "$1$4$2$3$5", ""), "[|][a-z]+=([^|]*)", "_$1_", ""), "^_(.*)_$", "$1", ""))) AS ?copy)
+  BIND(IRI(CONCAT(?namespace, "Software_", ?software)) AS ?kitem_software)
+  BIND(IRI(CONCAT(REPLACE(STR(?argument), "[^#/]*$", "", ""), "IDR-software-", REPLACE(STR(?software), "[^A-Za-z0-9_-]", "_", ""))) AS ?kref_software)
+  BIND(CONCAT("IDR.software.", STR(?software)) AS ?kid_software)
+  BIND(IRI(CONCAT(?namespace, "Control_", ?control)) AS ?kitem_control)
+  BIND(IRI(CONCAT(REPLACE(STR(?argument), "[^#/]*$", "", ""), "IDR-control-", REPLACE(STR(?control), "[^A-Za-z0-9_-]", "_", ""))) AS ?kref_control)
+  BIND(CONCAT("IDR.control.", STR(?control)) AS ?kid_control)
+}

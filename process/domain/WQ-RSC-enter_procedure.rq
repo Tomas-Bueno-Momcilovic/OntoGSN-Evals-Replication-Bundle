@@ -1,0 +1,28 @@
+PREFIX dom: <https://w3id.org/OntoGSN/example/audit-domain#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+DELETE {
+  ?procedure dom:hasResponsiblePerson ?oldPerson .
+}
+INSERT {
+  ?procedure a dom:Procedure ;
+    dom:applies ?measure ;
+    dom:controls ?product ;
+    dom:hasResponsiblePerson ?responsible .
+  ?procedure dom:source ?origin .
+}
+WHERE {
+  {
+    FILTER(BOUND(?namespace) && BOUND(?control) && BOUND(?software) && BOUND(?person))
+    BIND(IRI(CONCAT(?namespace, "Control_", ?control)) AS ?measure)
+    BIND(IRI(CONCAT(?namespace, "Software_", ?software)) AS ?product)
+    BIND(IRI(CONCAT(?namespace, "Person_", ?person)) AS ?responsible)
+    BIND(IRI(CONCAT(?namespace, "Procedure_", ?control, "_", ?software)) AS ?procedure)
+    BIND(IF(BOUND(?source), IRI(?source), ?none) AS ?origin)
+    FILTER(BOUND(?measure) && BOUND(?product) && BOUND(?responsible) && BOUND(?procedure))
+  }
+  ?measure a dom:Control .
+  ?product a dom:SoftwareProduct .
+  ?responsible a dom:Person .
+  OPTIONAL { ?procedure dom:hasResponsiblePerson ?oldPerson }
+}

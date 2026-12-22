@@ -1,0 +1,26 @@
+PREFIX gsn: <https://w3id.org/OntoGSN/ontology#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX schema: <http://schema.org/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX gsnaug: <https://w3id.org/OntoGSN/augmentation#>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX sh: <http://www.w3.org/ns/shacl#>
+
+INSERT {
+  ?auditCycle a gsnaug:AuditCycle ;
+    schema:identifier ?id ;
+    prov:startedAtTime ?at .
+  ?case gsnaug:coveredIn ?auditCycle .
+}
+WHERE {
+  ?argument schema:identifier ?aid .
+  FILTER(BOUND(?audit) && BOUND(?cycle))
+  BIND(IRI(CONCAT(STR(?argument), "_", ?audit)) AS ?instantiation)
+  BIND(IRI(CONCAT(STR(?argument), "_", ?audit, "-case")) AS ?case)
+  ?case gsn:contains ?instantiation .
+  BIND(IRI(CONCAT(STR(?argument), "_", ?audit, "-", STR(?cycle))) AS ?auditCycle)
+  FILTER NOT EXISTS { ?auditCycle prov:startedAtTime ?started }
+  BIND(CONCAT(?aid, ".", ?audit, "-", STR(?cycle)) AS ?id)
+  BIND(COALESCE(?time, NOW()) AS ?at)
+}

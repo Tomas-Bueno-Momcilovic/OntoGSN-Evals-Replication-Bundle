@@ -1,0 +1,29 @@
+PREFIX gsn: <https://w3id.org/OntoGSN/ontology#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX schema: <http://schema.org/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+INSERT {
+  ?case gsn:contains ?artefact .
+  ?artefact a gsn:Artefact ;
+    schema:identifier ?id ;
+    rdfs:label ?requirement_label .
+  ?context gsn:refersTo ?artefact .
+}
+WHERE {
+  ?argument gsn:contains ?element .
+  ?element a gsn:Context ;
+    gsn:statement ?contextWords .
+  FILTER(CONTAINS(?contextWords, "<control>"))
+  ?controlGoal gsn:inContextOf ?element ;
+    a gsn:Goal .
+  FILTER NOT EXISTS { ?controlGoal gsn:challenges ?challenged }
+  FILTER(BOUND(?audit) && BOUND(?cycle) && BOUND(?requirement) && BOUND(?requirement_label))
+  BIND(IRI(CONCAT(STR(?argument), "_", ?audit)) AS ?instantiation)
+  BIND(IRI(CONCAT(STR(?argument), "_", ?audit, "-case")) AS ?case)
+  ?element schema:identifier ?eid .
+  BIND(IRI(CONCAT(REPLACE(STR(?element), "[^#/]*$", ""), REPLACE(REPLACE(REPLACE(REPLACE(CONCAT("_", REPLACE(STR(?element), "^.*[#/]", ""), "_", "|audit=", REPLACE(?audit, "[^A-Za-z0-9_-]", "_"), "|cycle=", REPLACE(STR(?cycle), "[^A-Za-z0-9_-]", "_")), "^([^|]*_)a(_[^|]*)(.*)[|]audit=([^|]*)(.*)$", "$1$4$2$3$5"), "^([^|]*_)cy(_[^|]*)(.*)[|]cycle=([^|]*)(.*)$", "$1$4$2$3$5"), "[|][a-z]+=([^|]*)", "_$1_"), "^_(.*)_$", "$1"))) AS ?context)
+  ?instantiation gsn:contains ?context .
+  BIND(CONCAT(REPLACE(REPLACE(REPLACE(CONCAT(?eid, "|audit=", ?audit, "|cycle=", STR(?cycle), "|requirement=", ?requirement), "^([^|]*)<a>([^|]*)(.*)[|]audit=([^|]*)(.*)$", "$1$4$2$3$5"), "^([^|]*)<cy>([^|]*)(.*)[|]cycle=([^|]*)(.*)$", "$1$4$2$3$5"), "[|][a-z]+=", "."), "-statement") AS ?id)
+  BIND(IRI(CONCAT(CONCAT(REPLACE(STR(?element), "[^#/]*$", ""), REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(CONCAT("_", REPLACE(STR(?element), "^.*[#/]", ""), "_", "|audit=", REPLACE(?audit, "[^A-Za-z0-9_-]", "_"), "|cycle=", REPLACE(STR(?cycle), "[^A-Za-z0-9_-]", "_"), "|requirement=", REPLACE(?requirement, "[^A-Za-z0-9_-]", "_")), "^([^|]*_)a(_[^|]*)(.*)[|]audit=([^|]*)(.*)$", "$1$4$2$3$5"), "^([^|]*_)cy(_[^|]*)(.*)[|]cycle=([^|]*)(.*)$", "$1$4$2$3$5"), "[|](?:requirement)=([^|]*)", "$1_"), "[|][a-z]+=([^|]*)", "_$1_"), "^_(.*)_$", "$1")), "-statement")) AS ?artefact)
+}

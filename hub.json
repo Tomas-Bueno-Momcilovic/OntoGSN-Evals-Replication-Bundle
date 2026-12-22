@@ -1,0 +1,9 @@
+{
+  "process": {
+    "spec": "process/rsc-audit.json",
+    "database": "oxigraph"
+  },
+  "recording": {
+    "play": "process/play.json"
+  }
+}

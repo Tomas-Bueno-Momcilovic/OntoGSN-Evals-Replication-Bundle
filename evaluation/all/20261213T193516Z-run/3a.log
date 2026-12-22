@@ -1,0 +1,12 @@
+# 2026-12-13T19:47:11Z  python tools/eval_catalog.py proof
+domain     is there: 1229 files, 20 regulations, 40 requirements, 20 products, 44 people, 20 controls, 20 policies, 800 procedures, 1216 evidence files, 50 issues, 50 responses, 36 questions, 36 answers, 20 scripts, 21 findings, 12 resolutions, 9 refusals, 2 losses, 22 mechanisms
+n10        is there: 58 files, 10 regulations, 20 requirements, 10 products, 24 people, 10 controls, 10 policies, 20 procedures, 25 evidence files, 15 issues, 15 responses, 12 questions, 12 answers, 10 scripts, 7 findings, 4 resolutions, 3 refusals, 1 losses, 12 mechanisms
+20:47:12  the play of n10 under sparql
+20:50:40  68 of 68 reads give the expected answer
+20:50:40  the reads that are expected to give no row, with the addendum
+20:50:40  11 of 11 give rows with the addendum
+20:50:40  the writes
+20:50:42  the rules
+20:50:55  wrote docs/cq-gsn-proof.json
+wrote docs/CQ-GSN.md
+# 2026-12-13T19:50:56Z  exit code 0

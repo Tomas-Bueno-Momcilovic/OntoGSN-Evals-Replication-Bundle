@@ -1,0 +1,14 @@
+# 2026-12-13T19:54:20Z  python tools/gen_cq_cia.py --proof
+domain     is there: 1229 files, 20 regulations, 40 requirements, 20 products, 44 people, 20 controls, 20 policies, 800 procedures, 1216 evidence files, 50 issues, 50 responses, 36 questions, 36 answers, 20 scripts, 21 findings, 12 resolutions, 9 refusals, 2 losses, 22 mechanisms
+n10        is there: 58 files, 10 regulations, 20 requirements, 10 products, 24 people, 10 controls, 10 policies, 20 procedures, 25 evidence files, 15 issues, 15 responses, 12 questions, 12 answers, 10 scripts, 7 findings, 4 resolutions, 3 refusals, 1 losses, 12 mechanisms
+20:54:20  the play of n10 under sparql
+20:55:09  a_instantiation, 1 changes
+20:55:48  a_evidence, 1 changes
+20:56:30  a_defeater, 1 changes
+20:57:09  a_context, 1 changes
+20:57:41  a_term, 1 changes
+20:58:08  b_impact, 1 changes
+20:58:42  mixed, 10 changes
+20:59:20  wrote docs/cq-cia-proof.json
+wrote docs/CQ-CIA.md
+# 2026-12-13T19:59:20Z  exit code 0

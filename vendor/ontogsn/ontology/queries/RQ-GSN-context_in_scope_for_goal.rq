@@ -1,0 +1,21 @@
+# expect: rows
+
+PREFIX gsn:    <https://w3id.org/OntoGSN/ontology#>
+PREFIX rdfs:   <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX schema: <http://schema.org/>
+
+SELECT DISTINCT ?contextId ?type ?statement ?declaredOnId ?inherited
+WHERE {
+  VALUES ?goalId { "G1.1" }
+
+  ?goal schema:identifier ?goalId .
+  ?ancestor gsn:supportedBy* ?goal .
+  ?ancestor gsn:inContextOf ?context ;
+            schema:identifier ?declaredOnId .
+  ?context a ?type ;
+           schema:identifier ?contextId .
+  ?type rdfs:subClassOf* gsn:GSNElement .
+  OPTIONAL { ?context gsn:statement ?statement }
+  BIND(?ancestor != ?goal AS ?inherited)
+}
+ORDER BY ?inherited ?contextId

@@ -1,0 +1,51 @@
+{
+ "source_commit": "f64d0f2324fcd574e20b9fbb929c1a4ad924d1b8",
+ "source_changed_files": 0,
+ "files_of_the_source": 546,
+ "result_folders": [
+  "evaluation/all/20261213T193516Z-run",
+  "evaluation/audit/20261213T222733Z-run",
+  "evaluation/audit/20261214T055735Z-run",
+  "evaluation/cia/20261219T194113Z-run",
+  "evaluation/cia/20261220T025737Z-run",
+  "evaluation/databases/20261213T203544Z-run",
+  "evaluation/databases/20261213T222420Z-run",
+  "evaluation/reasoners/20261213T200011Z-expect",
+  "evaluation/reasoners/20261213T201808Z-vote",
+  "evaluation/reasoners/20261213T202013Z-agree",
+  "evaluation/reasoners/20261213T231632Z-run",
+  "evaluation/reasoners/20261219T180932Z-catalog",
+  "evaluation/reasoners/20261219T185851Z-run"
+ ],
+ "result_files": 660,
+ "user_folder_replaced_in": [
+  "evaluation/all/20261213T193516Z-run/7c.log",
+  "evaluation/all/20261213T193516Z-run/7d.log"
+ ],
+ "archives": {
+  "archives/inputs-reasoners.zip": {
+   "folders": [
+    "tools/reasoners/.cache/inputs"
+   ],
+   "files": 526,
+   "bytes": 7962290,
+   "sha256": "79c429ab153e839c241a71e642ef312292a33ed99c3b3a609ac8e589b21db67a"
+  },
+  "archives/inputs-cia.zip": {
+   "folders": [
+    "evaluation/cia/inputs"
+   ],
+   "files": 10,
+   "bytes": 1865113,
+   "sha256": "6286fac7d2fc68edd67a3834c1ea99c0635f454cb66485b0717910ba8e0ae0ae"
+  },
+  "archives/worlds.zip": {
+   "folders": [
+    "evaluation/databases/worlds"
+   ],
+   "files": 2700,
+   "bytes": 1792869,
+   "sha256": "044630e3a1763282f9a90f41630ce4a03fbcd7b625af7da64f6bda1eeec84497"
+  }
+ }
+}

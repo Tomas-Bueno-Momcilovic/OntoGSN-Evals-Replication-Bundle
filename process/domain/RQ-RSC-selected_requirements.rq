@@ -1,0 +1,12 @@
+PREFIX dom: <https://w3id.org/OntoGSN/example/audit-domain#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT DISTINCT ?requirement ?requirement_label ?artefact_part ?legal
+WHERE {
+  ?legal a dom:LegalRequirement ;
+    dom:code ?requirement ;
+    dom:text ?requirement_label .
+  FILTER EXISTS { ?measure dom:implements ?legal }
+  OPTIONAL { ?legal dom:part ?artefact_part }
+}
+ORDER BY ?requirement

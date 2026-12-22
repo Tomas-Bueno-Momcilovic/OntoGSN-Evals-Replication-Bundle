@@ -1,0 +1,68 @@
+PREFIX gsn: <https://w3id.org/OntoGSN/ontology#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX schema: <http://schema.org/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX gsnaug: <https://w3id.org/OntoGSN/augmentation#>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX sh: <http://www.w3.org/ns/shacl#>
+
+INSERT {
+  ?reference a gsn:InstantiationDataReference ;
+    schema:identifier ?rid ;
+    rdfs:label ?placeholder ;
+    gsn:attachedTo ?element ;
+    gsn:refersTo ?data ;
+    gsnaug:instantiableWith ?mechanism .
+  ?case gsn:contains ?data .
+  ?data a gsn:Artefact ;
+    schema:identifier ?did ;
+    rdfs:label ?dataLabel ;
+    gsnaug:linksTo ?ontology ;
+    gsnaug:generableWith ?selection .
+  ?selection a gsnaug:Mechanism ;
+    schema:identifier ?selid ;
+    rdfs:label ?selection_label ;
+    gsnaug:automated true ;
+    gsnaug:readsTerm ?class .
+  ?selectionDefinition a sh:SPARQLSelectExecutable ;
+    sh:select ?selection_script ;
+    gsnaug:implements ?selection .
+  ?mechanism a gsnaug:Mechanism ;
+    schema:identifier ?mid ;
+    rdfs:label ?mechanism_label ;
+    gsnaug:automated true ;
+    gsnaug:readsTerm ?class .
+  ?definition a ?executable ;
+    sh:construct ?construct ;
+    sh:update ?update ;
+    gsnaug:implements ?mechanism .
+}
+WHERE {
+  {
+    ?argument gsn:contains ?element .
+    ?element schema:identifier ?target_id .
+    FILTER(BOUND(?audit) && BOUND(?cycle) && BOUND(?variable) && BOUND(?target_id) && BOUND(?class) && BOUND(?script))
+  }
+  BIND(IRI(CONCAT(STR(?argument), "_", ?audit)) AS ?instantiation)
+  BIND(IRI(CONCAT(STR(?argument), "_", ?audit, "-case")) AS ?case)
+  BIND(IRI(CONCAT(REPLACE(STR(?element), "[^#/]*$", "", ""), REPLACE(REPLACE(REPLACE(REPLACE(CONCAT("_", REPLACE(STR(?element), "^.*[#/]", "", ""), "_", "|audit=", REPLACE(?audit, "[^A-Za-z0-9_-]", "_", ""), "|cycle=", REPLACE(STR(?cycle), "[^A-Za-z0-9_-]", "_", "")), "^([^|]*_)a(_[^|]*)(.*)[|]audit=([^|]*)(.*)$", "$1$4$2$3$5", ""), "^([^|]*_)cy(_[^|]*)(.*)[|]cycle=([^|]*)(.*)$", "$1$4$2$3$5", ""), "[|][a-z]+=([^|]*)", "_$1_", ""), "^_(.*)_$", "$1", ""))) AS ?target)
+  ?instantiation gsn:contains ?target .
+  BIND(CONCAT("<", ?variable, ">") AS ?placeholder)
+  BIND(IRI(CONCAT(STR(?argument), "_", ?audit, "-", STR(?cycle), "-IDR-", ?variable)) AS ?reference)
+  BIND(IRI(CONCAT(STR(?reference), "-instantiation")) AS ?mechanism)
+  BIND(CONCAT("IDR-", ?variable, ".", ?audit, "-", STR(?cycle)) AS ?rid)
+  BIND(CONCAT(?rid, "-instantiation") AS ?mid)
+  BIND(IRI(CONCAT(STR(?argument), "_", ?audit, "-", STR(?cycle), "-data-", ?variable)) AS ?data)
+  BIND(CONCAT("Data-", ?variable, ".", ?audit, "-", STR(?cycle)) AS ?did)
+  BIND(CONCAT(?variable, " in ", COALESCE(?domain_ontology, "the domain ontology")) AS ?dataLabel)
+  BIND(IF(BOUND(?selection_script), IRI(CONCAT(STR(?data), "-selection")), ?none) AS ?selection)
+  BIND(CONCAT(?did, "-selection") AS ?selid)
+  BIND(IF(BOUND(?selection_script), IRI(CONCAT(STR(?data), "-selection-definition")), ?none) AS ?selectionDefinition)
+  BIND(IRI(CONCAT(STR(?mechanism), "-definition")) AS ?definition)
+  BIND(IF(BOUND(?domain_ontology) && REGEX(?domain_ontology, "^https?://"), IRI(?domain_ontology), ?none) AS ?ontology)
+  BIND(CONTAINS(?script, "CONSTRUCT {") AS ?isConstruct)
+  BIND(IF(?isConstruct, sh:SPARQLConstructExecutable, sh:SPARQLUpdateExecutable) AS ?executable)
+  BIND(IF(?isConstruct, ?script, ?none) AS ?construct)
+  BIND(IF(?isConstruct, ?none, ?script) AS ?update)
+}

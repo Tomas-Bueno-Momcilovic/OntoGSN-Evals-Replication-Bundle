@@ -1,0 +1,24 @@
+PREFIX dom: <https://w3id.org/OntoGSN/example/audit-domain#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX gsn: <https://w3id.org/OntoGSN/ontology#>
+PREFIX gsnaug: <https://w3id.org/OntoGSN/augmentation#>
+
+SELECT DISTINCT ?software ?software_label ?system ?system_label ?procedure
+WHERE {
+  ?reference a gsn:InstantiationDataReference ;
+    gsnaug:instantiatedWith ?mechanism .
+  FILTER(BOUND(?audit) && BOUND(?cycle) && CONTAINS(STR(?reference), CONCAT("_", ?audit, "-", STR(?cycle), "-IDR-")))
+  ?mechanism gsnaug:readsTerm ?class .
+  ?copy gsnaug:instantiatedFrom ?system .
+  ?system a ?class .
+  ?system a dom:SoftwareProduct ;
+    dom:code ?software ;
+    rdfs:label ?software_label .
+  ?measure a dom:Control ;
+    dom:code ?control .
+  ?procedure dom:applies ?measure ;
+    dom:controls ?system .
+  FILTER(BOUND(?control) && BOUND(?software) && BOUND(?procedure))
+  BIND(?software_label AS ?system_label)
+}
+ORDER BY ?software

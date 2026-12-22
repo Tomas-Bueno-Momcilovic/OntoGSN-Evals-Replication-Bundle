@@ -1,0 +1,63 @@
+PREFIX gsn: <https://w3id.org/OntoGSN/ontology#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX schema: <http://schema.org/>
+
+DELETE {
+  ?copy ?p ?o .
+  ?s ?q ?copy .
+  ?keyRef ?kp ?ko .
+}
+WHERE {
+  {
+    SELECT DISTINCT ?copy
+    WHERE {
+      {
+        SELECT DISTINCT ?from ?root
+        WHERE {
+          {
+            ?relationship rdf:subject ?from ;
+              rdf:predicate ?link ;
+              rdf:object ?root ;
+              gsn:optional true .
+            FILTER(?link IN (gsn:supportedBy, gsn:inContextOf))
+            ?argument gsn:contains ?from , ?root .
+            FILTER(BOUND(?audit) && BOUND(?cycle))
+          }
+          BIND(IRI(CONCAT(STR(?argument), "_", ?audit)) AS ?instantiation)
+          BIND(IRI(CONCAT(REPLACE(STR(?root), "[^#/]*$", "", ""), REPLACE(REPLACE(REPLACE(REPLACE(CONCAT("_", REPLACE(STR(?root), "^.*[#/]", "", ""), "_", "|audit=", REPLACE(?audit, "[^A-Za-z0-9_-]", "_", ""), "|cycle=", REPLACE(STR(?cycle), "[^A-Za-z0-9_-]", "_", "")), "^([^|]*_)a(_[^|]*)(.*)[|]audit=([^|]*)(.*)$", "$1$4$2$3$5", ""), "^([^|]*_)cy(_[^|]*)(.*)[|]cycle=([^|]*)(.*)$", "$1$4$2$3$5", ""), "[|][a-z]+=([^|]*)", "_$1_", ""), "^_(.*)_$", "$1", ""))) AS ?rootCopy)
+          ?instantiation gsn:contains ?rootCopy .
+          ?rootCopy gsn:uninstantiated true .
+          FILTER NOT EXISTS {
+            ?root (gsn:supportedBy|gsn:challenges)* ?partLevel .
+            ?partLevel gsn:inContextOf? ?part .
+            FILTER NOT EXISTS {
+        ?main rdf:subject ?from ;
+          rdf:predicate gsn:supportedBy ;
+          rdf:object ?child .
+        FILTER NOT EXISTS { ?main gsn:optional true }
+        ?child gsn:supportedBy* ?mainLevel .
+        ?mainLevel gsn:inContextOf? ?part .
+            }
+            ?instantiation gsn:contains ?instance .
+            ?instance gsn:instantiationOf ?part .
+            FILTER(?instance != IRI(CONCAT(REPLACE(STR(?part), "[^#/]*$", "", ""), REPLACE(REPLACE(REPLACE(REPLACE(CONCAT("_", REPLACE(STR(?part), "^.*[#/]", "", ""), "_", "|audit=", REPLACE(?audit, "[^A-Za-z0-9_-]", "_", ""), "|cycle=", REPLACE(STR(?cycle), "[^A-Za-z0-9_-]", "_", "")), "^([^|]*_)a(_[^|]*)(.*)[|]audit=([^|]*)(.*)$", "$1$4$2$3$5", ""), "^([^|]*_)cy(_[^|]*)(.*)[|]cycle=([^|]*)(.*)$", "$1$4$2$3$5", ""), "[|][a-z]+=([^|]*)", "_$1_", ""), "^_(.*)_$", "$1", ""))))
+          }
+        }
+      }
+      BIND(IRI(CONCAT(STR(?argument), "_", ?audit)) AS ?instantiation)
+      ?root (gsn:supportedBy|gsn:challenges)* ?level .
+      ?level gsn:inContextOf? ?element .
+      FILTER NOT EXISTS {
+        ?main rdf:subject ?from ;
+          rdf:predicate gsn:supportedBy ;
+          rdf:object ?child .
+        FILTER NOT EXISTS { ?main gsn:optional true }
+        ?child gsn:supportedBy* ?mainLevel .
+        ?mainLevel gsn:inContextOf? ?element .
+      }
+      BIND(IRI(CONCAT(REPLACE(STR(?element), "[^#/]*$", "", ""), REPLACE(REPLACE(REPLACE(REPLACE(CONCAT("_", REPLACE(STR(?element), "^.*[#/]", "", ""), "_", "|audit=", REPLACE(?audit, "[^A-Za-z0-9_-]", "_", ""), "|cycle=", REPLACE(STR(?cycle), "[^A-Za-z0-9_-]", "_", "")), "^([^|]*_)a(_[^|]*)(.*)[|]audit=([^|]*)(.*)$", "$1$4$2$3$5", ""), "^([^|]*_)cy(_[^|]*)(.*)[|]cycle=([^|]*)(.*)$", "$1$4$2$3$5", ""), "[|][a-z]+=([^|]*)", "_$1_", ""), "^_(.*)_$", "$1", ""))) AS ?copy)
+      ?instantiation gsn:contains ?copy .
+    }
+  }
+  { ?copy ?p ?o } UNION { ?s ?q ?copy } UNION { ?keyRef gsn:attachedTo ?copy ; ?kp ?ko . FILTER NOT EXISTS { ?keyRef gsn:attachedTo ?keeper FILTER(?keeper != ?copy) } }
+}

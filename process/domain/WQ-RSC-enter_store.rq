@@ -1,0 +1,21 @@
+PREFIX dom: <https://w3id.org/OntoGSN/example/audit-domain#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+DELETE {
+  ?keeper rdfs:label ?oldLabel .
+}
+INSERT {
+  ?keeper a dom:StorageSystem ;
+    dom:code ?store ;
+    rdfs:label ?store_label .
+  ?keeper dom:source ?origin .
+}
+WHERE {
+  {
+    FILTER(BOUND(?namespace) && BOUND(?store) && REGEX(STR(?store), "^[A-Za-z0-9.]+$") && BOUND(?store_label))
+    BIND(IRI(CONCAT(?namespace, "Store_", ?store)) AS ?keeper)
+    BIND(IF(BOUND(?source), IRI(?source), ?none) AS ?origin)
+    FILTER(BOUND(?keeper))
+  }
+  OPTIONAL { ?keeper rdfs:label ?oldLabel }
+}

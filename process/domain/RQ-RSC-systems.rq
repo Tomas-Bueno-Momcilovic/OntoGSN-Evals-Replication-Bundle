@@ -1,0 +1,9 @@
+PREFIX dom: <https://w3id.org/OntoGSN/example/audit-domain#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?source ?source_label
+WHERE {
+  ?source a dom:SoftwareProduct ;
+    rdfs:label ?source_label .
+}
+ORDER BY ?source_label

@@ -1,0 +1,1 @@
+SELECT ?m WHERE { ?a ?prop ?m }

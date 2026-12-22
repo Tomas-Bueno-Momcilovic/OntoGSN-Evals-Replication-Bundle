@@ -1,0 +1,16 @@
+PREFIX dom: <https://w3id.org/OntoGSN/example/audit-domain#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?evidence_label ?evidence_file ?evidence_location ?file
+WHERE {
+  ?doc a dom:EvidenceFile ;
+    rdfs:label ?evidence_label .
+  OPTIONAL { ?doc dom:location ?evidence_location }
+  OPTIONAL { ?doc dom:code ?file }
+  OPTIONAL { ?doc dom:concerns ?product . ?product dom:code ?forSoftware }
+  OPTIONAL { ?doc dom:supports ?measure . ?measure dom:code ?forControl }
+  FILTER(!BOUND(?forSoftware) || !BOUND(?software) || ?forSoftware = ?software)
+  FILTER(!BOUND(?forControl) || !BOUND(?control) || ?forControl = ?control)
+  BIND(?evidence_label AS ?evidence_file)
+}
+ORDER BY ?evidence_label

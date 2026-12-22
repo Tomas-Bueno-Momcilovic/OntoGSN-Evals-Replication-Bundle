@@ -1,0 +1,595 @@
+{
+ "actions": 1073,
+ "call": [
+  "--world",
+  "n10",
+  "--seed",
+  "1"
+ ],
+ "database": "oxigraph",
+ "every": 25,
+ "reads": {
+  "RQ-AUG-artefacts_to_change": {
+   "first": null,
+   "last_rows": 0,
+   "runs": 37,
+   "where": "states",
+   "with_rows": 0,
+   "without_values": 0
+  },
+  "RQ-AUG-assured_system": {
+   "first": 25,
+   "last_rows": 10,
+   "runs": 37,
+   "where": "states",
+   "with_rows": 36,
+   "without_values": 0
+  },
+  "RQ-AUG-automated_evidence": {
+   "first": 250,
+   "last_rows": 4,
+   "runs": 37,
+   "where": "states",
+   "with_rows": 27,
+   "without_values": 0
+  },
+  "RQ-AUG-automation_feasibility": {
+   "first": 250,
+   "last_rows": 77,
+   "runs": 37,
+   "where": "states",
+   "with_rows": 27,
+   "without_values": 0
+  },
+  "RQ-AUG-cannot_resolve": {
+   "first": 250,
+   "last_rows": 5,
+   "runs": 37,
+   "where": "states",
+   "with_rows": 27,
+   "without_values": 0
+  },
+  "RQ-AUG-case_compliance": {
+   "first": 0,
+   "last_rows": 1,
+   "runs": 37,
+   "where": "states",
+   "with_rows": 37,
+   "without_values": 0
+  },
+  "RQ-AUG-clarification_answers": {
+   "first": 50,
+   "last_rows": 12,
+   "runs": 37,
+   "where": "states",
+   "with_rows": 35,
+   "without_values": 0
+  },
+  "RQ-AUG-context_revised": {
+   "first": 525,
+   "last_rows": 13,
+   "runs": 37,
+   "where": "states",
+   "with_rows": 16,
+   "without_values": 0
+  },
+  "RQ-AUG-element_revisions": {
+   "first": 750,
+   "last_rows": 30,
+   "runs": 37,
+   "where": "states",
+   "with_rows": 7,
+   "without_values": 0
+  },
+  "RQ-AUG-escalation_count": {
+   "first": 100,
+   "last_rows": 4,
+   "runs": 37,
+   "where": "states",
+   "with_rows": 33,
+   "without_values": 0
+  },
+  "RQ-AUG-evidence_cannot_be_produced": {
+   "first": 250,
+   "last_rows": 2,
+   "runs": 37,
+   "where": "states",
+   "with_rows": 27,
+   "without_values": 0
+  },
+  "RQ-AUG-evidence_location": {
+   "first": 250,
+   "last_rows": 77,
+   "runs": 37,
+   "where": "states",
+   "with_rows": 27,
+   "without_values": 0
+  },
+  "RQ-AUG-evidence_production": {
+   "first": 0,
+   "last_rows": 82,
+   "runs": 37,
+   "where": "states",
+   "with_rows": 37,
+   "without_values": 0
+  },
+  "RQ-AUG-evidence_verification": {
+   "first": 250,
+   "last_rows": 213,
+   "runs": 37,
+   "where": "states",
+   "with_rows": 27,
+   "without_values": 0
+  },
+  "RQ-AUG-instantiated_elements": {
+   "first": 0,
+   "last_rows": 506,
+   "runs": 37,
+   "where": "states",
+   "with_rows": 37,
+   "without_values": 0
+  },
+  "RQ-AUG-manual_evidence": {
+   "first": 250,
+   "last_rows": 73,
+   "runs": 37,
+   "where": "states",
+   "with_rows": 27,
+   "without_values": 0
+  },
+  "RQ-AUG-open_clarifications": {
+   "first": 25,
+   "last_rows": 0,
+   "runs": 37,
+   "where": "states",
+   "with_rows": 3,
+   "without_values": 0
+  },
+  "RQ-AUG-requirement_revised": {
+   "first": null,
+   "last_rows": 0,
+   "runs": 37,
+   "where": "states",
+   "with_rows": 0,
+   "without_values": 0
+  },
+  "RQ-AUG-requirement_source": {
+   "first": 25,
+   "last_rows": 10,
+   "runs": 37,
+   "where": "states",
+   "with_rows": 36,
+   "without_values": 0
+  },
+  "RQ-AUG-resolution_state": {
+   "first": 250,
+   "last_rows": 8,
+   "runs": 37,
+   "where": "states",
+   "with_rows": 27,
+   "without_values": 0
+  },
+  "RQ-AUG-revision_diff": {
+   "first": 525,
+   "last_rows": 30,
+   "runs": 37,
+   "where": "states",
+   "with_rows": 16,
+   "without_values": 0
+  },
+  "RQ-AUG-revision_rounds": {
+   "first": 350,
+   "last_rows": 15,
+   "runs": 37,
+   "where": "states",
+   "with_rows": 23,
+   "without_values": 0
+  },
+  "RQ-AUG-rounds_per_element": {
+   "first": 25,
+   "last_rows": 32,
+   "runs": 37,
+   "where": "states",
+   "with_rows": 36,
+   "without_values": 0
+  },
+  "RQ-AUG-superseded_asks": {
+   "first": 100,
+   "last_rows": 8,
+   "runs": 37,
+   "where": "states",
+   "with_rows": 33,
+   "without_values": 0
+  },
+  "RQ-AUG-system_revised": {
+   "first": null,
+   "last_rows": 0,
+   "runs": 37,
+   "where": "states",
+   "with_rows": 0,
+   "without_values": 0
+  },
+  "RQ-AUG-term_impact": {
+   "first": 25,
+   "last_rows": 2,
+   "runs": 37,
+   "where": "states",
+   "with_rows": 36,
+   "without_values": 1
+  },
+  "RQ-AUG-unresolved_at_audit": {
+   "first": 250,
+   "last_rows": 8,
+   "runs": 37,
+   "where": "states",
+   "with_rows": 27,
+   "without_values": 0
+  },
+  "RQ-AUG-what_to_revise": {
+   "first": 350,
+   "last_rows": 35,
+   "runs": 37,
+   "where": "states",
+   "with_rows": 23,
+   "without_values": 0
+  },
+  "RQ-AUG-who_answers_for_element": {
+   "first": 25,
+   "last_rows": 329,
+   "runs": 37,
+   "where": "states",
+   "with_rows": 36,
+   "without_values": 0
+  },
+  "RQ-AUG-who_holds_the_ask": {
+   "first": 25,
+   "last_rows": 0,
+   "runs": 37,
+   "where": "states",
+   "with_rows": 25,
+   "without_values": 0
+  },
+  "RQ-AUG-who_retrieves_evidence": {
+   "first": 25,
+   "last_rows": 92,
+   "runs": 37,
+   "where": "states",
+   "with_rows": 36,
+   "without_values": 0
+  },
+  "RQ-GSN-controls_ready_for_review": {
+   "first": 250,
+   "last_rows": 77,
+   "runs": 37,
+   "where": "states",
+   "with_rows": 27,
+   "without_values": 0
+  },
+  "RQ-GSN-undeveloped_claims_for_system": {
+   "first": 250,
+   "last_rows": 2,
+   "runs": 37,
+   "where": "states",
+   "with_rows": 27,
+   "without_values": 1
+  },
+  "RQ-RSC-audit_people": {
+   "first": "start",
+   "last_rows": 4,
+   "runs": 1,
+   "where": "log",
+   "with_rows": 1
+  },
+  "RQ-RSC-audit_variables": {
+   "first": "start",
+   "last_rows": 3,
+   "runs": 1,
+   "where": "log",
+   "with_rows": 1
+  },
+  "RQ-RSC-challenged_controls": {
+   "first": "request-revision-3",
+   "last_rows": 1,
+   "runs": 8,
+   "where": "log",
+   "with_rows": 5
+  },
+  "RQ-RSC-checked_controls": {
+   "first": "check-control-compliance",
+   "last_rows": 1,
+   "runs": 15,
+   "where": "log",
+   "with_rows": 15
+  },
+  "RQ-RSC-checked_evidence": {
+   "first": "check-1",
+   "last_rows": 1,
+   "runs": 105,
+   "where": "log",
+   "with_rows": 98
+  },
+  "RQ-RSC-checked_evidence_control": {
+   "first": "check-3",
+   "last_rows": 1,
+   "runs": 47,
+   "where": "log",
+   "with_rows": 41
+  },
+  "RQ-RSC-claims_awaiting_evidence": {
+   "first": "interpret-evidence-request",
+   "last_rows": 1,
+   "runs": 43,
+   "where": "log",
+   "with_rows": 43
+  },
+  "RQ-RSC-claims_awaiting_evidence_control": {
+   "first": "retrieve-evidence",
+   "last_rows": 1,
+   "runs": 75,
+   "where": "log",
+   "with_rows": 75
+  },
+  "RQ-RSC-control_requirements": {
+   "first": "provide-interpreted-requirement",
+   "last_rows": 60,
+   "runs": 30,
+   "where": "log",
+   "with_rows": 1
+  },
+  "RQ-RSC-defined_controls": {
+   "first": "define-control",
+   "last_rows": 1,
+   "runs": 48,
+   "where": "log",
+   "with_rows": 34
+  },
+  "RQ-RSC-defined_controls_evidence": {
+   "first": "interpret-evidence-request",
+   "last_rows": 1,
+   "runs": 118,
+   "where": "log",
+   "with_rows": 118
+  },
+  "RQ-RSC-developers": {
+   "first": "define-control",
+   "last_rows": 1,
+   "runs": 14,
+   "where": "log",
+   "with_rows": 14
+  },
+  "RQ-RSC-entries": {
+   "first": "software",
+   "last_rows": 405,
+   "runs": 257,
+   "where": "log",
+   "with_rows": 174
+  },
+  "RQ-RSC-evidence_files": {
+   "first": "interpret-evidence-request",
+   "last_rows": 25,
+   "runs": 142,
+   "where": "log",
+   "with_rows": 103
+  },
+  "RQ-RSC-generated_clarifications": {
+   "first": "generate-clarification-1",
+   "last_rows": 1,
+   "runs": 10,
+   "where": "log",
+   "with_rows": 6
+  },
+  "RQ-RSC-generated_clarifications_control": {
+   "first": "generate-clarification-2",
+   "last_rows": 1,
+   "runs": 8,
+   "where": "log",
+   "with_rows": 6
+  },
+  "RQ-RSC-generated_clarifications_evidence": {
+   "first": "generate-clarification-3",
+   "last_rows": 1,
+   "runs": 10,
+   "where": "log",
+   "with_rows": 6
+  },
+  "RQ-RSC-generated_clarifications_revision": {
+   "first": "generate-clarification-1",
+   "last_rows": 3,
+   "runs": 6,
+   "where": "log",
+   "with_rows": 4
+  },
+  "RQ-RSC-instantiated_rows": {
+   "first": "define-control",
+   "last_rows": 20,
+   "runs": 15,
+   "where": "log",
+   "with_rows": 14
+  },
+  "RQ-RSC-interpreted_law": {
+   "first": "interpret-law",
+   "last_rows": 20,
+   "runs": 20,
+   "where": "log",
+   "with_rows": 1
+  },
+  "RQ-RSC-interpreted_requirements": {
+   "first": "provide-interpreted-requirement",
+   "last_rows": 10,
+   "runs": 10,
+   "where": "log",
+   "with_rows": 1
+  },
+  "RQ-RSC-lanes": {
+   "first": "start",
+   "last_rows": 4,
+   "runs": 1,
+   "where": "log",
+   "with_rows": 1
+  },
+  "RQ-RSC-mechanisms_check": {
+   "first": "check-1",
+   "last_rows": 12,
+   "runs": 205,
+   "where": "log",
+   "with_rows": 152
+  },
+  "RQ-RSC-mechanisms_generation": {
+   "first": null,
+   "last_rows": 0,
+   "runs": 84,
+   "where": "log",
+   "with_rows": 0
+  },
+  "RQ-RSC-mechanisms_retrieval": {
+   "first": null,
+   "last_rows": 0,
+   "runs": 75,
+   "where": "log",
+   "with_rows": 0
+  },
+  "RQ-RSC-pending_resolutions": {
+   "first": "implement-resolution",
+   "last_rows": 1,
+   "runs": 7,
+   "where": "log",
+   "with_rows": 7
+  },
+  "RQ-RSC-pending_resolutions_evidence": {
+   "first": "implement-resolution",
+   "last_rows": 3,
+   "runs": 7,
+   "where": "log",
+   "with_rows": 7
+  },
+  "RQ-RSC-pending_revisions": {
+   "first": "revise-evidence-generation",
+   "last_rows": 1,
+   "runs": 10,
+   "where": "log",
+   "with_rows": 10
+  },
+  "RQ-RSC-provided_evidence": {
+   "first": "provide-evidence",
+   "last_rows": 1,
+   "runs": 153,
+   "where": "log",
+   "with_rows": 152
+  },
+  "RQ-RSC-registered_controls": {
+   "first": "provide-interpreted-requirement",
+   "last_rows": 10,
+   "runs": 1,
+   "where": "log",
+   "with_rows": 1
+  },
+  "RQ-RSC-registered_software": {
+   "first": "define-control",
+   "last_rows": 1,
+   "runs": 14,
+   "where": "log",
+   "with_rows": 14
+  },
+  "RQ-RSC-rejected_evidence": {
+   "first": "check-1",
+   "last_rows": 0,
+   "runs": 152,
+   "where": "log",
+   "with_rows": 15
+  },
+  "RQ-RSC-report_entries": {
+   "first": "generate-report-entry",
+   "last_rows": 1,
+   "runs": 2,
+   "where": "log",
+   "with_rows": 2
+  },
+  "RQ-RSC-requested_clarifications": {
+   "first": "request-clarification-2",
+   "last_rows": 0,
+   "runs": 36,
+   "where": "log",
+   "with_rows": 24
+  },
+  "RQ-RSC-requested_evidence": {
+   "first": "request-evidence",
+   "last_rows": 1,
+   "runs": 17,
+   "where": "log",
+   "with_rows": 17
+  },
+  "RQ-RSC-requested_resolutions": {
+   "first": "generate-report-entry",
+   "last_rows": 2,
+   "runs": 45,
+   "where": "log",
+   "with_rows": 28
+  },
+  "RQ-RSC-requested_revisions": {
+   "first": "request-revision-3",
+   "last_rows": 0,
+   "runs": 25,
+   "where": "log",
+   "with_rows": 20
+  },
+  "RQ-RSC-responsible_person": {
+   "first": "define-control",
+   "last_rows": 1,
+   "runs": 14,
+   "where": "log",
+   "with_rows": 14
+  },
+  "RQ-RSC-retrieved_evidence": {
+   "first": "retrieve-evidence",
+   "last_rows": 1,
+   "runs": 75,
+   "where": "log",
+   "with_rows": 75
+  },
+  "RQ-RSC-select_controls": {
+   "first": "provide-interpreted-requirement",
+   "last_rows": 10,
+   "runs": 1,
+   "where": "log",
+   "with_rows": 1
+  },
+  "RQ-RSC-select_software": {
+   "first": "define-control",
+   "last_rows": 10,
+   "runs": 14,
+   "where": "log",
+   "with_rows": 14
+  },
+  "RQ-RSC-selected_requirements": {
+   "first": "interpret-law",
+   "last_rows": 20,
+   "runs": 1,
+   "where": "log",
+   "with_rows": 1
+  },
+  "RQ-RSC-started_audit": {
+   "first": "start",
+   "last_rows": 1,
+   "runs": 1,
+   "where": "log",
+   "with_rows": 1
+  },
+  "RQ-RSC-stores": {
+   "first": "retrieve-evidence",
+   "last_rows": 11,
+   "runs": 75,
+   "where": "log",
+   "with_rows": 75
+  },
+  "RQ-RSC-template": {
+   "first": "start",
+   "last_rows": 1,
+   "runs": 1,
+   "where": "log",
+   "with_rows": 1
+  }
+ },
+ "sha256": "684e1a216be72629c8ee55881a706420c786d7f69da7a848c79e6b4f1540352e",
+ "version": "sparql",
+ "world": "n10"
+}

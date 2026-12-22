@@ -1,0 +1,587 @@
+{
+ "calls": {
+  "1a": {
+   "what": "Step 1: the self-test of the process",
+   "status": "ok",
+   "start": "2026-12-13T19:35:17Z",
+   "starts": 1,
+   "command": "python tools/selftest_process.py",
+   "git": {
+    "commit": "fe8cf12d5ee4223889bc2357224713e74feeb808",
+    "changed_files": 0
+   },
+   "end": "2026-12-13T19:35:37Z",
+   "seconds": 20,
+   "code": 0
+  },
+  "1b": {
+   "what": "Step 1: the self-test of the runner",
+   "status": "ok",
+   "start": "2026-12-13T19:35:37Z",
+   "starts": 1,
+   "command": "python tools/selftest_runner.py",
+   "git": {
+    "commit": "fe8cf12d5ee4223889bc2357224713e74feeb808",
+    "changed_files": 0
+   },
+   "end": "2026-12-13T19:36:49Z",
+   "seconds": 71,
+   "code": 0
+  },
+  "2a": {
+   "what": "Step 2: the worlds",
+   "status": "ok",
+   "start": "2026-12-13T19:36:49Z",
+   "starts": 1,
+   "command": "python tools/eval_databases.py worlds",
+   "git": {
+    "commit": "fe8cf12d5ee4223889bc2357224713e74feeb808",
+    "changed_files": 0
+   },
+   "end": "2026-12-13T19:38:13Z",
+   "seconds": 83,
+   "code": 0
+  },
+  "2b": {
+   "what": "Step 2: the inputs of the reasoners",
+   "status": "ok",
+   "start": "2026-12-13T19:38:13Z",
+   "starts": 1,
+   "command": "python tools/eval_reasoners.py inputs",
+   "git": {
+    "commit": "fe8cf12d5ee4223889bc2357224713e74feeb808",
+    "changed_files": 1
+   },
+   "end": "2026-12-13T19:46:43Z",
+   "seconds": 510,
+   "code": 0
+  },
+  "2c": {
+   "what": "Step 2: the inputs of the reasoners, checked",
+   "status": "ok",
+   "start": "2026-12-13T19:46:43Z",
+   "starts": 1,
+   "command": "python tools/eval_reasoners.py inputs --check",
+   "git": {
+    "commit": "fe8cf12d5ee4223889bc2357224713e74feeb808",
+    "changed_files": 1
+   },
+   "end": "2026-12-13T19:47:11Z",
+   "seconds": 27,
+   "code": 0
+  },
+  "3a": {
+   "what": "Step 3: Qual1, the proof of the catalog",
+   "status": "ok",
+   "start": "2026-12-13T19:47:11Z",
+   "starts": 1,
+   "command": "python tools/eval_catalog.py proof",
+   "git": {
+    "commit": "fe8cf12d5ee4223889bc2357224713e74feeb808",
+    "changed_files": 1
+   },
+   "end": "2026-12-13T19:50:56Z",
+   "seconds": 224,
+   "code": 0
+  },
+  "3b": {
+   "what": "Step 3: Qual1, the document is current",
+   "status": "ok",
+   "start": "2026-12-13T19:50:56Z",
+   "starts": 1,
+   "command": "python tools/eval_catalog.py proof --check",
+   "git": {
+    "commit": "fe8cf12d5ee4223889bc2357224713e74feeb808",
+    "changed_files": 3
+   },
+   "end": "2026-12-13T19:50:57Z",
+   "seconds": 1,
+   "code": 0
+  },
+  "3c": {
+   "what": "Step 3: Qual2, the proof of an audit cycle",
+   "status": "ok",
+   "start": "2026-12-13T19:50:57Z",
+   "starts": 1,
+   "command": "python tools/gen_cq_audit.py --proof",
+   "git": {
+    "commit": "fe8cf12d5ee4223889bc2357224713e74feeb808",
+    "changed_files": 3
+   },
+   "end": "2026-12-13T19:54:19Z",
+   "seconds": 202,
+   "code": 0
+  },
+  "3d": {
+   "what": "Step 3: Qual2, the document is current",
+   "status": "ok",
+   "start": "2026-12-13T19:54:19Z",
+   "starts": 1,
+   "command": "python tools/gen_cq_audit.py --check",
+   "git": {
+    "commit": "fe8cf12d5ee4223889bc2357224713e74feeb808",
+    "changed_files": 5
+   },
+   "end": "2026-12-13T19:54:20Z",
+   "seconds": 0,
+   "code": 0
+  },
+  "3e": {
+   "what": "Step 3: Qual3, the proof of a change impact analysis",
+   "status": "ok",
+   "start": "2026-12-13T19:54:20Z",
+   "starts": 1,
+   "command": "python tools/gen_cq_cia.py --proof",
+   "git": {
+    "commit": "fe8cf12d5ee4223889bc2357224713e74feeb808",
+    "changed_files": 5
+   },
+   "end": "2026-12-13T19:59:20Z",
+   "seconds": 301,
+   "code": 0
+  },
+  "3f": {
+   "what": "Step 3: Qual3, the document is current",
+   "status": "ok",
+   "start": "2026-12-13T19:59:20Z",
+   "starts": 1,
+   "command": "python tools/gen_cq_cia.py --check",
+   "git": {
+    "commit": "fe8cf12d5ee4223889bc2357224713e74feeb808",
+    "changed_files": 7
+   },
+   "end": "2026-12-13T19:59:21Z",
+   "seconds": 1,
+   "code": 0
+  },
+  "4": {
+   "what": "Step 4: the commit of the evaluation runs",
+   "status": "ok",
+   "start": "2026-12-13T19:59:21Z",
+   "starts": 1,
+   "command": "a call of eval_all.py",
+   "git": {
+    "commit": "fe8cf12d5ee4223889bc2357224713e74feeb808",
+    "changed_files": 7
+   },
+   "end": "2026-12-13T19:59:22Z",
+   "seconds": 1,
+   "code": 0
+  },
+  "5a": {
+   "what": "Step 5: the brief test of the reasoners",
+   "status": "ok",
+   "start": "2026-12-13T19:59:22Z",
+   "starts": 1,
+   "command": "python tools/reasoners/smoke.py --ontogsn --verbose",
+   "git": {
+    "commit": "a4c2d8134f3036a7a685eaa829328adfd1ea10a1",
+    "changed_files": 0
+   },
+   "end": "2026-12-13T20:00:08Z",
+   "seconds": 46,
+   "code": 0
+  },
+  "5b": {
+   "what": "Step 5: each rule alone, one pass",
+   "status": "ok",
+   "start": "2026-12-13T20:00:08Z",
+   "starts": 1,
+   "command": "python tools/eval_reasoners.py expect",
+   "git": {
+    "commit": "a4c2d8134f3036a7a685eaa829328adfd1ea10a1",
+    "changed_files": 0
+   },
+   "end": "2026-12-13T20:18:05Z",
+   "seconds": 1077,
+   "code": 0
+  },
+  "5c": {
+   "what": "Step 5: the vote",
+   "status": "ok",
+   "start": "2026-12-13T20:18:05Z",
+   "starts": 1,
+   "command": "python tools/eval_reasoners.py agree --vote --only-together",
+   "git": {
+    "commit": "a4c2d8134f3036a7a685eaa829328adfd1ea10a1",
+    "changed_files": 0
+   },
+   "end": "2026-12-13T20:20:12Z",
+   "seconds": 126,
+   "code": 0
+  },
+  "5d": {
+   "what": "Step 5: the agreement",
+   "status": "ok",
+   "start": "2026-12-13T20:20:12Z",
+   "starts": 1,
+   "command": "python tools/eval_reasoners.py agree",
+   "git": {
+    "commit": "a4c2d8134f3036a7a685eaa829328adfd1ea10a1",
+    "changed_files": 0
+   },
+   "end": "2026-12-13T20:24:50Z",
+   "seconds": 278,
+   "code": 0
+  },
+  "6a": {
+   "what": "Step 6: the same graph in each store",
+   "status": "ok",
+   "start": "2026-12-13T20:24:50Z",
+   "starts": 1,
+   "command": "python tools/eval_databases.py check",
+   "git": {
+    "commit": "a4c2d8134f3036a7a685eaa829328adfd1ea10a1",
+    "changed_files": 0
+   },
+   "end": "2026-12-13T20:35:44Z",
+   "seconds": 653,
+   "code": 0
+  },
+  "6b": {
+   "folder": "evaluation/databases/20261213T203544Z-run",
+   "what": "Step 6: the plays on each store",
+   "status": "ok",
+   "start": "2026-12-13T20:35:44Z",
+   "starts": 1,
+   "command": "python tools/eval_databases.py run --out evaluation/databases/20261213T203544Z-run",
+   "git": {
+    "commit": "a4c2d8134f3036a7a685eaa829328adfd1ea10a1",
+    "changed_files": 0
+   },
+   "end": "2026-12-13T22:24:20Z",
+   "seconds": 6516,
+   "code": 0
+  },
+  "6c": {
+   "folder": "evaluation/databases/20261213T222420Z-run",
+   "what": "Step 6: the plays of n20 on Oxigraph",
+   "status": "ok",
+   "start": "2026-12-13T22:24:20Z",
+   "starts": 1,
+   "command": "python tools/eval_databases.py run --stores oxigraph --worlds n20 --out evaluation/databases/20261213T222420Z-run",
+   "git": {
+    "commit": "a4c2d8134f3036a7a685eaa829328adfd1ea10a1",
+    "changed_files": 0
+   },
+   "end": "2026-12-13T22:27:33Z",
+   "seconds": 194,
+   "code": 0
+  },
+  "7a": {
+   "folder": "evaluation/audit/20261213T222733Z-run",
+   "what": "Step 7: Quant2, the plays of n1 to n20",
+   "status": "ok",
+   "start": "2026-12-13T22:27:33Z",
+   "starts": 1,
+   "command": "python tools/eval_audit.py run --out evaluation/audit/20261213T222733Z-run",
+   "git": {
+    "commit": "a4c2d8134f3036a7a685eaa829328adfd1ea10a1",
+    "changed_files": 0
+   },
+   "end": "2026-12-13T23:16:29Z",
+   "seconds": 2935,
+   "code": 0
+  },
+  "7b": {
+   "what": "Step 7: Quant2, the report",
+   "status": "ok",
+   "start": "2026-12-13T23:16:29Z",
+   "starts": 1,
+   "command": "python tools/eval_audit.py report evaluation/audit/20261213T222733Z-run",
+   "git": {
+    "commit": "a4c2d8134f3036a7a685eaa829328adfd1ea10a1",
+    "changed_files": 0
+   },
+   "end": "2026-12-13T23:16:30Z",
+   "seconds": 0,
+   "code": 0
+  },
+  "7c": {
+   "what": "Step 7: Quant2, the plot",
+   "status": "ok",
+   "start": "2026-12-13T23:16:30Z",
+   "starts": 1,
+   "command": "python tools/plot_audit.py evaluation/audit/20261213T222733Z-run",
+   "git": {
+    "commit": "a4c2d8134f3036a7a685eaa829328adfd1ea10a1",
+    "changed_files": 0
+   },
+   "end": "2026-12-13T23:16:32Z",
+   "seconds": 2,
+   "code": 0
+  },
+  "8a": {
+   "folder": "evaluation/reasoners/20261213T231632Z-run",
+   "what": "Step 8: Quant1, each rule alone and all rules in one pass",
+   "status": "ok",
+   "start": "2026-12-13T23:16:32Z",
+   "starts": 1,
+   "command": "python tools/eval_reasoners.py run --mode rules --profiles rules --lines sparql,openllet,swrlapi,graphdb,graphdb-load --out evaluation/reasoners/20261213T231632Z-run",
+   "git": {
+    "commit": "a4c2d8134f3036a7a685eaa829328adfd1ea10a1",
+    "changed_files": 0
+   },
+   "end": "2026-12-14T04:11:33Z",
+   "seconds": 17701,
+   "code": 0
+  },
+  "7d": {
+   "folder": "evaluation/audit/20261214T055735Z-run",
+   "what": "Step 7: Quant2, the play of worst",
+   "status": "ok",
+   "start": "2026-12-17T19:46:02Z",
+   "starts": 2,
+   "command": "python tools/eval_audit.py run --worlds worst --repeat 1 --limit 2400 --out evaluation/audit/20261214T055735Z-run",
+   "git": {
+    "commit": "45cc27d518914838a97330987f6a1b182b60283d",
+    "changed_files": 0
+   },
+   "end": "2026-12-18T08:12:57Z",
+   "seconds": 44814,
+   "code": 0
+  },
+  "8b": {
+   "folder": "evaluation/reasoners/20261219T180932Z-catalog",
+   "what": "Step 8: Quant1, the reads and the writes of the catalog",
+   "status": "ok",
+   "start": "2026-12-19T18:09:32Z",
+   "starts": 1,
+   "command": "python tools/eval_catalog.py run --out evaluation/reasoners/20261219T180932Z-catalog",
+   "git": {
+    "commit": "7bb01e755d0170dba5d2e1fef092f5cf7b1d7930",
+    "changed_files": 0
+   },
+   "end": "2026-12-19T18:20:37Z",
+   "seconds": 664,
+   "code": 0
+  },
+  "10a": {
+   "what": "Step 10: Quant1, the worlds as inputs",
+   "status": "ok",
+   "start": "2026-12-19T18:20:37Z",
+   "starts": 1,
+   "command": "python tools/eval_reasoners.py inputs --only-worlds",
+   "git": {
+    "commit": "7bb01e755d0170dba5d2e1fef092f5cf7b1d7930",
+    "changed_files": 0
+   },
+   "end": "2026-12-19T18:58:18Z",
+   "seconds": 2262,
+   "code": 0
+  },
+  "10b": {
+   "what": "Step 10: Quant1, the inputs, checked",
+   "status": "ok",
+   "start": "2026-12-19T18:58:18Z",
+   "starts": 1,
+   "command": "python tools/eval_reasoners.py inputs --check",
+   "git": {
+    "commit": "7bb01e755d0170dba5d2e1fef092f5cf7b1d7930",
+    "changed_files": 0
+   },
+   "end": "2026-12-19T18:58:51Z",
+   "seconds": 32,
+   "code": 0
+  },
+  "10c": {
+   "folder": "evaluation/reasoners/20261219T185851Z-run",
+   "what": "Step 10: Quant1, the rules of the audit over the worlds, without HermiT",
+   "status": "ok",
+   "start": "2026-12-19T18:58:51Z",
+   "starts": 1,
+   "command": "python tools/eval_reasoners.py run --mode warm --lines swrlapi,openllet,graphdb,graphdb-load,sparql --profiles rules --rule-sets A,B --inputs world-n1,world-n5,world-n10,world-n20,world-worst --out evaluation/reasoners/20261219T185851Z-run",
+   "git": {
+    "commit": "7bb01e755d0170dba5d2e1fef092f5cf7b1d7930",
+    "changed_files": 0
+   },
+   "end": "2026-12-19T19:15:33Z",
+   "seconds": 1002,
+   "code": 0
+  },
+  "9a": {
+   "what": "Step 9: GraphDB is closed",
+   "status": "ok",
+   "start": "2026-12-19T19:15:33Z",
+   "starts": 1,
+   "command": "a call of eval_all.py",
+   "git": {
+    "commit": "7bb01e755d0170dba5d2e1fef092f5cf7b1d7930",
+    "changed_files": 0
+   },
+   "end": "2026-12-19T19:15:34Z",
+   "seconds": 0,
+   "code": 0
+  },
+  "9b": {
+   "what": "Step 9: Quant3, the inputs",
+   "status": "ok",
+   "start": "2026-12-19T19:15:34Z",
+   "starts": 1,
+   "command": "python tools/eval_cia.py inputs",
+   "git": {
+    "commit": "7bb01e755d0170dba5d2e1fef092f5cf7b1d7930",
+    "changed_files": 0
+   },
+   "end": "2026-12-19T19:17:12Z",
+   "seconds": 97,
+   "code": 0
+  },
+  "9c": {
+   "what": "Step 9: the commit of the manifest of the inputs",
+   "status": "ok",
+   "start": "2026-12-19T19:17:12Z",
+   "starts": 1,
+   "command": "a call of eval_all.py",
+   "git": {
+    "commit": "7bb01e755d0170dba5d2e1fef092f5cf7b1d7930",
+    "changed_files": 1
+   },
+   "end": "2026-12-19T19:17:13Z",
+   "seconds": 1,
+   "code": 0
+  },
+  "9d": {
+   "what": "Step 9: Quant3, every scenario once over n1",
+   "status": "ok",
+   "start": "2026-12-19T19:17:13Z",
+   "starts": 1,
+   "command": "python tools/eval_cia.py check",
+   "git": {
+    "commit": "a9100f9f76cad74b80e409f65eb50361b9d8367a",
+    "changed_files": 0
+   },
+   "end": "2026-12-19T19:20:07Z",
+   "seconds": 174,
+   "code": 0
+  },
+  "9e": {
+   "what": "Step 9: Quant3, every scenario over n5 with 1 and 5 changes",
+   "status": "ok",
+   "start": "2026-12-19T19:20:07Z",
+   "starts": 1,
+   "command": "python tools/eval_cia.py check --world n5 --changes 1,5",
+   "git": {
+    "commit": "a9100f9f76cad74b80e409f65eb50361b9d8367a",
+    "changed_files": 0
+   },
+   "end": "2026-12-19T19:27:03Z",
+   "seconds": 416,
+   "code": 0
+  },
+  "9f": {
+   "folder": "../cia-probe-20261213T193516Z-n20",
+   "what": "Step 9: Quant3, the trial of the mixed cell over n20",
+   "status": "bad",
+   "start": "2026-12-19T19:27:03Z",
+   "starts": 1,
+   "command": "python tools/eval_cia.py run --worlds n20 --scenarios mixed --settings all --repeat 1 --out ../cia-probe-20261213T193516Z-n20",
+   "git": {
+    "commit": "a9100f9f76cad74b80e409f65eb50361b9d8367a",
+    "changed_files": 0
+   },
+   "end": "2026-12-19T19:31:15Z",
+   "seconds": 251,
+   "code": 1
+  },
+  "9g": {
+   "folder": "../cia-probe-20261213T193516Z-worst",
+   "what": "Step 9: Quant3, the trial of the mixed cell over worst",
+   "status": "bad",
+   "start": "2026-12-19T19:31:15Z",
+   "starts": 1,
+   "command": "python tools/eval_cia.py run --worlds worst --scenarios mixed --settings all --repeat 1 --out ../cia-probe-20261213T193516Z-worst",
+   "git": {
+    "commit": "a9100f9f76cad74b80e409f65eb50361b9d8367a",
+    "changed_files": 0
+   },
+   "end": "2026-12-19T19:41:13Z",
+   "seconds": 598,
+   "code": 1
+  },
+  "9h": {
+   "folder": "evaluation/cia/20261219T194113Z-run",
+   "what": "Step 9: Quant3, the three series",
+   "status": "bad",
+   "start": "2026-12-19T19:41:13Z",
+   "starts": 1,
+   "command": "python tools/eval_cia.py run --out evaluation/cia/20261219T194113Z-run",
+   "git": {
+    "commit": "a9100f9f76cad74b80e409f65eb50361b9d8367a",
+    "changed_files": 0
+   },
+   "end": "2026-12-20T02:57:37Z",
+   "seconds": 26184,
+   "code": 1
+  },
+  "9i": {
+   "folder": "evaluation/cia/20261220T025737Z-run",
+   "what": "Step 9: Quant3, the diagnostic pass",
+   "status": "ok",
+   "start": "2026-12-20T02:57:37Z",
+   "starts": 1,
+   "command": "python tools/eval_cia.py run --versions sparql --repeat 1 --counts --out evaluation/cia/20261220T025737Z-run",
+   "git": {
+    "commit": "a9100f9f76cad74b80e409f65eb50361b9d8367a",
+    "changed_files": 0
+   },
+   "end": "2026-12-20T07:25:34Z",
+   "seconds": 16077,
+   "code": 0
+  }
+ },
+ "starts": [
+  {
+   "utc": "2026-12-13T19:35:17Z",
+   "arguments": [
+    "run",
+    "--skip",
+    "7d",
+    "--to",
+    "8a"
+   ],
+   "git": {
+    "commit": "fe8cf12d5ee4223889bc2357224713e74feeb808",
+    "changed_files": 0
+   }
+  },
+  {
+   "utc": "2026-12-14T05:57:35Z",
+   "arguments": [
+    "run",
+    "--to",
+    "7d"
+   ],
+   "git": {
+    "commit": "a4c2d8134f3036a7a685eaa829328adfd1ea10a1",
+    "changed_files": 0
+   }
+  },
+  {
+   "utc": "2026-12-17T19:46:02Z",
+   "arguments": [
+    "run",
+    "--to",
+    "7d"
+   ],
+   "git": {
+    "commit": "45cc27d518914838a97330987f6a1b182b60283d",
+    "changed_files": 0
+   }
+  },
+  {
+   "utc": "2026-12-19T18:09:32Z",
+   "arguments": [
+    "run",
+    "--to",
+    "9",
+    "--stop-graphdb"
+   ],
+   "git": {
+    "commit": "7bb01e755d0170dba5d2e1fef092f5cf7b1d7930",
+    "changed_files": 0
+   }
+  }
+ ],
+ "commit": "a4c2d8134f3036a7a685eaa829328adfd1ea10a1"
+}

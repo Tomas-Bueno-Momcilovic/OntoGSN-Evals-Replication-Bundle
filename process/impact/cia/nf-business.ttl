@@ -1,0 +1,66 @@
+# What the change impact analysis adds to the organization ontology
+# (world/kg/nf/nf.ttl): the version of a control, where
+# a software product operates and under which licence, and which business
+# process depends on a product or on another process. The rules of the
+# analysis write the state of an operation, a licence and a process. The
+# terms are in the namespace of that ontology. tools/eval_cia.py gives the
+# file to the reasoners.
+
+@prefix nf:   <https://w3id.org/OntoGSN/example/n-financials/nf#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+
+<https://w3id.org/OntoGSN/example/n-financials/nf/business> a owl:Ontology ;
+    owl:imports <https://w3id.org/OntoGSN/example/n-financials/nf> ;
+    rdfs:label "N Financials: the business around the software products"@en ;
+    rdfs:comment "The version of a control, the countries in which a software product operates, the licence under which it does so, and the business processes that depend on a product."@en .
+
+# ---- the control
+
+nf:hasVersion a owl:DatatypeProperty ; rdfs:label "has version"@en ;
+    rdfs:domain nf:Control ; rdfs:range xsd:integer ;
+    rdfs:comment "The number of the version of a control. A new version can ask for other evidence."@en .
+
+# ---- the operation of a product
+
+nf:Country a owl:Class ; rdfs:label "Country"@en .
+
+nf:Licence a owl:Class ; rdfs:label "Licence"@en ;
+    rdfs:comment "The permission of a supervisory authority to do regulated business in a country."@en .
+
+nf:Operation a owl:Class ; rdfs:label "Operation"@en ;
+    rdfs:comment "One software product in production in one country, under one licence."@en .
+
+nf:ofProduct a owl:ObjectProperty ; rdfs:label "of product"@en ;
+    rdfs:domain nf:Operation ; rdfs:range nf:SoftwareProduct .
+
+nf:inCountry a owl:ObjectProperty ; rdfs:label "in country"@en ;
+    rdfs:domain nf:Operation ; rdfs:range nf:Country .
+
+nf:underLicence a owl:ObjectProperty ; rdfs:label "under licence"@en ;
+    rdfs:domain nf:Operation ; rdfs:range nf:Licence .
+
+nf:issuedBy a owl:DatatypeProperty ; rdfs:label "issued by"@en ;
+    rdfs:domain nf:Licence ; rdfs:range xsd:string .
+
+nf:suspended a owl:DatatypeProperty ; rdfs:label "suspended"@en ;
+    rdfs:domain nf:Operation ; rdfs:range xsd:boolean ;
+    rdfs:comment "The product must not operate in the country until its assurance case holds again."@en .
+
+nf:underReview a owl:DatatypeProperty ; rdfs:label "under review"@en ;
+    rdfs:domain nf:Licence ; rdfs:range xsd:boolean ;
+    rdfs:comment "An operation under the licence is suspended, so the organization has to report to the authority."@en .
+
+# ---- the business that depends on a product
+
+nf:BusinessProcess a owl:Class ; rdfs:label "Business process"@en ;
+    rdfs:comment "Work of the organization that needs a software product, or the result of another process."@en .
+
+nf:dependsOn a owl:ObjectProperty ; rdfs:label "depends on"@en ;
+    rdfs:domain nf:BusinessProcess ;
+    rdfs:comment "The process cannot run as planned without the software product, or without the other process."@en .
+
+nf:atRisk a owl:DatatypeProperty ; rdfs:label "at risk"@en ;
+    rdfs:domain nf:BusinessProcess ; rdfs:range xsd:boolean ;
+    rdfs:comment "Something that the process depends on does not hold, so the organization has to plan for its loss."@en .

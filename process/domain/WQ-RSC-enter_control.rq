@@ -1,0 +1,24 @@
+PREFIX dom: <https://w3id.org/OntoGSN/example/audit-domain#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+DELETE {
+  ?measure rdfs:label ?oldLabel .
+}
+INSERT {
+  ?measure a dom:Control ;
+    dom:code ?control ;
+    rdfs:label ?control_label ;
+    dom:implements ?legal .
+  ?measure dom:source ?origin .
+}
+WHERE {
+  {
+    FILTER(BOUND(?namespace) && BOUND(?control) && REGEX(STR(?control), "^[A-Za-z0-9.]+$") && BOUND(?control_label) && BOUND(?requirement))
+    BIND(IRI(CONCAT(?namespace, "Control_", ?control)) AS ?measure)
+    BIND(IF(BOUND(?source), IRI(?source), ?none) AS ?origin)
+    BIND(IRI(CONCAT(?namespace, "Requirement_", ?requirement)) AS ?legal)
+    FILTER(BOUND(?measure) && BOUND(?legal))
+  }
+  ?legal a dom:LegalRequirement .
+  OPTIONAL { ?measure rdfs:label ?oldLabel }
+}

@@ -1,0 +1,19 @@
+# expect: rows
+
+PREFIX gsn:    <https://w3id.org/OntoGSN/ontology#>
+PREFIX schema: <http://schema.org/>
+
+SELECT ?elementId ?type ?homeModuleId ?public
+WHERE {
+  ?element gsn:away ?away ;
+           a ?type ;
+           schema:identifier ?elementId .
+  FILTER(STR(?away) = "true")
+  OPTIONAL {
+    ?home a gsn:Module ;
+          gsn:contains+ ?element ;
+          schema:identifier ?homeModuleId .
+  }
+  BIND(EXISTS { ?element gsn:public ?p . FILTER(STR(?p) = "true") } AS ?public)
+}
+ORDER BY ?elementId

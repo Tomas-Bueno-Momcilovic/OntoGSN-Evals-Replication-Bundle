@@ -1,0 +1,27 @@
+PREFIX gsn: <https://w3id.org/OntoGSN/ontology#>
+PREFIX gsnaug: <https://w3id.org/OntoGSN/augmentation#>
+PREFIX dom: <https://w3id.org/OntoGSN/example/audit-domain#>
+PREFIX ado: <https://w3id.org/OntoGSN/example/n-financials/ado#>
+PREFIX nf: <https://w3id.org/OntoGSN/example/n-financials/nf#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX schema: <http://schema.org/>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT DISTINCT ?control ?element ?kind
+WHERE {
+  ?control a nf:Control ;
+    nf:hasVersion ?version .
+  ?artefact a gsn:Artefact ;
+    prov:wasDerivedFrom ?control ;
+    dom:sourceRevision ?read .
+  FILTER(?version > ?read)
+  ?reference a gsn:InstantiationDataReference ;
+    gsn:refersTo ?artefact ;
+    gsn:attachedTo ?element .
+  ?element gsn:uninstantiated true ;
+    a ?kind .
+  FILTER(?kind IN (gsn:Goal, gsn:Solution))
+}
+ORDER BY ?control ?kind ?element

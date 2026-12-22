@@ -1,0 +1,11 @@
+<https://w3id.org/OntoGSN/example/rsc-audit#RSC_2025_Sn1_1_Iskdaxorb_NEL02_4e3d4d0f-DnI> <https://w3id.org/OntoGSN/ontology#inDoubt> "true"^^<http://www.w3.org/2001/XMLSchema#boolean> .
+<https://w3id.org/OntoGSN/example/rsc-audit#RSC_2025_Sn1_1_Iskdaxorb_NEL02_b59641d2-ToE> <https://w3id.org/OntoGSN/ontology#inDoubt> "true"^^<http://www.w3.org/2001/XMLSchema#boolean> .
+<https://w3id.org/OntoGSN/example/rsc-audit#RSC_2025_Sn1_1_Isknavryn_YAL04_28d2e08e-ToE> <https://w3id.org/OntoGSN/ontology#inDoubt> "true"^^<http://www.w3.org/2001/XMLSchema#boolean> .
+<https://w3id.org/OntoGSN/example/rsc-audit#RSC_2025_Sn1_1_Isknavryn_YAL04_e09edd5a-DnI> <https://w3id.org/OntoGSN/ontology#inDoubt> "true"^^<http://www.w3.org/2001/XMLSchema#boolean> .
+<https://w3id.org/OntoGSN/example/rsc-audit#RSC_2025_Sn1_1_Kelzimdax_GAN03_cb06718c-DnI> <https://w3id.org/OntoGSN/ontology#inDoubt> "true"^^<http://www.w3.org/2001/XMLSchema#boolean> .
+<https://w3id.org/OntoGSN/example/rsc-audit#RSC_2025_Sn1_1_Kelzimdax_GAN03_eec1754c-ToE> <https://w3id.org/OntoGSN/ontology#inDoubt> "true"^^<http://www.w3.org/2001/XMLSchema#boolean> .
+<https://w3id.org/OntoGSN/example/rsc-audit#RSC_2025_Sn1_1_Tovtulkor_TOV01_4e896a65-ToE> <https://w3id.org/OntoGSN/ontology#inDoubt> "true"^^<http://www.w3.org/2001/XMLSchema#boolean> .
+<https://w3id.org/OntoGSN/example/rsc-audit#RSC_2025_Sn1_1_Tovtulkor_TOV01_63f666e0-DnI> <https://w3id.org/OntoGSN/ontology#inDoubt> "true"^^<http://www.w3.org/2001/XMLSchema#boolean> .
+<https://w3id.org/OntoGSN/example/rsc-audit#RSC_2025_Sn1_1_Tovtulkor_TOV01_f8b3e021-ToE> <https://w3id.org/OntoGSN/ontology#inDoubt> "true"^^<http://www.w3.org/2001/XMLSchema#boolean> .
+# removed
+

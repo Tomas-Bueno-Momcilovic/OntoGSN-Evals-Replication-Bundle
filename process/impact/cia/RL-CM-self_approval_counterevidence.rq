@@ -1,0 +1,43 @@
+PREFIX gsn: <https://w3id.org/OntoGSN/ontology#>
+PREFIX gsnaug: <https://w3id.org/OntoGSN/augmentation#>
+PREFIX dom: <https://w3id.org/OntoGSN/example/audit-domain#>
+PREFIX ado: <https://w3id.org/OntoGSN/example/n-financials/ado#>
+PREFIX nf: <https://w3id.org/OntoGSN/example/n-financials/nf#>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX schema: <http://schema.org/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX sh: <http://www.w3.org/ns/shacl#>
+
+# name:      Self Approval Counterevidence
+INSERT {
+  ?e a gsn:Artefact .
+  ?e prov:wasDerivedFrom ?x .
+  ?e gsnaug:storedIn ?st .
+  ?e schema:identifier ?id .
+}
+WHERE {
+  ?x a ado:ADOPullRequest .
+  ?x ado:hasStatus "completed" .
+  ?x ado:targetBranch ?b .
+  ?x ado:hasDate ?t .
+  ?k a gsnaug:AuditCycle .
+  ?k dom:auditedUntil ?u .
+  FILTER(?t > ?u)
+  ?x ado:createdBy ?p .
+  ?x ado:hasVote ?v .
+  ?v ado:votedBy ?p .
+  ?v ado:voteValue "Approved" .
+  ?b ado:hasRepository ?r .
+  ?st a gsnaug:System .
+  ?st dom:source ?r .
+  ?x ado:pullRequestId ?n .
+  BIND(CONCAT("Ev.PR-", STR(?n)) AS ?id)
+  BIND(CONCAT("Ev-", REPLACE(STR(?x), "^.*[#/]", "")) AS ?iriKey)
+  BIND(IRI(CONCAT(REPLACE(STR(?st), "[^#/]*$", ""),
+                  ENCODE_FOR_URI(?iriKey))) AS ?e)
+  FILTER NOT EXISTS {
+    ?known a gsn:Artefact .
+    ?known prov:wasDerivedFrom ?x .
+    ?known gsnaug:storedIn ?st .
+  }
+}

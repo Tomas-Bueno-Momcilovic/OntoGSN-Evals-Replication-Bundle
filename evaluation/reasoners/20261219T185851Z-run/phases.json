@@ -1,0 +1,86 @@
+{
+ "all": {
+  "warmup_ms": "The wall time of `open`: all that depends only on the ontology and the rules. It is in the first record of a session, and in the record of a pass that had to start the engine again",
+  "pass_ms": "The wall time of one `session.reason(data)`, measured in Python. The number that means the same for every engine",
+  "engine_ms": "The part of `pass_ms` that the pass waited for the engine: the answer of the Java process, the HTTP calls, or the call of owlready2",
+  "python_ms": "`pass_ms` less `engine_ms`: the preparation of the data, the files, the reading of the answer and the comparison with the input",
+  "ms_prepare": "Python: the graph that the engine gets is built",
+  "ms_diff": "Python: the triples that the input already holds are taken out of the answer",
+  "peak_heap_mb": "The peak heap of the JVM in the pass: the sum of the peaks of its heap pools. Empty for GraphDB, where the memory is that of the server, and for owlready2",
+  "tests": "The entailment tests that the bridge of HermiT made for data values",
+  "reason_ms_median": "A column of the summary, not a field of a record: the median of the reasoning phase of the measured passes. `REASONING` names the phases of each engine, and the entries below say what they are. The engines do not split a pass in the same way, so the reasoning phases of two engines are not the same work",
+  "reason_ms_noise": "A column of the summary, for a reasoning phase that is the difference of two cells (GraphDB): the larger range of the measured passes of the two cells, from the shortest pass to the longest. A reasoning phase that is smaller is below the noise, and the report marks it with a star"
+ },
+ "swrlapi": {
+  "warmup_ms_prepare": "Python: the ontology is read, and the rules are selected",
+  "warmup_ms_write": "Python: the ontology file for the bridge is written",
+  "warmup_ms_process": "The start of the Java process until it is ready: the start of the JVM and the next three phases",
+  "warmup_ms_load": "Java: the parse of the ontology",
+  "warmup_ms_engine": "Java: the creation of a first rule engine, which loads the classes of Drools",
+  "warmup_ms_first": "Java: one import and one run of that engine, without data",
+  "ms_write": "Python: the data file for the bridge is written",
+  "ms_parse": "Java: the parse of the data file",
+  "ms_add": "Java: the axioms of the ontology are added to the data",
+  "ms_engine": "Java: the creation of the rule engine of the pass. The factory builds the Drools knowledge base and imports the axioms once, with the OWL 2 RL rules on",
+  "ms_import": "Java: the second transfer of the asserted axioms into the engine, which turns the OWL 2 RL rules off",
+  "ms_reason": "Java: the run of Drools. The reasoning time",
+  "ms_read": "Java: the inferred axioms are read and written to a file",
+  "ms_read_file": "Python: the file of the inferred triples is read"
+ },
+ "openllet": {
+  "warmup_ms_prepare": "Python: the ontology is read, and the rules are selected",
+  "warmup_ms_write": "Python: the ontology file and the questions file for the bridge are written",
+  "warmup_ms_process": "The start of the Java process until it is ready: the start of the JVM and the next two phases",
+  "warmup_ms_load": "Java: the parse of the ontology",
+  "warmup_ms_first": "Java: one reasoner without data is created, tested for consistency and disposed",
+  "ms_write": "Python: the data file for the bridge is written",
+  "ms_parse": "Java: the parse of the data file",
+  "ms_add": "Java: the data axioms are added to the ontology",
+  "ms_consistency": "Java: the creation of the reasoner and the consistency test. Reasoning time",
+  "ms_reason": "Java: the precomputation of the assertions. Reasoning time",
+  "ms_extract": "Java: the questions for the classes and the property values. The reasoner can reason here too",
+  "ms_remove": "Java: the answer is written, the reasoner is disposed, the data axioms are removed",
+  "ms_read": "Python: the file of the entailed triples is read"
+ },
+ "hermit": {
+  "the other phases": "As openllet",
+  "ms_extract": "Java: the questions, and one entailment test per individual, property and data value that a rule head can set (the field `tests` counts them)"
+ },
+ "owlready": {
+  "warmup_ms_prepare": "Python: the ontology is read, and the rules are selected. No engine stays, so this is the whole warm-up",
+  "ms_load": "Python: owlready2 reads the ontology, the rules and the data into its store",
+  "ms_reason": "The whole Pellet process: the start of the JVM, the parse, the reasoning, the answer",
+  "ms_read": "Python: the inferred triples are read from the store of owlready2"
+ },
+ "graphdb": {
+  "warmup_ms_prepare": "Python: the ontology is read, and the rules are selected",
+  "warmup_ms_open": "HTTP: the repository is looked up, or created",
+  "warmup_ms_clear": "HTTP: all triples of the repository are removed",
+  "warmup_ms_rules": "HTTP: the rule set becomes the default. Large only when GraphDB compiles it",
+  "warmup_ms_load_ontology": "HTTP: the ontology is loaded into its named graph",
+  "ms_clear": "HTTP: the data of the pass before is removed. The first pass of a session has none",
+  "ms_load_and_reason": "HTTP: the load of the data. GraphDB infers while it loads, and reports no time apart",
+  "ms_read": "HTTP: the inferred triples are read"
+ },
+ "graphdb-load": {
+  "what it is": "GraphDB under its rule set `empty` (`get(\"graphdb\", rules=False)`): the same phases as graphdb, and no rule runs. A line of tools/eval_reasoners.py. The difference of its `pass_ms` to that of graphdb is the reasoning"
+ },
+ "sparql": {
+  "what it is": "A baseline of tools/eval_reasoners.py: the SPARQL twins of the rules in Oxigraph, as the runner applies them, with at most ten rounds, in a Python process of its own",
+  "warmup_ms": "The start of the Python process, with its imports and the read of the rules",
+  "pass_ms": "The load of the input into a new store, the rules, and the comparison with the input. The process holds the triples of the input, so no file is read in a pass",
+  "engine_ms": "The time that Oxigraph worked: in the load and in the rule updates",
+  "ms_load": "A new store in memory, and the triples of the input go into it",
+  "ms_reason": "Oxigraph: the rule updates, as the clock of the store counts them. The reasoning time",
+  "ms_changes": "Once per round of the rules, the store reads its graph again and Python compares it with its copy. That is how the loop learns that a round changed nothing",
+  "ms_diff": "Python: the triples of the input are taken out of the graph after the rules",
+  "removed_triples": "The triples of the input that the rules removed: a twin replaces a value"
+ },
+ "the reasoning phase": {
+  "swrlapi": "`ms_reason`: the run of Drools. The creation of the rule engine of the pass (`ms_engine`) is not part of it",
+  "openllet": "`ms_consistency` + `ms_reason` + `ms_extract`. The reasoner can reason while it answers the questions, so the phase also holds the reading of the answers",
+  "hermit": "As openllet. HermiT derives a data value only in an entailment test of `ms_extract`",
+  "graphdb": "The median pass of `graphdb` less the median pass of `graphdb-load` over the same input, in the same mode. GraphDB infers while it loads and reports no time apart. The two medians come from two sessions, so a small difference can be below zero",
+  "sparql": "`ms_reason`: the time of Oxigraph in the rule updates"
+ }
+}

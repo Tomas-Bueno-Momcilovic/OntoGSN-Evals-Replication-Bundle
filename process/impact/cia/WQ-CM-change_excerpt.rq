@@ -1,0 +1,26 @@
+PREFIX gsn: <https://w3id.org/OntoGSN/ontology#>
+PREFIX gsnaug: <https://w3id.org/OntoGSN/augmentation#>
+PREFIX dom: <https://w3id.org/OntoGSN/example/audit-domain#>
+PREFIX ado: <https://w3id.org/OntoGSN/example/n-financials/ado#>
+PREFIX nf: <https://w3id.org/OntoGSN/example/n-financials/nf#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX schema: <http://schema.org/>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+DELETE {
+  ?target nf:hasText ?old ;
+    nf:hasTextChecksum ?checksum .
+}
+INSERT {
+  ?target nf:hasText ?new ;
+    nf:hasTextChecksum ?sum .
+}
+WHERE {
+  ?target a nf:Excerpt ;
+    nf:hasText ?old ;
+    nf:hasTextChecksum ?checksum .
+  BIND(CONCAT(STR(?old), STR(?text)) AS ?new)
+  BIND(SHA256(?new) AS ?sum)
+}

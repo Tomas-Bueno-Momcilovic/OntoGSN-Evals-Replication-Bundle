@@ -1,0 +1,26 @@
+PREFIX gsn: <https://w3id.org/OntoGSN/ontology#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX schema: <http://schema.org/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT DISTINCT ?audit ?cycle ?software ?control ?evidence
+WHERE {
+  ?instantiation gsn:contains ?requirementDescription .
+  ?requirementDescription gsn:refersTo ?artefact .
+  ?artefact rdfs:label ?legalStatement .
+  ?claim gsn:inContextOf ?requirementDescription ;
+    a gsn:Goal ;
+    gsn:statement ?statement .
+  FILTER(!REGEX(?statement, "<[^>]+>"))
+  FILTER NOT EXISTS { ?claim gsn:challenges ?challenged }
+  ?kref_claim_software gsn:attachedTo ?claim ;
+    rdfs:label "<software>" ;
+    gsn:refersTo ?kitem_claim_software .
+  ?kitem_claim_software schema:identifier ?software .
+  ?kref_claim_control gsn:attachedTo ?claim ;
+    rdfs:label "<control>" ;
+    gsn:refersTo ?kitem_claim_control .
+  ?kitem_claim_control schema:identifier ?control .
+  FILTER(BOUND(?argument) && BOUND(?audit) && BOUND(?cycle) && BOUND(?software) && BOUND(?control) && BOUND(?evidence) && ?instantiation = IRI(CONCAT(STR(?argument), "_", ?audit)))
+}
+ORDER BY ?claim ?audit ?cycle ?software ?control

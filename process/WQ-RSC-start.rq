@@ -1,0 +1,16 @@
+PREFIX gsn: <https://w3id.org/OntoGSN/ontology#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX schema: <http://schema.org/>
+
+INSERT {
+  ?instantiation a gsn:Argument ;
+    schema:identifier ?id ;
+    gsn:instantiationOf ?argument .
+}
+WHERE {
+  ?argument a gsn:Template ;
+    schema:identifier ?tid .
+  FILTER(BOUND(?audit))
+  BIND(IRI(CONCAT(STR(?argument), "_", ?audit)) AS ?instantiation)
+  BIND(CONCAT(?tid, ".", ?audit) AS ?id)
+}

@@ -1,0 +1,17 @@
+# expect: rows
+
+PREFIX gsn:    <https://w3id.org/OntoGSN/ontology#>
+PREFIX schema: <http://schema.org/>
+
+SELECT ?moduleId ?elementId ?type
+WHERE {
+  ?module gsn:contract ?contract ;
+          gsn:contains+ ?element ;
+          schema:identifier ?moduleId .
+  FILTER(STR(?contract) = "true")
+  ?element gsn:public ?public ;
+           a ?type ;
+           schema:identifier ?elementId .
+  FILTER(STR(?public) = "true")
+}
+ORDER BY ?moduleId ?elementId

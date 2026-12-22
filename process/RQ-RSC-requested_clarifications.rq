@@ -1,0 +1,28 @@
+PREFIX gsn: <https://w3id.org/OntoGSN/ontology#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX schema: <http://schema.org/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT DISTINCT ?audit ?cycle ?software ?control ?clarification ?issue
+WHERE {
+  ?instantiation gsn:contains ?justification .
+  ?justification a gsn:Justification ;
+    gsn:uninstantiated true .
+  ?claim gsn:inContextOf ?justification ;
+    gsn:uninstantiated false ;
+    gsn:statement ?statement .
+  ?kref_justification_software gsn:attachedTo ?justification ;
+    rdfs:label "<software>" ;
+    gsn:refersTo ?kitem_justification_software .
+  ?kitem_justification_software schema:identifier ?software .
+  ?kref_justification_control gsn:attachedTo ?justification ;
+    rdfs:label "<control>" ;
+    gsn:refersTo ?kitem_justification_control .
+  ?kitem_justification_control schema:identifier ?control .
+  ?kref_justification_clarification gsn:attachedTo ?justification ;
+    rdfs:label "<clarification>" ;
+    gsn:refersTo ?kitem_justification_clarification .
+  ?kitem_justification_clarification schema:identifier ?clarification .
+  FILTER(BOUND(?argument) && BOUND(?audit) && BOUND(?cycle) && BOUND(?software) && BOUND(?control) && BOUND(?clarification) && BOUND(?issue) && ?instantiation = IRI(CONCAT(STR(?argument), "_", ?audit)))
+}
+ORDER BY ?claim ?justification ?audit ?cycle ?software ?control ?clarification ?issue

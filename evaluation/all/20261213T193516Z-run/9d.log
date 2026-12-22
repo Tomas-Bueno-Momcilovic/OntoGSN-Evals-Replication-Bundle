@@ -1,0 +1,234 @@
+# 2026-12-19T19:17:13Z  python tools/eval_cia.py check
+a_instantiation (domain_to_case) over n1, 1 changes
+  sparql  ok   1 changes of   8 triples, impact +13 -4 triples on 9 subjects, next cycle 11 items, analysis   2921.4 ms (rules    158.9 ms), baseline rules    194.1 ms  the reference
+      targets (1|control|1|1): nf:TOV-01
+      RQ-CM-impact_control_version: 0 rows before the change, 4 after the analysis (control, element, kind)
+        nf:TOV-01  https://w3id.org/OntoGSN/example/rsc-audit#RSC_2025_G1_1_Tovtulkor_TOV01  gsn:Goal
+        nf:TOV-01  https://w3id.org/OntoGSN/example/rsc-audit#RSC_2025_Sn1_1_Tovtulkor_TOV01_4e896a65-ToE  gsn:Solution
+        nf:TOV-01  https://w3id.org/OntoGSN/example/rsc-audit#RSC_2025_Sn1_1_Tovtulkor_TOV01_63f666e0-DnI  gsn:Solution
+        nf:TOV-01  https://w3id.org/OntoGSN/example/rsc-audit#RSC_2025_Sn1_1_Tovtulkor_TOV01_f8b3e021-ToE  gsn:Solution
+      next cycle: gsn:Goal: instantiate again              1
+      next cycle: gsn:Goal: make valid again               4
+      next cycle: gsn:Solution: instantiate again          3
+      next cycle: gsn:Solution: make valid again           3
+      next cycle: gsn:Strategy: make valid again           2
+      next cycle: nf:Control: review the new revision      1
+      next cycle: nf:File: collect the evidence            1
+      expected: 11 items, and the answer has 11 of the graph before the analysis: 0 extra, 0 missing. The analysis made 0 items
+      + gsn:uninstantiated true      gsn:Goal 1, gsn:Solution 3
+      + gsn:valid false              gsn:Goal 4, gsn:Solution 3, gsn:Strategy 2
+      - gsn:uninstantiated false     gsn:Goal 1, gsn:Solution 3
+  swrl    ok   1 changes of   8 triples, impact +13 -0 triples on 9 subjects, next cycle 11 items, analysis   2309.0 ms (rules   2281.2 ms), baseline rules   8510.9 ms  the same impact
+      targets (1|control|1|1): nf:TOV-01
+      RQ-CM-impact_control_version: 0 rows before the change, 4 after the analysis (control, element, kind)
+        nf:TOV-01  https://w3id.org/OntoGSN/example/rsc-audit#RSC_2025_G1_1_Tovtulkor_TOV01  gsn:Goal
+        nf:TOV-01  https://w3id.org/OntoGSN/example/rsc-audit#RSC_2025_Sn1_1_Tovtulkor_TOV01_4e896a65-ToE  gsn:Solution
+        nf:TOV-01  https://w3id.org/OntoGSN/example/rsc-audit#RSC_2025_Sn1_1_Tovtulkor_TOV01_63f666e0-DnI  gsn:Solution
+        nf:TOV-01  https://w3id.org/OntoGSN/example/rsc-audit#RSC_2025_Sn1_1_Tovtulkor_TOV01_f8b3e021-ToE  gsn:Solution
+      next cycle: gsn:Goal: instantiate again              1
+      next cycle: gsn:Goal: make valid again               4
+      next cycle: gsn:Solution: instantiate again          3
+      next cycle: gsn:Solution: make valid again           3
+      next cycle: gsn:Strategy: make valid again           2
+      next cycle: nf:Control: review the new revision      1
+      next cycle: nf:File: collect the evidence            1
+      expected: 11 items, and the answer has 11 of the graph before the analysis: 0 extra, 0 missing. The analysis made 0 items
+      + gsn:uninstantiated true      gsn:Goal 1, gsn:Solution 3
+      + gsn:valid false              gsn:Goal 4, gsn:Solution 3, gsn:Strategy 2
+a_evidence (domain_to_case) over n1, 1 changes
+  sparql  ok   1 changes of   4 triples, impact +12 -0 triples on 9 subjects, next cycle 8 items, analysis   3506.5 ms (rules    187.7 ms), baseline rules    194.6 ms  the reference
+      targets (1|excerpt|1|1): nf:Excerpt_63f666e0_1
+      RQ-CM-impact_changed_excerpt: 0 rows before the change, 1 after the analysis (excerpt, part, solution)
+        nf:Excerpt_63f666e0_1  https://w3id.org/OntoGSN/example/rsc-audit#Artefact_18b0c3b6-part-63f666e0_1  https://w3id.org/OntoGSN/example/rsc-audit#RSC_2025_Sn1_1_Tovtulkor_TOV01_63f666e0-DnI
+      next cycle: gsn:Goal: make valid again               4
+      next cycle: gsn:Solution: make valid again           1
+      next cycle: gsn:Strategy: make valid again           2
+      next cycle: nf:Excerpt: review the changed text      1
+      expected: 8 items, and the answer has 8 of the graph before the analysis: 0 extra, 0 missing. The analysis made 0 items
+      + a sh:ValidationReport        other 1
+      + gsn:valid false              gsn:Goal 4, gsn:Solution 1, gsn:Strategy 2
+      + gsnaug:currentReport         gsnaug:ArtefactPart 1
+      + prov:used                    other 1
+      + prov:wasGeneratedBy          other 1
+      + sh:conforms false            other 1
+  swrl    ok   1 changes of   4 triples, impact +12 -0 triples on 9 subjects, next cycle 8 items, analysis   4799.3 ms (rules   4673.9 ms), baseline rules   8562.8 ms  the same impact
+      targets (1|excerpt|1|1): nf:Excerpt_63f666e0_1
+      RQ-CM-impact_changed_excerpt: 0 rows before the change, 1 after the analysis (excerpt, part, solution)
+        nf:Excerpt_63f666e0_1  https://w3id.org/OntoGSN/example/rsc-audit#Artefact_18b0c3b6-part-63f666e0_1  https://w3id.org/OntoGSN/example/rsc-audit#RSC_2025_Sn1_1_Tovtulkor_TOV01_63f666e0-DnI
+      next cycle: gsn:Goal: make valid again               4
+      next cycle: gsn:Solution: make valid again           1
+      next cycle: gsn:Strategy: make valid again           2
+      next cycle: nf:Excerpt: review the changed text      1
+      expected: 8 items, and the answer has 8 of the graph before the analysis: 0 extra, 0 missing. The analysis made 0 items
+      + a sh:ValidationReport        other 1
+      + gsn:valid false              gsn:Goal 4, gsn:Solution 1, gsn:Strategy 2
+      + gsnaug:currentReport         gsnaug:ArtefactPart 1
+      + prov:used                    other 1
+      + prov:wasGeneratedBy          other 1
+      + sh:conforms false            other 1
+a_defeater (domain_to_case) over n1, 1 changes
+  sparql  ok   1 changes of  19 triples, impact +25 -0 triples on 9 subjects, next cycle 8 items, analysis   3171.5 ms (rules    170.5 ms), baseline rules    204.8 ms  the reference
+      targets (1|pull_request|1|1): ado:Branch_tovtulkor_main
+      RQ-CM-impact_counterevidence: 0 rows before the change, 4 after the analysis (request, solution, claim, goal)
+        ado:PullRequest_2001_tovtulkor_main  https://w3id.org/OntoGSN/example/rsc-audit#Sn-Ev-PullRequest_2001_tovtulkor_main-RSC_2025_G1_1_Tovtulkor_TOV01  https://w3id.org/OntoGSN/example/rsc-audit#RSC_2025_G1_1_Tovtulkor_TOV01  https://w3id.org/OntoGSN/example/rsc-audit#RSC_2025_G1_1
+        ado:PullRequest_2001_tovtulkor_main  https://w3id.org/OntoGSN/example/rsc-audit#Sn-Ev-PullRequest_2001_tovtulkor_main-RSC_2025_G1_1_Tovtulkor_TOV01  https://w3id.org/OntoGSN/example/rsc-audit#RSC_2025_G1_1_Tovtulkor_TOV01  https://w3id.org/OntoGSN/example/rsc-audit#RSC_2025_G1_1_Tovtulkor
+        ado:PullRequest_2001_tovtulkor_main  https://w3id.org/OntoGSN/example/rsc-audit#Sn-Ev-PullRequest_2001_tovtulkor_main-RSC_2025_G1_1_Tovtulkor_TOV01  https://w3id.org/OntoGSN/example/rsc-audit#RSC_2025_G1_1_Tovtulkor_TOV01  https://w3id.org/OntoGSN/example/rsc-audit#RSC_2025_G1_1_Tovtulkor_TOV01
+        ado:PullRequest_2001_tovtulkor_main  https://w3id.org/OntoGSN/example/rsc-audit#Sn-Ev-PullRequest_2001_tovtulkor_main-RSC_2025_G1_1_Tovtulkor_TOV01  https://w3id.org/OntoGSN/example/rsc-audit#RSC_2025_G1_1_Tovtulkor_TOV01  https://w3id.org/OntoGSN/example/rsc-audit#RSC_G1
+      next cycle: ado:ADOPullRequest: correct the violation 1
+      next cycle: gsn:Goal: answer the defeat              1
+      next cycle: gsn:Goal: make valid again               4
+      next cycle: gsn:Solution: assess the counterevidence 1
+      next cycle: gsn:Strategy: make valid again           2
+      expected: 7 items, and the answer has 7 of the graph before the analysis: 0 extra, 0 missing. The analysis made 1 items
+      + a gsn:Artefact               gsn:Artefact 1
+      + a gsn:Defeater               gsn:Solution 1
+      + a gsn:Relationship           gsn:Relationship 1
+      + a gsn:Solution               gsn:Solution 1
+      + gsn:challenges               gsn:Solution 1
+      + gsn:defeated true            gsn:Goal 1
+      + gsn:refersTo                 gsn:Solution 1
+      + gsn:relationshipType dialectic gsn:Relationship 1
+      + gsn:statement Pull request 2001, which its creator approved after the audited period: Hotfix after the audit in tovtulkor_main gsn:Solution 1
+      + gsn:transitivelyChallenges   gsn:Solution 1
+      + gsn:valid false              gsn:Goal 4, gsn:Strategy 2
+      + gsn:valid true               gsn:Solution 1
+      + gsnaug:storedIn              gsn:Artefact 1
+      + prov:wasDerivedFrom ado:PullRequest_2001_tovtulkor_main gsn:Artefact 1
+      + rdf:object                   gsn:Relationship 1
+      + rdf:predicate gsn:challenges gsn:Relationship 1
+      + rdf:subject                  gsn:Relationship 1
+      + schema:identifier Ev.PR-2001 gsn:Artefact 1
+      + schema:identifier R-RSC.2025.G1.1.Tovtulkor.TOV01.counter.PR-2001-challenges-RSC.2025.G1.1.Tovtulkor.TOV01 gsn:Relationship 1
+      + schema:identifier RSC.2025.G1.1.Tovtulkor.TOV01.counter.PR-2001 gsn:Solution 1
+  swrl    ok   1 changes of  19 triples, impact +23 -0 triples on 9 subjects, next cycle 8 items, analysis   4863.9 ms (rules   4716.2 ms), baseline rules   9008.6 ms  the impact differs in 0 and 2 triples
+      targets (1|pull_request|1|1): ado:Branch_tovtulkor_main
+      RQ-CM-impact_counterevidence: 0 rows before the change, 4 after the analysis (request, solution, claim, goal)
+        ado:PullRequest_2001_tovtulkor_main  https://w3id.org/OntoGSN/example/rsc-audit#Sn-Ev-PullRequest_2001_tovtulkor_main-RSC_2025_G1_1_Tovtulkor_TOV01  https://w3id.org/OntoGSN/example/rsc-audit#RSC_2025_G1_1_Tovtulkor_TOV01  https://w3id.org/OntoGSN/example/rsc-audit#RSC_2025_G1_1
+        ado:PullRequest_2001_tovtulkor_main  https://w3id.org/OntoGSN/example/rsc-audit#Sn-Ev-PullRequest_2001_tovtulkor_main-RSC_2025_G1_1_Tovtulkor_TOV01  https://w3id.org/OntoGSN/example/rsc-audit#RSC_2025_G1_1_Tovtulkor_TOV01  https://w3id.org/OntoGSN/example/rsc-audit#RSC_2025_G1_1_Tovtulkor
+        ado:PullRequest_2001_tovtulkor_main  https://w3id.org/OntoGSN/example/rsc-audit#Sn-Ev-PullRequest_2001_tovtulkor_main-RSC_2025_G1_1_Tovtulkor_TOV01  https://w3id.org/OntoGSN/example/rsc-audit#RSC_2025_G1_1_Tovtulkor_TOV01  https://w3id.org/OntoGSN/example/rsc-audit#RSC_2025_G1_1_Tovtulkor_TOV01
+        ado:PullRequest_2001_tovtulkor_main  https://w3id.org/OntoGSN/example/rsc-audit#Sn-Ev-PullRequest_2001_tovtulkor_main-RSC_2025_G1_1_Tovtulkor_TOV01  https://w3id.org/OntoGSN/example/rsc-audit#RSC_2025_G1_1_Tovtulkor_TOV01  https://w3id.org/OntoGSN/example/rsc-audit#RSC_G1
+      differs: <https://w3id.org/OntoGSN/example/rsc-audit#R-Sn-Ev-PullRequest_2001_tovtulkor_main-RSC_2025_G1_1_Tovtulkor_TOV01-challenges-RSC_2025_G1_1_Tovtulkor_TOV01> <http://schema.org/identifier> "R-RSC.2025.G1.1.Tovtulkor.TOV01.counter.PR-2001-chal
+      differs: <https://w3id.org/OntoGSN/example/rsc-audit#R-Sn-Ev-PullRequest_2001_tovtulkor_main-RSC_2025_G1_1_Tovtulkor_TOV01-challenges-RSC_2025_G1_1_Tovtulkor_TOV01> <http://www.w3.org/1999/02/22-rdf-syntax-ns#predicate> <https://w3id.org/OntoGSN/ont
+      next cycle: ado:ADOPullRequest: correct the violation 1
+      next cycle: gsn:Goal: answer the defeat              1
+      next cycle: gsn:Goal: make valid again               4
+      next cycle: gsn:Solution: assess the counterevidence 1
+      next cycle: gsn:Strategy: make valid again           2
+      expected: 7 items, and the answer has 7 of the graph before the analysis: 0 extra, 0 missing. The analysis made 1 items
+      + a gsn:Artefact               gsn:Artefact 1
+      + a gsn:Defeater               gsn:Solution 1
+      + a gsn:Relationship           gsn:Relationship 1
+      + a gsn:Solution               gsn:Solution 1
+      + gsn:challenges               gsn:Solution 1
+      + gsn:defeated true            gsn:Goal 1
+      + gsn:refersTo                 gsn:Solution 1
+      + gsn:relationshipType dialectic gsn:Relationship 1
+      + gsn:statement Pull request 2001, which its creator approved after the audited period: Hotfix after the audit in tovtulkor_main gsn:Solution 1
+      + gsn:transitivelyChallenges   gsn:Solution 1
+      + gsn:valid false              gsn:Goal 4, gsn:Strategy 2
+      + gsn:valid true               gsn:Solution 1
+      + gsnaug:storedIn              gsn:Artefact 1
+      + prov:wasDerivedFrom ado:PullRequest_2001_tovtulkor_main gsn:Artefact 1
+      + rdf:object                   gsn:Relationship 1
+      + rdf:subject                  gsn:Relationship 1
+      + schema:identifier Ev.PR-2001 gsn:Artefact 1
+      + schema:identifier RSC.2025.G1.1.Tovtulkor.TOV01.counter.PR-2001 gsn:Solution 1
+a_context (domain_to_case) over n1, 1 changes
+  sparql  ok   1 changes of   4 triples, impact +10 -0 triples on 10 subjects, next cycle 11 items, analysis   2056.4 ms (rules    110.1 ms), baseline rules    204.0 ms  the reference
+      targets (1|project_policy|1|1): ado:Policy_2051
+      RQ-CM-impact_context_revision: 0 rows before the change, 6 after the analysis (policy, context, element, kind)
+        ado:Policy_2051  https://w3id.org/OntoGSN/example/rsc-audit#C-ADO-Policy_2051  https://w3id.org/OntoGSN/example/rsc-audit#RSC_2025_G1_1_Tovtulkor  gsn:Goal
+        ado:Policy_2051  https://w3id.org/OntoGSN/example/rsc-audit#C-ADO-Policy_2051  https://w3id.org/OntoGSN/example/rsc-audit#RSC_2025_G1_1_Tovtulkor_TOV01  gsn:Goal
+        ado:Policy_2051  https://w3id.org/OntoGSN/example/rsc-audit#C-ADO-Policy_2051  https://w3id.org/OntoGSN/example/rsc-audit#RSC_2025_S1_1_Tovtulkor  gsn:Strategy
+        ado:Policy_2051  https://w3id.org/OntoGSN/example/rsc-audit#C-ADO-Policy_2051  https://w3id.org/OntoGSN/example/rsc-audit#RSC_2025_Sn1_1_Tovtulkor_TOV01_4e896a65-ToE  gsn:Solution
+        ado:Policy_2051  https://w3id.org/OntoGSN/example/rsc-audit#C-ADO-Policy_2051  https://w3id.org/OntoGSN/example/rsc-audit#RSC_2025_Sn1_1_Tovtulkor_TOV01_63f666e0-DnI  gsn:Solution
+        ado:Policy_2051  https://w3id.org/OntoGSN/example/rsc-audit#C-ADO-Policy_2051  https://w3id.org/OntoGSN/example/rsc-audit#RSC_2025_Sn1_1_Tovtulkor_TOV01_f8b3e021-ToE  gsn:Solution
+      next cycle: ado:ADOPolicy: review the new revision   1
+      next cycle: gsn:Context: make valid again            1
+      next cycle: gsn:Goal: make valid again               4
+      next cycle: gsn:Solution: make valid again           3
+      next cycle: gsn:Strategy: make valid again           2
+      expected: 11 items, and the answer has 11 of the graph before the analysis: 0 extra, 0 missing. The analysis made 0 items
+      + gsn:valid false              gsn:Context 1, gsn:Goal 4, gsn:Solution 3, gsn:Strategy 2
+  swrl    ok   1 changes of   4 triples, impact +10 -0 triples on 10 subjects, next cycle 11 items, analysis   2783.2 ms (rules   2749.7 ms), baseline rules   9253.1 ms  the same impact
+      targets (1|project_policy|1|1): ado:Policy_2051
+      RQ-CM-impact_context_revision: 0 rows before the change, 6 after the analysis (policy, context, element, kind)
+        ado:Policy_2051  https://w3id.org/OntoGSN/example/rsc-audit#C-ADO-Policy_2051  https://w3id.org/OntoGSN/example/rsc-audit#RSC_2025_G1_1_Tovtulkor  gsn:Goal
+        ado:Policy_2051  https://w3id.org/OntoGSN/example/rsc-audit#C-ADO-Policy_2051  https://w3id.org/OntoGSN/example/rsc-audit#RSC_2025_G1_1_Tovtulkor_TOV01  gsn:Goal
+        ado:Policy_2051  https://w3id.org/OntoGSN/example/rsc-audit#C-ADO-Policy_2051  https://w3id.org/OntoGSN/example/rsc-audit#RSC_2025_S1_1_Tovtulkor  gsn:Strategy
+        ado:Policy_2051  https://w3id.org/OntoGSN/example/rsc-audit#C-ADO-Policy_2051  https://w3id.org/OntoGSN/example/rsc-audit#RSC_2025_Sn1_1_Tovtulkor_TOV01_4e896a65-ToE  gsn:Solution
+        ado:Policy_2051  https://w3id.org/OntoGSN/example/rsc-audit#C-ADO-Policy_2051  https://w3id.org/OntoGSN/example/rsc-audit#RSC_2025_Sn1_1_Tovtulkor_TOV01_63f666e0-DnI  gsn:Solution
+        ado:Policy_2051  https://w3id.org/OntoGSN/example/rsc-audit#C-ADO-Policy_2051  https://w3id.org/OntoGSN/example/rsc-audit#RSC_2025_Sn1_1_Tovtulkor_TOV01_f8b3e021-ToE  gsn:Solution
+      next cycle: ado:ADOPolicy: review the new revision   1
+      next cycle: gsn:Context: make valid again            1
+      next cycle: gsn:Goal: make valid again               4
+      next cycle: gsn:Solution: make valid again           3
+      next cycle: gsn:Strategy: make valid again           2
+      expected: 11 items, and the answer has 11 of the graph before the analysis: 0 extra, 0 missing. The analysis made 0 items
+      + gsn:valid false              gsn:Context 1, gsn:Goal 4, gsn:Solution 3, gsn:Strategy 2
+a_term (domain_to_case) over n1, 1 changes
+  sparql  ok   1 changes of   3 triples, impact +1 -0 triples on 1 subjects, next cycle 4 items, analysis   1033.4 ms (rules     55.3 ms), baseline rules    234.4 ms  the reference
+      targets (1|term|1|1): ado:ADOBranch
+      RQ-CM-impact_revised_term: 0 rows before the change, 2 after the analysis (term, mechanism, use, artefact, solution, claim)
+        ado:ADOBranch  https://w3id.org/OntoGSN/example/rsc-audit#Artefact_fa297d14-check  gsnaug:checkedWith  https://w3id.org/OntoGSN/example/rsc-audit#Artefact_fa297d14  https://w3id.org/OntoGSN/example/rsc-audit#RSC_2025_Sn1_1_Tovtulkor_TOV01_4e896a65-ToE  https://w3id.org/OntoGSN/example/rsc-audit#RSC_2025_G1_1_Tovtulkor_TOV01
+        ado:ADOBranch  https://w3id.org/OntoGSN/example/rsc-audit#Artefact_fa297d14-retrieval  gsnaug:retrievedWith  https://w3id.org/OntoGSN/example/rsc-audit#Artefact_fa297d14  https://w3id.org/OntoGSN/example/rsc-audit#RSC_2025_Sn1_1_Tovtulkor_TOV01_4e896a65-ToE  https://w3id.org/OntoGSN/example/rsc-audit#RSC_2025_G1_1_Tovtulkor_TOV01
+      note: no rule of OntoGSN derived a triple after the change
+      next cycle: gsn:Solution: settle the doubt           1
+      next cycle: gsnaug:Mechanism: adapt the mechanism to the new definition 2
+      next cycle: owl:Class: review the new definition     1
+      expected: 4 items, and the answer has 4 of the graph before the analysis: 0 extra, 0 missing. The analysis made 0 items
+      + gsn:inDoubt true             gsn:Solution 1
+  swrl    ok   1 changes of   3 triples, impact +1 -0 triples on 1 subjects, next cycle 4 items, analysis   2404.3 ms (rules   2374.8 ms), baseline rules   8840.0 ms  the same impact
+      targets (1|term|1|1): ado:ADOBranch
+      RQ-CM-impact_revised_term: 0 rows before the change, 2 after the analysis (term, mechanism, use, artefact, solution, claim)
+        ado:ADOBranch  https://w3id.org/OntoGSN/example/rsc-audit#Artefact_fa297d14-check  gsnaug:checkedWith  https://w3id.org/OntoGSN/example/rsc-audit#Artefact_fa297d14  https://w3id.org/OntoGSN/example/rsc-audit#RSC_2025_Sn1_1_Tovtulkor_TOV01_4e896a65-ToE  https://w3id.org/OntoGSN/example/rsc-audit#RSC_2025_G1_1_Tovtulkor_TOV01
+        ado:ADOBranch  https://w3id.org/OntoGSN/example/rsc-audit#Artefact_fa297d14-retrieval  gsnaug:retrievedWith  https://w3id.org/OntoGSN/example/rsc-audit#Artefact_fa297d14  https://w3id.org/OntoGSN/example/rsc-audit#RSC_2025_Sn1_1_Tovtulkor_TOV01_4e896a65-ToE  https://w3id.org/OntoGSN/example/rsc-audit#RSC_2025_G1_1_Tovtulkor_TOV01
+      next cycle: gsn:Solution: settle the doubt           1
+      next cycle: gsnaug:Mechanism: adapt the mechanism to the new definition 2
+      next cycle: owl:Class: review the new definition     1
+      expected: 4 items, and the answer has 4 of the graph before the analysis: 0 extra, 0 missing. The analysis made 0 items
+      + gsn:inDoubt true             gsn:Solution 1
+b_impact (case_to_domain) over n1, 1 changes
+  sparql  ok   1 changes of   1 triples, impact +10 -5 triples on 10 subjects, next cycle 11 items, analysis   2189.4 ms (rules    112.9 ms), baseline rules    199.9 ms  the reference
+      targets (1|goal|1|1): https://w3id.org/OntoGSN/example/rsc-audit#RSC_2025_G1_1_Tovtulkor
+      RQ-CM-impact_on_organization: 0 rows before the change, 7 after the analysis (goal, product, item, kind, state)
+        https://w3id.org/OntoGSN/example/rsc-audit#RSC_2025_G1_1_Tovtulkor  nf:Tovtulkor  nf:Licence_Tovtulkor_Dordax  nf:Licence  under review
+        https://w3id.org/OntoGSN/example/rsc-audit#RSC_2025_G1_1_Tovtulkor  nf:Tovtulkor  nf:Licence_Tovtulkor_Huxbre  nf:Licence  under review
+        https://w3id.org/OntoGSN/example/rsc-audit#RSC_2025_G1_1_Tovtulkor  nf:Tovtulkor  nf:Operation_Tovtulkor_Dordax  nf:Operation  suspended
+        https://w3id.org/OntoGSN/example/rsc-audit#RSC_2025_G1_1_Tovtulkor  nf:Tovtulkor  nf:Operation_Tovtulkor_Huxbre  nf:Operation  suspended
+        https://w3id.org/OntoGSN/example/rsc-audit#RSC_2025_G1_1_Tovtulkor  nf:Tovtulkor  nf:Process_Tovtulkor_Balsenmur  nf:BusinessProcess  at risk
+        https://w3id.org/OntoGSN/example/rsc-audit#RSC_2025_G1_1_Tovtulkor  nf:Tovtulkor  nf:Process_Tovtulkor_Bredorryn  nf:BusinessProcess  at risk
+        https://w3id.org/OntoGSN/example/rsc-audit#RSC_2025_G1_1_Tovtulkor  nf:Tovtulkor  nf:Process_Tovtulkor_Tulrynryn  nf:BusinessProcess  at risk
+      next cycle: gsn:Goal: make valid again               3
+      next cycle: gsn:Strategy: make valid again           1
+      next cycle: nf:BusinessProcess: plan for the loss of the process 3
+      next cycle: nf:Licence: report to the authority      2
+      next cycle: nf:Operation: resume the operation       2
+      expected: 11 items, and the answer has 11 of the graph before the analysis: 0 extra, 0 missing. The analysis made 0 items
+      + gsn:valid false              gsn:Goal 2, gsn:Strategy 1
+      + nf:atRisk true               nf:BusinessProcess 3
+      + nf:suspended true            nf:Operation 2
+      + nf:underReview true          nf:Licence 2
+      - nf:atRisk false              nf:BusinessProcess 3
+      - nf:suspended false           nf:Operation 2
+  swrl    ok   1 changes of   1 triples, impact +10 -0 triples on 10 subjects, next cycle 11 items, analysis   2505.7 ms (rules   2474.2 ms), baseline rules   8531.0 ms  the same impact
+      targets (1|goal|1|1): https://w3id.org/OntoGSN/example/rsc-audit#RSC_2025_G1_1_Tovtulkor
+      RQ-CM-impact_on_organization: 0 rows before the change, 7 after the analysis (goal, product, item, kind, state)
+        https://w3id.org/OntoGSN/example/rsc-audit#RSC_2025_G1_1_Tovtulkor  nf:Tovtulkor  nf:Licence_Tovtulkor_Dordax  nf:Licence  under review
+        https://w3id.org/OntoGSN/example/rsc-audit#RSC_2025_G1_1_Tovtulkor  nf:Tovtulkor  nf:Licence_Tovtulkor_Huxbre  nf:Licence  under review
+        https://w3id.org/OntoGSN/example/rsc-audit#RSC_2025_G1_1_Tovtulkor  nf:Tovtulkor  nf:Operation_Tovtulkor_Dordax  nf:Operation  suspended
+        https://w3id.org/OntoGSN/example/rsc-audit#RSC_2025_G1_1_Tovtulkor  nf:Tovtulkor  nf:Operation_Tovtulkor_Huxbre  nf:Operation  suspended
+        https://w3id.org/OntoGSN/example/rsc-audit#RSC_2025_G1_1_Tovtulkor  nf:Tovtulkor  nf:Process_Tovtulkor_Balsenmur  nf:BusinessProcess  at risk
+        https://w3id.org/OntoGSN/example/rsc-audit#RSC_2025_G1_1_Tovtulkor  nf:Tovtulkor  nf:Process_Tovtulkor_Bredorryn  nf:BusinessProcess  at risk
+        https://w3id.org/OntoGSN/example/rsc-audit#RSC_2025_G1_1_Tovtulkor  nf:Tovtulkor  nf:Process_Tovtulkor_Tulrynryn  nf:BusinessProcess  at risk
+      next cycle: gsn:Goal: make valid again               3
+      next cycle: gsn:Strategy: make valid again           1
+      next cycle: nf:BusinessProcess: plan for the loss of the process 3
+      next cycle: nf:Licence: report to the authority      2
+      next cycle: nf:Operation: resume the operation       2
+      expected: 11 items, and the answer has 11 of the graph before the analysis: 0 extra, 0 missing. The analysis made 0 items
+      + gsn:valid false              gsn:Goal 2, gsn:Strategy 1
+      + nf:atRisk true               nf:BusinessProcess 3
+      + nf:suspended true            nf:Operation 2
+      + nf:underReview true          nf:Licence 2
+# 2026-12-19T19:20:07Z  exit code 0

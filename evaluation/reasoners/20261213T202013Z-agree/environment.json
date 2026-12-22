@@ -1,0 +1,82 @@
+{
+ "schema_version": 1,
+ "utc": "2026-12-13T20:20:13Z",
+ "machine": {
+  "system": "Windows-11-10.0.26200-SP0",
+  "processor": "Intel64 Family 6 Model 140 Stepping 1, GenuineIntel",
+  "logical_cpus": 8,
+  "memory_gb": 15.7
+ },
+ "python": "3.12.2",
+ "packages": {
+  "rdflib": "7.6.0",
+  "pyoxigraph": "0.5.13",
+  "owlready2": "0.47"
+ },
+ "java": "java version \"18.0.2.1\" 2022-08-18\nJava(TM) SE Runtime Environment (build 18.0.2.1+1-1)\nJava HotSpot(TM) 64-Bit Server VM (build 18.0.2.1+1-1, mixed mode, sharing)",
+ "libraries": {
+  "swrlapi": {
+   "drools-core": "7.74.1.Final",
+   "swrlapi": "2.1.4",
+   "swrlapi-drools-engine": "2.1.4"
+  },
+  "openllet": {
+   "openllet-owlapi": "2.6.5",
+   "owlapi-distribution": "5.5.1"
+  },
+  "hermit": {
+   "org.semanticweb.hermit": "1.4.5.519",
+   "owlapi-distribution": "5.1.9"
+  }
+ },
+ "graphdb": "10.5.0",
+ "git": {
+  "commit": "a4c2d8134f3036a7a685eaa829328adfd1ea10a1",
+  "changed_files": 0
+ },
+ "options": {
+  "verb": "agree",
+  "engines": [
+   "swrlapi",
+   "openllet",
+   "owlready",
+   "hermit",
+   "graphdb"
+  ],
+  "profiles": [
+   "rules",
+   "full"
+  ],
+  "inputs": [
+   "state-1",
+   "state-2",
+   "state-3",
+   "state-4",
+   "state-5",
+   "state-6"
+  ],
+  "timeout_s": 600,
+  "heap": "8g",
+  "rules": [
+   "RL-AUG-revise_issue_challenges_goal",
+   "RL-AUG-revise_issue_challenges_solution",
+   "RL-AUG-resolve_issue_defeats_goal",
+   "RL-AUG-resolve_issue_defeats_solution",
+   "RL-AUG-issue_goal_statement",
+   "RL-AUG-issue_goal_context",
+   "RL-AUG-issue_goal_context_from_solution",
+   "RL-AUG-part_inherits_checkable_with",
+   "RL-AUG-conforming_report_confirms_solution",
+   "RL-AUG-failing_report_refutes_solution",
+   "RL-AUG-conforming_part_report_confirms_solution",
+   "RL-AUG-failing_part_report_refutes_solution",
+   "RL-GSN-solution_propagation_true",
+   "RL-GSN-solution_propagation_false",
+   "RL-GSN-contradictory_goal_truth",
+   "RL-GSN-challenge_doubt",
+   "RL-GSN-defeated_invalidation",
+   "RL-GSN-defeater_declaration"
+  ],
+  "changes": false
+ }
+}

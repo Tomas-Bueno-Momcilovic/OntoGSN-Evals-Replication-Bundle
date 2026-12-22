@@ -1,0 +1,19 @@
+PREFIX gsn: <https://w3id.org/OntoGSN/ontology#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX schema: <http://schema.org/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX gsnaug: <https://w3id.org/OntoGSN/augmentation#>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX sh: <http://www.w3.org/ns/shacl#>
+
+INSERT {
+  ?auditCycle prov:endedAtTime ?at .
+}
+WHERE {
+  FILTER(BOUND(?audit) && BOUND(?cycle))
+  BIND(IRI(CONCAT(STR(?argument), "_", ?audit, "-", STR(?cycle))) AS ?auditCycle)
+  ?auditCycle a gsnaug:AuditCycle .
+  FILTER NOT EXISTS { ?auditCycle prov:endedAtTime ?ended }
+  BIND(COALESCE(?time, NOW()) AS ?at)
+}

@@ -1,0 +1,266 @@
+# The addendum of Qual1: one example for each read of the catalog that gives no row over
+# a world.
+#
+# The RSC audit does not use each part of GSN. It has no module, no contract and no
+# assurance claim point, it revises no requirement and no system, it states no valid
+# element and defeats no solution, and its case has no defect. So `docs/cq-gsn-expected.csv` states `empty` for the reads that ask for them. This
+# graph holds what such a read asks for, so that the read also gives a row.
+#
+# Only the proof of Qual1 reads this file (`python tools/eval_catalog.py proof`). The proof
+# first plays the world and records the answer of each read. Then it adds this graph to the
+# graph at the end of the play, and runs the reads that are expected to give no row again.
+# No world holds these triples, and no quantitative evaluation reads them.
+#
+# The graph stands alone. It names no node of a world, and each identifier starts with
+# "ADD.". So it fits each world, and it changes no answer over the nodes of the world.
+#
+# The last section is malformed on purpose: a duplicate identifier and a support cycle.
+# The two diagnostic reads need a defect to find.
+
+@prefix add:    <https://w3id.org/OntoGSN/example/rsc-audit-addendum#> .
+@prefix gsn:    <https://w3id.org/OntoGSN/ontology#> .
+@prefix gsnaug: <https://w3id.org/OntoGSN/augmentation#> .
+@prefix prov:   <http://www.w3.org/ns/prov#> .
+@prefix rdf:    <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:   <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix schema: <http://schema.org/> .
+
+
+#################################################################
+#    Modules: the argument of the ledger, of its platform, and
+#    the contract between them
+#    RQ-GSN-module_dependencies
+#    RQ-GSN-public_elements_in_contract_modules
+#    RQ-GSN-away_elements
+#################################################################
+
+add:M1 a gsn:Module ;
+    schema:identifier "ADD.M1" ;
+    rdfs:label "Ledger module"@en ;
+    gsn:statement "The argument for the ledger itself." ;
+    gsn:contract false ;
+    gsn:contains add:Arg1 .
+
+add:M2 a gsn:Module ;
+    schema:identifier "ADD.M2" ;
+    rdfs:label "Platform module"@en ;
+    gsn:statement "The argument for the platform that the ledger runs on." ;
+    gsn:contract false ;
+    gsn:contains add:Arg2 .
+
+add:M3 a gsn:Module ;
+    schema:identifier "ADD.M3" ;
+    rdfs:label "Ledger and platform contract"@en ;
+    gsn:statement "The contract between the argument of the ledger and the argument of the platform." ;
+    gsn:contract true ;
+    gsn:contains add:Arg3 .
+
+add:Arg1 a gsn:Argument ;
+    schema:identifier "ADD.Arg1" ;
+    gsn:statement "Argument over the controls of the ledger." ;
+    gsn:argumentType "risk" ;
+    gsn:contains add:G1 , add:S1 , add:G2 , add:G3 , add:C1 ,
+                 add:Sn1 , add:Sn2 , add:Sn3 .
+
+add:Arg2 a gsn:Argument ;
+    schema:identifier "ADD.Arg2" ;
+    gsn:statement "Argument over the access controls of the platform." ;
+    gsn:argumentType "risk" ;
+    gsn:contains add:G5 , add:Sn4 .
+
+add:Arg3 a gsn:Argument ;
+    schema:identifier "ADD.Arg3" ;
+    gsn:statement "Argument that the platform gives the ledger the access control that it needs." ;
+    gsn:argumentType "risk" ;
+    gsn:contains add:G6 .
+
+
+#################################################################
+#    The argument of the ledger
+#    RQ-GSN-validated_elements   (add:G3)
+#    RQ-AUG-requirement_revised  (add:G3, add:Req1, add:Req2)
+#################################################################
+
+add:G1 a gsn:Goal ;
+    schema:identifier "ADD.G1" ;
+    gsn:statement "The ledger meets the requirements of the audit." ;
+    gsn:top true ;
+    gsn:supportedBy add:S1 ;
+    gsn:inContextOf add:C1 .
+
+add:C1 a gsn:Context ;
+    schema:identifier "ADD.C1" ;
+    gsn:statement "Addendum ledger description and metadata." .
+
+add:S1 a gsn:Strategy ;
+    schema:identifier "ADD.S1" ;
+    gsn:statement "Argument over all controls of the ledger." ;
+    gsn:supportedBy add:G2 , add:G3 .
+
+# A goal that rests on a goal of each other module.
+add:G2 a gsn:Goal ;
+    schema:identifier "ADD.G2" ;
+    gsn:statement "Only an authorized person changes the ledger." ;
+    gsn:supportedBy add:G5 , add:G6 , add:Sn3 .
+
+# A goal that is valid, with no challenge, no doubt and no defeat. It comes from a
+# requirement that has a newer revision.
+add:G3 a gsn:Goal ;
+    schema:identifier "ADD.G3" ;
+    gsn:statement "A second person approves each change of the ledger." ;
+    gsn:valid true ;
+    gsn:true true ;
+    gsnaug:requiredBy add:Req1 ;
+    gsnaug:ownedBy add:Owner ;
+    gsn:supportedBy add:Sn1 , add:Sn2 .
+
+add:Req1 a gsnaug:Requirement ;
+    schema:identifier "ADD.Req1" ;
+    rdfs:label "Requirement on the approval of a change, revision 1"@en .
+
+add:Req2 a gsnaug:Requirement ;
+    schema:identifier "ADD.Req2" ;
+    rdfs:label "Requirement on the approval of a change, revision 2"@en ;
+    prov:wasRevisionOf add:Req1 .
+
+add:Owner a prov:Agent ;
+    schema:identifier "ADD.Owner" ;
+    rdfs:label "Owner of the ledger"@en .
+
+add:Author a prov:Agent ;
+    schema:identifier "ADD.Author" ;
+    rdfs:label "Developer of the ledger"@en .
+
+
+#################################################################
+#    The evidence of the ledger
+#    RQ-AUG-system_revised        (add:Art1, add:Ledger, add:Ledger2)
+#    RQ-AUG-artefacts_to_change   (add:Sn2, add:Sn3, add:Art2)
+#################################################################
+
+add:Ledger a gsnaug:System ;
+    schema:identifier "Addendum ledger" ;
+    rdfs:label "The ledger, version 1"@en .
+
+add:Ledger2 a gsnaug:System ;
+    schema:identifier "Addendum ledger, version 2" ;
+    rdfs:label "The ledger, version 2"@en ;
+    prov:wasRevisionOf add:Ledger .
+
+# An artefact from the first version of the system. No artefact from the second version
+# replaces it.
+add:Art1 a gsn:Artefact ;
+    schema:identifier "ADD.Art1" ;
+    rdfs:label "Approval records of the ledger"@en ;
+    gsnaug:generatedFrom add:Ledger .
+
+add:Art2 a gsn:Artefact ;
+    schema:identifier "ADD.Art2" ;
+    rdfs:label "Access list of the ledger"@en ;
+    gsnaug:generatedBy add:Author .
+
+add:Sn1 a gsn:Solution ;
+    schema:identifier "ADD.Sn1" ;
+    gsn:statement "Approval records of the ledger." ;
+    gsn:refersTo add:Art1 .
+
+# A defeated solution. A second solution rests on the same artefact.
+add:Sn2 a gsn:Solution ;
+    schema:identifier "ADD.Sn2" ;
+    gsn:statement "Access list of the ledger, as a list of the approvers." ;
+    gsn:defeated true ;
+    gsnaug:ownedBy add:Owner ;
+    gsn:refersTo add:Art2 .
+
+add:Sn3 a gsn:Solution ;
+    schema:identifier "ADD.Sn3" ;
+    gsn:statement "Access list of the ledger." ;
+    gsn:refersTo add:Art2 .
+
+
+#################################################################
+#    The argument of the platform, and the contract
+#################################################################
+
+# An away goal: the argument of the ledger refers to it from the module of the platform.
+add:G5 a gsn:Goal ;
+    schema:identifier "ADD.G5" ;
+    gsn:statement "The platform gives access to a named person only." ;
+    gsn:top true ;
+    gsn:away true ;
+    gsn:public true ;
+    gsn:supportedBy add:Sn4 .
+
+add:Sn4 a gsn:Solution ;
+    schema:identifier "ADD.Sn4" ;
+    gsn:statement "Access review of the platform." .
+
+add:G6 a gsn:Goal ;
+    schema:identifier "ADD.G6" ;
+    gsn:statement "The access control of the platform covers each account of the ledger." ;
+    gsn:top true ;
+    gsn:public true .
+
+
+#################################################################
+#    Assurance claim points
+#    RQ-GSN-assurance_claim_points
+#    RQ-GSN-claim_points_without_confidence_argument
+#################################################################
+
+add:ConfArg1 a gsn:Argument ;
+    schema:identifier "ADD.ConfArg1" ;
+    gsn:statement "The list of the controls of the ledger is complete." ;
+    gsn:argumentType "confidence" .
+
+# An assurance claim point with a confidence argument.
+add:R_G1_S1 a gsn:RelationshipWithConfidence ;
+    schema:identifier "ADD.R-G1-S1" ;
+    rdf:subject add:G1 ;
+    rdf:predicate gsn:supportedBy ;
+    rdf:object add:S1 ;
+    gsn:relationshipType "inferential" ;
+    gsn:assuranceClaimPoint true ;
+    gsn:associatedWith add:ConfArg1 .
+
+# An assurance claim point with no confidence argument.
+add:R_G3_Sn1 a gsn:RelationshipWithConfidence ;
+    schema:identifier "ADD.R-G3-Sn1" ;
+    rdf:subject add:G3 ;
+    rdf:predicate gsn:supportedBy ;
+    rdf:object add:Sn1 ;
+    gsn:relationshipType "evidential" ;
+    gsn:assuranceClaimPoint true .
+
+
+#################################################################
+#    Malformed on purpose
+#    RQ-GSN-duplicate_identifiers  (add:G7a, add:G7b)
+#    RQ-GSN-support_cycles         (add:G8, add:G9)
+#################################################################
+
+add:ArgDefects a gsn:Argument ;
+    schema:identifier "ADD.ArgDefects" ;
+    gsn:statement "Elements with a defect, for the diagnostic reads." ;
+    gsn:argumentType "risk" ;
+    gsn:contains add:G7a , add:G7b , add:G8 , add:G9 .
+
+# Two goals with one identifier.
+add:G7a a gsn:Goal ;
+    schema:identifier "ADD.G7" ;
+    gsn:statement "The ledger has a backup." .
+
+add:G7b a gsn:Goal ;
+    schema:identifier "ADD.G7" ;
+    gsn:statement "The backup of the ledger is tested each year." .
+
+# Two goals that support each other.
+add:G8 a gsn:Goal ;
+    schema:identifier "ADD.G8" ;
+    gsn:statement "The ledger is correct because its report is correct." ;
+    gsn:supportedBy add:G9 .
+
+add:G9 a gsn:Goal ;
+    schema:identifier "ADD.G9" ;
+    gsn:statement "The report is correct because the ledger is correct." ;
+    gsn:supportedBy add:G8 .

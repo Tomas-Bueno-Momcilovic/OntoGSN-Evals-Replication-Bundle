@@ -1,0 +1,17 @@
+PREFIX gsnaug:  <https://w3id.org/OntoGSN/augmentation#>
+PREFIX schema:  <http://schema.org/>
+PREFIX prov:    <http://www.w3.org/ns/prov#>
+
+SELECT ?cycleId ?issueId ?targetId ?outcome ?opened
+WHERE {
+  ?issue a gsnaug:Issue ;
+         schema:identifier ?issueId ;
+         gsnaug:issueType gsnaug:resolve ;
+         gsnaug:raisedIn ?cycle ;
+         gsnaug:raisedAgainst ?target .
+  ?cycle schema:identifier ?cycleId .
+  ?target schema:identifier ?targetId .
+  OPTIONAL { ?issue gsnaug:issueOutcome ?outcome }
+  OPTIONAL { ?cycle prov:startedAtTime ?opened }
+}
+ORDER BY ?cycleId ?issueId

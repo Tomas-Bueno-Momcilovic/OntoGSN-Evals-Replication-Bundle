@@ -1,0 +1,6 @@
+# 2026-12-19T19:17:12Z  a call of eval_all.py
+[master a9100f9] Record the manifest of the inputs of Quant3
+ 1 file changed, 296 insertions(+)
+ create mode 100644 evaluation/cia/inputs.json
+the commit is a9100f9, with 0 changed files
+# 2026-12-19T19:17:13Z  exit code 0

@@ -1,0 +1,179 @@
+{
+ "about": "The change impact analysis over the graph at the end of an audit cycle: what a change after one audit cycle means for the next cycle. The input is the graph of a complete audit after the close of its cycle (close), with the domain ontologies of the organization attached (attach): Azure DevOps (ado:) and the organization itself (nf:). A scenario enters one change, runs its rules until nothing changes, and the difference of the graph is the impact. From the domain to the case, the one interface is an artefact of the case that was derived from an item of the domain. The rules of this folder (RL-CM-) read the domain as the organization has it, and cross between it and the argument through such an artefact. Under the rule setting all, every rule of OntoGSN and of the Augmentation runs beside them (settings). Five of these carry a result through the argument: RL-GSN-context_scope and RL-GSN-context_scope_inheritance put each element under the holder of a context in the scope of that context (gsn:inScopeOf), and the rules of the group validity_propagation (RL-AUG-uninstantiated_invalid, RL-AUG-invalid_support, RL-AUG-invalid_context) make an element not valid when it has to be instantiated again, when a support of it is not valid, or when a context of its scope is not valid. Each scenario names its question: the read that answers the competency question of the scenario over the graph after the analysis. tools/eval_cia.py reads this file.",
+ "domain": [
+  "process/domain/domain.ttl",
+  "process/impact/cia/audit-reading.ttl",
+  "world/kg/ado/ado.ttl",
+  "process/impact/cia/ado-extension.ttl",
+  "world/kg/nf/nf.ttl",
+  "process/impact/cia/nf-business.ttl"
+ ],
+ "swrl": "process/impact/cia/impact-rules.ttl",
+ "ontogsn": {
+  "about": "The rules of OntoGSN and of the Augmentation that every cell under the rule setting all runs: all that have a SPARQL form and a SWRL form, in the order of the vendored registries. Under swrl, each rule goes to the first of the reasoners that runs it: Openllet, and the SWRLAPI with Drools for the rest. A rule that none of them runs is left out, and each cell names it. guarded names the process spec whose guarded rules run behind the guard of the runner under swrl: a value of theirs enters only where the element has none. The audit runs them so, and without the guard a resolved issue is true again beside false.",
+  "rules": "all",
+  "reasoners": [
+   "openllet",
+   "swrlapi"
+  ],
+  "guarded": "process/rsc-audit.json"
+ },
+ "settings": {
+  "all": {
+   "about": "The full analysis: the rules of the groups of the scenario, and every rule of OntoGSN and of the Augmentation (ontogsn).",
+   "ontogsn": true
+  },
+  "analysis": {
+   "about": "The rules of the groups of the scenario alone: the rules that connect the domain. No rule of OntoGSN or of the Augmentation runs, also none of the five that carry a result through the argument. So the impact is not complete, and the report compares the times of this setting, and not its impact. The difference between the times of the two settings is the cost of the rules of OntoGSN and of the Augmentation. Under swrl it also shows whether the largest world ends without them.",
+   "ontogsn": false
+  }
+ },
+ "close": {
+  "about": "The end of the audit cycle, for the input graphs. Every issue of the cycle has an outcome, so the doubt that the issues raised is settled: the write removes each gsn:inDoubt and each gsn:valid false when no issue is without an outcome. A control that failed is settled too: its issue ended as declined or as infeasible. The issue is raised against the claim, or it challenges the claim when the process moved it to an archive copy. The write replaces both links to the current claim with dom:settledAgainst and takes the defeat and the falsehood from the claim, so no rule defeats the claim again before the next cycle audits the control. The rules derive again what still holds. The read lists what is open after the rules: an issue without an outcome, a claim of a control that is not true, or is in doubt, not valid or defeated, an operation that is suspended, a license under review, and a process at risk. It leaves out the claim of a control that failed. A clean input has no such row.",
+  "write": "WQ-CM-close_cycle.rq",
+  "read": "RQ-CM-cycle_end.rq"
+ },
+ "attach": {
+  "about": "The domain ontologies of a world, and how the case refers to them. A world gets the facts of its domain from generated: tools/eval_cia.py inputs writes them beside the input graph. Each write then states a link between an artefact of the case and the domain that an audit does not write, what the artefact read, or the mechanism that checks it. A cell loads the data and runs the writes in this order before its baseline.",
+  "generated": {
+   "about": "The domain data of a world of the audit evaluation. The root of the world holds it, as the scope of the domain ontology under the criteria of the world (tools/gen_world.py). world is the file of its organization data. around lists the files of the part that a change enters, which no read of the audit takes: once per software product an Azure DevOps project with a repository, its main branch, a reviewer policy of the branch and a policy of the project over it, pull requests of the audited period, the operation of the product in some countries under licenses, and the business processes that depend on it. Each control has a version, and each evidence file of a design test has excerpts. The content is random, and the structure is the one that the rules and the attach writes read. tools/eval_cia.py inputs adds the links of the input graph (tools/gen_cia_domain.py): the period that the audit cycle audited, the repository of each store, and the main branch behind one evidence file of each software product.",
+   "world": "kg/nf/nf-data.ttl",
+   "around": [
+    "kg/ado/ado-data.ttl",
+    "kg/business/business-data.ttl"
+   ]
+  },
+  "writes": {
+   "WQ-CM-attach_entries.rq": "An entry of the run that is an artefact of the case, such as a control or a software product, was derived from the item of the domain that it names as its source (prov:wasDerivedFrom).",
+   "WQ-CM-attach_evidence.rq": "The evidence artefact of the solution of a claim was derived from each item of the domain that the entry of its evidence file names as its source (prov:wasDerivedFrom). A claim is a goal that a requirement asks for (gsnaug:requiredBy). The solution of an issue or of a response names the evidence file too, but its artefact is the record of the issue or of the response, which was not made from the file.",
+   "WQ-CM-attach_parts.rq": "An evidence artefact that was derived from a file of the organization gets one part per excerpt of that file. The part was derived from the excerpt, and it holds the checksum of the text that the audit read.",
+   "WQ-CM-attach_configuration.rq": "The goal of each software product with a repository is in the context of each policy of the Azure DevOps project that overrides a branch policy of that repository. The artefact of the context was derived from the policy.",
+   "WQ-CM-attach_readings.rq": "An artefact that was derived from an item with a version or a revision holds the number that the audit read (dom:sourceRevision).",
+   "WQ-CM-attach_review_table.rq": "For convenience, the evidence artefact that was derived from a branch of Azure DevOps, and the solution that refers to it, are named for what the evidence holds: the table of the pull requests and votes of the branch, such as a release log.",
+   "WQ-CM-attach_terms.rq": "The mechanism that retrieved, generated or checked an artefact reads the class of each item of the domain that the artefact was derived from (gsnaug:readsTerm): a class of Azure DevOps or of the organization. An audit states the terms of the mechanisms of an instantiation only.",
+   "WQ-CM-attach_mechanisms.rq": "Each rule of the groups instantiation, evidence, defeater and context is the check of a mechanism (gsnaug:Mechanism). Each artefact or part that such a rule reads is checkable with the mechanism of its rules (gsnaug:checkableWith). The mechanism of the excerpts decides the validity of a solution, so a rule of the Augmentation reads its failing report."
+  }
+ },
+ "expected": {
+  "about": "The items that the changes of a cell must reach: the elements of the argument and the entries of the domain ontologies. The read finds each changed target by what the change wrote, and follows the structure of the argument and of the domain data from it: the data references, the parts, the contexts and their scope, the mechanisms, each element above an element that is not valid (gsn:supportedBy), and the operations, licenses and processes of a product. No rule ran after the change, so the set does not come from a pass of the rules. A cell compares the answer with it: the items that the change adds to the read of next_cycle. An extra item is in the answer and not in the set. A missing item is in the set and not in the answer. An item that the analysis made, such as the solution of counterevidence, is in no set, and the record counts it apart. A row with via impact goes on from the argument to the organization. It counts only in a scenario with the group through.",
+  "read": "RQ-CM-expected_items.rq",
+  "through": "impact"
+ },
+ "next_cycle": {
+  "about": "What the next audit cycle has to address: each element of the argument with a flag that asks for work, each solution of counterevidence that challenges a claim and the pull request behind it, each control or policy with a newer revision than an artefact read, each excerpt with another text than a part read, each evidence file of a procedure that no artefact was derived from, each operation that is suspended, each license under review, and each process at risk. A cell reads it before the change and after the analysis, and the new rows are the work that the change adds.",
+  "read": "RQ-CM-next_cycle.rq"
+ },
+ "scale": {
+  "about": "The two sizes of a cell: the world, which gives the size of the graph, and the number of changes. A change of a scenario changes one item of the domain or of the case: its target. read lists the targets of each change in a world, after the attachment. A cell with k changes draws k of the targets, enters the write of its change for each, and then runs the analysis once. The draw takes seed, the name of the change, k and the number of the pass. So both versions get the same targets in a pass, and each pass has its own draw. changes holds the levels of k. With --changes, a scenario runs over a world at each level that the world has targets for. A world with a control that failed for missing evidence can have fewer targets of excerpt and of pull_request than software products. Its cell of the series with n changes takes each target that is there, and its record holds that number (changes_made). tools/eval_cia.py inputs counts the targets of each world into the manifest.",
+  "read": "RQ-CM-change_targets.rq",
+  "changes": [1, 2, 5, 10, 20],
+  "seed": 1,
+  "series": "The cells of a run without --changes: the series, and not the full grid of changes. one change per product: each scenario with n changes over a world of size n, the number after --n of the call of the world. one change: each scenario with 1 change over such a world. A world of size 1 has one cell for both. mixed: the mixed cell over each world. run --changes takes the levels that it names, and not the series."
+ },
+ "mixed": {
+  "about": "The mixed scenario: the closest to a year of changes, and then one analysis. Its cell enters n changes at once and runs the analysis once, with the rules of the groups of all scenarios. The n targets are drawn by seed from the targets of the changes of all scenarios together, so the kinds of change differ from pass to pass. n is the size of the world. The scenarios are its breakdown. The cell names no question: the read of next_cycle answers for it.",
+  "id": "mixed",
+  "category": "mixed"
+ },
+ "changes": {
+  "control": {
+   "about": "The target is a control of the organization that an artefact of the case was derived from. The control gets a new version, which asks for one more piece of evidence in the test of effectiveness on each product: an auditor requested a sample of the change records for the next cycle.",
+   "query": "WQ-CM-change_control.rq",
+   "values": {
+    "label": "change-record-sample.csv",
+    "time": "2026-01-15T10:00:00+00:00"
+   }
+  },
+  "excerpt": {
+   "about": "The target is the first excerpt of a document that an evidence artefact was derived from. Its text changes. Nobody knows yet whether the change matters for the argument.",
+   "query": "WQ-CM-change_excerpt.rq",
+   "values": {
+    "text": " This paragraph was revised after the audit."
+   }
+  },
+  "pull_request": {
+   "about": "The target is the main branch of a repository with earlier pull requests, when a claim rests on an evidence artefact that was derived from the branch. A pull request is completed into it after the audited period, and its creator approved it. numbered: each target gets its own number of the pull request.",
+   "query": "WQ-CM-change_pull_request.rq",
+   "numbered": "number",
+   "values": {
+    "number": 2001,
+    "time": "2026-01-15T10:00:00+00:00"
+   }
+  },
+  "project_policy": {
+   "about": "The target is a policy of an Azure DevOps project, which holds for every repository of the project and overrides its branch policies. It gets a new revision.",
+   "query": "WQ-CM-change_project_policy.rq"
+  },
+  "term": {
+   "about": "The target is a term of a domain ontology: a class that a mechanism reads, when a solution refers to an artefact that the mechanism retrieved, generated or checked. The term gets a new definition (skos:definition), with a time after the audited period (dcterms:modified). The write states the time as a data value too (dom:revisedAt), because a SWRL rule reads no annotation property. The data does not change. Nobody knows yet whether the items that the mechanisms read are still the items of the term.",
+   "query": "WQ-CM-change_term.rq",
+   "values": {
+    "definition": "This term was defined again after the audit.",
+    "time": "2026-01-15T10:00:00+00:00"
+   }
+  },
+  "goal": {
+   "about": "In the case: the target is the goal of a software product that the organization operates, or that a process depends on. It is not valid. The change names no cause.",
+   "query": "WQ-CM-change_goal.rq"
+  }
+ },
+ "interfaces": {
+  "instantiation": {
+   "about": "Instantiation Change: claim and evidence <-- gsn:InstantiationDataReference --> gsn:Artefact --> nf:Control. The control has a newer version than the artefact read",
+   "rules": [
+    "RL-CM-control_revised_claim",
+    "RL-CM-control_revised_evidence"
+   ]
+  },
+  "evidence": {
+   "about": "Evidence Change: gsn:Goal --> gsn:Solution --> gsn:Artefact <-- gsnaug:ArtefactPart --> nf:Excerpt. The text of the excerpt is not the text that the part read: the check of the part writes a failing sh:ValidationReport, and RL-AUG-failing_part_report_invalidates_solution makes the solution not valid",
+   "rules": [
+    "RL-CM-excerpt_changed_report"
+   ]
+  },
+  "defeater": {
+   "about": "Defeater Intro: gsn:Goal <-- gsn:Solution --> gsn:Artefact --> ado:ADOPullRequest. The pull request is counterevidence: a valid solution challenges the claim, and RL-GSN-challenge_defeat of OntoGSN defeats it. The claim is the one whose evidence was derived from the branch of the pull request: ado:ADOBranch <-- gsn:Artefact <-- gsn:Solution <-- gsn:Goal",
+   "rules": [
+    "RL-CM-self_approval_counterevidence",
+    "RL-CM-counterevidence_challenges_claim"
+   ]
+  },
+  "context": {
+   "about": "Context Change: gsn:Goal --> gsn:Context --> gsn:Artefact --> ado:ADOPolicy of the project. The policy has a newer revision than the artefact read",
+   "rules": [
+    "RL-CM-configuration_revised"
+   ]
+  },
+  "term": {
+   "about": "Term Change: gsn:Solution --> gsn:Artefact --> gsnaug:Mechanism --> a class of a domain ontology. The term has a definition from after the audited period: each solution whose artefact was retrieved, generated or checked with a mechanism that reads the term is in doubt. One rule per use of a mechanism. No rule of OntoGSN takes a doubt from a solution to its claim: a doubt rises from a relationship only. So the question reads the claims that rest on such a solution by gsn:supportedBy",
+   "rules": [
+    "RL-CM-term_revised_retrieval",
+    "RL-CM-term_revised_generation",
+    "RL-CM-term_revised_check"
+   ]
+  },
+  "impact": {
+   "about": "Business Impact: gsn:Goal --> gsnaug:System --> nf:SoftwareProduct <-- nf:Operation --> nf:Licence, and nf:SoftwareProduct <-- nf:BusinessProcess <-- nf:BusinessProcess. The goal is not valid, or false, whatever the cause",
+   "rules": [
+    "RL-CM-invalid_goal_suspends_operation",
+    "RL-CM-false_goal_suspends_operation",
+    "RL-CM-suspension_reviews_licence",
+    "RL-CM-invalid_goal_risks_dependent",
+    "RL-CM-false_goal_risks_dependent",
+    "RL-CM-risk_reaches_dependent"
+   ]
+  }
+ },
+ "categories": {
+  "domain_to_case": "A change of the domain, and its impact on the assurance case.",
+  "case_to_domain": "A state of the assurance case, and its impact on the domain."
+ },
+ "scenarios": [
+  {"id": "a_instantiation", "category": "domain_to_case", "change": "control", "interfaces": ["instantiation"], "question": "RQ-CM-impact_control_version.rq"},
+  {"id": "a_evidence", "category": "domain_to_case", "change": "excerpt", "interfaces": ["evidence"], "question": "RQ-CM-impact_changed_excerpt.rq"},
+  {"id": "a_defeater", "category": "domain_to_case", "change": "pull_request", "interfaces": ["defeater"], "question": "RQ-CM-impact_counterevidence.rq"},
+  {"id": "a_context", "category": "domain_to_case", "change": "project_policy", "interfaces": ["context"], "question": "RQ-CM-impact_context_revision.rq"},
+  {"id": "a_term", "category": "domain_to_case", "change": "term", "interfaces": ["term"], "question": "RQ-CM-impact_revised_term.rq"},
+  {"id": "b_impact", "category": "case_to_domain", "change": "goal", "interfaces": ["impact"], "question": "RQ-CM-impact_on_organization.rq"}
+ ]
+}

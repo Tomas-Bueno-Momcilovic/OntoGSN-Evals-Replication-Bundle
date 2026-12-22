@@ -1,0 +1,13 @@
+PREFIX dom: <https://w3id.org/OntoGSN/example/audit-domain#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?entry ?class ?code ?label
+WHERE {
+  ?entry a ?class .
+  OPTIONAL { ?entry dom:code ?code }
+  OPTIONAL { ?entry rdfs:label ?name }
+  OPTIONAL { ?entry dom:text ?text }
+  BIND(COALESCE(?name, ?text) AS ?label)
+  FILTER(STRSTARTS(STR(?class), STR(dom:)))
+}
+ORDER BY ?class ?code

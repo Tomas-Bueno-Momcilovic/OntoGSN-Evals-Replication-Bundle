@@ -1,0 +1,9 @@
+PREFIX dom: <https://w3id.org/OntoGSN/example/audit-domain#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?store ?store_label
+WHERE {
+  ?store a dom:StorageSystem ;
+    rdfs:label ?store_label .
+}
+ORDER BY ?store_label

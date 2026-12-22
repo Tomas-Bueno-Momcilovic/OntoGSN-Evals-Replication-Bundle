@@ -1,0 +1,34 @@
+PREFIX gsn:     <https://w3id.org/OntoGSN/ontology#>
+PREFIX gsnaug:  <https://w3id.org/OntoGSN/augmentation#>
+PREFIX schema:  <http://schema.org/>
+PREFIX sh:      <http://www.w3.org/ns/shacl#>
+PREFIX sp:      <http://spinrdf.org/sp#>
+PREFIX swrl:    <http://www.w3.org/2003/11/swrl#>
+
+SELECT ?solutionId ?artefact ?mechanism ?state
+       (GROUP_CONCAT(DISTINCT STR(?term); separator=", ") AS ?reads)
+WHERE {
+  ?solution a gsn:Solution ;
+            schema:identifier ?solutionId ;
+            gsn:refersTo ?artefact .
+  ?artefact ?use ?mechanism .
+  FILTER ( ?use IN ( gsnaug:retrievableWith, gsnaug:retrievedWith,
+                     gsnaug:generableWith,   gsnaug:generatedWith,
+                     gsnaug:checkableWith,   gsnaug:checkedWith ) )
+  OPTIONAL {
+    ?definition gsnaug:implements ?mechanism ;
+                a ?formalism .
+    FILTER ( ?formalism IN ( sh:NodeShape, sh:PropertyShape,
+                             sh:SPARQLSelectExecutable, sh:SPARQLAskExecutable,
+                             sh:SPARQLConstructExecutable, sh:SPARQLUpdateExecutable,
+                             swrl:Imp, sp:Query ) )
+  }
+  OPTIONAL { ?mechanism gsnaug:script    ?script }
+  OPTIONAL { ?mechanism gsnaug:readsTerm ?term }
+  BIND( IF(BOUND(?formalism), "in the graph",
+        IF(BOUND(?script),    "script in the graph",
+        IF(BOUND(?term),      "terms declared by hand",
+                              "opaque"))) AS ?state )
+}
+GROUP BY ?solutionId ?artefact ?mechanism ?state
+ORDER BY ?solutionId ?mechanism

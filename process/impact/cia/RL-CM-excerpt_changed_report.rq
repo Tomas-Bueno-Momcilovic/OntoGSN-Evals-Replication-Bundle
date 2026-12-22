@@ -1,0 +1,40 @@
+PREFIX gsn: <https://w3id.org/OntoGSN/ontology#>
+PREFIX gsnaug: <https://w3id.org/OntoGSN/augmentation#>
+PREFIX dom: <https://w3id.org/OntoGSN/example/audit-domain#>
+PREFIX ado: <https://w3id.org/OntoGSN/example/n-financials/ado#>
+PREFIX nf: <https://w3id.org/OntoGSN/example/n-financials/nf#>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX schema: <http://schema.org/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX sh: <http://www.w3.org/ns/shacl#>
+
+# name:      Excerpt Changed Report
+INSERT {
+  ?rep a sh:ValidationReport .
+  ?rep prov:wasGeneratedBy ?m .
+  ?rep prov:used ?pt .
+  ?rep sh:conforms false .
+  ?pt gsnaug:currentReport ?rep .
+}
+WHERE {
+  ?x a nf:Excerpt .
+  ?x nf:hasTextChecksum ?k .
+  ?pt prov:wasDerivedFrom ?x .
+  ?pt a gsnaug:ArtefactPart .
+  ?pt dom:sourceChecksum ?q .
+  BIND(CONCAT(STR(?k)) AS ?ks)
+  BIND(CONCAT(STR(?q)) AS ?qs)
+  FILTER(?ks != ?qs)
+  ?pt gsnaug:checkableWith ?m .
+  ?m gsnaug:decides "validity" .
+  BIND(CONCAT("Report-", REPLACE(STR(?pt), "^.*[#/]", "")) AS ?iriKey)
+  BIND(IRI(CONCAT(REPLACE(STR(?m), "[^#/]*$", ""),
+                  ENCODE_FOR_URI(?iriKey))) AS ?rep)
+  FILTER NOT EXISTS {
+    ?known a sh:ValidationReport .
+    ?known prov:wasGeneratedBy ?m .
+    ?known prov:used ?pt .
+    ?known sh:conforms false .
+    ?pt gsnaug:currentReport ?known .
+  }
+}

@@ -1,0 +1,26 @@
+# The roles of the audit process: the four lanes of the process drawing,
+# as OntoGSN Augmentation roles. A step of process/rsc-audit.json names its lane
+# in "role", and the runner binds ?role to the role whose rdfs:label it is.
+# The runner reads the lanes with augmentation/RQ-RSC-lanes.rq. schema:position is
+# the order in which a form offers them.
+
+@prefix aud: <https://w3id.org/OntoGSN/example/rsc-audit#> .
+@prefix gsnaug: <https://w3id.org/OntoGSN/augmentation#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix schema: <http://schema.org/> .
+
+aud:Role_Developer a gsnaug:Role ;
+    rdfs:label "Developer" ;
+    schema:position 1 .
+
+aud:Role_Process_Software_Owner a gsnaug:Role ;
+    rdfs:label "Process/Software Owner" ;
+    schema:position 2 .
+
+aud:Role_Compliance_Officer a gsnaug:Role ;
+    rdfs:label "Compliance Officer" ;
+    schema:position 3 .
+
+aud:Role_Auditor a gsnaug:Role ;
+    rdfs:label "Auditor" ;
+    schema:position 4 .

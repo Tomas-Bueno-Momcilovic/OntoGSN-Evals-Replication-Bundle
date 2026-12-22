@@ -1,0 +1,35 @@
+PREFIX gsn: <https://w3id.org/OntoGSN/ontology#>
+PREFIX gsnaug: <https://w3id.org/OntoGSN/augmentation#>
+PREFIX dom: <https://w3id.org/OntoGSN/example/audit-domain#>
+PREFIX ado: <https://w3id.org/OntoGSN/example/n-financials/ado#>
+PREFIX nf: <https://w3id.org/OntoGSN/example/n-financials/nf#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX schema: <http://schema.org/>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+DELETE {
+  ?artefact rdfs:label ?old .
+  ?solution gsn:statement ?was .
+}
+INSERT {
+  ?artefact rdfs:label ?label .
+  ?solution gsn:statement ?statement .
+}
+WHERE {
+  ?artefact a gsn:Artefact ;
+    prov:wasDerivedFrom ?branch .
+  ?branch a ado:ADOBranch ;
+    rdfs:label ?name ;
+    ado:hasRepository ?repository .
+  ?repository rdfs:label ?repo .
+  OPTIONAL { ?artefact rdfs:label ?old }
+  OPTIONAL {
+    ?solution a gsn:Solution ;
+      gsn:refersTo ?artefact ;
+      gsn:statement ?was .
+  }
+  BIND(CONCAT("Table of the pull requests and votes of ", STR(?repo), "/", STR(?name)) AS ?label)
+  BIND(CONCAT(?label, ".") AS ?statement)
+}

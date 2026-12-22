@@ -1,0 +1,254 @@
+# 2026-12-13T22:27:33Z  python tools/eval_audit.py run --out evaluation/audit/20261213T222733Z-run
+domain     is there: 1229 files, 20 regulations, 40 requirements, 20 products, 44 people, 20 controls, 20 policies, 800 procedures, 1216 evidence files, 50 issues, 50 responses, 36 questions, 36 answers, 20 scripts, 21 findings, 12 resolutions, 9 refusals, 2 losses, 22 mechanisms
+n1         is there: 36 files, 1 regulations, 2 requirements, 1 products, 6 people, 1 controls, 1 policies, 2 procedures, 3 evidence files, 3 issues, 3 responses, 4 questions, 4 answers, 1 scripts, 1 findings, 1 resolutions, 0 refusals, 0 losses, 3 mechanisms
+n5         is there: 44 files, 5 regulations, 10 requirements, 5 products, 14 people, 5 controls, 5 policies, 10 procedures, 11 evidence files, 5 issues, 5 responses, 6 questions, 6 answers, 5 scripts, 4 findings, 2 resolutions, 2 refusals, 1 losses, 7 mechanisms
+n10        is there: 58 files, 10 regulations, 20 requirements, 10 products, 24 people, 10 controls, 10 policies, 20 procedures, 25 evidence files, 15 issues, 15 responses, 12 questions, 12 answers, 10 scripts, 7 findings, 4 resolutions, 3 refusals, 1 losses, 12 mechanisms
+n20        is there: 83 files, 20 regulations, 40 requirements, 20 products, 44 people, 20 controls, 20 policies, 40 procedures, 50 evidence files, 30 issues, 30 responses, 24 questions, 24 answers, 20 scripts, 14 findings, 8 resolutions, 6 refusals, 2 losses, 22 mechanisms
+the result folder: evaluation/audit/20261213T222733Z-run
+23:27:36  n1 under sparql, play 1 of 3
+    sparql  ok   198 actions,   1834 triples, queries    2502.2 ms, rules    1045.3 ms, runner    1122.3 ms, play     5.2 s  the reference
+23:27:42  n1 under swrl, play 1 of 3
+    swrl    ok   198 actions,   1830 triples, queries    3623.5 ms, rules   11049.8 ms, runner    5056.0 ms, play    20.3 s  the graph differs in 2 and 6 lines
+23:28:03  n1 under swrl, play 2 of 3
+    swrl    ok   198 actions,   1830 triples, queries    3656.6 ms, rules   11079.9 ms, runner    4381.2 ms, play    19.6 s  the graph differs in 2 and 6 lines
+23:28:23  n1 under sparql, play 2 of 3
+    sparql  ok   198 actions,   1834 triples, queries    3436.4 ms, rules    1441.0 ms, runner    1501.6 ms, play     7.1 s  the same graph
+23:28:31  n1 under sparql, play 3 of 3
+    sparql  ok   198 actions,   1834 triples, queries    3296.0 ms, rules    1386.0 ms, runner    1471.1 ms, play     6.9 s  the same graph
+23:28:38  n1 under swrl, play 3 of 3
+    swrl    ok   198 actions,   1830 triples, queries    3826.7 ms, rules   11326.0 ms, runner    4704.7 ms, play    20.5 s  the graph differs in 2 and 6 lines
+23:28:59  n5 under sparql, play 1 of 3
+    sparql  ok   452 actions,   3552 triples, queries    5125.6 ms, rules    2117.7 ms, runner    3090.2 ms, play    10.8 s  the reference
+23:29:11  n5 under swrl, play 1 of 3
+    swrl    ok   452 actions,   3544 triples, queries    7842.1 ms, rules   23881.4 ms, runner    7016.2 ms, play    39.3 s  the graph differs in 5 and 13 lines
+23:29:51  n5 under swrl, play 2 of 3
+    swrl    ok   452 actions,   3544 triples, queries    7887.7 ms, rules   24131.9 ms, runner    7389.6 ms, play    40.0 s  the graph differs in 5 and 13 lines
+23:30:32  n5 under sparql, play 2 of 3
+    sparql  ok   452 actions,   3552 triples, queries    5088.3 ms, rules    2112.8 ms, runner    3051.6 ms, play    10.7 s  the same graph
+23:30:44  n5 under sparql, play 3 of 3
+    sparql  ok   452 actions,   3552 triples, queries    5286.9 ms, rules    2250.2 ms, runner    3313.4 ms, play    11.4 s  the same graph
+23:30:56  n5 under swrl, play 3 of 3
+    swrl    ok   452 actions,   3544 triples, queries    8070.9 ms, rules   24298.5 ms, runner    7167.5 ms, play    40.1 s  the graph differs in 5 and 13 lines
+23:31:37  n10 under sparql, play 1 of 3
+    sparql  ok  1073 actions,   7967 triples, queries   20625.3 ms, rules    8560.9 ms, runner   15583.9 ms, play    45.5 s  the reference
+23:32:24  n10 under swrl, play 1 of 3
+    swrl    ok  1073 actions,   7945 triples, queries   28241.0 ms, rules   92838.2 ms, runner   23379.9 ms, play   145.1 s  the graph differs in 13 and 35 lines
+23:34:51  n10 under swrl, play 2 of 3
+    swrl    ok  1073 actions,   7945 triples, queries   27461.2 ms, rules   89431.2 ms, runner   22655.0 ms, play   140.2 s  the graph differs in 13 and 35 lines
+23:37:13  n10 under sparql, play 2 of 3
+    sparql  ok  1073 actions,   7967 triples, queries   20366.9 ms, rules    8524.7 ms, runner   15647.2 ms, play    45.3 s  the same graph
+23:38:00  n10 under sparql, play 3 of 3
+    sparql  ok  1073 actions,   7967 triples, queries   21218.1 ms, rules    8776.7 ms, runner   16269.9 ms, play    47.0 s  the same graph
+23:38:48  n10 under swrl, play 3 of 3
+    swrl    ok  1073 actions,   7945 triples, queries   28236.5 ms, rules   90757.8 ms, runner   23246.0 ms, play   142.9 s  the graph differs in 13 and 35 lines
+23:41:13  n20 under sparql, play 1 of 3
+    sparql  ok  2146 actions,  15416 triples, queries   94706.5 ms, rules   31799.7 ms, runner   62953.4 ms, play   190.7 s  the reference
+23:44:28  n20 under swrl, play 1 of 3
+    swrl    ok  2146 actions,  15374 triples, queries  120689.5 ms, rules  315876.5 ms, runner   83970.3 ms, play   521.5 s  the graph differs in 27 and 69 lines
+23:53:13  n20 under swrl, play 2 of 3
+    swrl    ok  2146 actions,  15374 triples, queries  116648.3 ms, rules  307815.9 ms, runner   80920.3 ms, play   506.3 s  the graph differs in 27 and 69 lines
+00:01:43  n20 under sparql, play 2 of 3
+    sparql  ok  2146 actions,  15416 triples, queries   93741.8 ms, rules   30567.9 ms, runner   62172.5 ms, play   187.5 s  the same graph
+00:04:54  n20 under sparql, play 3 of 3
+    sparql  ok  2146 actions,  15416 triples, queries   94404.9 ms, rules   32003.4 ms, runner   65034.5 ms, play   192.4 s  the same graph
+00:08:10  n20 under swrl, play 3 of 3
+    swrl    ok  2146 actions,  15374 triples, queries  115587.6 ms, rules  299438.1 ms, runner   79493.6 ms, play   495.4 s  the graph differs in 27 and 69 lines
+
+The whole play. A time is the median of the plays that ended, with the shortest and the longest.
+"runner" is the time of the actions that is neither a query nor a rule: the comparison of the graph,
+once per round of the rules, the steps of the runner and the warm-up of the reasoners.
+| world | version | plays | not ended | actions             | triples                | play s                 | queries s              | rules s                | runner s            | graph against the reference    |
+| ----- | ------- | ----- | --------- | ------------------- | ---------------------- | ---------------------- | ---------------------- | ---------------------- | ------------------- | ------------------------------ |
+| n1    | sparql  | 3     | 0         | 198 (198 to 198)    | 1834 (1834 to 1834)    | 6.9 (5.2 to 7.1)       | 3.3 (2.5 to 3.4)       | 1.4 (1.0 to 1.4)       | 1.5 (1.1 to 1.5)    | the reference                  |
+| n1    | swrl    | 3     | 0         | 198 (198 to 198)    | 1830 (1830 to 1830)    | 20.3 (19.6 to 20.5)    | 3.7 (3.6 to 3.8)       | 11.1 (11.0 to 11.3)    | 4.7 (4.4 to 5.1)    | differs in 8 (8 to 8) lines    |
+| n5    | sparql  | 3     | 0         | 452 (452 to 452)    | 3552 (3552 to 3552)    | 10.8 (10.7 to 11.4)    | 5.1 (5.1 to 5.3)       | 2.1 (2.1 to 2.3)       | 3.1 (3.1 to 3.3)    | the reference                  |
+| n5    | swrl    | 3     | 0         | 452 (452 to 452)    | 3544 (3544 to 3544)    | 40.0 (39.3 to 40.1)    | 7.9 (7.8 to 8.1)       | 24.1 (23.9 to 24.3)    | 7.2 (7.0 to 7.4)    | differs in 18 (18 to 18) lines |
+| n10   | sparql  | 3     | 0         | 1073 (1073 to 1073) | 7967 (7967 to 7967)    | 45.5 (45.3 to 47.0)    | 20.6 (20.4 to 21.2)    | 8.6 (8.5 to 8.8)       | 15.6 (15.6 to 16.3) | the reference                  |
+| n10   | swrl    | 3     | 0         | 1073 (1073 to 1073) | 7945 (7945 to 7945)    | 142.9 (140.2 to 145.1) | 28.2 (27.5 to 28.2)    | 90.8 (89.4 to 92.8)    | 23.2 (22.7 to 23.4) | differs in 48 (48 to 48) lines |
+| n20   | sparql  | 3     | 0         | 2146 (2146 to 2146) | 15416 (15416 to 15416) | 190.7 (187.5 to 192.4) | 94.4 (93.7 to 94.7)    | 31.8 (30.6 to 32.0)    | 63.0 (62.2 to 65.0) | the reference                  |
+| n20   | swrl    | 3     | 0         | 2146 (2146 to 2146) | 15374 (15374 to 15374) | 506.3 (495.4 to 521.5) | 116.6 (115.6 to 120.7) | 307.8 (299.4 to 315.9) | 80.9 (79.5 to 84.0) | differs in 96 (96 to 96) lines |
+
+The version swrl: the reasoners and the guards. Medians of the plays.
+"outside the engine" is the part of the passes in which Python prepares the data and moves it.
+"stated" counts what told the runner what a write states: the move of a staged write, or a read.
+| world | reasoner           | passes              | pass s                 | outside the engine s | warm-up s        | kept out                  | overtaken  | rebuilds            | taken back       | read %        | stated              | stated s            |
+| ----- | ------------------ | ------------------- | ---------------------- | -------------------- | ---------------- | ------------------------- | ---------- | ------------------- | ---------------- | ------------- | ------------------- | ------------------- |
+| n1    | openllet           | 235 (235 to 235)    | 5.5 (5.5 to 5.7)       | 1.5 (1.5 to 1.5)     | 1.7 (1.5 to 1.9) |                           |            | 131 (131 to 131)    | 11 (11 to 11)    | 26 (26 to 26) | 167 (167 to 167)    | 0.7 (0.7 to 0.8)    |
+| n1    | openllet (guarded) | 230 (230 to 230)    | 5.5 (5.5 to 5.7)       | 1.5 (1.4 to 1.5)     | 1.5 (1.5 to 1.7) | 4160 (4160 to 4160)       | 0 (0 to 0) |                     |                  |               |                     |                     |
+| n5    | openllet           | 470 (470 to 470)    | 12.6 (12.5 to 12.7)    | 4.1 (4.0 to 4.2)     | 1.5 (1.4 to 1.5) |                           |            | 273 (273 to 273)    | 21 (21 to 21)    | 27 (27 to 27) | 369 (369 to 369)    | 1.6 (1.5 to 1.6)    |
+| n5    | openllet (guarded) | 428 (428 to 428)    | 11.5 (11.4 to 11.6)    | 3.4 (3.3 to 3.4)     | 1.5 (1.5 to 1.5) | 9665 (9665 to 9665)       | 0 (0 to 0) |                     |                  |               |                     |                     |
+| n10   | openllet           | 1207 (1207 to 1207) | 46.8 (46.5 to 48.0)    | 18.1 (17.7 to 18.7)  | 1.5 (1.4 to 1.5) |                           |            | 678 (678 to 678)    | 57 (57 to 57)    | 29 (29 to 29) | 979 (979 to 979)    | 4.7 (4.6 to 4.7)    |
+| n10   | openllet (guarded) | 1117 (1117 to 1117) | 43.9 (42.9 to 44.8)    | 14.5 (14.3 to 14.8)  | 1.5 (1.5 to 1.5) | 59798 (59798 to 59798)    | 0 (0 to 0) |                     |                  |               |                     |                     |
+| n20   | openllet           | 2425 (2425 to 2425) | 159.2 (153.3 to 163.4) | 65.0 (62.0 to 66.7)  | 1.5 (1.5 to 1.5) |                           |            | 1360 (1360 to 1360) | 112 (112 to 112) | 30 (30 to 30) | 1969 (1969 to 1969) | 14.6 (13.8 to 15.2) |
+| n20   | openllet (guarded) | 2241 (2241 to 2241) | 148.6 (146.2 to 152.4) | 53.3 (52.2 to 53.8)  | 1.4 (1.4 to 1.5) | 232619 (232619 to 232619) | 0 (0 to 0) |                     |                  |               |                     |                     |
+
+Per box in the world n1: the median time of one action in ms, as the median of the plays.
+| box                             | actions | sparql ms              | swrl ms                   | triples |
+| ------------------------------- | ------- | ---------------------- | ------------------------- | ------- |
+| start                           | 1       | 102.7 (64.9 to 122.1)  | 3586.6 (3313.3 to 3941.3) | 606     |
+| retrieve-evidence               | 13      | 45.6 (26.0 to 48.6)    | 112.6 (105.3 to 117.6)    | 1391    |
+| check-2                         | 10      | 47.3 (30.4 to 48.8)    | 130.3 (129.8 to 134.7)    | 1471    |
+| check-1                         | 10      | 49.3 (30.0 to 49.6)    | 119.6 (115.9 to 125.3)    | 1446    |
+| check-3                         | 9       | 44.2 (43.4 to 47.5)    | 126.4 (116.5 to 130.6)    | 1498    |
+| provide-evidence-2              | 10      | 38.3 (23.1 to 42.6)    | 112.6 (106.0 to 113.2)    | 1452    |
+| generate-evidence               | 11      | 23.8 (16.2 to 28.1)    | 99.5 (99.0 to 113.8)      | 1567    |
+| provide-evidence                | 10      | 38.8 (28.6 to 40.8)    | 104.8 (101.0 to 104.9)    | 1414    |
+| provide-evidence-3              | 9       | 40.2 (33.5 to 44.1)    | 115.3 (113.6 to 121.1)    | 1477    |
+| interpret-evidence-request      | 6       | 46.9 (27.0 to 47.2)    | 114.7 (109.7 to 115.4)    | 1116    |
+| revise-evidence-generation      | 2       | 104.7 (93.8 to 140.9)  | 237.4 (221.7 to 258.4)    | 1374    |
+| request-revision-3              | 2       | 110.2 (106.7 to 115.8) | 229.0 (210.5 to 234.5)    | 1169    |
+| check-control-compliance        | 3       | 72.8 (41.1 to 73.1)    | 136.2 (125.1 to 139.0)    | 1695    |
+| request-revision-2              | 2       | 84.2 (59.0 to 85.5)    | 196.6 (180.9 to 203.2)    | 1114    |
+| request-revision-1              | 2       | 67.6 (42.7 to 77.4)    | 190.2 (185.8 to 207.2)    | 1112    |
+| automate-evidence-generation    | 4       | 23.4 (15.6 to 24.1)    | 90.9 (89.3 to 96.4)       | 1488    |
+| define-control                  | 2       | 71.0 (45.7 to 83.1)    | 169.8 (145.0 to 175.4)    | 766     |
+| generate-report-entry           | 2       | 44.0 (36.6 to 47.0)    | 127.2 (112.1 to 132.2)    | 1841    |
+| request-clarification-1         | 2       | 52.2 (43.1 to 63.4)    | 124.2 (117.9 to 146.2)    | 1650    |
+| interpret-clarification-2       | 2       | 34.9 (28.5 to 41.5)    | 110.5 (101.6 to 119.9)    | 1649    |
+| implement-resolution            | 1       | 154.3 (91.2 to 154.4)  | 210.9 (203.1 to 221.7)    | 1837    |
+| revise-controls                 | 1       | 84.8 (73.2 to 87.9)    | 207.3 (170.1 to 235.4)    | 1346    |
+| interpret-clarification-1       | 2       | 29.9 (29.0 to 33.2)    | 97.5 (96.1 to 105.3)      | 1650    |
+| request-evidence                | 2       | 24.4 (13.4 to 25.1)    | 80.2 (77.0 to 88.7)       | 1065    |
+| request-clarification-2         | 1       | 49.0 (27.0 to 49.2)    | 143.5 (132.4 to 160.4)    | 777     |
+| generate-clarification-1        | 1       | 57.7 (40.6 to 61.0)    | 135.5 (93.8 to 158.1)     | 1651    |
+| end                             | 1       | 102.4 (80.9 to 103.1)  | 135.3 (135.0 to 168.3)    | 1834    |
+| generate-clarification-2        | 1       | 42.2 (26.5 to 43.1)    | 134.1 (121.9 to 145.9)    | 782     |
+| provide-interpreted-requirement | 1       | 73.2 (42.0 to 76.3)    | 130.4 (121.4 to 154.9)    | 671     |
+| interpret-law                   | 1       | 46.7 (31.6 to 54.7)    | 127.4 (99.8 to 132.3)     | 627     |
+| request-clarification-4         | 1       | 39.7 (22.3 to 43.1)    | 121.4 (106.7 to 179.4)    | 926     |
+| request-resolution              | 1       | 46.9 (39.3 to 49.1)    | 120.5 (113.4 to 142.1)    | 1726    |
+| interpret-resolution-request-2  | 1       | 33.5 (33.0 to 36.0)    | 109.4 (109.4 to 120.6)    | 1725    |
+| interpret-resolution-request-1  | 1       | 33.1 (31.6 to 34.3)    | 105.9 (105.3 to 106.1)    | 1726    |
+| generate-clarification-4        | 1       | 32.1 (24.4 to 38.7)    | 100.1 (100.0 to 159.1)    | 930     |
+| generate-clarification-3        | 1       | 39.0 (23.0 to 42.8)    | 89.8 (87.2 to 97.2)       | 866     |
+| request-clarification-3         | 1       | 31.2 (21.0 to 39.4)    | 81.9 (81.2 to 103.7)      | 860     |
+
+Per box in the world n5: the median time of one action in ms, as the median of the plays.
+| box                             | actions | sparql ms              | swrl ms                   | triples |
+| ------------------------------- | ------- | ---------------------- | ------------------------- | ------- |
+| retrieve-evidence               | 30      | 29.1 (27.2 to 30.6)    | 99.1 (97.6 to 106.5)      | 1826    |
+| start                           | 1       | 71.0 (69.0 to 87.6)    | 3253.8 (3233.3 to 3274.1) | 606     |
+| check-1                         | 20      | 38.0 (36.6 to 39.2)    | 132.6 (128.6 to 135.7)    | 2602    |
+| provide-evidence                | 21      | 36.4 (33.1 to 38.7)    | 132.4 (123.4 to 136.0)    | 2526    |
+| generate-evidence               | 25      | 22.0 (20.8 to 22.4)    | 112.8 (110.9 to 119.0)    | 2511    |
+| check-2                         | 19      | 35.1 (34.1 to 38.1)    | 140.7 (137.8 to 141.1)    | 2669    |
+| provide-evidence-2              | 19      | 35.5 (35.2 to 42.4)    | 129.1 (125.6 to 132.2)    | 2662    |
+| check-3                         | 17      | 34.2 (33.2 to 36.0)    | 142.6 (129.9 to 144.0)    | 2932    |
+| provide-evidence-3              | 17      | 38.1 (36.2 to 50.6)    | 123.8 (122.7 to 129.7)    | 2923    |
+| interpret-evidence-request      | 17      | 28.6 (27.6 to 29.8)    | 112.8 (107.4 to 121.0)    | 1550    |
+| check-control-compliance        | 7       | 65.1 (59.5 to 65.3)    | 174.6 (174.3 to 188.2)    | 3210    |
+| define-control                  | 7       | 34.1 (31.5 to 35.0)    | 145.1 (143.3 to 154.3)    | 1273    |
+| revise-evidence-generation      | 4       | 83.8 (79.3 to 83.9)    | 234.9 (223.4 to 240.7)    | 2570    |
+| automate-evidence-generation    | 10      | 18.1 (17.1 to 19.4)    | 91.9 (87.2 to 92.5)       | 2151    |
+| request-revision-1              | 4       | 49.9 (47.5 to 50.6)    | 167.5 (158.6 to 172.4)    | 2326    |
+| request-evidence                | 7       | 14.3 (13.2 to 14.7)    | 76.9 (74.0 to 78.7)       | 1346    |
+| request-revision-2              | 3       | 56.6 (55.9 to 62.1)    | 184.8 (173.7 to 186.6)    | 2268    |
+| interpret-resolution-request-1  | 4       | 27.8 (27.6 to 28.4)    | 130.8 (127.3 to 137.2)    | 3393    |
+| request-resolution              | 4       | 42.5 (38.9 to 42.9)    | 129.7 (126.7 to 133.3)    | 3375    |
+| implement-resolution            | 2       | 111.2 (106.2 to 112.2) | 255.4 (226.4 to 261.0)    | 3540    |
+| request-revision-3              | 2       | 81.2 (79.2 to 128.8)   | 212.3 (202.4 to 225.6)    | 2436    |
+| interpret-resolution-request-2  | 3       | 28.1 (27.6 to 28.3)    | 135.1 (134.6 to 135.7)    | 3391    |
+| fail-cannot-resolve             | 2       | 51.3 (47.5 to 61.4)    | 184.7 (179.3 to 199.6)    | 3596    |
+| generate-report-entry           | 2       | 47.1 (46.7 to 47.6)    | 172.7 (154.1 to 180.7)    | 3580    |
+| request-clarification-3         | 3       | 26.9 (25.7 to 28.0)    | 109.1 (105.3 to 113.0)    | 1602    |
+| request-clarification-1         | 2       | 46.9 (46.2 to 47.0)    | 154.4 (153.3 to 156.6)    | 3238    |
+| interpret-clarification-1       | 2       | 36.8 (36.5 to 42.5)    | 153.6 (136.6 to 153.6)    | 3238    |
+| generate-clarification-3        | 3       | 34.3 (34.0 to 34.5)    | 88.8 (88.0 to 102.1)      | 1625    |
+| interpret-clarification-2       | 2       | 35.8 (34.9 to 36.2)    | 137.4 (131.6 to 142.9)    | 3238    |
+| provide-interpreted-requirement | 1       | 168.7 (153.2 to 179.9) | 270.7 (265.4 to 379.1)    | 919     |
+| end                             | 1       | 131.6 (123.1 to 147.4) | 247.2 (221.7 to 248.8)    | 3552    |
+| request-clarification-2         | 2       | 28.1 (27.2 to 28.5)    | 116.5 (103.6 to 119.3)    | 1474    |
+| generate-clarification-2        | 2       | 31.2 (31.0 to 32.0)    | 112.9 (96.2 to 118.0)     | 1478    |
+| revise-controls                 | 1       | 81.8 (81.8 to 113.5)   | 206.2 (192.5 to 221.6)    | 2794    |
+| generate-clarification-1        | 1       | 60.3 (59.4 to 61.0)    | 196.5 (156.4 to 202.7)    | 3240    |
+| interpret-law                   | 1       | 100.5 (95.2 to 104.7)  | 193.4 (192.9 to 201.5)    | 707     |
+| request-clarification-4         | 2       | 27.5 (26.7 to 28.0)    | 82.3 (77.6 to 97.0)       | 1830    |
+| generate-clarification-4        | 2       | 33.9 (33.2 to 34.1)    | 80.5 (78.5 to 84.2)       | 1859    |
+| fail-missing-evidence           | 1       | 32.0 (31.5 to 32.8)    | 113.0 (111.4 to 113.6)    | 1848    |
+
+Per box in the world n10: the median time of one action in ms, as the median of the plays.
+| box                             | actions | sparql ms              | swrl ms                   | triples |
+| ------------------------------- | ------- | ---------------------- | ------------------------- | ------- |
+| retrieve-evidence               | 75      | 53.1 (51.8 to 53.8)    | 174.2 (171.6 to 190.0)    | 4559    |
+| provide-evidence                | 55      | 68.9 (66.5 to 69.3)    | 199.7 (190.9 to 213.4)    | 4993    |
+| provide-evidence-2              | 51      | 70.5 (69.3 to 84.4)    | 212.7 (208.8 to 223.0)    | 5244    |
+| provide-evidence-3              | 47      | 74.1 (73.6 to 77.7)    | 229.6 (214.9 to 232.1)    | 5401    |
+| check-1                         | 54      | 49.1 (48.5 to 50.6)    | 195.6 (194.9 to 196.2)    | 5125    |
+| check-2                         | 51      | 51.4 (50.6 to 51.6)    | 199.3 (197.9 to 203.8)    | 5259    |
+| generate-evidence               | 60      | 40.0 (38.9 to 40.4)    | 181.1 (174.4 to 183.8)    | 5477    |
+| check-3                         | 47      | 53.7 (53.4 to 54.3)    | 200.3 (192.5 to 209.9)    | 5408    |
+| interpret-evidence-request      | 43      | 36.2 (35.3 to 36.9)    | 137.2 (128.9 to 139.5)    | 2604    |
+| check-control-compliance        | 15      | 123.5 (121.7 to 124.1) | 327.0 (312.7 to 347.4)    | 7028    |
+| automate-evidence-generation    | 24      | 35.5 (34.2 to 36.4)    | 163.1 (153.2 to 167.4)    | 4882    |
+| revise-evidence-generation      | 10      | 111.2 (104.7 to 116.1) | 318.2 (312.2 to 329.1)    | 5888    |
+| start                           | 1       | 74.5 (73.3 to 74.9)    | 3248.8 (3198.1 to 3286.7) | 606     |
+| implement-resolution            | 7       | 139.3 (139.3 to 148.1) | 375.1 (373.2 to 375.4)    | 7626    |
+| define-control                  | 14      | 37.0 (36.4 to 37.2)    | 151.9 (147.3 to 159.0)    | 1918    |
+| request-revision-1              | 10      | 63.5 (59.9 to 65.5)    | 218.9 (208.7 to 222.5)    | 4436    |
+| interpret-resolution-request-1  | 9       | 51.0 (48.6 to 52.6)    | 240.9 (222.3 to 263.8)    | 7339    |
+| request-resolution              | 9       | 81.9 (80.1 to 82.2)    | 233.5 (225.0 to 241.4)    | 7315    |
+| interpret-resolution-request-2  | 8       | 48.5 (48.4 to 52.2)    | 238.9 (235.4 to 243.1)    | 7334    |
+| request-revision-3              | 8       | 90.0 (87.6 to 90.5)    | 240.4 (221.6 to 252.5)    | 3858    |
+| request-evidence                | 17      | 17.7 (17.7 to 18.1)    | 92.3 (91.1 to 95.6)       | 2083    |
+| request-revision-2              | 7       | 78.7 (73.7 to 79.4)    | 221.2 (212.6 to 226.7)    | 4258    |
+| revise-controls                 | 5       | 100.3 (99.4 to 109.1)  | 267.3 (267.3 to 292.9)    | 4925    |
+| fail-cannot-resolve             | 3       | 152.3 (146.8 to 159.9) | 432.7 (418.3 to 451.1)    | 7902    |
+| interpret-clarification-2       | 4       | 81.1 (79.7 to 81.1)    | 321.6 (305.9 to 326.3)    | 7092    |
+| request-clarification-1         | 4       | 93.5 (93.5 to 93.8)    | 306.1 (271.9 to 324.4)    | 7092    |
+| interpret-clarification-1       | 4       | 80.8 (80.4 to 81.0)    | 305.5 (288.0 to 332.3)    | 7092    |
+| generate-clarification-3        | 6       | 54.0 (52.9 to 56.4)    | 133.1 (103.3 to 138.8)    | 2622    |
+| end                             | 1       | 564.3 (529.4 to 585.0) | 720.2 (719.5 to 799.3)    | 7967    |
+| generate-report-entry           | 2       | 127.0 (121.6 to 127.1) | 345.1 (345.0 to 357.6)    | 7826    |
+| generate-clarification-1        | 2       | 159.1 (155.4 to 199.0) | 340.9 (338.4 to 441.0)    | 7093    |
+| request-clarification-3         | 6       | 36.5 (35.3 to 36.6)    | 108.9 (105.3 to 122.2)    | 2568    |
+| generate-clarification-2        | 4       | 48.5 (47.6 to 48.5)    | 144.8 (137.1 to 147.4)    | 2334    |
+| request-clarification-2         | 4       | 35.5 (35.0 to 35.6)    | 122.6 (112.1 to 135.4)    | 2327    |
+| generate-clarification-4        | 4       | 58.5 (57.5 to 58.6)    | 115.7 (106.1 to 137.2)    | 3095    |
+| provide-interpreted-requirement | 1       | 347.8 (331.7 to 348.4) | 443.2 (427.0 to 654.0)    | 1229    |
+| request-clarification-4         | 4       | 38.3 (36.5 to 39.3)    | 100.3 (89.5 to 125.7)     | 3023    |
+| interpret-law                   | 1       | 194.8 (191.3 to 210.2) | 305.2 (273.2 to 326.9)    | 807     |
+| fail-missing-evidence           | 1       | 46.7 (45.5 to 47.0)    | 135.4 (130.0 to 150.2)    | 3088    |
+
+Per box in the world n20: the median time of one action in ms, as the median of the plays.
+| box                             | actions | sparql ms                 | swrl ms                   | triples |
+| ------------------------------- | ------- | ------------------------- | ------------------------- | ------- |
+| provide-evidence-3              | 96      | 178.8 (175.2 to 194.6)    | 423.5 (415.1 to 487.8)    | 10058   |
+| provide-evidence-2              | 102     | 171.1 (169.5 to 171.2)    | 412.1 (403.6 to 462.2)    | 9820    |
+| provide-evidence                | 110     | 163.6 (163.5 to 163.9)    | 413.4 (383.2 to 439.4)    | 9462    |
+| retrieve-evidence               | 150     | 97.9 (97.2 to 99.8)       | 308.3 (304.1 to 342.3)    | 8598    |
+| check-2                         | 102     | 88.3 (85.7 to 94.0)       | 328.0 (321.1 to 362.1)    | 9836    |
+| check-1                         | 108     | 82.8 (79.3 to 87.2)       | 323.8 (323.0 to 352.0)    | 9595    |
+| generate-evidence               | 120     | 77.4 (74.9 to 77.6)       | 323.5 (310.9 to 342.3)    | 10432   |
+| check-3                         | 96      | 85.8 (83.3 to 97.8)       | 335.7 (324.2 to 360.4)    | 10072   |
+| check-control-compliance        | 30      | 245.8 (241.3 to 255.0)    | 602.9 (592.4 to 721.5)    | 13250   |
+| interpret-evidence-request      | 86      | 49.7 (48.6 to 50.0)       | 133.8 (133.3 to 143.2)    | 4565    |
+| automate-evidence-generation    | 48      | 62.0 (61.8 to 63.7)       | 283.1 (278.2 to 306.7)    | 9138    |
+| implement-resolution            | 16      | 258.6 (257.9 to 279.6)    | 642.9 (619.8 to 803.9)    | 14546   |
+| revise-evidence-generation      | 19      | 180.3 (178.2 to 180.8)    | 532.8 (528.2 to 565.2)    | 11311   |
+| interpret-resolution-request-1  | 20      | 95.0 (94.8 to 95.8)       | 427.0 (419.1 to 434.9)    | 13887   |
+| request-resolution              | 20      | 149.9 (147.1 to 151.6)    | 418.1 (410.5 to 429.1)    | 13809   |
+| interpret-resolution-request-2  | 18      | 93.8 (92.8 to 94.0)       | 423.4 (421.8 to 441.1)    | 13878   |
+| request-revision-1              | 19      | 88.1 (87.5 to 89.5)       | 358.3 (315.7 to 382.8)    | 8265    |
+| fail-cannot-resolve             | 6       | 480.2 (462.4 to 539.0)    | 1147.0 (1130.1 to 1172.3) | 15134   |
+| define-control                  | 28      | 43.3 (43.2 to 44.3)       | 169.6 (166.3 to 189.4)    | 3210    |
+| request-evidence                | 34      | 24.1 (23.6 to 24.4)       | 105.4 (104.0 to 111.2)    | 3554    |
+| request-revision-3              | 17      | 128.6 (127.2 to 182.4)    | 316.2 (296.1 to 354.2)    | 7127    |
+| interpret-clarification-2       | 8       | 192.9 (190.7 to 202.7)    | 567.1 (512.6 to 656.7)    | 13396   |
+| request-clarification-1         | 8       | 201.2 (200.6 to 207.8)    | 534.6 (520.1 to 538.9)    | 13396   |
+| interpret-clarification-1       | 8       | 192.5 (188.2 to 193.3)    | 524.6 (470.2 to 568.0)    | 13396   |
+| revise-controls                 | 10      | 148.2 (136.2 to 150.9)    | 409.1 (407.0 to 465.1)    | 9288    |
+| request-revision-2              | 13      | 111.5 (109.0 to 111.8)    | 304.1 (299.9 to 329.0)    | 7902    |
+| start                           | 1       | 81.8 (78.4 to 82.0)       | 3219.3 (3216.5 to 3244.2) | 606     |
+| generate-clarification-1        | 4       | 443.0 (437.4 to 445.4)    | 784.3 (744.8 to 1056.0)   | 13396   |
+| end                             | 1       | 2724.7 (2676.6 to 3834.0) | 3102.7 (3076.7 to 3120.5) | 15416   |
+| generate-clarification-3        | 12      | 117.4 (117.2 to 120.8)    | 189.0 (188.8 to 196.8)    | 4620    |
+| request-clarification-3         | 12      | 62.2 (58.0 to 63.2)       | 129.6 (124.7 to 140.7)    | 4500    |
+| generate-clarification-4        | 8       | 130.1 (127.0 to 132.7)    | 189.9 (182.8 to 193.4)    | 5544    |
+| generate-clarification-2        | 8       | 94.5 (92.6 to 96.7)       | 182.8 (170.8 to 189.6)    | 4038    |
+| generate-report-entry           | 2       | 331.6 (327.3 to 407.9)    | 694.4 (685.3 to 704.8)    | 14946   |
+| request-clarification-4         | 8       | 65.5 (62.8 to 65.9)       | 148.9 (142.4 to 152.6)    | 5409    |
+| request-clarification-2         | 8       | 53.6 (52.9 to 58.8)       | 136.4 (121.7 to 141.8)    | 4025    |
+| provide-interpreted-requirement | 1       | 733.8 (729.6 to 736.5)    | 903.7 (889.5 to 916.3)    | 1849    |
+| interpret-law                   | 1       | 390.1 (376.9 to 393.6)    | 578.8 (567.3 to 590.5)    | 1007    |
+| fail-missing-evidence           | 2       | 68.9 (67.1 to 73.1)       | 189.0 (182.9 to 213.8)    | 5568    |
+# 2026-12-13T23:16:29Z  exit code 0

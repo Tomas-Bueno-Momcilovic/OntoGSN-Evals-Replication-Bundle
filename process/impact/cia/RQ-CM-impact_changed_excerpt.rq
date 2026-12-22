@@ -1,0 +1,28 @@
+PREFIX gsn: <https://w3id.org/OntoGSN/ontology#>
+PREFIX gsnaug: <https://w3id.org/OntoGSN/augmentation#>
+PREFIX dom: <https://w3id.org/OntoGSN/example/audit-domain#>
+PREFIX ado: <https://w3id.org/OntoGSN/example/n-financials/ado#>
+PREFIX nf: <https://w3id.org/OntoGSN/example/n-financials/nf#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX schema: <http://schema.org/>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX sh: <http://www.w3.org/ns/shacl#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT DISTINCT ?excerpt ?part ?solution
+WHERE {
+  ?excerpt a nf:Excerpt ;
+    nf:hasTextChecksum ?checksum .
+  ?part a gsnaug:ArtefactPart ;
+    prov:wasDerivedFrom ?excerpt ;
+    dom:sourceChecksum ?read ;
+    gsnaug:partOf ?artefact ;
+    gsnaug:currentReport ?report .
+  FILTER(STR(?checksum) != STR(?read))
+  ?report sh:conforms false .
+  ?solution a gsn:Solution ;
+    gsn:refersTo ?artefact ;
+    gsn:valid false .
+}
+ORDER BY ?excerpt ?part ?solution

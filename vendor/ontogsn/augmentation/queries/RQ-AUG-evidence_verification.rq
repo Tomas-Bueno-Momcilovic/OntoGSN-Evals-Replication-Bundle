@@ -1,0 +1,14 @@
+PREFIX gsn:     <https://w3id.org/OntoGSN/ontology#>
+PREFIX gsnaug:  <https://w3id.org/OntoGSN/augmentation#>
+PREFIX schema:  <http://schema.org/>
+
+SELECT ?solutionId ?artefact ?mechanism ?reviewer ?valid
+WHERE {
+  ?solution a gsn:Solution ;
+            schema:identifier ?solutionId ;
+            gsn:refersTo ?artefact .
+  OPTIONAL { ?artefact gsnaug:checkedWith  ?mechanism }
+  OPTIONAL { ?artefact gsnaug:reviewedBy   ?reviewer }
+  OPTIONAL { ?solution gsn:valid ?valid }
+}
+ORDER BY ?solutionId

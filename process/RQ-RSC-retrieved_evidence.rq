@@ -1,0 +1,31 @@
+PREFIX gsn: <https://w3id.org/OntoGSN/ontology#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX schema: <http://schema.org/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?audit ?cycle ?software ?control ?evidence
+WHERE {
+  FILTER(BOUND(?argument) && BOUND(?audit) && BOUND(?cycle) && BOUND(?software) && BOUND(?control) && BOUND(?evidence))
+  FILTER EXISTS {
+    {
+      ?case gsn:contains ?artefact .
+      ?artefact a gsn:Artefact ;
+        rdfs:label ?label .
+      FILTER NOT EXISTS { ?reference gsn:refersTo ?artefact }
+      FILTER(?case = IRI(CONCAT(STR(?argument), "_", ?audit, "-case")))
+    }
+    UNION
+    {
+      ?instantiation gsn:contains ?issueGoal .
+      ?issueGoal gsn:challenges ?challenged ;
+        gsn:supportedBy ?issueSolution ;
+        gsn:inContextOf ?issueContext .
+      FILTER NOT EXISTS { ?issueSolution gsn:true ?decided }
+      ?issueContext a gsn:Context ;
+        gsn:refersTo ?artefact .
+      ?artefact a gsn:Artefact ;
+        rdfs:label ?label .
+      FILTER(?instantiation = IRI(CONCAT(STR(?argument), "_", ?audit)))
+    }
+  }
+}

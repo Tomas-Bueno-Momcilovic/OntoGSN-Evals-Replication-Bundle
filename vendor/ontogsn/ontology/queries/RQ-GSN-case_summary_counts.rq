@@ -1,0 +1,12 @@
+# expect: rows
+
+PREFIX gsn:  <https://w3id.org/OntoGSN/ontology#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?type (COUNT(DISTINCT ?element) AS ?count)
+WHERE {
+  ?element a ?type .
+  ?type rdfs:subClassOf* gsn:GSNElement .
+}
+GROUP BY ?type
+ORDER BY DESC(?count) ?type

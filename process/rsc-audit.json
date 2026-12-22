@@ -1,0 +1,2228 @@
+{
+  "about": "The software auditing process over the audit pattern (audit-pattern.ttl), as the Audit page of the OntoGSN Workbench draws it: each box with its write queries (SPARQL updates that write the case, run in the order given) and each arrow with its read query (the competency question the next activity relies on). The happy path and the revision and resolution deviations need OntoGSN alone. The spec names no data. The runner (tools/ac/) runs it over the data of a run.",
+  "template": "Arg-Audit",
+  "steps": [
+    {
+      "step": "start",
+      "activity": "ZXff6Ybwf3Hly8TBV8lQ-44",
+      "queries": [
+        "WQ-RSC-start.rq",
+        "WQ-RSC-start_case.rq",
+        "WQ-RSC-start_copy.rq",
+        "WQ-RSC-start_link.rq",
+        "WQ-RSC-start_data_reference.rq"
+      ],
+      "ontogsn": "partial",
+      "missing": "The audit cycle exists only in the ids. The cycle itself, when it opened, and the case it covers need the Augmentation (gsnaug:AuditCycle, coveredIn).",
+      "augmentation": [
+        "WQ-RSC-start.rq",
+        "WQ-RSC-start_case.rq",
+        "WQ-RSC-start_copy.rq",
+        "WQ-RSC-start_link.rq",
+        "WQ-RSC-start_data_reference.rq",
+        "augmentation/WQ-RSC-start_cycle.rq",
+        "augmentation/WQ-RSC-start_responsible.rq",
+        "augmentation/WQ-RSC-register_instantiation.rq"
+      ],
+      "run": {
+        "rows": {
+          "augmentation/WQ-RSC-start_responsible.rq": "domain/RQ-RSC-audit_people.rq"
+        },
+        "defaults": {
+          "audit": "{audit}",
+          "domain_ontology": "{namespace}"
+        },
+        "register": {
+          "query": "augmentation/WQ-RSC-register_instantiation.rq",
+          "over": "domain/RQ-RSC-audit_variables.rq"
+        }
+      }
+    },
+    {
+      "step": "start-to-interpret-law",
+      "transfer": "ZXff6Ybwf3Hly8TBV8lQ-45",
+      "from": "start",
+      "to": "interpret-law",
+      "path": "happy",
+      "query": "RQ-RSC-started_audit.rq",
+      "question": "Which elements of the audit remain to be instantiated?",
+      "ontogsn": "covered",
+      "augmentation": [
+        "RQ-RSC-started_audit.rq"
+      ]
+    },
+    {
+      "step": "interpret-law",
+      "activity": "n20",
+      "role": "Auditor",
+      "queries": [
+        "WQ-RSC-interpret_law_statement.rq"
+      ],
+      "ontogsn": "covered",
+      "augmentation": [
+        "WQ-RSC-interpret_law_statement.rq",
+        "augmentation/WQ-RSC-interpret_law_instantiated.rq",
+        "augmentation/WQ-RSC-interpret_law_author.rq",
+        "augmentation/WQ-RSC-interpret_law_part.rq"
+      ],
+      "run": {
+        "fanout": "domain/RQ-RSC-selected_requirements.rq"
+      }
+    },
+    {
+      "step": "interpret-law-to-provide",
+      "transfer": "e36",
+      "from": "interpret-law",
+      "to": "provide-interpreted-requirement",
+      "path": "happy",
+      "query": "RQ-RSC-interpreted_law.rq",
+      "question": "Which legal statements have been interpreted, and wait for the control that answers them?",
+      "ontogsn": "covered",
+      "augmentation": [
+        "RQ-RSC-interpreted_law.rq"
+      ]
+    },
+    {
+      "step": "provide-interpreted-requirement",
+      "activity": "n21",
+      "role": "Auditor",
+      "queries": [
+        "WQ-RSC-provide_interpreted_requirement_branch.rq",
+        "WQ-RSC-provide_interpreted_requirement_link.rq",
+        "WQ-RSC-provide_interpreted_requirement.rq"
+      ],
+      "ontogsn": "covered",
+      "augmentation": [
+        "augmentation/WQ-RSC-instantiate.rq",
+        "WQ-RSC-provide_interpreted_requirement.rq",
+        "augmentation/WQ-RSC-provide_interpreted_requirement_part.rq",
+        "augmentation/WQ-RSC-provide_interpreted_requirement_owner.rq",
+        "augmentation/WQ-RSC-control_requirement.rq"
+      ],
+      "run": {
+        "fanout": "domain/RQ-RSC-registered_controls.rq",
+        "rows": {
+          "WQ-RSC-provide_interpreted_requirement.rq": "domain/RQ-RSC-control_requirements.rq",
+          "augmentation/WQ-RSC-provide_interpreted_requirement_part.rq": "domain/RQ-RSC-control_requirements.rq",
+          "augmentation/WQ-RSC-control_requirement.rq": "domain/RQ-RSC-control_requirements.rq"
+        },
+        "instantiates": "control",
+        "instantiated": "augmentation/RQ-RSC-instantiated_rows.rq"
+      }
+    },
+    {
+      "step": "provide-to-define-control",
+      "transfer": "e35",
+      "from": "provide-interpreted-requirement",
+      "to": "define-control",
+      "path": "happy",
+      "query": "RQ-RSC-interpreted_requirements.rq",
+      "question": "Which control goals have their control, under which legal statement?",
+      "ontogsn": "covered",
+      "augmentation": [
+        "../vendor/ontogsn/augmentation/queries/RQ-AUG-requirement_source.rq",
+        "../vendor/ontogsn/augmentation/queries/RQ-AUG-assured_system.rq",
+        "../vendor/ontogsn/augmentation/queries/RQ-AUG-instantiated_elements.rq"
+      ]
+    },
+    {
+      "step": "define-control",
+      "activity": "n18",
+      "role": "Compliance Officer",
+      "queries": [
+        "WQ-RSC-define_control.rq",
+        "WQ-RSC-define_control_branch.rq",
+        "WQ-RSC-define_control_link.rq"
+      ],
+      "ontogsn": "covered",
+      "augmentation": [
+        "augmentation/WQ-RSC-instantiate.rq",
+        "WQ-RSC-define_control_branch.rq",
+        "WQ-RSC-define_control_link.rq",
+        "augmentation/WQ-RSC-define_control_responsible.rq",
+        "augmentation/WQ-RSC-define_control_responsible_person.rq",
+        "augmentation/WQ-RSC-define_control_owner.rq",
+        "augmentation/WQ-RSC-define_control_system.rq",
+        "augmentation/WQ-RSC-define_control_requirement.rq"
+      ],
+      "run": {
+        "fanout": "domain/RQ-RSC-registered_software.rq",
+        "rows": {
+          "augmentation/WQ-RSC-define_control_responsible.rq": "domain/RQ-RSC-developers.rq",
+          "augmentation/WQ-RSC-define_control_responsible_person.rq": "domain/RQ-RSC-responsible_person.rq"
+        },
+        "instantiates": "software",
+        "instantiated": "augmentation/RQ-RSC-instantiated_rows.rq"
+      }
+    },
+    {
+      "step": "define-control-to-request-evidence",
+      "transfer": "e34",
+      "from": "define-control",
+      "to": "request-evidence",
+      "path": "happy",
+      "query": "RQ-RSC-defined_controls.rq",
+      "question": "Which control goals are defined for a software system, under which legal statement?",
+      "ontogsn": "covered",
+      "augmentation": [
+        "../vendor/ontogsn/ontology/queries/RQ-GSN-undeveloped_claims_for_system.rq"
+      ]
+    },
+    {
+      "step": "request-evidence",
+      "activity": "n13",
+      "role": "Compliance Officer",
+      "queries": [],
+      "ontogsn": "needs-augmentation",
+      "missing": "OntoGSN has no request: the solution that still reads <evidence> stands for it. The request, who made it and what it asks for need the Augmentation.",
+      "augmentation": [
+        "augmentation/WQ-RSC-request_evidence_owner.rq"
+      ]
+    },
+    {
+      "step": "request-evidence-to-interpret",
+      "transfer": "ZXff6Ybwf3Hly8TBV8lQ-23",
+      "from": "request-evidence",
+      "to": "interpret-evidence-request",
+      "path": "happy",
+      "query": "RQ-RSC-requested_evidence.rq",
+      "question": "Which control goals have a solution that still reads <evidence>?",
+      "ontogsn": "partial",
+      "missing": "The read finds the control goals that await evidence, but not what was asked for. The request itself needs the Augmentation.",
+      "augmentation": [
+        "../vendor/ontogsn/augmentation/queries/RQ-AUG-who_retrieves_evidence.rq"
+      ]
+    },
+    {
+      "step": "interpret-evidence-request",
+      "activity": "ZXff6Ybwf3Hly8TBV8lQ-22",
+      "role": "Process/Software Owner",
+      "queries": [
+        "WQ-RSC-interpret_evidence_request.rq",
+        "WQ-RSC-interpret_evidence_request_link.rq"
+      ],
+      "ontogsn": "covered",
+      "augmentation": [
+        "WQ-RSC-interpret_evidence_request.rq",
+        "WQ-RSC-interpret_evidence_request_link.rq",
+        "augmentation/WQ-RSC-evidence_test.rq",
+        "augmentation/WQ-RSC-evidence_owner.rq"
+      ],
+      "run": {
+        "repeat": true,
+        "suggest": {
+          "evidence_label": "domain/RQ-RSC-evidence_files.rq"
+        }
+      }
+    },
+    {
+      "step": "interpret-to-retrieve-evidence",
+      "transfer": "e38",
+      "from": "interpret-evidence-request",
+      "to": "retrieve-evidence",
+      "path": "happy",
+      "query": "RQ-RSC-claims_awaiting_evidence.rq",
+      "question": "Which solutions name an evidence item but refer to no artefact yet?",
+      "ontogsn": "covered",
+      "augmentation": [
+        "../vendor/ontogsn/augmentation/queries/RQ-AUG-evidence_location.rq"
+      ]
+    },
+    {
+      "step": "retrieve-evidence",
+      "activity": "n10",
+      "role": "Developer",
+      "queries": [
+        "WQ-RSC-retrieve_evidence.rq"
+      ],
+      "ontogsn": "partial",
+      "missing": "The artefact has a label only. Where it is kept, how it was fetched, and which older artefact it replaces need the Augmentation (gsnaug:storedIn, retrievedWith, replaces).",
+      "augmentation": [
+        "WQ-RSC-retrieve_evidence.rq",
+        "augmentation/WQ-RSC-retrieve_evidence_mechanism.rq",
+        "augmentation/WQ-RSC-retrieve_evidence_store.rq",
+        "augmentation/WQ-RSC-retrieve_evidence_source.rq"
+      ],
+      "run": {
+        "choices": {
+          "store": "domain/RQ-RSC-stores.rq",
+          "source": "domain/RQ-RSC-systems.rq"
+        },
+        "suggest": {
+          "mechanism_label": "domain/RQ-RSC-mechanisms_retrieval.rq"
+        }
+      }
+    },
+    {
+      "step": "retrieve-to-generate-evidence",
+      "transfer": "ZXff6Ybwf3Hly8TBV8lQ-26",
+      "from": "retrieve-evidence",
+      "to": "generate-evidence",
+      "path": "happy",
+      "guard": "evidence not yet available",
+      "queries": [],
+      "ontogsn": "needs-augmentation",
+      "missing": "Which mechanism to run, and what it produced, need the Augmentation (gsnaug:generableWith, generatedWith).",
+      "augmentation": [
+        "../vendor/ontogsn/augmentation/queries/RQ-AUG-evidence_production.rq"
+      ]
+    },
+    {
+      "step": "generate-evidence",
+      "activity": "ZXff6Ybwf3Hly8TBV8lQ-5",
+      "role": "Developer",
+      "queries": [],
+      "ontogsn": "needs-augmentation",
+      "missing": "The evidence is generated outside the case. The mechanism that generates an artefact needs the Augmentation (gsnaug:Mechanism, generableWith, generatedWith).",
+      "augmentation": [
+        "augmentation/WQ-RSC-generate_evidence_mechanism.rq"
+      ],
+      "run": {
+        "suggest": {
+          "evidence_label": "domain/RQ-RSC-evidence_files.rq",
+          "mechanism_label": "domain/RQ-RSC-mechanisms_generation.rq"
+        }
+      }
+    },
+    {
+      "step": "generate-to-automate-evidence-generation",
+      "transfer": "ZXff6Ybwf3Hly8TBV8lQ-11",
+      "from": "generate-evidence",
+      "to": "automate-evidence-generation",
+      "path": "automation",
+      "guard": "automation attempted",
+      "queries": [],
+      "ontogsn": "needs-augmentation",
+      "missing": "Which mechanism to run, and what it produced, need the Augmentation (gsnaug:generableWith, generatedWith).",
+      "augmentation": [
+        "../vendor/ontogsn/augmentation/queries/RQ-AUG-manual_evidence.rq",
+        "../vendor/ontogsn/augmentation/queries/RQ-AUG-automation_feasibility.rq"
+      ]
+    },
+    {
+      "step": "automate-evidence-generation",
+      "activity": "ZXff6Ybwf3Hly8TBV8lQ-7",
+      "role": "Developer",
+      "queries": [],
+      "ontogsn": "needs-augmentation",
+      "missing": "The mechanism that generates the evidence without manual work needs the Augmentation (gsnaug:Mechanism, automated, script).",
+      "augmentation": [
+        "augmentation/WQ-RSC-automate_evidence_generation.rq"
+      ],
+      "run": {
+        "suggest": {
+          "mechanism_label": "domain/RQ-RSC-mechanisms_generation.rq"
+        }
+      }
+    },
+    {
+      "step": "automate-to-generate-evidence",
+      "transfer": "ZXff6Ybwf3Hly8TBV8lQ-28",
+      "from": "automate-evidence-generation",
+      "to": "generate-evidence",
+      "path": "automation",
+      "guard": "automation succeeded",
+      "queries": [],
+      "ontogsn": "needs-augmentation",
+      "missing": "Which mechanism to run, and what it produced, need the Augmentation (gsnaug:generableWith, generatedWith).",
+      "augmentation": [
+        "../vendor/ontogsn/augmentation/queries/RQ-AUG-automated_evidence.rq"
+      ]
+    },
+    {
+      "step": "generate-to-retrieve-evidence",
+      "transfer": "ZXff6Ybwf3Hly8TBV8lQ-27",
+      "from": "generate-evidence",
+      "to": "retrieve-evidence",
+      "path": "happy",
+      "queries": [],
+      "ontogsn": "needs-augmentation",
+      "missing": "Which mechanism to run, and what it produced, need the Augmentation (gsnaug:generableWith, generatedWith).",
+      "augmentation": [
+        "../vendor/ontogsn/augmentation/queries/RQ-AUG-evidence_production.rq"
+      ]
+    },
+    {
+      "step": "retrieve-to-provide-evidence",
+      "transfer": "e25",
+      "from": "retrieve-evidence",
+      "to": "provide-evidence",
+      "path": "happy",
+      "query": "RQ-RSC-retrieved_evidence.rq",
+      "question": "Which retrieved artefacts are not attached yet?",
+      "ontogsn": "covered",
+      "augmentation": [
+        "RQ-RSC-retrieved_evidence.rq"
+      ]
+    },
+    {
+      "step": "provide-evidence",
+      "activity": "n11",
+      "role": "Developer",
+      "queries": [
+        "WQ-RSC-provide_evidence.rq"
+      ],
+      "ontogsn": "covered",
+      "augmentation": [
+        "WQ-RSC-provide_evidence.rq",
+        "augmentation/WQ-RSC-evidence_owner.rq",
+        "augmentation/WQ-RSC-provide_evidence_replaces.rq",
+        "augmentation/WQ-RSC-provide_evidence_part.rq"
+      ]
+    },
+    {
+      "step": "provide-to-check-1",
+      "transfer": "e27",
+      "from": "provide-evidence",
+      "to": "check-1",
+      "path": "happy",
+      "guard": "digital channel available",
+      "query": "RQ-RSC-provided_evidence.rq",
+      "question": "Which solutions refer to an artefact, and what truth value do they carry?",
+      "ontogsn": "covered",
+      "augmentation": [
+        "RQ-RSC-provided_evidence.rq"
+      ]
+    },
+    {
+      "step": "check-1",
+      "activity": "ZXff6Ybwf3Hly8TBV8lQ-14",
+      "role": "Process/Software Owner",
+      "queries": [
+        "WQ-RSC-check_evidence_correctness.rq",
+        "WQ-RSC-check_evidence_correctness_issue.rq",
+        "WQ-RSC-check_evidence_correctness_response.rq"
+      ],
+      "ontogsn": "partial",
+      "missing": "OntoGSN records the verdict only. Who checked the evidence, when, and with which mechanism need the Augmentation (gsnaug:checkedWith, reviewedBy, and the report the check leaves).",
+      "augmentation": [
+        "WQ-RSC-check_evidence_correctness.rq",
+        "WQ-RSC-check_evidence_correctness_issue.rq",
+        "WQ-RSC-check_evidence_correctness_response.rq",
+        "augmentation/WQ-RSC-check_evidence_review.rq",
+        "augmentation/WQ-RSC-check_evidence_report.rq",
+        "augmentation/WQ-RSC-evidence_issue_closure.rq"
+      ],
+      "run": {
+        "suggest": {
+          "mechanism_label": "domain/RQ-RSC-mechanisms_check.rq"
+        }
+      }
+    },
+    {
+      "step": "check-1-to-provide",
+      "transfer": "ZXff6Ybwf3Hly8TBV8lQ-16",
+      "from": "check-1",
+      "to": "provide-evidence-2",
+      "path": "happy",
+      "guard": "evidence satisfies rules",
+      "query": "RQ-RSC-checked_evidence.rq",
+      "question": "Which solutions are checked as correct, under which claims?",
+      "ontogsn": "covered",
+      "augmentation": [
+        "../vendor/ontogsn/augmentation/queries/RQ-AUG-evidence_verification.rq"
+      ]
+    },
+    {
+      "step": "provide-evidence-2",
+      "activity": "ZXff6Ybwf3Hly8TBV8lQ-15",
+      "role": "Process/Software Owner",
+      "queries": [
+        "WQ-RSC-provide_evidence.rq"
+      ],
+      "ontogsn": "covered",
+      "augmentation": [
+        "WQ-RSC-provide_evidence.rq",
+        "augmentation/WQ-RSC-evidence_owner.rq",
+        "augmentation/WQ-RSC-provide_evidence_replaces.rq",
+        "augmentation/WQ-RSC-provide_evidence_part.rq"
+      ]
+    },
+    {
+      "step": "provide-to-check-2",
+      "transfer": "ZXff6Ybwf3Hly8TBV8lQ-17",
+      "from": "provide-evidence-2",
+      "to": "check-2",
+      "path": "happy",
+      "query": "RQ-RSC-provided_evidence.rq",
+      "question": "Which solutions refer to an artefact, and what truth value do they carry?",
+      "ontogsn": "covered",
+      "augmentation": [
+        "../vendor/ontogsn/augmentation/queries/RQ-AUG-evidence_verification.rq"
+      ]
+    },
+    {
+      "step": "check-2",
+      "activity": "n14",
+      "role": "Compliance Officer",
+      "queries": [
+        "WQ-RSC-check_evidence_correctness.rq",
+        "WQ-RSC-check_evidence_correctness_issue.rq",
+        "WQ-RSC-check_evidence_correctness_response.rq"
+      ],
+      "ontogsn": "partial",
+      "missing": "OntoGSN records the verdict only. Who checked the evidence, when, and with which mechanism need the Augmentation (gsnaug:checkedWith, reviewedBy, and the report the check leaves).",
+      "augmentation": [
+        "WQ-RSC-check_evidence_correctness.rq",
+        "WQ-RSC-check_evidence_correctness_issue.rq",
+        "WQ-RSC-check_evidence_correctness_response.rq",
+        "augmentation/WQ-RSC-check_evidence_review.rq",
+        "augmentation/WQ-RSC-check_evidence_report.rq",
+        "augmentation/WQ-RSC-evidence_issue_closure.rq"
+      ],
+      "run": {
+        "suggest": {
+          "mechanism_label": "domain/RQ-RSC-mechanisms_check.rq"
+        }
+      }
+    },
+    {
+      "step": "check-2-to-provide",
+      "transfer": "ZXff6Ybwf3Hly8TBV8lQ-34",
+      "from": "check-2",
+      "to": "provide-evidence-3",
+      "path": "happy",
+      "guard": "evidence satisfies rules",
+      "query": "RQ-RSC-checked_evidence.rq",
+      "question": "Which solutions are checked as correct, under which claims?",
+      "ontogsn": "covered",
+      "augmentation": [
+        "../vendor/ontogsn/augmentation/queries/RQ-AUG-evidence_verification.rq"
+      ]
+    },
+    {
+      "step": "provide-evidence-3",
+      "activity": "n16",
+      "role": "Compliance Officer",
+      "queries": [
+        "WQ-RSC-provide_evidence.rq"
+      ],
+      "ontogsn": "covered",
+      "augmentation": [
+        "WQ-RSC-provide_evidence.rq",
+        "augmentation/WQ-RSC-evidence_owner.rq",
+        "augmentation/WQ-RSC-provide_evidence_replaces.rq",
+        "augmentation/WQ-RSC-provide_evidence_part.rq"
+      ]
+    },
+    {
+      "step": "provide-to-check-3",
+      "transfer": "e30",
+      "from": "provide-evidence-3",
+      "to": "check-3",
+      "path": "happy",
+      "query": "RQ-RSC-provided_evidence.rq",
+      "question": "Which solutions refer to an artefact, and what truth value do they carry?",
+      "ontogsn": "covered",
+      "augmentation": [
+        "../vendor/ontogsn/augmentation/queries/RQ-AUG-evidence_verification.rq"
+      ]
+    },
+    {
+      "step": "check-3",
+      "activity": "n22",
+      "role": "Auditor",
+      "queries": [
+        "WQ-RSC-check_evidence_correctness.rq",
+        "WQ-RSC-check_evidence_correctness_issue.rq",
+        "WQ-RSC-check_evidence_correctness_response.rq"
+      ],
+      "ontogsn": "partial",
+      "missing": "OntoGSN records the verdict only. Who checked the evidence, when, and with which mechanism need the Augmentation (gsnaug:checkedWith, reviewedBy, and the report the check leaves).",
+      "augmentation": [
+        "WQ-RSC-check_evidence_correctness.rq",
+        "WQ-RSC-check_evidence_correctness_issue.rq",
+        "WQ-RSC-check_evidence_correctness_response.rq",
+        "augmentation/WQ-RSC-check_evidence_review.rq",
+        "augmentation/WQ-RSC-check_evidence_report.rq",
+        "augmentation/WQ-RSC-evidence_issue_closure.rq"
+      ],
+      "run": {
+        "suggest": {
+          "mechanism_label": "domain/RQ-RSC-mechanisms_check.rq"
+        }
+      }
+    },
+    {
+      "step": "check-3-to-check-control",
+      "transfer": "e31",
+      "from": "check-3",
+      "to": "check-control-compliance",
+      "path": "happy",
+      "guard": "evidence satisfies rules",
+      "query": "RQ-RSC-checked_evidence_control.rq",
+      "question": "Which solutions are checked as correct, under which claims?",
+      "ontogsn": "covered",
+      "augmentation": [
+        "../vendor/ontogsn/augmentation/queries/RQ-AUG-evidence_verification.rq",
+        "../vendor/ontogsn/ontology/queries/RQ-GSN-controls_ready_for_review.rq"
+      ]
+    },
+    {
+      "step": "check-control-compliance",
+      "activity": "n23",
+      "role": "Auditor",
+      "queries": [
+        "WQ-RSC-check_control_compliance.rq",
+        "WQ-RSC-check_control_compliance_link.rq",
+        "WQ-RSC-check_control_compliance_raise.rq",
+        "WQ-RSC-check_control_compliance_finding.rq",
+        "WQ-RSC-check_control_compliance_issue.rq",
+        "WQ-RSC-check_control_compliance_response.rq"
+      ],
+      "ontogsn": "partial",
+      "missing": "OntoGSN records a non-compliant verdict as a control issue. What kind of issue it is (resolve), who raised it, in which audit cycle, and who must answer it need the Augmentation. A compliant verdict leaves no record of who validated the control (gsnaug:reviewedBy).",
+      "augmentation": [
+        "WQ-RSC-check_control_compliance.rq",
+        "WQ-RSC-check_control_compliance_link.rq",
+        "WQ-RSC-check_control_compliance_raise.rq",
+        "WQ-RSC-check_control_compliance_finding.rq",
+        "WQ-RSC-check_control_compliance_issue.rq",
+        "WQ-RSC-check_control_compliance_response.rq",
+        "augmentation/WQ-RSC-check_control_review.rq",
+        "augmentation/WQ-RSC-control_issue_closure.rq",
+        "augmentation/WQ-RSC-control_finding_part.rq"
+      ]
+    },
+    {
+      "step": "check-control-to-report",
+      "transfer": "ZXff6Ybwf3Hly8TBV8lQ-43",
+      "from": "check-control-compliance",
+      "to": "generate-report-entry",
+      "path": "happy",
+      "query": "RQ-RSC-checked_controls.rq",
+      "question": "Which claims rest on evidence, with what verdict, and is each claim free of an open control issue?",
+      "ontogsn": "covered",
+      "augmentation": [
+        "RQ-RSC-checked_controls.rq"
+      ]
+    },
+    {
+      "step": "generate-report-entry",
+      "activity": "ZXff6Ybwf3Hly8TBV8lQ-61",
+      "role": "Auditor",
+      "queries": [],
+      "ontogsn": "partial",
+      "missing": "OntoGSN has no report: the read query works out each entry from the verdicts. The report as an artefact with one part per claim that states its verdict, and the link from an open control issue to its entry, need the Augmentation (gsnaug:ArtefactPart, partOf). When the cycle issued its report is the end of the audit cycle (gsnaug:AuditCycle).",
+      "augmentation": [
+        "augmentation/WQ-RSC-report_entry_review.rq",
+        "augmentation/WQ-RSC-report_entry.rq",
+        "augmentation/WQ-RSC-report_entry_issue.rq"
+      ]
+    },
+    {
+      "step": "report-to-end",
+      "transfer": "ZXff6Ybwf3Hly8TBV8lQ-65",
+      "from": "generate-report-entry",
+      "to": "end",
+      "path": "happy",
+      "guard": "no open findings",
+      "query": "RQ-RSC-report_entries.rq",
+      "question": "Which claims are checked, and is each one compliant: no solution false and no open control issue?",
+      "ontogsn": "covered",
+      "augmentation": [
+        "../vendor/ontogsn/augmentation/queries/RQ-AUG-case_compliance.rq"
+      ]
+    },
+    {
+      "step": "end",
+      "activity": "ZXff6Ybwf3Hly8TBV8lQ-41",
+      "queries": [
+        "WQ-RSC-end.rq",
+        "WQ-RSC-end_optional.rq"
+      ],
+      "ontogsn": "partial",
+      "missing": "The cycle closes only in the ids. When it closed and issued its report needs the Augmentation (gsnaug:AuditCycle).",
+      "augmentation": [
+        "WQ-RSC-end.rq",
+        "WQ-RSC-end_optional.rq",
+        "augmentation/WQ-RSC-end_cycle.rq"
+      ]
+    },
+    {
+      "step": "check-1-to-request-revision",
+      "transfer": "ZXff6Ybwf3Hly8TBV8lQ-19",
+      "from": "check-1",
+      "to": "request-revision-1",
+      "path": "revision",
+      "guard": "evidence fails rules",
+      "query": "RQ-RSC-rejected_evidence.rq",
+      "question": "Which evidence was judged incorrect, and does an issue already challenge it?",
+      "ontogsn": "covered",
+      "augmentation": [
+        "../vendor/ontogsn/augmentation/queries/RQ-AUG-what_to_revise.rq"
+      ]
+    },
+    {
+      "step": "check-2-to-request-revision",
+      "transfer": "e33",
+      "from": "check-2",
+      "to": "request-revision-2",
+      "path": "revision",
+      "guard": "evidence fails rules",
+      "query": "RQ-RSC-rejected_evidence.rq",
+      "question": "Which evidence was judged incorrect, and does an issue already challenge it?",
+      "ontogsn": "covered",
+      "augmentation": [
+        "../vendor/ontogsn/augmentation/queries/RQ-AUG-what_to_revise.rq"
+      ]
+    },
+    {
+      "step": "check-3-to-request-revision",
+      "transfer": "ZXff6Ybwf3Hly8TBV8lQ-32",
+      "from": "check-3",
+      "to": "request-revision-3",
+      "path": "revision",
+      "guard": "evidence fails rules",
+      "query": "RQ-RSC-rejected_evidence.rq",
+      "question": "Which evidence was judged incorrect, and does an issue already challenge it?",
+      "ontogsn": "covered",
+      "augmentation": [
+        "../vendor/ontogsn/augmentation/queries/RQ-AUG-what_to_revise.rq"
+      ]
+    },
+    {
+      "step": "request-revision-1",
+      "activity": "ZXff6Ybwf3Hly8TBV8lQ-18",
+      "role": "Process/Software Owner",
+      "queries": [
+        "WQ-RSC-request_revision.rq",
+        "WQ-RSC-request_revision_link.rq",
+        "WQ-RSC-request_revision_challenge.rq",
+        "WQ-RSC-request_revision_challenge_relation.rq",
+        "WQ-RSC-request_revision_raise.rq",
+        "WQ-RSC-request_revision_finding.rq"
+      ],
+      "ontogsn": "partial",
+      "missing": "OntoGSN records the issue as a goal that challenges its target. What kind of issue it is, who raised it, in which audit cycle, and who must answer it need the Augmentation (gsnaug:issueType, raisedBy, raisedIn, heldBy).",
+      "augmentation": [
+        "WQ-RSC-request_revision.rq",
+        "WQ-RSC-request_revision_link.rq",
+        "WQ-RSC-request_revision_challenge.rq",
+        "WQ-RSC-request_revision_challenge_relation.rq",
+        "WQ-RSC-request_revision_raise.rq",
+        "WQ-RSC-request_revision_finding.rq",
+        "augmentation/WQ-RSC-request_revision_issue.rq",
+        "augmentation/WQ-RSC-evidence_issue_hold.rq",
+        "augmentation/WQ-RSC-evidence_issue_type.rq",
+        "augmentation/WQ-RSC-evidence_finding_part.rq"
+      ]
+    },
+    {
+      "step": "request-revision-2",
+      "activity": "n17",
+      "role": "Compliance Officer",
+      "queries": [
+        "WQ-RSC-request_revision.rq",
+        "WQ-RSC-request_revision_link.rq",
+        "WQ-RSC-request_revision_challenge.rq",
+        "WQ-RSC-request_revision_challenge_relation.rq",
+        "WQ-RSC-request_revision_raise.rq",
+        "WQ-RSC-request_revision_finding.rq"
+      ],
+      "ontogsn": "partial",
+      "missing": "OntoGSN records the issue as a goal that challenges its target. What kind of issue it is, who raised it, in which audit cycle, and who must answer it need the Augmentation (gsnaug:issueType, raisedBy, raisedIn, heldBy).",
+      "augmentation": [
+        "WQ-RSC-request_revision.rq",
+        "WQ-RSC-request_revision_link.rq",
+        "WQ-RSC-request_revision_challenge.rq",
+        "WQ-RSC-request_revision_challenge_relation.rq",
+        "WQ-RSC-request_revision_raise.rq",
+        "WQ-RSC-request_revision_finding.rq",
+        "augmentation/WQ-RSC-request_revision_issue.rq",
+        "augmentation/WQ-RSC-evidence_issue_hold.rq",
+        "augmentation/WQ-RSC-evidence_issue_type.rq",
+        "augmentation/WQ-RSC-evidence_finding_part.rq"
+      ]
+    },
+    {
+      "step": "request-revision-3",
+      "activity": "n24",
+      "role": "Auditor",
+      "queries": [
+        "WQ-RSC-request_revision.rq",
+        "WQ-RSC-request_revision_link.rq",
+        "WQ-RSC-request_revision_challenge.rq",
+        "WQ-RSC-request_revision_challenge_relation.rq",
+        "WQ-RSC-request_revision_raise.rq",
+        "WQ-RSC-request_revision_finding.rq",
+        "WQ-RSC-request_revision_control.rq",
+        "WQ-RSC-request_revision_control_link.rq",
+        "WQ-RSC-request_revision_control_raise.rq",
+        "WQ-RSC-request_revision_control_finding.rq"
+      ],
+      "ontogsn": "partial",
+      "missing": "OntoGSN records the issue as a goal that challenges its target. What kind of issue it is, who raised it, in which audit cycle, and who must answer it need the Augmentation (gsnaug:issueType, raisedBy, raisedIn, heldBy).",
+      "augmentation": [
+        "WQ-RSC-request_revision.rq",
+        "WQ-RSC-request_revision_link.rq",
+        "WQ-RSC-request_revision_challenge.rq",
+        "WQ-RSC-request_revision_challenge_relation.rq",
+        "WQ-RSC-request_revision_raise.rq",
+        "WQ-RSC-request_revision_finding.rq",
+        "WQ-RSC-request_revision_control.rq",
+        "WQ-RSC-request_revision_control_link.rq",
+        "WQ-RSC-request_revision_control_raise.rq",
+        "WQ-RSC-request_revision_control_finding.rq",
+        "augmentation/WQ-RSC-request_revision_issue.rq",
+        "augmentation/WQ-RSC-request_revision_control_issue.rq",
+        "augmentation/WQ-RSC-revision_supersedes_clarification.rq",
+        "augmentation/WQ-RSC-evidence_finding_part.rq",
+        "augmentation/WQ-RSC-control_finding_part.rq"
+      ]
+    },
+    {
+      "step": "request-revision-to-revise-controls",
+      "transfer": "e32",
+      "from": "request-revision-3",
+      "to": "revise-controls",
+      "path": "revision",
+      "guard": "claim is at fault",
+      "query": "RQ-RSC-challenged_controls.rq",
+      "question": "Which control goals does an open issue challenge, and with which solutions?",
+      "ontogsn": "covered",
+      "augmentation": [
+        "../vendor/ontogsn/augmentation/queries/RQ-AUG-what_to_revise.rq",
+        "../vendor/ontogsn/augmentation/queries/RQ-AUG-revision_rounds.rq"
+      ]
+    },
+    {
+      "step": "revise-controls",
+      "activity": "n19",
+      "role": "Compliance Officer",
+      "queries": [
+        "WQ-RSC-revise_controls.rq",
+        "WQ-RSC-revise_controls_sever.rq",
+        "WQ-RSC-revise_controls_withdraw.rq",
+        "WQ-RSC-archive_control.rq",
+        "WQ-RSC-revise_controls_issue.rq",
+        "WQ-RSC-control_response.rq",
+        "WQ-RSC-control_response_link.rq",
+        "WQ-RSC-control_response_justification.rq",
+        "WQ-RSC-control_response_artefact.rq",
+        "WQ-RSC-response_addressed.rq"
+      ],
+      "ontogsn": "partial",
+      "missing": "OntoGSN records the response as a goal that challenges the issue. That it replies to the issue, and who gave it, need the Augmentation (gsnaug:Response, respondsTo). The old words and the severed solutions stay on an archived copy of the control goal, the top goal of the archive argument of the audit. That the goal revises that copy, and when its artefacts went out of use, need the Augmentation (prov:wasRevisionOf, prov:invalidatedAtTime).",
+      "augmentation": [
+        "WQ-RSC-revise_controls.rq",
+        "WQ-RSC-revise_controls_sever.rq",
+        "WQ-RSC-revise_controls_withdraw.rq",
+        "WQ-RSC-archive_control.rq",
+        "WQ-RSC-revise_controls_issue.rq",
+        "WQ-RSC-control_response.rq",
+        "WQ-RSC-control_response_link.rq",
+        "WQ-RSC-control_response_justification.rq",
+        "WQ-RSC-control_response_artefact.rq",
+        "WQ-RSC-response_addressed.rq",
+        "augmentation/WQ-RSC-control_issue_hold.rq",
+        "augmentation/WQ-RSC-control_response_issue.rq",
+        "augmentation/WQ-RSC-control_response_owner.rq",
+        "augmentation/WQ-RSC-control_response_part.rq",
+        "augmentation/WQ-RSC-control_revision.rq",
+        "augmentation/WQ-RSC-control_artefact_invalidate.rq"
+      ]
+    },
+    {
+      "step": "revise-controls-to-request-evidence",
+      "transfer": "ZXff6Ybwf3Hly8TBV8lQ-6",
+      "from": "revise-controls",
+      "to": "request-evidence",
+      "path": "revision",
+      "query": "RQ-RSC-defined_controls.rq",
+      "question": "Which control goals are defined for a software system, under which legal statement?",
+      "ontogsn": "covered",
+      "augmentation": [
+        "../vendor/ontogsn/augmentation/queries/RQ-AUG-revision_rounds.rq",
+        "../vendor/ontogsn/augmentation/queries/RQ-AUG-revision_diff.rq"
+      ]
+    },
+    {
+      "step": "request-revision-3-to-2",
+      "transfer": "ZXff6Ybwf3Hly8TBV8lQ-33",
+      "from": "request-revision-3",
+      "to": "request-revision-2",
+      "path": "revision",
+      "guard": "evidence is at fault",
+      "query": "RQ-RSC-requested_revisions.rq",
+      "question": "Which evidence issues are open?",
+      "ontogsn": "covered",
+      "augmentation": [
+        "../vendor/ontogsn/augmentation/queries/RQ-AUG-what_to_revise.rq"
+      ]
+    },
+    {
+      "step": "request-revision-2-to-1",
+      "transfer": "e37",
+      "from": "request-revision-2",
+      "to": "request-revision-1",
+      "path": "revision",
+      "query": "RQ-RSC-requested_revisions.rq",
+      "question": "Which evidence issues are open?",
+      "ontogsn": "covered",
+      "augmentation": [
+        "../vendor/ontogsn/augmentation/queries/RQ-AUG-what_to_revise.rq",
+        "../vendor/ontogsn/augmentation/queries/RQ-AUG-revision_rounds.rq"
+      ]
+    },
+    {
+      "step": "request-revision-to-revise",
+      "transfer": "ZXff6Ybwf3Hly8TBV8lQ-20",
+      "from": "request-revision-1",
+      "to": "revise-evidence-generation",
+      "path": "revision",
+      "query": "RQ-RSC-requested_revisions.rq",
+      "question": "Which evidence issues are open?",
+      "ontogsn": "covered",
+      "augmentation": [
+        "../vendor/ontogsn/augmentation/queries/RQ-AUG-what_to_revise.rq",
+        "../vendor/ontogsn/augmentation/queries/RQ-AUG-revision_rounds.rq"
+      ]
+    },
+    {
+      "step": "revise-evidence-generation",
+      "activity": "n12",
+      "role": "Developer",
+      "queries": [
+        "WQ-RSC-request_revision.rq",
+        "WQ-RSC-request_revision_link.rq",
+        "WQ-RSC-request_revision_challenge.rq",
+        "WQ-RSC-request_revision_challenge_relation.rq",
+        "WQ-RSC-request_revision_raise.rq",
+        "WQ-RSC-request_revision_finding.rq",
+        "WQ-RSC-revise_evidence_generation.rq",
+        "WQ-RSC-revise_evidence_generation_withdraw.rq",
+        "WQ-RSC-evidence_response.rq",
+        "WQ-RSC-evidence_response_link.rq",
+        "WQ-RSC-evidence_response_justification.rq",
+        "WQ-RSC-evidence_response_artefact.rq",
+        "WQ-RSC-response_addressed.rq"
+      ],
+      "ontogsn": "partial",
+      "missing": "OntoGSN records the response as a goal that challenges the issue. That it replies to the issue, and who gave it, need the Augmentation (gsnaug:Response, respondsTo). The old artefact stays, and the issue's context refers to it. When it went out of use needs the Augmentation (prov:invalidatedAtTime).",
+      "augmentation": [
+        "WQ-RSC-request_revision.rq",
+        "WQ-RSC-request_revision_link.rq",
+        "WQ-RSC-request_revision_challenge.rq",
+        "WQ-RSC-request_revision_challenge_relation.rq",
+        "WQ-RSC-request_revision_raise.rq",
+        "WQ-RSC-request_revision_finding.rq",
+        "WQ-RSC-revise_evidence_generation.rq",
+        "WQ-RSC-revise_evidence_generation_withdraw.rq",
+        "WQ-RSC-evidence_response.rq",
+        "WQ-RSC-evidence_response_link.rq",
+        "WQ-RSC-evidence_response_justification.rq",
+        "WQ-RSC-evidence_response_artefact.rq",
+        "WQ-RSC-response_addressed.rq",
+        "augmentation/WQ-RSC-request_revision_issue.rq",
+        "augmentation/WQ-RSC-revision_supersedes_clarification.rq",
+        "augmentation/WQ-RSC-evidence_issue_hold.rq",
+        "augmentation/WQ-RSC-evidence_response_issue.rq",
+        "augmentation/WQ-RSC-evidence_response_owner.rq",
+        "augmentation/WQ-RSC-evidence_response_part.rq",
+        "augmentation/WQ-RSC-evidence_artefact_invalidate.rq",
+        "augmentation/WQ-RSC-evidence_finding_part.rq"
+      ]
+    },
+    {
+      "step": "revise-to-generate-evidence",
+      "transfer": "ZXff6Ybwf3Hly8TBV8lQ-8",
+      "from": "revise-evidence-generation",
+      "to": "generate-evidence",
+      "path": "revision",
+      "query": "RQ-RSC-pending_revisions.rq",
+      "question": "Which evidence issues wait for revised evidence?",
+      "ontogsn": "covered",
+      "augmentation": [
+        "../vendor/ontogsn/augmentation/queries/RQ-AUG-revision_rounds.rq",
+        "../vendor/ontogsn/augmentation/queries/RQ-AUG-revision_diff.rq"
+      ]
+    },
+    {
+      "step": "report-to-request-resolution",
+      "transfer": "ZXff6Ybwf3Hly8TBV8lQ-76",
+      "from": "generate-report-entry",
+      "to": "request-resolution",
+      "path": "resolution",
+      "guard": "finding recorded",
+      "query": "RQ-RSC-requested_resolutions.rq",
+      "question": "Which control issues are open?",
+      "ontogsn": "covered",
+      "augmentation": [
+        "../vendor/ontogsn/augmentation/queries/RQ-AUG-unresolved_at_audit.rq"
+      ]
+    },
+    {
+      "step": "request-resolution",
+      "activity": "ZXff6Ybwf3Hly8TBV8lQ-75",
+      "role": "Auditor",
+      "queries": [],
+      "ontogsn": "needs-augmentation",
+      "missing": "Check Control Compliance already raised the control issue. That it asks for a resolution needs the Augmentation (gsnaug:issueType resolve).",
+      "augmentation": [
+        "augmentation/WQ-RSC-request_resolution_issue.rq"
+      ]
+    },
+    {
+      "step": "request-to-interpret-resolution",
+      "transfer": "ZXff6Ybwf3Hly8TBV8lQ-81",
+      "from": "request-resolution",
+      "to": "interpret-resolution-request-1",
+      "path": "resolution",
+      "query": "RQ-RSC-requested_resolutions.rq",
+      "question": "Which control issues are open?",
+      "ontogsn": "covered",
+      "augmentation": [
+        "../vendor/ontogsn/augmentation/queries/RQ-AUG-resolution_state.rq",
+        "../vendor/ontogsn/augmentation/queries/RQ-AUG-artefacts_to_change.rq"
+      ]
+    },
+    {
+      "step": "interpret-resolution-request-1",
+      "activity": "ZXff6Ybwf3Hly8TBV8lQ-78",
+      "role": "Compliance Officer",
+      "queries": [],
+      "ontogsn": "needs-augmentation",
+      "missing": "Passing the issue on writes nothing in OntoGSN. Who must answer it now needs the Augmentation (gsnaug:heldBy).",
+      "augmentation": [
+        "augmentation/WQ-RSC-control_issue_hold.rq",
+        "augmentation/WQ-RSC-control_issue_type.rq"
+      ]
+    },
+    {
+      "step": "interpret-resolution-relay",
+      "transfer": "ZXff6Ybwf3Hly8TBV8lQ-82",
+      "from": "interpret-resolution-request-1",
+      "to": "interpret-resolution-request-2",
+      "path": "resolution",
+      "query": "RQ-RSC-requested_resolutions.rq",
+      "question": "Which control issues are open?",
+      "ontogsn": "covered",
+      "augmentation": [
+        "../vendor/ontogsn/augmentation/queries/RQ-AUG-resolution_state.rq",
+        "../vendor/ontogsn/augmentation/queries/RQ-AUG-artefacts_to_change.rq"
+      ]
+    },
+    {
+      "step": "interpret-resolution-request-2",
+      "activity": "ZXff6Ybwf3Hly8TBV8lQ-79",
+      "role": "Process/Software Owner",
+      "queries": [],
+      "ontogsn": "needs-augmentation",
+      "missing": "Passing the issue on writes nothing in OntoGSN. Who must answer it now needs the Augmentation (gsnaug:heldBy).",
+      "augmentation": [
+        "augmentation/WQ-RSC-control_issue_hold.rq",
+        "augmentation/WQ-RSC-control_issue_type.rq"
+      ]
+    },
+    {
+      "step": "interpret-to-implement-resolution",
+      "transfer": "ZXff6Ybwf3Hly8TBV8lQ-83",
+      "from": "interpret-resolution-request-2",
+      "to": "implement-resolution",
+      "path": "resolution",
+      "query": "RQ-RSC-requested_resolutions.rq",
+      "question": "Which control issues are open?",
+      "ontogsn": "covered",
+      "augmentation": [
+        "../vendor/ontogsn/augmentation/queries/RQ-AUG-resolution_state.rq",
+        "../vendor/ontogsn/augmentation/queries/RQ-AUG-artefacts_to_change.rq"
+      ]
+    },
+    {
+      "step": "implement-resolution",
+      "activity": "ZXff6Ybwf3Hly8TBV8lQ-80",
+      "role": "Developer",
+      "queries": [
+        "WQ-RSC-implement_resolution.rq",
+        "WQ-RSC-implement_resolution_archive.rq",
+        "WQ-RSC-archive_control.rq",
+        "WQ-RSC-implement_resolution_withdraw.rq",
+        "WQ-RSC-control_response.rq",
+        "WQ-RSC-control_response_link.rq",
+        "WQ-RSC-control_response_justification.rq",
+        "WQ-RSC-control_response_artefact.rq",
+        "WQ-RSC-response_addressed.rq"
+      ],
+      "ontogsn": "partial",
+      "missing": "OntoGSN records the response as a goal that challenges the issue. That it replies to the issue, and who gave it, need the Augmentation (gsnaug:Response, respondsTo). The control goal and its solutions as they were stay as an archived copy, the top goal of the archive argument of the audit. That the goal revises that copy, when the old artefacts went out of use, and that the resolve issue now stands against the copy, which stays defeated, need the Augmentation (prov:wasRevisionOf, prov:invalidatedAtTime, gsnaug:raisedAgainst).",
+      "augmentation": [
+        "WQ-RSC-implement_resolution.rq",
+        "WQ-RSC-implement_resolution_archive.rq",
+        "WQ-RSC-archive_control.rq",
+        "WQ-RSC-implement_resolution_withdraw.rq",
+        "WQ-RSC-control_response.rq",
+        "WQ-RSC-control_response_link.rq",
+        "WQ-RSC-control_response_justification.rq",
+        "WQ-RSC-control_response_artefact.rq",
+        "WQ-RSC-response_addressed.rq",
+        "augmentation/WQ-RSC-control_issue_hold.rq",
+        "augmentation/WQ-RSC-control_response_issue.rq",
+        "augmentation/WQ-RSC-control_response_owner.rq",
+        "augmentation/WQ-RSC-control_response_part.rq",
+        "augmentation/WQ-RSC-control_revision.rq",
+        "augmentation/WQ-RSC-control_artefact_invalidate.rq",
+        "augmentation/WQ-RSC-control_issue_archive.rq"
+      ]
+    },
+    {
+      "step": "implement-to-generate-evidence",
+      "transfer": "5LuLEtVydwy9YMeLHUeV-1",
+      "from": "implement-resolution",
+      "to": "generate-evidence",
+      "path": "resolution",
+      "guard": "resolution implemented",
+      "query": "RQ-RSC-pending_resolutions_evidence.rq",
+      "question": "Which control issues wait for new evidence?",
+      "ontogsn": "covered",
+      "augmentation": [
+        "../vendor/ontogsn/augmentation/queries/RQ-AUG-revision_diff.rq",
+        "../vendor/ontogsn/augmentation/queries/RQ-AUG-resolution_state.rq"
+      ]
+    },
+    {
+      "step": "retrieve-to-fail-missing-evidence",
+      "transfer": "ZXff6Ybwf3Hly8TBV8lQ-54",
+      "from": "retrieve-evidence",
+      "to": "fail-missing-evidence",
+      "path": "fail",
+      "guard": "evidence cannot be produced",
+      "query": "RQ-RSC-claims_awaiting_evidence_control.rq",
+      "question": "Which solutions name an evidence item but refer to no artefact yet?",
+      "ontogsn": "covered",
+      "augmentation": [
+        "../vendor/ontogsn/augmentation/queries/RQ-AUG-evidence_cannot_be_produced.rq"
+      ]
+    },
+    {
+      "step": "fail-missing-evidence",
+      "activity": "ZXff6Ybwf3Hly8TBV8lQ-53",
+      "role": "Developer",
+      "queries": [
+        "WQ-RSC-fail_missing_evidence.rq",
+        "WQ-RSC-fail_missing_evidence_remove.rq",
+        "WQ-RSC-fail_missing_evidence_sever.rq"
+      ],
+      "ontogsn": "partial",
+      "missing": "OntoGSN marks the control goal undeveloped and not satisfied, and removes the evidence solutions that never got an artefact. That the evidence cannot be produced needs the Augmentation: a resolve issue that ends as \"infeasible\" (gsnaug:issueOutcome).",
+      "augmentation": [
+        "WQ-RSC-fail_missing_evidence.rq",
+        "WQ-RSC-fail_missing_evidence_remove.rq",
+        "WQ-RSC-fail_missing_evidence_sever.rq",
+        "augmentation/WQ-RSC-fail_missing_evidence_issue.rq"
+      ]
+    },
+    {
+      "step": "interpret-resolution-1-to-fail",
+      "transfer": "5LuLEtVydwy9YMeLHUeV-27",
+      "from": "interpret-resolution-request-1",
+      "to": "fail-cannot-resolve",
+      "path": "fail",
+      "guard": "resolution declined by Compliance Officer",
+      "query": "RQ-RSC-requested_resolutions.rq",
+      "question": "Which control issues are open?",
+      "ontogsn": "covered",
+      "augmentation": [
+        "../vendor/ontogsn/augmentation/queries/RQ-AUG-cannot_resolve.rq"
+      ]
+    },
+    {
+      "step": "interpret-resolution-2-to-fail",
+      "transfer": "5LuLEtVydwy9YMeLHUeV-26",
+      "from": "interpret-resolution-request-2",
+      "to": "fail-cannot-resolve",
+      "path": "fail",
+      "guard": "resolution declined by Process/Software Owner",
+      "query": "RQ-RSC-requested_resolutions.rq",
+      "question": "Which control issues are open?",
+      "ontogsn": "covered",
+      "augmentation": [
+        "../vendor/ontogsn/augmentation/queries/RQ-AUG-cannot_resolve.rq"
+      ]
+    },
+    {
+      "step": "implement-resolution-to-fail",
+      "transfer": "5LuLEtVydwy9YMeLHUeV-24",
+      "from": "implement-resolution",
+      "to": "fail-cannot-resolve",
+      "path": "fail",
+      "guard": "resolution infeasible",
+      "query": "RQ-RSC-pending_resolutions.rq",
+      "question": "Which control issues wait for new evidence?",
+      "ontogsn": "covered",
+      "augmentation": [
+        "../vendor/ontogsn/augmentation/queries/RQ-AUG-cannot_resolve.rq"
+      ]
+    },
+    {
+      "step": "fail-cannot-resolve",
+      "activity": "5LuLEtVydwy9YMeLHUeV-23",
+      "queries": [
+        "WQ-RSC-fail_cannot_resolve.rq"
+      ],
+      "ontogsn": "partial",
+      "missing": "OntoGSN marks the control goal defeated. How the issue ended needs the Augmentation (gsnaug:issueOutcome \"declined\" or \"infeasible\").",
+      "augmentation": [
+        "WQ-RSC-fail_cannot_resolve.rq",
+        "augmentation/WQ-RSC-fail_cannot_resolve_outcome.rq"
+      ]
+    },
+    {
+      "step": "check-control-to-request-clarification",
+      "transfer": "ZXff6Ybwf3Hly8TBV8lQ-63",
+      "from": "check-control-compliance",
+      "to": "request-clarification-1",
+      "path": "clarification",
+      "guard": "evidence unclear",
+      "query": "RQ-RSC-defined_controls.rq",
+      "question": "Which control goals are defined for a software system, under which legal statement?",
+      "ontogsn": "covered",
+      "augmentation": [
+        "../vendor/ontogsn/augmentation/queries/RQ-AUG-open_clarifications.rq",
+        "../vendor/ontogsn/augmentation/queries/RQ-AUG-rounds_per_element.rq"
+      ]
+    },
+    {
+      "step": "define-control-to-request-clarification",
+      "transfer": "5LuLEtVydwy9YMeLHUeV-4",
+      "from": "define-control",
+      "to": "request-clarification-2",
+      "path": "clarification",
+      "guard": "interpretation unclear",
+      "query": "RQ-RSC-defined_controls.rq",
+      "question": "Which control goals are defined for a software system, under which legal statement?",
+      "ontogsn": "covered",
+      "augmentation": [
+        "../vendor/ontogsn/augmentation/queries/RQ-AUG-open_clarifications.rq",
+        "../vendor/ontogsn/augmentation/queries/RQ-AUG-rounds_per_element.rq"
+      ]
+    },
+    {
+      "step": "interpret-evidence-request-to-request-clarification",
+      "transfer": "5LuLEtVydwy9YMeLHUeV-10",
+      "from": "interpret-evidence-request",
+      "to": "request-clarification-3",
+      "path": "clarification",
+      "guard": "request unclear",
+      "query": "RQ-RSC-defined_controls_evidence.rq",
+      "question": "Which control goals are defined for a software system, under which legal statement?",
+      "ontogsn": "covered",
+      "augmentation": [
+        "../vendor/ontogsn/augmentation/queries/RQ-AUG-open_clarifications.rq",
+        "../vendor/ontogsn/augmentation/queries/RQ-AUG-rounds_per_element.rq"
+      ],
+      "run": {
+        "hand": [
+          "evidence"
+        ]
+      }
+    },
+    {
+      "step": "retrieve-to-request-clarification",
+      "transfer": "5LuLEtVydwy9YMeLHUeV-14",
+      "from": "retrieve-evidence",
+      "to": "request-clarification-4",
+      "path": "clarification",
+      "guard": "request unclear",
+      "query": "RQ-RSC-defined_controls_evidence.rq",
+      "question": "Which control goals are defined for a software system, under which legal statement?",
+      "ontogsn": "covered",
+      "augmentation": [
+        "../vendor/ontogsn/augmentation/queries/RQ-AUG-open_clarifications.rq",
+        "../vendor/ontogsn/augmentation/queries/RQ-AUG-rounds_per_element.rq"
+      ],
+      "run": {
+        "hand": [
+          "evidence"
+        ]
+      }
+    },
+    {
+      "step": "request-clarification-1",
+      "activity": "ZXff6Ybwf3Hly8TBV8lQ-62",
+      "role": "Auditor",
+      "queries": [
+        "WQ-RSC-request_clarification.rq",
+        "WQ-RSC-request_clarification_link.rq"
+      ],
+      "ontogsn": "partial",
+      "missing": "OntoGSN records an open justification. The question itself, and who asked it, need the Augmentation (an issue of type clarify).",
+      "augmentation": [
+        "WQ-RSC-request_clarification.rq",
+        "WQ-RSC-request_clarification_link.rq",
+        "augmentation/WQ-RSC-clarification_issue.rq",
+        "augmentation/WQ-RSC-clarification_escalate.rq"
+      ]
+    },
+    {
+      "step": "request-clarification-2",
+      "activity": "5LuLEtVydwy9YMeLHUeV-3",
+      "role": "Compliance Officer",
+      "queries": [
+        "WQ-RSC-request_clarification.rq",
+        "WQ-RSC-request_clarification_link.rq"
+      ],
+      "ontogsn": "partial",
+      "missing": "OntoGSN records an open justification. The question itself, and who asked it, need the Augmentation (an issue of type clarify).",
+      "augmentation": [
+        "WQ-RSC-request_clarification.rq",
+        "WQ-RSC-request_clarification_link.rq",
+        "augmentation/WQ-RSC-clarification_issue.rq",
+        "augmentation/WQ-RSC-clarification_escalate.rq"
+      ]
+    },
+    {
+      "step": "request-clarification-3",
+      "activity": "5LuLEtVydwy9YMeLHUeV-8",
+      "role": "Process/Software Owner",
+      "queries": [
+        "WQ-RSC-request_clarification.rq",
+        "WQ-RSC-request_clarification_link.rq"
+      ],
+      "ontogsn": "partial",
+      "missing": "OntoGSN records an open justification. The question itself, and who asked it, need the Augmentation (an issue of type clarify).",
+      "augmentation": [
+        "WQ-RSC-request_clarification.rq",
+        "WQ-RSC-request_clarification_link.rq",
+        "augmentation/WQ-RSC-clarification_issue.rq",
+        "augmentation/WQ-RSC-clarification_escalate.rq"
+      ]
+    },
+    {
+      "step": "request-clarification-4",
+      "activity": "5LuLEtVydwy9YMeLHUeV-13",
+      "role": "Developer",
+      "queries": [
+        "WQ-RSC-request_clarification.rq",
+        "WQ-RSC-request_clarification_link.rq"
+      ],
+      "ontogsn": "partial",
+      "missing": "OntoGSN records an open justification. The question itself, and who asked it, need the Augmentation (an issue of type clarify).",
+      "augmentation": [
+        "WQ-RSC-request_clarification.rq",
+        "WQ-RSC-request_clarification_link.rq",
+        "augmentation/WQ-RSC-clarification_issue.rq",
+        "augmentation/WQ-RSC-clarification_escalate.rq"
+      ]
+    },
+    {
+      "step": "generate-clarification-1",
+      "activity": "ZXff6Ybwf3Hly8TBV8lQ-69",
+      "role": "Developer",
+      "queries": [
+        "WQ-RSC-generate_clarification.rq"
+      ],
+      "ontogsn": "partial",
+      "missing": "OntoGSN fills in the answer. Who answered, and that it replies to the question, need the Augmentation (gsnaug:Response, respondsTo).",
+      "augmentation": [
+        "augmentation/WQ-RSC-clarification_escalate.rq",
+        "augmentation/WQ-RSC-clarification_hold.rq",
+        "WQ-RSC-generate_clarification.rq",
+        "augmentation/WQ-RSC-clarification_answer.rq",
+        "augmentation/WQ-RSC-clarification_answer_owner.rq"
+      ]
+    },
+    {
+      "step": "generate-clarification-2",
+      "activity": "5LuLEtVydwy9YMeLHUeV-5",
+      "role": "Auditor",
+      "queries": [
+        "WQ-RSC-generate_clarification.rq"
+      ],
+      "ontogsn": "partial",
+      "missing": "OntoGSN fills in the answer. Who answered, and that it replies to the question, need the Augmentation (gsnaug:Response, respondsTo).",
+      "augmentation": [
+        "augmentation/WQ-RSC-clarification_escalate.rq",
+        "augmentation/WQ-RSC-clarification_hold.rq",
+        "WQ-RSC-generate_clarification.rq",
+        "augmentation/WQ-RSC-clarification_answer.rq",
+        "augmentation/WQ-RSC-clarification_answer_owner.rq"
+      ]
+    },
+    {
+      "step": "generate-clarification-3",
+      "activity": "5LuLEtVydwy9YMeLHUeV-9",
+      "role": "Compliance Officer",
+      "queries": [
+        "WQ-RSC-generate_clarification.rq"
+      ],
+      "ontogsn": "partial",
+      "missing": "OntoGSN fills in the answer. Who answered, and that it replies to the question, need the Augmentation (gsnaug:Response, respondsTo).",
+      "augmentation": [
+        "augmentation/WQ-RSC-clarification_escalate.rq",
+        "augmentation/WQ-RSC-clarification_hold.rq",
+        "WQ-RSC-generate_clarification.rq",
+        "augmentation/WQ-RSC-clarification_answer.rq",
+        "augmentation/WQ-RSC-clarification_answer_owner.rq"
+      ]
+    },
+    {
+      "step": "generate-clarification-4",
+      "activity": "5LuLEtVydwy9YMeLHUeV-18",
+      "role": "Process/Software Owner",
+      "queries": [
+        "WQ-RSC-generate_clarification.rq"
+      ],
+      "ontogsn": "partial",
+      "missing": "OntoGSN fills in the answer. Who answered, and that it replies to the question, need the Augmentation (gsnaug:Response, respondsTo).",
+      "augmentation": [
+        "augmentation/WQ-RSC-clarification_escalate.rq",
+        "augmentation/WQ-RSC-clarification_hold.rq",
+        "WQ-RSC-generate_clarification.rq",
+        "augmentation/WQ-RSC-clarification_answer.rq",
+        "augmentation/WQ-RSC-clarification_answer_owner.rq"
+      ]
+    },
+    {
+      "step": "clarification-request-1",
+      "transfer": "ZXff6Ybwf3Hly8TBV8lQ-67",
+      "from": "request-clarification-1",
+      "to": "interpret-clarification-1",
+      "path": "clarification",
+      "query": "RQ-RSC-requested_clarifications.rq",
+      "question": "Which clarifications are open?",
+      "ontogsn": "partial",
+      "missing": "The read finds the open clarifications, but not their questions. The words of a question need the Augmentation (an issue of type clarify).",
+      "augmentation": [
+        "../vendor/ontogsn/augmentation/queries/RQ-AUG-who_answers_for_element.rq",
+        "../vendor/ontogsn/augmentation/queries/RQ-AUG-who_holds_the_ask.rq"
+      ]
+    },
+    {
+      "step": "interpret-clarification-1",
+      "activity": "ZXff6Ybwf3Hly8TBV8lQ-66",
+      "role": "Compliance Officer",
+      "queries": [],
+      "ontogsn": "needs-augmentation",
+      "missing": "Passing the question on, and the answer back, writes nothing in OntoGSN. Who must answer it now needs the Augmentation (gsnaug:heldBy).",
+      "augmentation": [
+        "augmentation/WQ-RSC-clarification_escalate.rq",
+        "augmentation/WQ-RSC-clarification_hold.rq",
+        "augmentation/WQ-RSC-clarification_type.rq"
+      ]
+    },
+    {
+      "step": "clarification-request-2",
+      "transfer": "ZXff6Ybwf3Hly8TBV8lQ-70",
+      "from": "interpret-clarification-1",
+      "to": "interpret-clarification-2",
+      "path": "clarification",
+      "guard": "CO cannot answer",
+      "query": "RQ-RSC-requested_clarifications.rq",
+      "question": "Which clarifications are open?",
+      "ontogsn": "partial",
+      "missing": "The read finds the open clarifications, but not their questions. The words of a question need the Augmentation (an issue of type clarify).",
+      "augmentation": [
+        "../vendor/ontogsn/augmentation/queries/RQ-AUG-who_holds_the_ask.rq",
+        "../vendor/ontogsn/augmentation/queries/RQ-AUG-escalation_count.rq"
+      ]
+    },
+    {
+      "step": "interpret-clarification-2",
+      "activity": "ZXff6Ybwf3Hly8TBV8lQ-68",
+      "role": "Process/Software Owner",
+      "queries": [],
+      "ontogsn": "needs-augmentation",
+      "missing": "Passing the question on, and the answer back, writes nothing in OntoGSN. Who must answer it now needs the Augmentation (gsnaug:heldBy).",
+      "augmentation": [
+        "augmentation/WQ-RSC-clarification_escalate.rq",
+        "augmentation/WQ-RSC-clarification_hold.rq",
+        "augmentation/WQ-RSC-clarification_type.rq"
+      ]
+    },
+    {
+      "step": "clarification-request-3",
+      "transfer": "ZXff6Ybwf3Hly8TBV8lQ-71",
+      "from": "interpret-clarification-2",
+      "to": "generate-clarification-1",
+      "path": "clarification",
+      "guard": "Owner cannot answer",
+      "query": "RQ-RSC-requested_clarifications.rq",
+      "question": "Which clarifications are open?",
+      "ontogsn": "partial",
+      "missing": "The read finds the open clarifications, but not their questions. The words of a question need the Augmentation (an issue of type clarify).",
+      "augmentation": [
+        "../vendor/ontogsn/augmentation/queries/RQ-AUG-who_holds_the_ask.rq",
+        "../vendor/ontogsn/augmentation/queries/RQ-AUG-escalation_count.rq"
+      ]
+    },
+    {
+      "step": "clarification-request-4",
+      "transfer": "5LuLEtVydwy9YMeLHUeV-6",
+      "from": "request-clarification-2",
+      "to": "generate-clarification-2",
+      "path": "clarification",
+      "query": "RQ-RSC-requested_clarifications.rq",
+      "question": "Which clarifications are open?",
+      "ontogsn": "partial",
+      "missing": "The read finds the open clarifications, but not their questions. The words of a question need the Augmentation (an issue of type clarify).",
+      "augmentation": [
+        "../vendor/ontogsn/augmentation/queries/RQ-AUG-who_answers_for_element.rq",
+        "../vendor/ontogsn/augmentation/queries/RQ-AUG-who_holds_the_ask.rq"
+      ]
+    },
+    {
+      "step": "clarification-request-5",
+      "transfer": "5LuLEtVydwy9YMeLHUeV-11",
+      "from": "request-clarification-3",
+      "to": "generate-clarification-3",
+      "path": "clarification",
+      "query": "RQ-RSC-requested_clarifications.rq",
+      "question": "Which clarifications are open?",
+      "ontogsn": "partial",
+      "missing": "The read finds the open clarifications, but not their questions. The words of a question need the Augmentation (an issue of type clarify).",
+      "augmentation": [
+        "../vendor/ontogsn/augmentation/queries/RQ-AUG-who_answers_for_element.rq",
+        "../vendor/ontogsn/augmentation/queries/RQ-AUG-who_holds_the_ask.rq"
+      ]
+    },
+    {
+      "step": "clarification-request-6",
+      "transfer": "5LuLEtVydwy9YMeLHUeV-19",
+      "from": "request-clarification-4",
+      "to": "generate-clarification-4",
+      "path": "clarification",
+      "query": "RQ-RSC-requested_clarifications.rq",
+      "question": "Which clarifications are open?",
+      "ontogsn": "partial",
+      "missing": "The read finds the open clarifications, but not their questions. The words of a question need the Augmentation (an issue of type clarify).",
+      "augmentation": [
+        "../vendor/ontogsn/augmentation/queries/RQ-AUG-who_answers_for_element.rq",
+        "../vendor/ontogsn/augmentation/queries/RQ-AUG-who_holds_the_ask.rq"
+      ]
+    },
+    {
+      "step": "clarification-answer-1",
+      "transfer": "ZXff6Ybwf3Hly8TBV8lQ-74",
+      "from": "generate-clarification-1",
+      "to": "interpret-clarification-2",
+      "path": "clarification",
+      "guard": "clarification produced",
+      "query": "RQ-RSC-generated_clarifications.rq",
+      "question": "Which clarifications are answered?",
+      "ontogsn": "covered",
+      "augmentation": [
+        "../vendor/ontogsn/augmentation/queries/RQ-AUG-clarification_answers.rq"
+      ]
+    },
+    {
+      "step": "clarification-answer-2",
+      "transfer": "ZXff6Ybwf3Hly8TBV8lQ-73",
+      "from": "interpret-clarification-2",
+      "to": "interpret-clarification-1",
+      "path": "clarification",
+      "query": "RQ-RSC-generated_clarifications.rq",
+      "question": "Which clarifications are answered?",
+      "ontogsn": "covered",
+      "augmentation": [
+        "../vendor/ontogsn/augmentation/queries/RQ-AUG-clarification_answers.rq"
+      ]
+    },
+    {
+      "step": "clarification-answer-3",
+      "transfer": "ZXff6Ybwf3Hly8TBV8lQ-72",
+      "from": "interpret-clarification-1",
+      "to": "request-clarification-1",
+      "path": "clarification",
+      "query": "RQ-RSC-generated_clarifications.rq",
+      "question": "Which clarifications are answered?",
+      "ontogsn": "covered",
+      "augmentation": [
+        "../vendor/ontogsn/augmentation/queries/RQ-AUG-clarification_answers.rq"
+      ]
+    },
+    {
+      "step": "clarification-answer-4",
+      "transfer": "5LuLEtVydwy9YMeLHUeV-22",
+      "from": "generate-clarification-3",
+      "to": "request-clarification-2",
+      "path": "escalation",
+      "guard": "Compliance Officer cannot answer",
+      "query": "RQ-RSC-requested_clarifications.rq",
+      "question": "Which clarifications are answered?",
+      "ontogsn": "covered",
+      "augmentation": [
+        "../vendor/ontogsn/augmentation/queries/RQ-AUG-escalation_count.rq"
+      ]
+    },
+    {
+      "step": "clarification-answer-5",
+      "transfer": "5LuLEtVydwy9YMeLHUeV-21",
+      "from": "generate-clarification-4",
+      "to": "request-clarification-3",
+      "path": "escalation",
+      "guard": "Process/Software Owner cannot answer",
+      "query": "RQ-RSC-requested_clarifications.rq",
+      "question": "Which clarifications are answered?",
+      "ontogsn": "covered",
+      "augmentation": [
+        "../vendor/ontogsn/augmentation/queries/RQ-AUG-escalation_count.rq"
+      ]
+    },
+    {
+      "step": "clarification-answer-6",
+      "transfer": "ZXff6Ybwf3Hly8TBV8lQ-77",
+      "from": "request-clarification-1",
+      "to": "check-control-compliance",
+      "path": "clarification",
+      "guard": "clarification sufficient",
+      "query": "RQ-RSC-generated_clarifications_control.rq",
+      "question": "Which clarifications are answered?",
+      "ontogsn": "covered",
+      "augmentation": [
+        "../vendor/ontogsn/augmentation/queries/RQ-AUG-clarification_answers.rq",
+        "../vendor/ontogsn/augmentation/queries/RQ-AUG-superseded_asks.rq"
+      ]
+    },
+    {
+      "step": "clarification-answer-7",
+      "transfer": "5LuLEtVydwy9YMeLHUeV-7",
+      "from": "generate-clarification-2",
+      "to": "define-control",
+      "path": "clarification",
+      "guard": "clarification received",
+      "query": "RQ-RSC-generated_clarifications_control.rq",
+      "question": "Which clarifications are answered?",
+      "ontogsn": "covered",
+      "augmentation": [
+        "../vendor/ontogsn/augmentation/queries/RQ-AUG-clarification_answers.rq",
+        "../vendor/ontogsn/augmentation/queries/RQ-AUG-superseded_asks.rq"
+      ]
+    },
+    {
+      "step": "clarification-answer-8",
+      "transfer": "5LuLEtVydwy9YMeLHUeV-12",
+      "from": "generate-clarification-3",
+      "to": "interpret-evidence-request",
+      "path": "clarification",
+      "guard": "clarification received",
+      "query": "RQ-RSC-generated_clarifications_evidence.rq",
+      "question": "Which clarifications are answered?",
+      "ontogsn": "covered",
+      "augmentation": [
+        "../vendor/ontogsn/augmentation/queries/RQ-AUG-clarification_answers.rq",
+        "../vendor/ontogsn/augmentation/queries/RQ-AUG-superseded_asks.rq"
+      ]
+    },
+    {
+      "step": "clarification-answer-9",
+      "transfer": "5LuLEtVydwy9YMeLHUeV-16",
+      "from": "generate-clarification-4",
+      "to": "retrieve-evidence",
+      "path": "clarification",
+      "guard": "clarification received",
+      "query": "RQ-RSC-generated_clarifications_evidence.rq",
+      "question": "Which clarifications are answered?",
+      "ontogsn": "covered",
+      "augmentation": [
+        "../vendor/ontogsn/augmentation/queries/RQ-AUG-clarification_answers.rq"
+      ]
+    },
+    {
+      "step": "clarification-answer-10",
+      "transfer": "5LuLEtVydwy9YMeLHUeV-28",
+      "from": "request-clarification-1",
+      "to": "request-revision-3",
+      "path": "revision",
+      "guard": "clarification reveals defect",
+      "query": "RQ-RSC-generated_clarifications_revision.rq",
+      "question": "Which clarifications are answered?",
+      "ontogsn": "covered",
+      "augmentation": [
+        "../vendor/ontogsn/augmentation/queries/RQ-AUG-what_to_revise.rq"
+      ],
+      "run": {
+        "hand": [
+          "superseded",
+          "clarification"
+        ]
+      }
+    },
+    {
+      "step": "clarification-answer-11",
+      "transfer": "5LuLEtVydwy9YMeLHUeV-29",
+      "from": "generate-clarification-1",
+      "to": "revise-evidence-generation",
+      "path": "revision",
+      "guard": "evidence found incomplete",
+      "query": "RQ-RSC-generated_clarifications_revision.rq",
+      "question": "Which clarifications are answered?",
+      "ontogsn": "partial",
+      "missing": "The read finds the answered clarification. That the revision of the evidence supersedes the open question needs the Augmentation (gsnaug:supersedes).",
+      "augmentation": [
+        "../vendor/ontogsn/augmentation/queries/RQ-AUG-what_to_revise.rq"
+      ],
+      "run": {
+        "hand": [
+          "superseded",
+          "clarification"
+        ]
+      }
+    }
+  ],
+  "keys": {
+    "order": [
+      "audit",
+      "cycle",
+      "requirement",
+      "software",
+      "control",
+      "clarification",
+      "evidence",
+      "issue",
+      "response"
+    ],
+    "values": {
+      "audit": [
+        "audit_label"
+      ],
+      "cycle": [
+        "domain_ontology"
+      ],
+      "requirement": [
+        "requirement_label",
+        "regulation",
+        "regulation_label"
+      ],
+      "software": [
+        "software_label",
+        "system",
+        "system_label",
+        "procedure"
+      ],
+      "control": [
+        "control_label",
+        "measure"
+      ],
+      "evidence": [
+        "evidence_label",
+        "evidence_file",
+        "evidence_location",
+        "file",
+        "test",
+        "test_label"
+      ],
+      "issue": [
+        "issue_label"
+      ],
+      "response": [
+        "response_label"
+      ]
+    },
+    "ids": {
+      "placeholders": {
+        "audit": "a",
+        "cycle": "cy",
+        "software": "s",
+        "control": "ct",
+        "evidence": "e",
+        "issue": "i",
+        "response": "r"
+      },
+      "value": {
+        "cycle": "STR(?cycle)",
+        "evidence": "CONCAT(?evidence, COALESCE(CONCAT(\"-\", ?test), \"\"))"
+      },
+      "with": {
+        "evidence": [
+          "test"
+        ]
+      },
+      "families": {
+        "KC": [
+          "audit",
+          "cycle"
+        ],
+        "KR": [
+          "audit",
+          "cycle",
+          "requirement"
+        ],
+        "KT": [
+          "audit",
+          "cycle",
+          "control"
+        ],
+        "KS": [
+          "audit",
+          "cycle",
+          "software"
+        ],
+        "KST": [
+          "audit",
+          "cycle",
+          "software",
+          "control"
+        ],
+        "KSTE": [
+          "audit",
+          "cycle",
+          "software",
+          "control",
+          "evidence"
+        ],
+        "KSTI": [
+          "audit",
+          "cycle",
+          "software",
+          "control",
+          "issue"
+        ],
+        "KSTEI": [
+          "audit",
+          "cycle",
+          "software",
+          "control",
+          "evidence",
+          "issue"
+        ],
+        "KSTIR": [
+          "audit",
+          "cycle",
+          "software",
+          "control",
+          "issue",
+          "response"
+        ],
+        "KSTEIR": [
+          "audit",
+          "cycle",
+          "software",
+          "control",
+          "evidence",
+          "issue",
+          "response"
+        ],
+        "KSTC": [
+          "audit",
+          "cycle",
+          "software",
+          "control",
+          "clarification"
+        ]
+      },
+      "unnamed": {
+        "KSTEI": [
+          "evidence"
+        ],
+        "KSTEIR": [
+          "evidence"
+        ]
+      }
+    },
+    "refer": {
+      "domain": {
+        "software": "Software_",
+        "control": "Control_",
+        "test": "Test_"
+      },
+      "record": "Record_",
+      "skip": [
+        "audit",
+        "cycle",
+        "requirement"
+      ]
+    }
+  },
+  "variables": {
+    "correct": {
+      "type": "boolean",
+      "options": [
+        "true",
+        "false"
+      ]
+    },
+    "compliant": {
+      "type": "boolean",
+      "options": [
+        "true",
+        "false"
+      ]
+    },
+    "manual": {
+      "type": "boolean"
+    },
+    "at_fault": {
+      "options": [
+        "evidence",
+        "relation",
+        "claim"
+      ]
+    },
+    "issue_type": {
+      "type": "iri",
+      "in": "https://w3id.org/OntoGSN/augmentation#",
+      "options": [
+        "clarify",
+        "revise",
+        "resolve"
+      ]
+    },
+    "outcome": {
+      "options": [
+        "declined",
+        "infeasible"
+      ]
+    },
+    "role": {
+      "type": "lane"
+    },
+    "owner_role": {
+      "type": "lane"
+    },
+    "time": {
+      "type": "dateTime"
+    },
+    "new_issue": {
+      "type": "identifier",
+      "replaces": "issue"
+    },
+    "superseded": {
+      "type": "identifier",
+      "suggest": "issue"
+    },
+    "store": {
+      "type": "iri"
+    },
+    "source": {
+      "type": "iri"
+    },
+    "system": {
+      "type": "iri"
+    },
+    "regulation": {
+      "type": "iri"
+    },
+    "agent": {
+      "type": "iri"
+    },
+    "procedure": {
+      "type": "iri"
+    },
+    "responsibility": {
+      "type": "iri"
+    },
+    "superseded_by": {
+      "type": "iri"
+    },
+    "measure": {
+      "type": "iri"
+    },
+    "legal": {
+      "type": "iri"
+    },
+    "class": {
+      "type": "iri"
+    },
+    "row": {
+      "type": "iri"
+    }
+  },
+  "runner": {
+    "graphs": [
+      "audit-pattern.ttl",
+      "audit-roles.ttl"
+    ],
+    "template": "RQ-RSC-template.rq",
+    "lanes": "augmentation/RQ-RSC-lanes.rq",
+    "binds": {
+      "template": "argument",
+      "run": "cycle",
+      "lane": "role",
+      "time": "time",
+      "namespace": "namespace"
+    },
+    "keeps": [
+      "audit"
+    ],
+    "words": "{name}_label",
+    "register": {
+      "variable": "variable",
+      "target": "target_id",
+      "class": "class",
+      "mechanism": "mechanism_label",
+      "script": "script",
+      "select": "selection_label",
+      "selection": "selection_script"
+    },
+    "instantiate": {
+      "variable": "variable",
+      "row": "row"
+    }
+  },
+  "rules": {
+    "engine": "sparql",
+    "select": [
+      "RL-AUG-revise_issue_challenges_goal",
+      "RL-AUG-revise_issue_challenges_solution",
+      "RL-AUG-resolve_issue_defeats_goal",
+      "RL-AUG-resolve_issue_defeats_solution",
+      "RL-AUG-issue_goal_statement",
+      "RL-AUG-issue_goal_context",
+      "RL-AUG-issue_goal_context_from_solution",
+      "RL-AUG-part_inherits_checkable_with",
+      "RL-AUG-conforming_report_confirms_solution",
+      "RL-AUG-failing_report_refutes_solution",
+      "RL-AUG-conforming_part_report_confirms_solution",
+      "RL-AUG-failing_part_report_refutes_solution",
+      "RL-GSN-solution_propagation_true",
+      "RL-GSN-solution_propagation_false",
+      "RL-GSN-contradictory_goal_truth",
+      "RL-GSN-challenge_doubt",
+      "RL-GSN-defeated_invalidation",
+      "RL-GSN-defeater_declaration"
+    ],
+    "guarded": [
+      "RL-AUG-revise_issue_challenges_goal",
+      "RL-AUG-revise_issue_challenges_solution",
+      "RL-GSN-solution_propagation_true",
+      "RL-AUG-conforming_report_confirms_solution",
+      "RL-AUG-conforming_part_report_confirms_solution",
+      "RL-AUG-issue_goal_statement",
+      "RL-AUG-issue_goal_context",
+      "RL-AUG-issue_goal_context_from_solution"
+    ]
+  },
+  "instantiation": {
+    "software": {
+      "target": "<a>.<cy>.G1.1.<s>",
+      "class": "SoftwareProduct",
+      "mechanism": "augmentation/WQ-RSC-instantiate.rq",
+      "select": "domain/RQ-RSC-select_software.rq"
+    },
+    "control": {
+      "target": "<a>.<cy>.G1.1.<s>.<ct>",
+      "class": "Control",
+      "mechanism": "augmentation/WQ-RSC-instantiate.rq",
+      "select": "domain/RQ-RSC-select_controls.rq"
+    },
+    "requirement": {
+      "target": "<a>.<cy>.C1.1.<ct>",
+      "class": "LegalRequirement",
+      "mechanism": "WQ-RSC-interpret_law_statement.rq",
+      "select": "domain/RQ-RSC-select_requirements.rq"
+    }
+  },
+  "domain": {
+    "vocabulary": "domain/domain.ttl",
+    "terms": "https://w3id.org/OntoGSN/example/audit-domain#",
+    "prefix": "dom",
+    "label": "Audit domain of run {run}",
+    "namespace": "https://w3id.org/OntoGSN/example/audit-domain/{run}#",
+    "space": "namespace",
+    "identifiers": {
+      "audit": "Audit",
+      "software": "label",
+      "person": "label",
+      "requirement": "Req",
+      "regulation": "Reg",
+      "control": "Ctrl",
+      "store": "Store",
+      "evidence": "Ev",
+      "issue": "Issue",
+      "new_issue": "Issue",
+      "response": "Resp",
+      "clarification": "Clar",
+      "file": "File",
+      "mechanism": "Mech",
+      "test": "label"
+    },
+    "classes": {
+      "audit": "Audit",
+      "software": "SoftwareProduct",
+      "requirement": "LegalRequirement",
+      "regulation": "Regulation",
+      "control": "Control",
+      "person": "Person",
+      "procedure": "Procedure",
+      "store": "StorageSystem",
+      "file": "EvidenceFile",
+      "mechanism": "Mechanism",
+      "test": "Test"
+    },
+    "entries": [
+      {
+        "what": "audit",
+        "query": "domain/WQ-RSC-enter_audit.rq",
+        "label": "audit_label",
+        "fixed": {
+          "audit_label": "Regulatory Software Controls",
+          "main": "control, software, requirement",
+          "side": "issue, response",
+          "stable": "cycle, evidence"
+        },
+        "fields": [
+          {
+            "name": "main",
+            "label": "main branch",
+            "each": "variable",
+            "under": "branch"
+          },
+          {
+            "name": "side",
+            "label": "side branch",
+            "each": "variable",
+            "under": "branch"
+          },
+          {
+            "name": "stable",
+            "label": "stable",
+            "each": "variable",
+            "under": "branch"
+          }
+        ]
+      },
+      {
+        "what": "software",
+        "query": "domain/WQ-RSC-enter_software.rq",
+        "label": "software_label",
+        "fields": []
+      },
+      {
+        "what": "requirement",
+        "query": "domain/WQ-RSC-enter_requirement.rq",
+        "label": "requirement_label",
+        "split": "lines",
+        "fields": [
+          {
+            "name": "regulation",
+            "refers": "regulation",
+            "new": true,
+            "words": "regulation_label"
+          },
+          {
+            "name": "artefact_part",
+            "label": "part"
+          }
+        ]
+      },
+      {
+        "what": "control",
+        "query": "domain/WQ-RSC-enter_control.rq",
+        "label": "control_label",
+        "split": "lines",
+        "fields": [
+          {
+            "name": "requirement",
+            "refers": "requirement",
+            "list": true
+          }
+        ]
+      },
+      {
+        "what": "person",
+        "query": "domain/WQ-RSC-enter_person.rq",
+        "label": "person_name",
+        "fields": [
+          {
+            "name": "role"
+          },
+          {
+            "name": "software",
+            "refers": "software"
+          }
+        ]
+      },
+      {
+        "what": "procedure",
+        "query": "domain/WQ-RSC-enter_procedure.rq",
+        "fields": [
+          {
+            "name": "control",
+            "refers": "control"
+          },
+          {
+            "name": "software",
+            "refers": "software"
+          },
+          {
+            "name": "person",
+            "refers": "person"
+          }
+        ]
+      },
+      {
+        "what": "store",
+        "query": "domain/WQ-RSC-enter_store.rq",
+        "label": "store_label",
+        "split": "lines",
+        "fields": []
+      },
+      {
+        "what": "test",
+        "query": "domain/WQ-RSC-enter_test.rq",
+        "label": "test_label",
+        "fields": []
+      },
+      {
+        "what": "evidence",
+        "kind": "file",
+        "query": "domain/WQ-RSC-enter_evidence.rq",
+        "label": "file_label",
+        "split": "lines",
+        "fields": [
+          {
+            "name": "upload",
+            "label": "file",
+            "upload": true,
+            "place": "location"
+          },
+          {
+            "name": "link",
+            "place": "location"
+          },
+          {
+            "name": "software",
+            "refers": "software"
+          },
+          {
+            "name": "control",
+            "refers": "control"
+          }
+        ]
+      },
+      {
+        "what": "mechanism",
+        "query": "domain/WQ-RSC-enter_mechanism.rq",
+        "label": "mechanism_label",
+        "split": "lines",
+        "fields": [
+          {
+            "name": "purpose",
+            "options": [
+              "retrieval",
+              "generation",
+              "check"
+            ]
+          },
+          {
+            "name": "automated",
+            "options": [
+              "false",
+              "true"
+            ]
+          },
+          {
+            "name": "script",
+            "text": true
+          },
+          {
+            "name": "software",
+            "refers": "software"
+          },
+          {
+            "name": "control",
+            "refers": "control"
+          }
+        ]
+      }
+    ],
+    "list": "domain/RQ-RSC-entries.rq",
+    "draw": {
+      "references": "domain/RQ-RSC-references.rq",
+      "leave": [
+        "manual-mechanisms.ttl"
+      ]
+    }
+  }
+}

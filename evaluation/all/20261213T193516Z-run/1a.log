@@ -1,0 +1,29 @@
+# 2026-12-13T19:35:17Z  python tools/selftest_process.py
+The queries and the spec
+  ok    process/ holds the queries tools/gen_process_queries.py writes
+  ok    process/impact/cia/ holds the rules tools/gen_impact_rules.py writes, each as SPARQL and as SWRL
+  ok    docs/CQ-AUDIT.md is what tools/gen_cq_audit.py writes
+  ok    every step says how far OntoGSN covers it, and what is missing where it does not
+  ok    every query a step names is a file under process/
+
+Every query parses, and the reads run over the pattern
+  ok    each scenario of process/impact/cia/cia.json names its question, a read RQ-CM- of the folder
+  ok    all 217 queries parse, and the reads run over the pattern
+     slowest: process/augmentation/WQ-RSC-instantiate.rq 0.48s, process/WQ-RSC-evidence_response.rq 0.40s, process/WQ-RSC-evidence_response_justification.rq 0.38s
+
+Rule group truth_from_report on a small graph
+  ok    truth_from_report: a solution counts only the parts it names, one that names none counts every part, and the newest unstruck report decides: {'S1': [True], 'S2': [False], 'S3': [False], 'S4': [True], 'S5': [False], 'S6': [True]}
+
+The improved copies and the comments
+  ok    each copy in process/ontogsn/ replaces a vendored file, and its README lists it
+  ok    no query holds a comment but the # name: and # expect: lines of OntoGSN (docs/QUERY-COMMENTS.md keeps them)
+
+The terms outside OntoGSN
+  ok    every term outside gsn: and gsnaug: that a query of process/ uses is in process/INTERFACES.md (15 rows)
+
+The registries
+  ok    registry.csv lists each query once, by its ID, with the scope RSC or CM
+  ok    world/registry.csv lists each query once, by its ID, with the scope RSC or CM
+
+13 passed, 0 failed
+# 2026-12-13T19:35:37Z  exit code 0

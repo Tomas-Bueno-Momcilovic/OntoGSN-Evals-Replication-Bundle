@@ -1,0 +1,4 @@
+# 2026-12-19T18:58:18Z  python tools/eval_reasoners.py inputs --check
+the inputs are in tools/reasoners/.cache/inputs
+343 inputs (328 rule, 4 rules, 6 state, 5 world), 1 to 411000 triples: the manifest lists every file, each sum is right, and the reference gives back the removed triples
+# 2026-12-19T18:58:51Z  exit code 0

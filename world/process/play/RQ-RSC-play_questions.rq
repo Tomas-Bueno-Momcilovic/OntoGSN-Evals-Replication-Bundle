@@ -1,0 +1,27 @@
+PREFIX rdf:   <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs:  <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX nf: <https://w3id.org/OntoGSN/example/n-financials/nf#>
+SELECT DISTINCT ?clarification ?issueDoc ?software ?control ?evidence ?asked ?box
+WHERE {
+  ?q a nf:Question ;
+    rdfs:label ?qlabel ;
+    nf:raisedAgainst ?procedure ;
+    nf:raisedBy ?who .
+  ?who nf:hasRole ?role .
+  VALUES (?role ?asked ?box) {
+    (nf:Role_Compliance "define-control" "request-clarification-2")
+    (nf:Role_Owner "interpret-evidence-request" "request-clarification-3")
+    (nf:Role_Developer "retrieve-evidence" "request-clarification-4")
+    (nf:Role_Auditor "check-control-compliance" "request-clarification-1")
+  }
+  ?procedure nf:controls ?product ;
+    nf:implements ?ctrl .
+  ?product rdfs:label ?software .
+  FILTER(LANG(?software) = "en")
+  BIND(REPLACE(STRAFTER(STR(?ctrl), "#"), "[^A-Za-z0-9.]", "") AS ?control)
+  OPTIONAL { ?q nf:concernsFile ?file }
+  BIND(SUBSTR(STRAFTER(STR(?file), "#File_"), 1, 8) AS ?evidence)
+  BIND(REPLACE(STR(?qlabel), "[^A-Za-z0-9.]", "") AS ?clarification)
+  BIND(STRAFTER(STR(?q), "#") AS ?issueDoc)
+}
+ORDER BY ?clarification

@@ -1,0 +1,11 @@
+<https://w3id.org/OntoGSN/example/rsc-audit#C-ADO-Policy_751> <https://w3id.org/OntoGSN/ontology#valid> "false"^^<http://www.w3.org/2001/XMLSchema#boolean> .
+<https://w3id.org/OntoGSN/example/rsc-audit#RSC_2025_G1_1> <https://w3id.org/OntoGSN/ontology#valid> "false"^^<http://www.w3.org/2001/XMLSchema#boolean> .
+<https://w3id.org/OntoGSN/example/rsc-audit#RSC_2025_G1_1_Isknavryn> <https://w3id.org/OntoGSN/ontology#valid> "false"^^<http://www.w3.org/2001/XMLSchema#boolean> .
+<https://w3id.org/OntoGSN/example/rsc-audit#RSC_2025_G1_1_Isknavryn_YAL04> <https://w3id.org/OntoGSN/ontology#valid> "false"^^<http://www.w3.org/2001/XMLSchema#boolean> .
+<https://w3id.org/OntoGSN/example/rsc-audit#RSC_2025_S1_1_Isknavryn> <https://w3id.org/OntoGSN/ontology#valid> "false"^^<http://www.w3.org/2001/XMLSchema#boolean> .
+<https://w3id.org/OntoGSN/example/rsc-audit#RSC_2025_Sn1_1_Isknavryn_YAL04_28d2e08e-ToE> <https://w3id.org/OntoGSN/ontology#valid> "false"^^<http://www.w3.org/2001/XMLSchema#boolean> .
+<https://w3id.org/OntoGSN/example/rsc-audit#RSC_2025_Sn1_1_Isknavryn_YAL04_e09edd5a-DnI> <https://w3id.org/OntoGSN/ontology#valid> "false"^^<http://www.w3.org/2001/XMLSchema#boolean> .
+<https://w3id.org/OntoGSN/example/rsc-audit#RSC_G1> <https://w3id.org/OntoGSN/ontology#valid> "false"^^<http://www.w3.org/2001/XMLSchema#boolean> .
+<https://w3id.org/OntoGSN/example/rsc-audit#RSC_S1> <https://w3id.org/OntoGSN/ontology#valid> "false"^^<http://www.w3.org/2001/XMLSchema#boolean> .
+# removed
+

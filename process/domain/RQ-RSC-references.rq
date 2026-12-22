@@ -1,0 +1,94 @@
+PREFIX dom: <https://w3id.org/OntoGSN/example/audit-domain#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX gsn: <https://w3id.org/OntoGSN/ontology#>
+PREFIX schema: <http://schema.org/>
+SELECT DISTINCT ?copy ?placeholder ?item
+WHERE {
+  {
+  ?kref_copy_software gsn:attachedTo ?copy ;
+    rdfs:label "<software>" ;
+    gsn:refersTo ?kitem_copy_software .
+  ?kitem_copy_software schema:identifier ?code .
+    ?entry a dom:SoftwareProduct ;
+      dom:code ?entryCode ;
+      dom:source ?item .
+    FILTER(STR(?entryCode) = STR(?code))
+    BIND("software" AS ?placeholder)
+  }
+  UNION
+  {
+  ?kref_copy_control gsn:attachedTo ?copy ;
+    rdfs:label "<control>" ;
+    gsn:refersTo ?kitem_copy_control .
+  ?kitem_copy_control schema:identifier ?code .
+    ?entry a dom:Control ;
+      dom:code ?entryCode ;
+      dom:source ?item .
+    FILTER(STR(?entryCode) = STR(?code))
+    BIND("control" AS ?placeholder)
+  }
+  UNION
+  {
+  ?kref_copy_test gsn:attachedTo ?copy ;
+    rdfs:label "<test>" ;
+    gsn:refersTo ?kitem_copy_test .
+  ?kitem_copy_test schema:identifier ?code .
+    ?entry a dom:Test ;
+      dom:code ?entryCode ;
+      dom:source ?item .
+    FILTER(STR(?entryCode) = STR(?code))
+    BIND("test" AS ?placeholder)
+  }
+  UNION
+  {
+  ?kref_copy_evidence gsn:attachedTo ?copy ;
+    rdfs:label "<evidence>" ;
+    gsn:refersTo ?kitem_copy_evidence .
+  ?kitem_copy_evidence schema:identifier ?code .
+    ?entry a dom:EvidenceFile ;
+      dom:code ?entryCode ;
+      dom:source ?item .
+    FILTER(STR(?entryCode) = STR(?code))
+    BIND("evidence" AS ?placeholder)
+  }
+  UNION
+  {
+  ?kref_copy_software gsn:attachedTo ?copy ;
+    rdfs:label "<software>" ;
+    gsn:refersTo ?kitem_copy_software .
+  ?kitem_copy_software schema:identifier ?software .
+  ?kref_copy_control gsn:attachedTo ?copy ;
+    rdfs:label "<control>" ;
+    gsn:refersTo ?kitem_copy_control .
+  ?kitem_copy_control schema:identifier ?control .
+    FILTER NOT EXISTS { ?anyEvidence gsn:attachedTo ?copy ; rdfs:label "<evidence>" }
+    ?measure a dom:Control ;
+      dom:code ?controlCode .
+    FILTER(STR(?controlCode) = STR(?control))
+    ?measure dom:implements ?legal .
+    ?legal dom:source ?item .
+    BIND("requirement" AS ?placeholder)
+  }
+  UNION
+  {
+  ?kref_copy_software gsn:attachedTo ?copy ;
+    rdfs:label "<software>" ;
+    gsn:refersTo ?kitem_copy_software .
+  ?kitem_copy_software schema:identifier ?software .
+  ?kref_copy_control gsn:attachedTo ?copy ;
+    rdfs:label "<control>" ;
+    gsn:refersTo ?kitem_copy_control .
+  ?kitem_copy_control schema:identifier ?control .
+    FILTER NOT EXISTS { ?anyEvidence gsn:attachedTo ?copy ; rdfs:label "<evidence>" }
+    ?measure a dom:Control ;
+      dom:code ?controlCode .
+    FILTER(STR(?controlCode) = STR(?control))
+    ?procedure dom:applies ?measure ;
+      dom:controls ?product ;
+      dom:source ?item .
+    ?product dom:code ?productCode .
+    FILTER(STR(?productCode) = STR(?software))
+    BIND("procedure" AS ?placeholder)
+  }
+}
+ORDER BY ?placeholder ?item ?copy

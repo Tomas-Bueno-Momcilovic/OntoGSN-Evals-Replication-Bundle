@@ -1,0 +1,107 @@
+PREFIX gsn: <https://w3id.org/OntoGSN/ontology#>
+PREFIX gsnaug: <https://w3id.org/OntoGSN/augmentation#>
+PREFIX dom: <https://w3id.org/OntoGSN/example/audit-domain#>
+PREFIX ado: <https://w3id.org/OntoGSN/example/n-financials/ado#>
+PREFIX nf: <https://w3id.org/OntoGSN/example/n-financials/nf#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX schema: <http://schema.org/>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT DISTINCT ?item ?kind ?reason
+WHERE {
+  {
+    VALUES (?flag ?value ?reason) {
+      (gsn:uninstantiated true "instantiate again")
+      (gsn:inDoubt true "settle the doubt")
+      (gsn:valid false "make valid again")
+      (gsn:defeated true "answer the defeat")
+      (gsn:true false "establish again")
+    }
+    ?item ?flag ?value ;
+      a ?kind .
+    FILTER(?kind IN (gsn:Goal, gsn:Solution, gsn:Context, gsn:Strategy, gsn:Assumption, gsn:Justification))
+  }
+  UNION
+  {
+    ?failed dom:settledAgainst ?item .
+    BIND(gsn:Goal AS ?kind)
+    BIND("audit the failed control again" AS ?reason)
+  }
+  UNION
+  {
+    ?item a gsn:Solution ;
+      gsn:challenges ?target .
+    BIND(gsn:Solution AS ?kind)
+    BIND("assess the counterevidence" AS ?reason)
+  }
+  UNION
+  {
+    ?solution a gsn:Solution ;
+      gsn:challenges ?target ;
+      gsn:refersTo ?artefact .
+    ?artefact prov:wasDerivedFrom ?item .
+    ?item a ado:ADOPullRequest .
+    BIND(ado:ADOPullRequest AS ?kind)
+    BIND("correct the violation" AS ?reason)
+  }
+  UNION
+  {
+    ?artefact prov:wasDerivedFrom ?item ;
+      dom:sourceRevision ?read .
+    {
+      ?item nf:hasVersion ?now .
+      BIND(nf:Control AS ?kind)
+    }
+    UNION
+    {
+      ?item ado:revisionNum ?now .
+      BIND(ado:ADOPolicy AS ?kind)
+    }
+    FILTER(?now > ?read)
+    BIND("review the new revision" AS ?reason)
+  }
+  UNION
+  {
+    ?part prov:wasDerivedFrom ?item ;
+      dom:sourceChecksum ?read .
+    ?item nf:hasTextChecksum ?now .
+    FILTER(STR(?now) != STR(?read))
+    BIND(nf:Excerpt AS ?kind)
+    BIND("review the changed text" AS ?reason)
+  }
+  UNION
+  {
+    ?cycle a gsnaug:AuditCycle ;
+      dom:auditedUntil ?until .
+    ?term dom:revisedAt ?time .
+    FILTER(?time > ?until)
+    ?mechanism gsnaug:readsTerm ?term .
+    VALUES ?which { "term" "mechanism" }
+    BIND(IF(?which = "term", ?term, ?mechanism) AS ?item)
+    BIND(IF(?which = "term", owl:Class, gsnaug:Mechanism) AS ?kind)
+    BIND(IF(?which = "term", "review the new definition", "adapt the mechanism to the new definition") AS ?reason)
+  }
+  UNION
+  {
+    ?procedure nf:groundedBy ?item .
+    ?item a nf:File .
+    FILTER NOT EXISTS { ?artefact prov:wasDerivedFrom ?item }
+    BIND(nf:File AS ?kind)
+    BIND("collect the evidence" AS ?reason)
+  }
+  UNION
+  {
+    VALUES (?flag ?value ?reason) {
+      (nf:suspended true "resume the operation")
+      (nf:atRisk true "plan for the loss of the process")
+      (nf:underReview true "report to the authority")
+    }
+    ?item ?flag ?value ;
+      a ?kind .
+    FILTER(?kind IN (nf:Operation, nf:Licence, nf:BusinessProcess))
+  }
+}
+ORDER BY ?kind ?reason ?item

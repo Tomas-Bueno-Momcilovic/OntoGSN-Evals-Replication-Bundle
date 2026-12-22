@@ -1,0 +1,36 @@
+PREFIX gsn: <https://w3id.org/OntoGSN/ontology#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX schema: <http://schema.org/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX gsnaug: <https://w3id.org/OntoGSN/augmentation#>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX sh: <http://www.w3.org/ns/shacl#>
+
+INSERT {
+  ?case gsn:contains ?partNode .
+  ?partNode a gsn:Artefact , gsnaug:ArtefactPart ;
+    schema:identifier ?pid ;
+    rdfs:label ?label ;
+    gsnaug:partOf ?artefact .
+  ?X gsn:refersTo ?partNode .
+}
+WHERE {
+  {
+    ?argument gsn:contains ?element .
+    ?element a gsn:Solution .
+    FILTER(BOUND(?audit) && BOUND(?cycle) && BOUND(?software) && BOUND(?control) && BOUND(?issue) && BOUND(?response) && BOUND(?artefact_part))
+  }
+  BIND(IRI(CONCAT(STR(?argument), "_", ?audit)) AS ?instantiation)
+  BIND(IRI(CONCAT(STR(?argument), "_", ?audit, "-case")) AS ?case)
+  BIND(IRI(CONCAT(REPLACE(STR(?element), "[^#/]*$", "", ""), REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(CONCAT("_", REPLACE(STR(?element), "^.*[#/]", "", ""), "_", "|audit=", REPLACE(?audit, "[^A-Za-z0-9_-]", "_", ""), "|cycle=", REPLACE(STR(?cycle), "[^A-Za-z0-9_-]", "_", ""), "|software=", REPLACE(?software, "[^A-Za-z0-9_-]", "_", ""), "|control=", REPLACE(?control, "[^A-Za-z0-9_-]", "_", ""), "|issue=", REPLACE(?issue, "[^A-Za-z0-9_-]", "_", ""), "|response=", REPLACE(?response, "[^A-Za-z0-9_-]", "_", "")), "^([^|]*_)a(_[^|]*)(.*)[|]audit=([^|]*)(.*)$", "$1$4$2$3$5", ""), "^([^|]*_)cy(_[^|]*)(.*)[|]cycle=([^|]*)(.*)$", "$1$4$2$3$5", ""), "^([^|]*_)s(_[^|]*)(.*)[|]software=([^|]*)(.*)$", "$1$4$2$3$5", ""), "^([^|]*_)ct(_[^|]*)(.*)[|]control=([^|]*)(.*)$", "$1$4$2$3$5", ""), "^([^|]*_)i(_[^|]*)(.*)[|]issue=([^|]*)(.*)$", "$1$4$2$3$5", ""), "^([^|]*_)r(_[^|]*)(.*)[|]response=([^|]*)(.*)$", "$1$4$2$3$5", ""), "[|][a-z]+=([^|]*)", "_$1_", ""), "^_(.*)_$", "$1", ""))) AS ?X)
+  ?instantiation gsn:contains ?X .
+  ?X gsn:refersTo ?artefact .
+  FILTER NOT EXISTS { ?artefact a gsnaug:ArtefactPart }
+  ?artefact schema:identifier ?aid .
+  BIND(REPLACE(REPLACE(STR(?artefact_part), "[^A-Za-z0-9._-]+", "_", ""), "^_+|_+$", "", "") AS ?partName)
+  FILTER(?partName != "")
+  BIND(IRI(CONCAT(REPLACE(STR(?argument), "[^#/]*$", "", ""), "Part_", REPLACE(STR(?artefact), "^.*[#/]", "", ""), "-", ?partName)) AS ?partNode)
+  BIND(CONCAT("Part_", ?aid, "-", ?partName) AS ?pid)
+  BIND(IF(EXISTS { ?partNode rdfs:label ?any }, ?none, COALESCE(?artefact_part_label, ?artefact_part)) AS ?label)
+}

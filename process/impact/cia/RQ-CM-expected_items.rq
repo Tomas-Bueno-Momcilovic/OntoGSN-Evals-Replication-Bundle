@@ -1,0 +1,247 @@
+PREFIX gsn: <https://w3id.org/OntoGSN/ontology#>
+PREFIX gsnaug: <https://w3id.org/OntoGSN/augmentation#>
+PREFIX dom: <https://w3id.org/OntoGSN/example/audit-domain#>
+PREFIX ado: <https://w3id.org/OntoGSN/example/n-financials/ado#>
+PREFIX nf: <https://w3id.org/OntoGSN/example/n-financials/nf#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX schema: <http://schema.org/>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT DISTINCT ?change ?target ?item ?via
+WHERE {
+  {
+    SELECT DISTINCT ?change ?target ?element ?rises
+    WHERE {
+      {
+        ?target a nf:Control ;
+          nf:hasVersion ?version .
+        ?artefact prov:wasDerivedFrom ?target ;
+          dom:sourceRevision ?read .
+        FILTER(?version > ?read)
+        BIND(?target AS ?element)
+        BIND(false AS ?rises)
+        BIND("control" AS ?change)
+      }
+      UNION
+      {
+        ?target a nf:Control ;
+          nf:hasVersion ?version .
+        ?artefact prov:wasDerivedFrom ?target ;
+          dom:sourceRevision ?read .
+        FILTER(?version > ?read)
+        ?cycle a gsnaug:AuditCycle ;
+          dom:auditedUntil ?until .
+        ?procedure nf:implements ?target ;
+          nf:groundedBy ?element .
+        ?element a nf:File ;
+          nf:createdOn ?made .
+        FILTER(?made > ?until)
+        BIND(false AS ?rises)
+        BIND("control" AS ?change)
+      }
+      UNION
+      {
+        ?target a nf:Control ;
+          nf:hasVersion ?version .
+        ?artefact prov:wasDerivedFrom ?target ;
+          dom:sourceRevision ?read .
+        FILTER(?version > ?read)
+        ?reference a gsn:InstantiationDataReference ;
+          gsn:refersTo ?artefact ;
+          gsn:attachedTo ?element .
+        ?element a gsn:Goal ;
+          gsnaug:requiredBy ?requirement .
+        BIND(true AS ?rises)
+        BIND("control" AS ?change)
+      }
+      UNION
+      {
+        ?target a nf:Control ;
+          nf:hasVersion ?version .
+        ?artefact prov:wasDerivedFrom ?target ;
+          dom:sourceRevision ?read .
+        FILTER(?version > ?read)
+        ?reference a gsn:InstantiationDataReference ;
+          gsn:refersTo ?artefact ;
+          gsn:attachedTo ?element .
+        ?element a gsn:Solution .
+        ?claim gsn:supportedBy ?element ;
+          gsnaug:requiredBy ?requirement .
+        BIND(true AS ?rises)
+        BIND("control" AS ?change)
+      }
+      UNION
+      {
+        ?target a nf:Excerpt ;
+          nf:hasTextChecksum ?now .
+        ?part prov:wasDerivedFrom ?target ;
+          dom:sourceChecksum ?read ;
+          gsnaug:partOf ?artefact .
+        FILTER(STR(?now) != STR(?read))
+        BIND(?target AS ?element)
+        BIND(false AS ?rises)
+        BIND("excerpt" AS ?change)
+      }
+      UNION
+      {
+        ?target a nf:Excerpt ;
+          nf:hasTextChecksum ?now .
+        ?part prov:wasDerivedFrom ?target ;
+          dom:sourceChecksum ?read ;
+          gsnaug:partOf ?artefact .
+        FILTER(STR(?now) != STR(?read))
+        ?element a gsn:Solution ;
+          gsn:refersTo ?artefact .
+        BIND(true AS ?rises)
+        BIND("excerpt" AS ?change)
+      }
+      UNION
+      {
+        ?cycle a gsnaug:AuditCycle ;
+          dom:auditedUntil ?until .
+        ?request a ado:ADOPullRequest ;
+          ado:targetBranch ?target ;
+          ado:hasStatus "completed" ;
+          ado:hasDate ?date ;
+          ado:createdBy ?person ;
+          ado:hasVote ?vote .
+        ?vote ado:votedBy ?person ;
+          ado:voteValue "Approved" .
+        FILTER(?date > ?until)
+        BIND(?request AS ?element)
+        BIND(false AS ?rises)
+        BIND("pull_request" AS ?change)
+      }
+      UNION
+      {
+        ?cycle a gsnaug:AuditCycle ;
+          dom:auditedUntil ?until .
+        ?request a ado:ADOPullRequest ;
+          ado:targetBranch ?target ;
+          ado:hasStatus "completed" ;
+          ado:hasDate ?date ;
+          ado:createdBy ?person ;
+          ado:hasVote ?vote .
+        ?vote ado:votedBy ?person ;
+          ado:voteValue "Approved" .
+        FILTER(?date > ?until)
+        ?table prov:wasDerivedFrom ?target .
+        ?solution a gsn:Solution ;
+          gsn:refersTo ?table .
+        ?element gsn:supportedBy ?solution ;
+          a gsn:Goal ;
+          gsnaug:requiredBy ?requirement .
+        BIND(true AS ?rises)
+        BIND("pull_request" AS ?change)
+      }
+      UNION
+      {
+        ?target a ado:ADOPolicy ;
+          ado:revisionNum ?now .
+        ?artefact prov:wasDerivedFrom ?target ;
+          dom:sourceRevision ?read .
+        FILTER(?now > ?read)
+        BIND(?target AS ?element)
+        BIND(false AS ?rises)
+        BIND("project_policy" AS ?change)
+      }
+      UNION
+      {
+        ?target a ado:ADOPolicy ;
+          ado:revisionNum ?now .
+        ?artefact prov:wasDerivedFrom ?target ;
+          dom:sourceRevision ?read .
+        FILTER(?now > ?read)
+        ?context a gsn:Context ;
+          gsn:refersTo ?artefact .
+        BIND(?context AS ?element)
+        BIND(false AS ?rises)
+        BIND("project_policy" AS ?change)
+      }
+      UNION
+      {
+        ?target a ado:ADOPolicy ;
+          ado:revisionNum ?now .
+        ?artefact prov:wasDerivedFrom ?target ;
+          dom:sourceRevision ?read .
+        FILTER(?now > ?read)
+        ?context a gsn:Context ;
+          gsn:refersTo ?artefact .
+        ?holder gsn:inContextOf ?context ;
+          gsn:supportedBy* ?element .
+        BIND(true AS ?rises)
+        BIND("project_policy" AS ?change)
+      }
+      UNION
+      {
+        ?cycle a gsnaug:AuditCycle ;
+          dom:auditedUntil ?until .
+        ?target dom:revisedAt ?time .
+        FILTER(?time > ?until)
+        ?mechanism gsnaug:readsTerm ?target .
+        BIND(?target AS ?element)
+        BIND(false AS ?rises)
+        BIND("term" AS ?change)
+      }
+      UNION
+      {
+        ?cycle a gsnaug:AuditCycle ;
+          dom:auditedUntil ?until .
+        ?target dom:revisedAt ?time .
+        FILTER(?time > ?until)
+        ?mechanism gsnaug:readsTerm ?target .
+        BIND(?mechanism AS ?element)
+        BIND(false AS ?rises)
+        BIND("term" AS ?change)
+      }
+      UNION
+      {
+        ?cycle a gsnaug:AuditCycle ;
+          dom:auditedUntil ?until .
+        ?target dom:revisedAt ?time .
+        FILTER(?time > ?until)
+        ?mechanism gsnaug:readsTerm ?target .
+        ?evidence gsnaug:retrievedWith|gsnaug:generatedWith|gsnaug:checkedWith ?mechanism .
+        ?element a gsn:Solution ;
+          gsn:refersTo ?evidence .
+        BIND(false AS ?rises)
+        BIND("term" AS ?change)
+      }
+      UNION
+      {
+        ?target a gsn:Goal ;
+          gsn:valid false ;
+          gsnaug:assures ?system .
+        BIND(?target AS ?element)
+        BIND(true AS ?rises)
+        BIND("goal" AS ?change)
+      }
+    }
+  }
+  ?reached gsn:supportedBy* ?element .
+  FILTER(?rises || ?reached = ?element)
+  VALUES ?via { "change" "impact" }
+  OPTIONAL {
+    ?reached gsnaug:assures ?reachedSystem .
+    ?reachedSystem dom:source ?product .
+    {
+      ?affected a nf:Operation ;
+        nf:ofProduct ?product .
+    }
+    UNION
+    {
+      ?operation a nf:Operation ;
+        nf:ofProduct ?product ;
+        nf:underLicence ?affected .
+    }
+    UNION
+    {
+      ?affected nf:dependsOn+ ?product .
+    }
+  }
+  FILTER(?via = "change" || BOUND(?affected))
+  BIND(IF(?via = "change", ?reached, ?affected) AS ?item)
+}
+ORDER BY ?change ?target ?via ?item

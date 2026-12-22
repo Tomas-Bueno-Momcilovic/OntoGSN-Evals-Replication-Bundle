@@ -1,0 +1,20 @@
+PREFIX rdf:   <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs:  <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX nf: <https://w3id.org/OntoGSN/example/n-financials/nf#>
+SELECT DISTINCT ?clarification ?box ?responseDoc
+WHERE {
+  ?q a nf:Question ;
+    rdfs:label ?qlabel .
+  ?a nf:responds ?q ;
+    nf:createdBy ?by .
+  ?by nf:hasRole ?answers .
+  VALUES (?answers ?box) {
+    (nf:Role_Developer "generate-clarification-1")
+    (nf:Role_Auditor "generate-clarification-2")
+    (nf:Role_Compliance "generate-clarification-3")
+    (nf:Role_Owner "generate-clarification-4")
+  }
+  BIND(REPLACE(STR(?qlabel), "[^A-Za-z0-9.]", "") AS ?clarification)
+  BIND(STRAFTER(STR(?a), "#") AS ?responseDoc)
+}
+ORDER BY ?clarification

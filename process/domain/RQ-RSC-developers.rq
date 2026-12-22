@@ -1,0 +1,15 @@
+PREFIX dom: <https://w3id.org/OntoGSN/example/audit-domain#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX gsnaug: <https://w3id.org/OntoGSN/augmentation#>
+
+SELECT ?agent ?agent_name ?role ?responsibility
+WHERE {
+  ?agent a dom:Person ;
+    rdfs:label ?agent_name ;
+    dom:develops ?product .
+  ?product dom:code ?software .
+  FILTER(BOUND(?software))
+  BIND("Developer" AS ?role)
+  BIND(gsnaug:ownedBy AS ?responsibility)
+}
+ORDER BY ?agent

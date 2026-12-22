@@ -1,0 +1,174 @@
+# The domain ontology of a simulated audit run: the facts a compliance
+# department would enter before an audit, and nothing else.
+#
+# It is a dummy, shaped after a real knowledge graph of software products,
+# controls and the procedures that apply them, but it depends on no existing
+# domain ontology: the runner (tools/ac/runner.py) writes it through the
+# data-entry queries in this folder (enter-*.rq) and reads it through the
+# domain reads (the other *.rq files). The process queries never read it;
+# what the domain reads return becomes their bindings. Every name entered in
+# a run is invented: the hub is meant to be public.
+
+@prefix dom:  <https://w3id.org/OntoGSN/example/audit-domain#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+
+<https://w3id.org/OntoGSN/example/audit-domain> a owl:Ontology ;
+    rdfs:label "Audit domain (simulated)"@en ;
+    rdfs:comment "The facts a simulated audit run enters: software products, legal requirements and the controls that implement them, the procedures that apply a control to a product, the people who take part, and the systems that keep evidence."@en .
+
+# ---- the identifier of an entry
+
+dom:code a owl:DatatypeProperty ;
+    rdfs:label "identifier"@en ;
+    rdfs:comment "The identifier a run gives an entry: letters, digits and dots. The runner makes it from the entry's label (a software product, a person) or as the next number after a class prefix (Req1, Ctrl1, Reg1, Store1). It goes into the entry's IRI, in the run's own namespace, and into the ids of the case elements the entry instantiates."@en .
+
+# ---- the audit
+
+dom:Audit a owl:Class ;
+    rdfs:label "Audit"@en ;
+    rdfs:comment "A kind of audit, such as Regulatory Software Controls. It names the template variables its argument instantiates."@en .
+
+dom:mainVariable a owl:DatatypeProperty ;
+    rdfs:domain dom:Audit ;
+    rdfs:label "main branch variable"@en ;
+    rdfs:comment "A template variable of the main branch of the audit's argument, instantiated from the domain: control, software, requirement."@en .
+
+dom:sideVariable a owl:DatatypeProperty ;
+    rdfs:domain dom:Audit ;
+    rdfs:label "side branch variable"@en ;
+    rdfs:comment "A template variable of the side branch, the issues raised and their answers: issue, response."@en .
+
+dom:stableVariable a owl:DatatypeProperty ;
+    rdfs:domain dom:Audit ;
+    rdfs:label "stable variable"@en ;
+    rdfs:comment "A template variable every audit has: cycle, evidence."@en .
+
+# ---- what is audited
+
+dom:SoftwareProduct a owl:Class ;
+    rdfs:label "Software product"@en ;
+    rdfs:comment "A software system of the organization. Every product a run enters is in scope of its audit."@en .
+
+dom:Regulation a owl:Class ;
+    rdfs:label "Regulation"@en ;
+    rdfs:comment "The law or standard a legal requirement comes from."@en .
+
+dom:LegalRequirement a owl:Class ;
+    rdfs:label "Legal requirement"@en ;
+    rdfs:comment "One statement of a regulation that the organization must meet."@en .
+
+dom:text a owl:DatatypeProperty ;
+    rdfs:domain dom:LegalRequirement ;
+    rdfs:label "text"@en ;
+    rdfs:comment "The words of the legal requirement."@en .
+
+dom:partOf a owl:ObjectProperty ;
+    rdfs:domain dom:LegalRequirement ;
+    rdfs:range dom:Regulation ;
+    rdfs:label "part of"@en .
+
+dom:Control a owl:Class ;
+    rdfs:label "Control"@en ;
+    rdfs:comment "A measure that meets a legal requirement."@en .
+
+dom:implements a owl:ObjectProperty ;
+    rdfs:domain dom:Control ;
+    rdfs:range dom:LegalRequirement ;
+    rdfs:label "implements"@en ;
+    rdfs:comment "A legal requirement the control meets. A control can meet several."@en .
+
+dom:source a owl:ObjectProperty ;
+    rdfs:label "source"@en ;
+    rdfs:comment "The fact of an existing ontology an entry was entered from (tools/ac/loader.py), by its IRI. A run's case drawn as a case of the hub joins that ontology through it."@en .
+
+dom:Test a owl:Class ;
+    rdfs:label "Test"@en ;
+    rdfs:comment "What a piece of evidence shows about a control, such as its design and implementation, or its effectiveness."@en .
+
+dom:Procedure a owl:Class ;
+    rdfs:label "Procedure"@en ;
+    rdfs:comment "A control as one software product applies it, with the person responsible for it."@en .
+
+dom:applies a owl:ObjectProperty ;
+    rdfs:domain dom:Procedure ;
+    rdfs:range dom:Control ;
+    rdfs:label "applies"@en .
+
+dom:controls a owl:ObjectProperty ;
+    rdfs:domain dom:Procedure ;
+    rdfs:range dom:SoftwareProduct ;
+    rdfs:label "controls"@en .
+
+dom:hasResponsiblePerson a owl:ObjectProperty ;
+    rdfs:domain dom:Procedure ;
+    rdfs:range dom:Person ;
+    rdfs:label "has responsible person"@en .
+
+# ---- who takes part
+
+dom:Person a owl:Class ;
+    rdfs:label "Person"@en .
+
+dom:role a owl:DatatypeProperty ;
+    rdfs:domain dom:Person ;
+    rdfs:label "role"@en ;
+    rdfs:comment "The part the person plays in the audit, by the title of a lane of the process drawing: Developer, Process/Software Owner, Compliance Officer or Auditor."@en .
+
+dom:develops a owl:ObjectProperty ;
+    rdfs:domain dom:Person ;
+    rdfs:range dom:SoftwareProduct ;
+    rdfs:label "develops"@en .
+
+# ---- where evidence is kept
+
+dom:StorageSystem a owl:Class ;
+    rdfs:label "Storage system"@en ;
+    rdfs:comment "A system that keeps evidence, such as a document store."@en .
+
+# ---- the evidence and the mechanisms, entered before the audit
+
+dom:EvidenceFile a owl:Class ;
+    rdfs:label "Evidence file"@en ;
+    rdfs:comment "A file uploaded into the run, or a link, that evidence can be drawn from. Its label, often the file name, names the artefact it becomes."@en .
+
+dom:location a owl:DatatypeProperty ;
+    rdfs:domain dom:EvidenceFile ;
+    rdfs:label "location"@en ;
+    rdfs:comment "Where the evidence is: a link, or the path of the uploaded file in the run's folder (files/<name>)."@en .
+
+dom:Mechanism a owl:Class ;
+    rdfs:label "Mechanism"@en ;
+    rdfs:comment "What retrieves, generates or checks evidence: a query, a script, a review. It becomes a gsnaug:Mechanism of the case."@en .
+
+dom:purpose a owl:DatatypeProperty ;
+    rdfs:domain dom:Mechanism ;
+    rdfs:label "purpose"@en ;
+    rdfs:comment "retrieval, generation or check."@en .
+
+dom:automated a owl:DatatypeProperty ;
+    rdfs:domain dom:Mechanism ;
+    rdfs:range xsd:boolean ;
+    rdfs:label "automated"@en .
+
+dom:script a owl:DatatypeProperty ;
+    rdfs:domain dom:Mechanism ;
+    rdfs:label "script"@en ;
+    rdfs:comment "The text of the mechanism, when it is code."@en .
+
+dom:concerns a owl:ObjectProperty ;
+    rdfs:range dom:SoftwareProduct ;
+    rdfs:label "concerns"@en ;
+    rdfs:comment "The software product evidence or a mechanism is about."@en .
+
+dom:supports a owl:ObjectProperty ;
+    rdfs:range dom:Control ;
+    rdfs:label "supports"@en ;
+    rdfs:comment "The control evidence or a mechanism is for."@en .
+
+dom:part a owl:DatatypeProperty ;
+    rdfs:domain dom:LegalRequirement ;
+    rdfs:label "part"@en ;
+    rdfs:comment "The part of the legal text that holds the requirement, such as a paragraph."@en .

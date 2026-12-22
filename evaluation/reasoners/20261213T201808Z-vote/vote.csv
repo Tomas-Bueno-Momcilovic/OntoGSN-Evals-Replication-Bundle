@@ -1,0 +1,16 @@
+input,rule_set,rules,reasoner,role,status,rules_run,voters,verdict,derived,right,missing,extra,undecided
+rules-k1,all,82,swrlapi,voter,ok,82,2,agrees,562,562,0,0,0
+rules-k1,all,82,openllet,no vote,skipped,70,2,runs 70 of the 82 rules,,,,,
+rules-k1,all,82,hermit,no vote,skipped,54,2,runs 54 of the 82 rules,,,,,
+rules-k1,all,82,graphdb,voter,ok,82,2,agrees,562,562,0,0,0
+rules-k1,all,82,sparql,compared,ok,82,2,forms differ,272,562,303,13,0
+rules-k1,runs:openllet,70,swrlapi,voter,ok,70,3,agrees,195,195,0,0,0
+rules-k1,runs:openllet,70,openllet,voter,ok,70,3,agrees,195,195,0,0,0
+rules-k1,runs:openllet,70,hermit,no vote,skipped,52,3,runs 52 of the 70 rules,,,,,
+rules-k1,runs:openllet,70,graphdb,voter,ok,70,3,agrees,195,195,0,0,0
+rules-k1,runs:openllet,70,sparql,compared,ok,70,3,forms differ,197,195,0,2,0
+rules-k1,runs:hermit,54,swrlapi,voter,ok,54,3,agrees,174,174,0,0,0
+rules-k1,runs:hermit,54,openllet,no vote,skipped,51,3,runs 51 of the 54 rules,,,,,
+rules-k1,runs:hermit,54,hermit,voter,ok,54,3,agrees,174,174,0,0,0
+rules-k1,runs:hermit,54,graphdb,voter,ok,54,3,agrees,174,174,0,0,0
+rules-k1,runs:hermit,54,sparql,compared,ok,54,3,forms differ,176,174,0,2,0

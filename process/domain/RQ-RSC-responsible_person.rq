@@ -1,0 +1,12 @@
+PREFIX dom: <https://w3id.org/OntoGSN/example/audit-domain#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?agent ?agent_name ?owner_role
+WHERE {
+  ?procedure dom:hasResponsiblePerson ?agent .
+  FILTER(BOUND(?procedure))
+  ?agent rdfs:label ?agent_name .
+  OPTIONAL { ?agent dom:role ?role }
+  BIND(COALESCE(?role, "Process/Software Owner") AS ?owner_role)
+}
+ORDER BY ?agent

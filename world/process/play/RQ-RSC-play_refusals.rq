@@ -1,0 +1,24 @@
+PREFIX rdf:   <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs:  <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX nf: <https://w3id.org/OntoGSN/example/n-financials/nf#>
+SELECT DISTINCT ?issue ?software ?control ?box ?outcome
+WHERE {
+  VALUES (?role ?box ?outcome) {
+    (nf:Role_Compliance "interpret-resolution-request-1" "declined")
+    (nf:Role_Owner "interpret-resolution-request-2" "declined")
+    (nf:Role_Developer "implement-resolution" "infeasible")
+  }
+  ?x a nf:Refusal ;
+    nf:responds ?f ;
+    nf:createdBy ?who .
+  ?who nf:hasRole ?role .
+  ?f rdfs:label ?flabel ;
+    nf:raisedAgainst ?procedure .
+  ?procedure nf:controls ?product ;
+    nf:implements ?ctrl .
+  ?product rdfs:label ?software .
+  FILTER(LANG(?software) = "en")
+  BIND(REPLACE(STRAFTER(STR(?ctrl), "#"), "[^A-Za-z0-9.]", "") AS ?control)
+  BIND(REPLACE(STR(?flabel), "[^A-Za-z0-9.]", "") AS ?issue)
+}
+ORDER BY ?issue

@@ -1,0 +1,54 @@
+{
+ "worlds": [
+  {
+   "id": "n20",
+   "call": [
+    "--world",
+    "n20",
+    "--seed",
+    "1"
+   ],
+   "size": 20,
+   "run": "2025",
+   "namespace": "https://w3id.org/OntoGSN/example/synthetic/mirsenhux/audit-domain/2025#",
+   "counts": "20 regulations, 40 requirements, 20 products, 44 people, 20 controls, 20 policies, 40 procedures, 50 evidence files, 30 issues, 30 responses, 24 questions, 24 answers, 20 scripts, 14 findings, 8 resolutions, 6 refusals, 2 losses, 22 mechanisms",
+   "files": 83,
+   "sha256": "6452488bf9611804d4689bf9f4af00162f6e36bec2e9904eb03bf08ad90d1252",
+   "check": [
+    "load audit        1 rows",
+    "load software     20 rows",
+    "load tests        2 rows",
+    "load required     40 rows",
+    "load requirements 40 rows",
+    "load controls     40 rows",
+    "load people       44 rows",
+    "load procedures   40 rows",
+    "load stores       21 rows",
+    "load files        50 rows",
+    "load mechanisms   22 rows",
+    "play evidence     50 rows",
+    "play issues       30 rows",
+    "play checks       50 rows",
+    "play compliance   20 rows",
+    "play questions    24 rows",
+    "play passes       8 rows",
+    "play answers      24 rows",
+    "play scripts      20 rows",
+    "play findings     14 rows",
+    "play refusals     6 rows",
+    "play losses       2 rows",
+    "products 20, controls 20, requirements 40, people 44, procedures 40",
+    "evidence rows 50 (10 in round 2), evidence files 50",
+    "issues 30: by fault: claim 10, evidence 10, relation 10. By check box: check-1 6, check-2 7, check-3 17",
+    "evidence files with several issues at one check box: 0",
+    "issues with a response: 30 of 30",
+    "questions 24: by box: request-clarification-1 4, request-clarification-2 4, request-clarification-3 8, request-clarification-4 8. Passed on: 8. Files with a script: 20. Findings: 14",
+    "refusals 6: by box: implement-resolution 2, interpret-resolution-request-1 2, interpret-resolution-request-2 2. Losses: 2",
+    "compliance: 20 of 20 \"true\"",
+    "tasks of a play: at least 575, and a play stops after 50000",
+    "the world is the scope of the domain ontology under its criteria",
+    "the reads are complete"
+   ]
+  }
+ ]
+}

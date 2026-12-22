@@ -1,0 +1,141 @@
+# 2026-12-13T19:35:37Z  python tools/selftest_runner.py
+Identifiers
+  ok    an identifier is the label without spaces, accents or signs
+  ok    labels come one per line or between commas, each once
+
+A run, and its simulated data entry
+  ok    a new run is a folder of its own under assurance/runs/
+  ok    the run's domain is an ontology of its own, in a namespace named after the run
+  ok    a second run of the same name, a name that is no identifier, or a namespace that is no IRI, is refused
+  ok    the audit entry is fixed by the spec: Regulatory Software Controls and its template variables, whatever is sent
+  ok    one entry takes a list of labels, and each software product gets its identifier from its label
+  ok    a requirement gets the next number after its class prefix, and a new regulation is made with it
+  ok    a regulation named again by its label is the one entered before
+  ok    a control names its requirement by the label or by the identifier
+  ok    eighteen entries in the run's own domain, with the audit, the procedures and the regulation (18)
+  ok    a person gets the identifier from the name, plays a role, and develops the product named, or none
+  ok    a label with no letter, two labels with one identifier, an entry made already, a product nobody entered, a missing requirement or role, or an unknown kind are refused
+  ok    evidence is a link or a file uploaded into the run, labelled by its file name
+
+Start, Interpret Law, Provide Interpreted Requirement, Define Control: the domain instantiates the case
+  ok    Start refuses an audit nobody entered
+  ok    Start runs once, for the run's cycle, and Interpret Law waits
+  ok    the statements name the audit by its words, the ids by its identifier
+  ok    Start registers one data reference per main-branch variable, instantiable with a mechanism whose query is a definition that implements it (Query 3)
+  ok    before Provide Interpreted Requirement no control is registered in the cycle, though the domain holds two
+  ok    Interpret Law writes each legal statement as an artefact, through the mechanism registered for <requirement>
+  ok    Interpret Law fans out over the two legal requirements, which wait together for their controls
+  ok    Provide Interpreted Requirement instantiates one branch per control through the registered mechanism (Query 2, 4): its context refers to the legal statement, and the control goal answers to its regulation
+  ok    one Define Control per control
+  ok    Define Control fans out over the registered software with a procedure: not Kiosk ([('Ledger', 'Ctrl1'), ('Ledger', 'Ctrl2'), ('Portal', 'Ctrl1')])
+  ok    but every software entered gets its claim: Kiosk, with no control, stays undeveloped
+  ok    the control goal names the product and the control the domain holds
+  ok    the people of the domain stand behind the claims: the developer, the responsible person, the Officer, the Auditor
+  ok    after Define Control the Officer chooses: request evidence, or ask for a clarification
+
+Evidence: retrieved, provided, checked three times
+  ok    Retrieve Evidence is a box task first, for the items Ev1, Ev2, Ev3 the runner numbered
+  ok    the mechanism picked brings its script to the artefact's retrieval
+  ok    after Retrieve Evidence the developer chooses among four arrows
+  ok    the artefact is stored in the system chosen
+  ok    three correct verdicts lead Ev1 to Check Control Compliance, of its control
+  ok    an incorrect verdict leads Ev2, and only Ev2, into revision: the read of the case decides
+
+A revision: relayed down to the developer, answered with new evidence
+  ok    the issue raised gets its identifier from the runner (Issue1)
+  ok    and so does the response, made with its words (Resp1)
+  ok    each lane that receives the ask holds it: the Officer, the owner, the developer of Portal ([['Person_CoraComply'], ['Person_OllyOwner'], ['Person_DanDev']])
+  ok    the revision goes on to Generate Evidence, for the evidence item
+  ok    after the revision one task checks the control of Portal, not one per issue or response
+  ok    the revised artefact replaces the withdrawn one, which is out of use, and the solution refers to the new one
+
+Missing evidence: a fail end
+  ok    the fail end leaves nothing open for the control
+  ok    its issue, Issue2, ends as infeasible
+  ok    resolve_issue_defeats: the resolve issue of the missing evidence challenges and defeats the control goal
+  ok    truth_from_report: the conforming reports of the three checks make the solution of Ev1 true
+
+A clarification the Auditor asks, answered by the developer
+  ok    the Officer cannot answer: the question goes on to the owner as a new issue that supersedes the one asked ([('Audit1.2025.J1.1.Ledger.Ctrl1_<i>.<r>.Clar1-Issue4', 'Audit1.2025.J1.1.Ledger.Ctrl1_<i>.<r>.Clar1-Issue3')], held by ['Person_OllyOwner'])
+  ok    the answer goes back up, or the developer finds the evidence incomplete
+  ok    with the answer in, the Auditor goes back to Check Control Compliance or into revision; the question is no longer open
+
+A resolution: the control of Portal is not compliant
+  ok    with a finding recorded, the Auditor ends the cycle or requests its resolution, for the issue Issue5
+  ok    after Implement Resolution: new evidence, or it cannot be resolved
+  ok    Implement Resolution archives the control goal as it was: the issue now stands against the copy, and the control goal is not defeated
+  ok    the resolution asks for new evidence for Ev2, the item of the control
+  ok    with the issue resolved, nothing is open: the report leads straight to End
+  ok    at End no task is open ([])
+  ok    the report lists A1 on Ledger and Portal compliant, B1 on Ledger not ({'compliant', 'not compliant'})
+
+The rest of the drawing: a second cycle, one software product per path
+  ok    a requirement no control implements gets no branch: the selection leaves it out
+  ok    Define Control fans out over the ten registered products
+  ok    a question about the control comes back to Define Control
+  ok    a question about the request comes back to Interpret Evidence Request, for the same evidence item
+  ok    a question about the retrieval comes back to Retrieve Evidence, for the same item
+  ok    a box run without a value every one of its queries needs is refused: Automate Evidence Generation needs its script
+  ok    automated generation goes on to the check, and a failed first one into revision
+  ok    the Officer cannot answer: the question goes on to the Define Control request
+  ok    the Owner cannot answer: the question goes on to the evidence request
+  ok    the evidence at fault: the Auditor relays the revision down
+  ok    the claim at fault: Revise Controls, for the control issue just raised
+  ok    revised controls ask for evidence again
+  ok    the answered question goes into the revision as what its issue supersedes, not as its issue
+  ok    the answer reveals a defect: a new issue, relayed down
+  ok    answering, the developer finds the evidence incomplete and revises it
+  ok    a resolution the Officer or the Owner declines, or that is infeasible, ends in Fail: Cannot Resolve
+  ok    the escalations of Beta and Gamma each leave an issue that supersedes the question asked (['Audit1.2026.G1.1.Eta.Ctrl1_Issue13', 'Audit1.2026.G1.1.Zeta.Ctrl1_Issue11', 'Audit1.2026.J1.1.Beta.Ctrl1_<i>.<r>.Clar4-Issue5', 'Audit1.2026.J1.1.Gamma.Ctrl1_<i>.<r>.Clar5-Issue7'])
+  ok    the resolutions that the Officer and the Owner declined leave their issues, ended as declined (['Audit1.2026.G1.1.Iota.Ctrl1_Issue15', 'Audit1.2026.G1.1.Theta.Ctrl1_Issue14'])
+
+The whole drawing
+  ok    every box of the drawing runs (not: )
+  ok    every arrow of the drawing is taken (not: )
+
+The OntoGSN rules, as SPARQL and as SWRL
+  ok    every rule the spec selects has both twins, SPARQL and SWRL (18 rules)
+  ok    every rule of OntoGSN has both twins (82)
+  ok    after every box, all the selected rules run, whatever the box wrote (194 boxes, fired: RL-AUG-issue_goal_context, RL-AUG-issue_goal_statement, RL-AUG-resolve_issue_defeats_goal, RL-GSN-challenge_doubt, RL-GSN-defeated_invalidation, RL-GSN-defeater_declaration, RL-GSN-solution_propagation_false, RL-GSN-solution_propagation_true)
+  ok    a round runs every selected rule once, and the last round of a box changes nothing: a box whose rules derive nothing has one round (at most 2 rounds)
+  ok    the twins agree where the case agrees: a true solution makes its claim true, a revise issue challenges, and the claim it challenges is in doubt
+  ok    they differ where SWRL cannot say "no other": with one solution false, SPARQL makes the claim false, the reasoner makes it both, and the reasoner removes nothing
+  ok    the rules run in rounds: every rule once per round, until a round changes nothing (2 rounds), and the graph is the same with one comparison per round and with one per rule
+  ok    one comparison per round says what the rounds changed as a whole (+7 -0), and one per rule says it per rule
+  ok    no test decides whether the rules run: over a graph that they are done with, every rule runs once and the round changes nothing, and the spec names no terms for such a test
+  ok    on rdflib, a write without the read of its changes changes the graph, and the next read of the part holds the change
+  ok    on oxigraph, a write without the read of its changes changes the graph, and the next read of the part holds the change
+
+What a write of a box states
+  ok    on rdflib, a write says what it states, also the triples that the graph held already, and the graph is the one of the write as written
+  ok    on oxigraph+stage, a write says what it states, also the triples that the graph held already, and the graph is the one of the write as written
+  ok    on rdflib, under swrl, a triple that a rule inferred and a write of a box stated stays when its premise goes, and an inferred triple that no write stated goes
+  ok    on oxigraph+stage, under swrl, a triple that a rule inferred and a write of a box stated stays when its premise goes, and an inferred triple that no write stated goes
+  ok    on oxigraph+stage, measured, under swrl, a triple that a rule inferred and a write of a box stated stays when its premise goes, and an inferred triple that no write stated goes
+  ok    a node that a SWRL rule makes gets the name that the SPARQL twin gives it, from the arguments of swrlx:makeOWLThing
+  ok    a link that has a node already gets no second node, and a node of a context link is not the node of a support link
+  ok    a rule that makes a node makes one node for a link, with one name under sparql and swrl, also when it runs twice
+
+A synthetic world, and the world as a run: its domain loaded, its audit read for the play
+  ok    a generated world gives every read of the loader and the play its rows: each issue has a response, and each control is compliant
+  ok    the loader enters the requirements, controls and files of the world, with the facts they came from (35 entries, 35 sources)
+  ok    the play reads the evidence, some of it late, and an issue of each fault at the check box of its raiser (['claim', 'evidence', 'evidence', 'relation'])
+
+The reads on the arrows, and the shapes
+  ok    every read on the arrows runs over both cycles (33 files)
+  ok    RQ-AUG-evidence_cannot_be_produced: the release approvals of Ledger are the evidence that cannot be produced ({('Audit1.2025.G1.1.Ledger.Ctrl2', 'Audit1.2025.G1.1.Ledger.Ctrl2-Issue2')})
+  ok    RQ-AUG-cannot_resolve: the evidence that cannot be produced cannot be resolved; the implemented resolution of Portal can ({('Audit1.2025.G1.1.Ledger.Ctrl2-Issue2', 'infeasible')})
+  ok    RQ-AUG-cannot_resolve lists the declined resolutions of Theta and Iota ([('Audit1.2026.G1.1.Iota.Ctrl1_Issue15', 'declined'), ('Audit1.2026.G1.1.Kappa.Ctrl1_Issue16', 'infeasible'), ('Audit1.2026.G1.1.Theta.Ctrl1_Issue14', 'declined')])
+  ok    the 2025 cycle has no violation of the OntoGSN and Augmentation shapes (0)
+
+The runner holds no name of the audit
+  ok    no string of runner.py is a key, a variable, a box, an arrow or a file of the spec ()
+
+The run on disk
+  ok    a reload holds the same graph, domain and steps
+  ok    the log replays, with each task named by its box and keys, to the same tasks, items, identifiers and graph size (2s)
+  ok    a measured replay derives in each box what the run derived, and its log holds no count of triples for a write of a box or for a rule: the store did not read what they changed
+  ok    an engine other than sparql or swrl is refused
+
+106 passed, 0 failed
+# 2026-12-13T19:36:49Z  exit code 0

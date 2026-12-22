@@ -1,0 +1,16 @@
+PREFIX dom: <https://w3id.org/OntoGSN/example/audit-domain#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT DISTINCT ?requirement ?regulation ?regulation_label
+WHERE {
+  ?measure a dom:Control ;
+    dom:code ?control ;
+    dom:implements ?legal .
+  FILTER(BOUND(?control))
+  ?legal dom:code ?requirement .
+  OPTIONAL {
+    ?legal dom:partOf ?regulation .
+    OPTIONAL { ?regulation rdfs:label ?regulation_label }
+  }
+}
+ORDER BY ?requirement

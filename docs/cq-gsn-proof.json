@@ -1,0 +1,1561 @@
+{
+ "actions": 1073,
+ "addendum": {
+  "file": "docs/cq-gsn-addendum.ttl",
+  "reads": {
+   "RQ-AUG-artefacts_to_change": {
+    "rows": 2,
+    "values": {}
+   },
+   "RQ-AUG-requirement_revised": {
+    "rows": 1,
+    "values": {}
+   },
+   "RQ-AUG-system_revised": {
+    "rows": 3,
+    "values": {}
+   },
+   "RQ-GSN-assurance_claim_points": {
+    "rows": 2,
+    "values": {}
+   },
+   "RQ-GSN-away_elements": {
+    "rows": 1,
+    "values": {}
+   },
+   "RQ-GSN-claim_points_without_confidence_argument": {
+    "rows": 1,
+    "values": {}
+   },
+   "RQ-GSN-duplicate_identifiers": {
+    "rows": 1,
+    "values": {}
+   },
+   "RQ-GSN-module_dependencies": {
+    "rows": 2,
+    "values": {}
+   },
+   "RQ-GSN-public_elements_in_contract_modules": {
+    "rows": 1,
+    "values": {}
+   },
+   "RQ-GSN-support_cycles": {
+    "rows": 2,
+    "values": {}
+   },
+   "RQ-GSN-validated_elements": {
+    "rows": 1,
+    "values": {}
+   }
+  },
+  "sha256": "3110c5faef8891c1c56d818308a8bde368e8ec1632f3f7f5ffcc33b9074001ac",
+  "triples": 168
+ },
+ "call": [
+  "--world",
+  "n10",
+  "--seed",
+  "1"
+ ],
+ "database": "oxigraph",
+ "every": 25,
+ "expected": {
+  "file": "docs/cq-gsn-expected.csv",
+  "sha256": "118f171800a78a062afa9fd354d2bbfba73dc79ac3f1059e670a15b24077e64b"
+ },
+ "reads": {
+  "RQ-AUG-alternative_provision": {
+   "answer": "rows",
+   "end_rows": 77,
+   "expected": "rows",
+   "first": 250,
+   "max_rows": 77,
+   "states": 37,
+   "values": {},
+   "with_rows": 27,
+   "without_values": 0
+  },
+  "RQ-AUG-artefacts_to_change": {
+   "answer": "empty",
+   "end_rows": 0,
+   "expected": "empty",
+   "first": null,
+   "max_rows": 0,
+   "states": 37,
+   "values": {},
+   "with_rows": 0,
+   "without_values": 0
+  },
+  "RQ-AUG-assured_system": {
+   "answer": "rows",
+   "end_rows": 10,
+   "expected": "rows",
+   "first": 25,
+   "max_rows": 10,
+   "states": 37,
+   "values": {},
+   "with_rows": 36,
+   "without_values": 0
+  },
+  "RQ-AUG-automated_evidence": {
+   "answer": "rows",
+   "end_rows": 4,
+   "expected": "rows",
+   "first": 250,
+   "max_rows": 9,
+   "states": 37,
+   "values": {},
+   "with_rows": 27,
+   "without_values": 0
+  },
+  "RQ-AUG-automation_feasibility": {
+   "answer": "rows",
+   "end_rows": 77,
+   "expected": "rows",
+   "first": 250,
+   "max_rows": 77,
+   "states": 37,
+   "values": {},
+   "with_rows": 27,
+   "without_values": 0
+  },
+  "RQ-AUG-cannot_resolve": {
+   "answer": "rows",
+   "end_rows": 5,
+   "expected": "rows",
+   "first": 250,
+   "max_rows": 5,
+   "states": 37,
+   "values": {},
+   "with_rows": 27,
+   "without_values": 0
+  },
+  "RQ-AUG-case_compliance": {
+   "answer": "rows",
+   "end_rows": 1,
+   "expected": "rows",
+   "first": 0,
+   "max_rows": 1,
+   "states": 37,
+   "values": {},
+   "with_rows": 37,
+   "without_values": 0
+  },
+  "RQ-AUG-clarification_answers": {
+   "answer": "rows",
+   "end_rows": 12,
+   "expected": "rows",
+   "first": 50,
+   "max_rows": 12,
+   "states": 37,
+   "values": {},
+   "with_rows": 35,
+   "without_values": 0
+  },
+  "RQ-AUG-context_revised": {
+   "answer": "rows",
+   "end_rows": 13,
+   "expected": "rows",
+   "first": 525,
+   "max_rows": 13,
+   "states": 37,
+   "values": {},
+   "with_rows": 16,
+   "without_values": 0
+  },
+  "RQ-AUG-element_revisions": {
+   "answer": "rows",
+   "end_rows": 30,
+   "expected": "rows",
+   "first": 750,
+   "max_rows": 30,
+   "states": 37,
+   "values": {},
+   "with_rows": 7,
+   "without_values": 0
+  },
+  "RQ-AUG-escalation_count": {
+   "answer": "rows",
+   "end_rows": 4,
+   "expected": "rows",
+   "first": 100,
+   "max_rows": 4,
+   "states": 37,
+   "values": {},
+   "with_rows": 33,
+   "without_values": 0
+  },
+  "RQ-AUG-evidence_cannot_be_produced": {
+   "answer": "rows",
+   "end_rows": 2,
+   "expected": "rows",
+   "first": 250,
+   "max_rows": 2,
+   "states": 37,
+   "values": {},
+   "with_rows": 27,
+   "without_values": 0
+  },
+  "RQ-AUG-evidence_location": {
+   "answer": "rows",
+   "end_rows": 77,
+   "expected": "rows",
+   "first": 250,
+   "max_rows": 77,
+   "states": 37,
+   "values": {},
+   "with_rows": 27,
+   "without_values": 0
+  },
+  "RQ-AUG-evidence_production": {
+   "answer": "rows",
+   "end_rows": 82,
+   "expected": "rows",
+   "first": 0,
+   "max_rows": 105,
+   "states": 37,
+   "values": {},
+   "with_rows": 37,
+   "without_values": 0
+  },
+  "RQ-AUG-evidence_verification": {
+   "answer": "rows",
+   "end_rows": 213,
+   "expected": "rows",
+   "first": 250,
+   "max_rows": 213,
+   "states": 37,
+   "values": {},
+   "with_rows": 27,
+   "without_values": 0
+  },
+  "RQ-AUG-inspectable_mechanisms": {
+   "answer": "rows",
+   "end_rows": 72,
+   "expected": "rows",
+   "first": 250,
+   "max_rows": 72,
+   "states": 37,
+   "values": {},
+   "with_rows": 27,
+   "without_values": 0
+  },
+  "RQ-AUG-instantiated_elements": {
+   "answer": "rows",
+   "end_rows": 506,
+   "expected": "rows",
+   "first": 0,
+   "max_rows": 546,
+   "states": 37,
+   "values": {},
+   "with_rows": 37,
+   "without_values": 0
+  },
+  "RQ-AUG-manual_evidence": {
+   "answer": "rows",
+   "end_rows": 73,
+   "expected": "rows",
+   "first": 250,
+   "max_rows": 73,
+   "states": 37,
+   "values": {},
+   "with_rows": 27,
+   "without_values": 0
+  },
+  "RQ-AUG-open_clarifications": {
+   "answer": "rows",
+   "end_rows": 0,
+   "expected": "rows",
+   "first": 25,
+   "max_rows": 4,
+   "states": 37,
+   "values": {},
+   "with_rows": 3,
+   "without_values": 0
+  },
+  "RQ-AUG-requirement_revised": {
+   "answer": "empty",
+   "end_rows": 0,
+   "expected": "empty",
+   "first": null,
+   "max_rows": 0,
+   "states": 37,
+   "values": {},
+   "with_rows": 0,
+   "without_values": 0
+  },
+  "RQ-AUG-requirement_source": {
+   "answer": "rows",
+   "end_rows": 10,
+   "expected": "rows",
+   "first": 25,
+   "max_rows": 20,
+   "states": 37,
+   "values": {},
+   "with_rows": 36,
+   "without_values": 0
+  },
+  "RQ-AUG-resolution_state": {
+   "answer": "rows",
+   "end_rows": 8,
+   "expected": "rows",
+   "first": 250,
+   "max_rows": 8,
+   "states": 37,
+   "values": {},
+   "with_rows": 27,
+   "without_values": 0
+  },
+  "RQ-AUG-revision_diff": {
+   "answer": "rows",
+   "end_rows": 30,
+   "expected": "rows",
+   "first": 525,
+   "max_rows": 30,
+   "states": 37,
+   "values": {},
+   "with_rows": 16,
+   "without_values": 0
+  },
+  "RQ-AUG-revision_rounds": {
+   "answer": "rows",
+   "end_rows": 15,
+   "expected": "rows",
+   "first": 350,
+   "max_rows": 15,
+   "states": 37,
+   "values": {},
+   "with_rows": 23,
+   "without_values": 0
+  },
+  "RQ-AUG-rounds_per_element": {
+   "answer": "rows",
+   "end_rows": 32,
+   "expected": "rows",
+   "first": 25,
+   "max_rows": 32,
+   "states": 37,
+   "values": {},
+   "with_rows": 36,
+   "without_values": 0
+  },
+  "RQ-AUG-superseded_asks": {
+   "answer": "rows",
+   "end_rows": 8,
+   "expected": "rows",
+   "first": 100,
+   "max_rows": 8,
+   "states": 37,
+   "values": {},
+   "with_rows": 33,
+   "without_values": 0
+  },
+  "RQ-AUG-system_revised": {
+   "answer": "empty",
+   "end_rows": 0,
+   "expected": "empty",
+   "first": null,
+   "max_rows": 0,
+   "states": 37,
+   "values": {},
+   "with_rows": 0,
+   "without_values": 0
+  },
+  "RQ-AUG-tagged_elements": {
+   "answer": "rows",
+   "end_rows": 23,
+   "expected": "rows",
+   "first": 50,
+   "max_rows": 23,
+   "states": 37,
+   "values": {},
+   "with_rows": 35,
+   "without_values": 0
+  },
+  "RQ-AUG-term_impact": {
+   "answer": "rows",
+   "end_rows": 2,
+   "expected": "rows",
+   "first": 25,
+   "max_rows": 2,
+   "states": 37,
+   "values": {
+    "term": "<https://w3id.org/OntoGSN/example/audit-domain#Control>"
+   },
+   "with_rows": 36,
+   "without_values": 1
+  },
+  "RQ-AUG-unresolved_at_audit": {
+   "answer": "rows",
+   "end_rows": 8,
+   "expected": "rows",
+   "first": 250,
+   "max_rows": 8,
+   "states": 37,
+   "values": {},
+   "with_rows": 27,
+   "without_values": 0
+  },
+  "RQ-AUG-what_to_revise": {
+   "answer": "rows",
+   "end_rows": 35,
+   "expected": "rows",
+   "first": 350,
+   "max_rows": 35,
+   "states": 37,
+   "values": {},
+   "with_rows": 23,
+   "without_values": 0
+  },
+  "RQ-AUG-who_answers_for_element": {
+   "answer": "rows",
+   "end_rows": 329,
+   "expected": "rows",
+   "first": 25,
+   "max_rows": 389,
+   "states": 37,
+   "values": {},
+   "with_rows": 36,
+   "without_values": 0
+  },
+  "RQ-AUG-who_holds_the_ask": {
+   "answer": "rows",
+   "end_rows": 0,
+   "expected": "rows",
+   "first": 25,
+   "max_rows": 36,
+   "states": 37,
+   "values": {},
+   "with_rows": 25,
+   "without_values": 0
+  },
+  "RQ-AUG-who_retrieves_evidence": {
+   "answer": "rows",
+   "end_rows": 92,
+   "expected": "rows",
+   "first": 25,
+   "max_rows": 110,
+   "states": 37,
+   "values": {},
+   "with_rows": 36,
+   "without_values": 0
+  },
+  "RQ-GSN-assurance_case_inventory": {
+   "answer": "rows",
+   "end_rows": 2,
+   "expected": "rows",
+   "first": 25,
+   "max_rows": 2,
+   "states": 37,
+   "values": {},
+   "with_rows": 36,
+   "without_values": 0
+  },
+  "RQ-GSN-assurance_claim_points": {
+   "answer": "empty",
+   "end_rows": 0,
+   "expected": "empty",
+   "first": null,
+   "max_rows": 0,
+   "states": 37,
+   "values": {},
+   "with_rows": 0,
+   "without_values": 0
+  },
+  "RQ-GSN-away_elements": {
+   "answer": "empty",
+   "end_rows": 0,
+   "expected": "empty",
+   "first": null,
+   "max_rows": 0,
+   "states": 37,
+   "values": {},
+   "with_rows": 0,
+   "without_values": 0
+  },
+  "RQ-GSN-case_summary_counts": {
+   "answer": "rows",
+   "end_rows": 5,
+   "expected": "rows",
+   "first": 0,
+   "max_rows": 5,
+   "states": 37,
+   "values": {},
+   "with_rows": 37,
+   "without_values": 0
+  },
+  "RQ-GSN-challenges_and_their_targets": {
+   "answer": "rows",
+   "end_rows": 192,
+   "expected": "rows",
+   "first": 0,
+   "max_rows": 200,
+   "states": 37,
+   "values": {},
+   "with_rows": 37,
+   "without_values": 0
+  },
+  "RQ-GSN-claim_points_without_confidence_argument": {
+   "answer": "empty",
+   "end_rows": 0,
+   "expected": "empty",
+   "first": null,
+   "max_rows": 0,
+   "states": 37,
+   "values": {},
+   "with_rows": 0,
+   "without_values": 0
+  },
+  "RQ-GSN-claims_awaiting_evidence": {
+   "answer": "rows",
+   "end_rows": 6,
+   "expected": "rows",
+   "first": 0,
+   "max_rows": 64,
+   "states": 37,
+   "values": {},
+   "with_rows": 37,
+   "without_values": 0
+  },
+  "RQ-GSN-context_in_scope_for_goal": {
+   "answer": "rows",
+   "end_rows": 3,
+   "expected": "rows",
+   "first": 25,
+   "max_rows": 3,
+   "states": 37,
+   "values": {
+    "goalId": "\"RSC.2025.G1.1\""
+   },
+   "with_rows": 36,
+   "without_values": 1
+  },
+  "RQ-GSN-controls_ready_for_review": {
+   "answer": "rows",
+   "end_rows": 77,
+   "expected": "rows",
+   "first": 250,
+   "max_rows": 77,
+   "states": 37,
+   "values": {},
+   "with_rows": 27,
+   "without_values": 0
+  },
+  "RQ-GSN-defeated_claims": {
+   "answer": "rows",
+   "end_rows": 9,
+   "expected": "rows",
+   "first": 250,
+   "max_rows": 11,
+   "states": 37,
+   "values": {},
+   "with_rows": 27,
+   "without_values": 0
+  },
+  "RQ-GSN-duplicate_identifiers": {
+   "answer": "empty",
+   "end_rows": 0,
+   "expected": "empty",
+   "first": null,
+   "max_rows": 0,
+   "states": 37,
+   "values": {},
+   "with_rows": 0,
+   "without_values": 0
+  },
+  "RQ-GSN-element_by_identifier": {
+   "answer": "rows",
+   "end_rows": 13,
+   "expected": "rows",
+   "first": 25,
+   "max_rows": 14,
+   "states": 37,
+   "values": {
+    "elementId": "\"RSC.2025.G1.1\""
+   },
+   "with_rows": 36,
+   "without_values": 1
+  },
+  "RQ-GSN-element_status_flags": {
+   "answer": "rows",
+   "end_rows": 196,
+   "expected": "rows",
+   "first": 250,
+   "max_rows": 196,
+   "states": 37,
+   "values": {},
+   "with_rows": 27,
+   "without_values": 0
+  },
+  "RQ-GSN-elements_in_doubt": {
+   "answer": "rows",
+   "end_rows": 86,
+   "expected": "rows",
+   "first": 350,
+   "max_rows": 86,
+   "states": 37,
+   "values": {},
+   "with_rows": 23,
+   "without_values": 0
+  },
+  "RQ-GSN-elements_unreachable_from_top_goal": {
+   "answer": "rows",
+   "end_rows": 70,
+   "expected": "rows",
+   "first": 0,
+   "max_rows": 74,
+   "states": 37,
+   "values": {},
+   "with_rows": 37,
+   "without_values": 0
+  },
+  "RQ-GSN-evidence_supporting_goal": {
+   "answer": "rows",
+   "end_rows": 2,
+   "expected": "rows",
+   "first": 250,
+   "max_rows": 3,
+   "states": 37,
+   "values": {
+    "goalId": "\"RSC.2025.G1.1.Dorsendor.POL08-U3\""
+   },
+   "with_rows": 27,
+   "without_values": 10
+  },
+  "RQ-GSN-goal_support_tree": {
+   "answer": "rows",
+   "end_rows": 2,
+   "expected": "rows",
+   "first": 25,
+   "max_rows": 152,
+   "states": 37,
+   "values": {
+    "rootId": "\"RSC.2025.G1.1.Dorsendor.POL08-U3\""
+   },
+   "with_rows": 36,
+   "without_values": 1
+  },
+  "RQ-GSN-goals_affected_by_challenge": {
+   "answer": "rows",
+   "end_rows": 147,
+   "expected": "rows",
+   "first": 0,
+   "max_rows": 160,
+   "states": 37,
+   "values": {},
+   "with_rows": 37,
+   "without_values": 0
+  },
+  "RQ-GSN-goals_resting_on_artefact": {
+   "answer": "rows",
+   "end_rows": 4,
+   "expected": "rows",
+   "first": 250,
+   "max_rows": 4,
+   "states": 37,
+   "values": {
+    "artefactId": "\"Artefact_UUID\""
+   },
+   "with_rows": 27,
+   "without_values": 10
+  },
+  "RQ-GSN-goals_without_support": {
+   "answer": "rows",
+   "end_rows": 1,
+   "expected": "rows",
+   "first": 250,
+   "max_rows": 1,
+   "states": 37,
+   "values": {},
+   "with_rows": 27,
+   "without_values": 0
+  },
+  "RQ-GSN-invalid_elements": {
+   "answer": "rows",
+   "end_rows": 111,
+   "expected": "rows",
+   "first": 250,
+   "max_rows": 111,
+   "states": 37,
+   "values": {},
+   "with_rows": 27,
+   "without_values": 0
+  },
+  "RQ-GSN-module_dependencies": {
+   "answer": "empty",
+   "end_rows": 0,
+   "expected": "empty",
+   "first": null,
+   "max_rows": 0,
+   "states": 37,
+   "values": {},
+   "with_rows": 0,
+   "without_values": 0
+  },
+  "RQ-GSN-pattern_instantiations": {
+   "answer": "rows",
+   "end_rows": 1,
+   "expected": "rows",
+   "first": 0,
+   "max_rows": 1,
+   "states": 37,
+   "values": {},
+   "with_rows": 37,
+   "without_values": 0
+  },
+  "RQ-GSN-provided_evidence": {
+   "answer": "rows",
+   "end_rows": 77,
+   "expected": "rows",
+   "first": 250,
+   "max_rows": 77,
+   "states": 37,
+   "values": {},
+   "with_rows": 27,
+   "without_values": 0
+  },
+  "RQ-GSN-public_elements_in_contract_modules": {
+   "answer": "empty",
+   "end_rows": 0,
+   "expected": "empty",
+   "first": null,
+   "max_rows": 0,
+   "states": 37,
+   "values": {},
+   "with_rows": 0,
+   "without_values": 0
+  },
+  "RQ-GSN-relationship_decorators": {
+   "answer": "rows",
+   "end_rows": 21,
+   "expected": "rows",
+   "first": 0,
+   "max_rows": 21,
+   "states": 37,
+   "values": {},
+   "with_rows": 37,
+   "without_values": 0
+  },
+  "RQ-GSN-solutions_without_artefact": {
+   "answer": "rows",
+   "end_rows": 5,
+   "expected": "rows",
+   "first": 0,
+   "max_rows": 46,
+   "states": 37,
+   "values": {},
+   "with_rows": 37,
+   "without_values": 0
+  },
+  "RQ-GSN-stale_evidence": {
+   "answer": "rows",
+   "end_rows": 119,
+   "expected": "rows",
+   "first": 100,
+   "max_rows": 119,
+   "states": 37,
+   "values": {
+    "cutoff": "\"2100-01-01T00:00:00Z\"^^xsd:dateTime"
+   },
+   "with_rows": 33,
+   "without_values": 0
+  },
+  "RQ-GSN-support_cycles": {
+   "answer": "empty",
+   "end_rows": 0,
+   "expected": "empty",
+   "first": null,
+   "max_rows": 0,
+   "states": 37,
+   "values": {},
+   "with_rows": 0,
+   "without_values": 0
+  },
+  "RQ-GSN-top_goals": {
+   "answer": "rows",
+   "end_rows": 31,
+   "expected": "rows",
+   "first": 0,
+   "max_rows": 32,
+   "states": 37,
+   "values": {},
+   "with_rows": 37,
+   "without_values": 0
+  },
+  "RQ-GSN-undeveloped_claims_for_system": {
+   "answer": "rows",
+   "end_rows": 2,
+   "expected": "rows",
+   "first": 250,
+   "max_rows": 2,
+   "states": 37,
+   "values": {
+    "system": "\"Lodvekgan\""
+   },
+   "with_rows": 27,
+   "without_values": 1
+  },
+  "RQ-GSN-undeveloped_elements": {
+   "answer": "rows",
+   "end_rows": 1,
+   "expected": "rows",
+   "first": 250,
+   "max_rows": 1,
+   "states": 37,
+   "values": {},
+   "with_rows": 27,
+   "without_values": 0
+  },
+  "RQ-GSN-uninstantiated_elements": {
+   "answer": "rows",
+   "end_rows": 23,
+   "expected": "rows",
+   "first": 0,
+   "max_rows": 74,
+   "states": 37,
+   "values": {},
+   "with_rows": 37,
+   "without_values": 0
+  },
+  "RQ-GSN-validated_elements": {
+   "answer": "empty",
+   "end_rows": 0,
+   "expected": "empty",
+   "first": null,
+   "max_rows": 0,
+   "states": 37,
+   "values": {},
+   "with_rows": 0,
+   "without_values": 0
+  }
+ },
+ "rules": {
+  "RL-AUG-conforming_part_report_confirms_solution": {
+   "added": 0,
+   "expected": 1,
+   "missing": 0,
+   "play": {
+    "added": 0,
+    "removed": 0,
+    "runs": 740
+   },
+   "removed": 0
+  },
+  "RL-AUG-conforming_part_report_validates_solution": {
+   "added": 0,
+   "expected": 1,
+   "missing": 0,
+   "removed": 0
+  },
+  "RL-AUG-conforming_report_confirms_solution": {
+   "added": 0,
+   "expected": 1,
+   "missing": 0,
+   "play": {
+    "added": 0,
+    "removed": 0,
+    "runs": 740
+   },
+   "removed": 0
+  },
+  "RL-AUG-conforming_report_validates_solution": {
+   "added": 0,
+   "expected": 1,
+   "missing": 0,
+   "removed": 0
+  },
+  "RL-AUG-failing_part_report_invalidates_solution": {
+   "added": 0,
+   "expected": 1,
+   "missing": 0,
+   "removed": 0
+  },
+  "RL-AUG-failing_part_report_refutes_solution": {
+   "added": 0,
+   "expected": 1,
+   "missing": 0,
+   "play": {
+    "added": 0,
+    "removed": 0,
+    "runs": 740
+   },
+   "removed": 0
+  },
+  "RL-AUG-failing_report_invalidates_solution": {
+   "added": 0,
+   "expected": 1,
+   "missing": 0,
+   "removed": 0
+  },
+  "RL-AUG-failing_report_refutes_solution": {
+   "added": 0,
+   "expected": 1,
+   "missing": 0,
+   "play": {
+    "added": 0,
+    "removed": 0,
+    "runs": 740
+   },
+   "removed": 0
+  },
+  "RL-AUG-invalid_context": {
+   "added": 0,
+   "expected": 1,
+   "missing": 0,
+   "removed": 0
+  },
+  "RL-AUG-invalid_support": {
+   "added": 19,
+   "expected": 1,
+   "missing": 0,
+   "removed": 0
+  },
+  "RL-AUG-issue_goal_context": {
+   "added": 0,
+   "expected": 1,
+   "missing": 0,
+   "play": {
+    "added": 1,
+    "removed": 0,
+    "runs": 740
+   },
+   "removed": 0
+  },
+  "RL-AUG-issue_goal_context_from_solution": {
+   "added": 0,
+   "expected": 1,
+   "missing": 0,
+   "play": {
+    "added": 0,
+    "removed": 0,
+    "runs": 740
+   },
+   "removed": 0
+  },
+  "RL-AUG-issue_goal_statement": {
+   "added": 0,
+   "expected": 1,
+   "missing": 0,
+   "play": {
+    "added": 1,
+    "removed": 0,
+    "runs": 740
+   },
+   "removed": 0
+  },
+  "RL-AUG-part_inherits_checkable_with": {
+   "added": 0,
+   "expected": 1,
+   "missing": 0,
+   "play": {
+    "added": 0,
+    "removed": 0,
+    "runs": 740
+   },
+   "removed": 0
+  },
+  "RL-AUG-resolve_issue_defeats_goal": {
+   "added": 0,
+   "expected": 3,
+   "missing": 0,
+   "play": {
+    "added": 15,
+    "removed": 0,
+    "runs": 740
+   },
+   "removed": 0
+  },
+  "RL-AUG-resolve_issue_defeats_solution": {
+   "added": 0,
+   "expected": 3,
+   "missing": 0,
+   "play": {
+    "added": 0,
+    "removed": 0,
+    "runs": 740
+   },
+   "removed": 0
+  },
+  "RL-AUG-revise_issue_challenges_goal": {
+   "added": 0,
+   "expected": 3,
+   "missing": 0,
+   "play": {
+    "added": 0,
+    "removed": 0,
+    "runs": 740
+   },
+   "removed": 0
+  },
+  "RL-AUG-revise_issue_challenges_solution": {
+   "added": 0,
+   "expected": 3,
+   "missing": 0,
+   "play": {
+    "added": 0,
+    "removed": 0,
+    "runs": 740
+   },
+   "removed": 0
+  },
+  "RL-AUG-uninstantiated_invalid": {
+   "added": 0,
+   "expected": 1,
+   "missing": 0,
+   "removed": 0
+  },
+  "RL-GSN-assumption_false_propagation": {
+   "added": 0,
+   "expected": 1,
+   "missing": 0,
+   "removed": 0
+  },
+  "RL-GSN-assumption_invalidation": {
+   "added": 0,
+   "expected": 1,
+   "missing": 0,
+   "removed": 0
+  },
+  "RL-GSN-away_goal_invalidation": {
+   "added": 0,
+   "expected": 1,
+   "missing": 0,
+   "removed": 0
+  },
+  "RL-GSN-challenge_chain_invalidation": {
+   "added": 0,
+   "expected": 8,
+   "missing": 0,
+   "removed": 0
+  },
+  "RL-GSN-challenge_closure": {
+   "added": 81,
+   "expected": 1,
+   "missing": 0,
+   "removed": 0
+  },
+  "RL-GSN-challenge_cycle_invalidation": {
+   "added": 0,
+   "expected": 1,
+   "missing": 0,
+   "removed": 0
+  },
+  "RL-GSN-challenge_cycle_relationship_invalidation": {
+   "added": 0,
+   "expected": 1,
+   "missing": 0,
+   "removed": 0
+  },
+  "RL-GSN-challenge_defeat": {
+   "added": 0,
+   "expected": 1,
+   "missing": 0,
+   "removed": 0
+  },
+  "RL-GSN-challenge_doubt": {
+   "added": 0,
+   "expected": 1,
+   "missing": 0,
+   "play": {
+    "added": 43,
+    "removed": 0,
+    "runs": 740
+   },
+   "removed": 0
+  },
+  "RL-GSN-challenge_relation_creation": {
+   "added": 294,
+   "expected": 4,
+   "missing": 0,
+   "removed": 0
+  },
+  "RL-GSN-confidence_relation_creation": {
+   "added": 0,
+   "expected": 3,
+   "missing": 0,
+   "removed": 0
+  },
+  "RL-GSN-context_consistency": {
+   "added": 0,
+   "expected": 1,
+   "missing": 0,
+   "removed": 0
+  },
+  "RL-GSN-context_contract_invalidation": {
+   "added": 0,
+   "expected": 1,
+   "missing": 0,
+   "removed": 0
+  },
+  "RL-GSN-context_doubt_propagation": {
+   "added": 0,
+   "expected": 1,
+   "missing": 0,
+   "removed": 0
+  },
+  "RL-GSN-context_inheritance": {
+   "added": 0,
+   "expected": 1,
+   "missing": 0,
+   "removed": 0
+  },
+  "RL-GSN-context_relation_creation": {
+   "added": 665,
+   "expected": 3,
+   "missing": 0,
+   "removed": 0
+  },
+  "RL-GSN-context_scope": {
+   "added": 92,
+   "expected": 1,
+   "missing": 0,
+   "removed": 0
+  },
+  "RL-GSN-context_scope_inheritance": {
+   "added": 0,
+   "expected": 1,
+   "missing": 0,
+   "removed": 0
+  },
+  "RL-GSN-contextual_relation": {
+   "added": 0,
+   "expected": 1,
+   "missing": 0,
+   "removed": 0
+  },
+  "RL-GSN-contract_activation": {
+   "added": 0,
+   "expected": 1,
+   "missing": 0,
+   "removed": 0
+  },
+  "RL-GSN-contract_relation_invalidation": {
+   "added": 0,
+   "expected": 1,
+   "missing": 0,
+   "removed": 0
+  },
+  "RL-GSN-contract_support_invalidation": {
+   "added": 0,
+   "expected": 1,
+   "missing": 0,
+   "removed": 0
+  },
+  "RL-GSN-contract_violation_relation": {
+   "added": 0,
+   "expected": 1,
+   "missing": 0,
+   "removed": 0
+  },
+  "RL-GSN-contradictory_goal_truth": {
+   "added": 0,
+   "expected": 1,
+   "missing": 0,
+   "play": {
+    "added": 0,
+    "removed": 0,
+    "runs": 740
+   },
+   "removed": 0
+  },
+  "RL-GSN-cross_module_away_context": {
+   "added": 0,
+   "expected": 1,
+   "missing": 0,
+   "removed": 0
+  },
+  "RL-GSN-cross_module_away_support": {
+   "added": 0,
+   "expected": 1,
+   "missing": 0,
+   "removed": 0
+  },
+  "RL-GSN-cross_module_support": {
+   "added": 0,
+   "expected": 1,
+   "missing": 0,
+   "removed": 0
+  },
+  "RL-GSN-defeated_invalidation": {
+   "added": 0,
+   "expected": 1,
+   "missing": 0,
+   "play": {
+    "added": 13,
+    "removed": 0,
+    "runs": 740
+   },
+   "removed": 0
+  },
+  "RL-GSN-defeater_declaration": {
+   "added": 0,
+   "expected": 1,
+   "missing": 0,
+   "play": {
+    "added": 5,
+    "removed": 0,
+    "runs": 740
+   },
+   "removed": 0
+  },
+  "RL-GSN-duplicate_acp_identifier_invalidation": {
+   "added": 0,
+   "expected": 2,
+   "missing": 0,
+   "removed": 0
+  },
+  "RL-GSN-duplicate_identifier_invalidation": {
+   "added": 0,
+   "expected": 2,
+   "missing": 0,
+   "removed": 0
+  },
+  "RL-GSN-evidential_relation": {
+   "added": 0,
+   "expected": 1,
+   "missing": 0,
+   "removed": 0
+  },
+  "RL-GSN-final_pattern_invalidation": {
+   "added": 0,
+   "expected": 1,
+   "missing": 0,
+   "removed": 0
+  },
+  "RL-GSN-goal_confidence_relation": {
+   "added": 0,
+   "expected": 5,
+   "missing": 0,
+   "removed": 0
+  },
+  "RL-GSN-goal_strategy_confidence": {
+   "added": 0,
+   "expected": 5,
+   "missing": 0,
+   "removed": 0
+  },
+  "RL-GSN-goal_top_flag": {
+   "added": 48,
+   "expected": 1,
+   "missing": 0,
+   "removed": 0
+  },
+  "RL-GSN-goal_top_flag_challenge": {
+   "added": 46,
+   "expected": 1,
+   "missing": 0,
+   "removed": 0
+  },
+  "RL-GSN-inferential_relation": {
+   "added": 0,
+   "expected": 1,
+   "missing": 0,
+   "removed": 0
+  },
+  "RL-GSN-inferential_relation_goal": {
+   "added": 0,
+   "expected": 1,
+   "missing": 0,
+   "removed": 0
+  },
+  "RL-GSN-mixed_support_invalidation": {
+   "added": 0,
+   "expected": 1,
+   "missing": 0,
+   "removed": 0
+  },
+  "RL-GSN-module_context_closure": {
+   "added": 0,
+   "expected": 1,
+   "missing": 0,
+   "removed": 0
+  },
+  "RL-GSN-module_context_cycle_invalidation": {
+   "added": 0,
+   "expected": 1,
+   "missing": 0,
+   "removed": 0
+  },
+  "RL-GSN-module_context_cycle_relationship_invalidation": {
+   "added": 0,
+   "expected": 1,
+   "missing": 0,
+   "removed": 0
+  },
+  "RL-GSN-module_context_propagation": {
+   "added": 0,
+   "expected": 1,
+   "missing": 0,
+   "removed": 0
+  },
+  "RL-GSN-module_membership": {
+   "added": 0,
+   "expected": 1,
+   "missing": 0,
+   "removed": 0
+  },
+  "RL-GSN-module_support_propagation": {
+   "added": 0,
+   "expected": 1,
+   "missing": 0,
+   "removed": 0
+  },
+  "RL-GSN-nested_module_membership": {
+   "added": 0,
+   "expected": 1,
+   "missing": 0,
+   "removed": 0
+  },
+  "RL-GSN-public_context_propagation": {
+   "added": 0,
+   "expected": 1,
+   "missing": 0,
+   "removed": 0
+  },
+  "RL-GSN-public_contract_invalidation": {
+   "added": 0,
+   "expected": 1,
+   "missing": 0,
+   "removed": 0
+  },
+  "RL-GSN-relation_false_propagation": {
+   "added": 0,
+   "expected": 1,
+   "missing": 0,
+   "removed": 0
+  },
+  "RL-GSN-solution_confidence_relation": {
+   "added": 0,
+   "expected": 5,
+   "missing": 0,
+   "removed": 0
+  },
+  "RL-GSN-solution_propagation_false": {
+   "added": 0,
+   "expected": 1,
+   "missing": 0,
+   "play": {
+    "added": 29,
+    "removed": 19,
+    "runs": 740
+   },
+   "removed": 0
+  },
+  "RL-GSN-solution_propagation_true": {
+   "added": 0,
+   "expected": 1,
+   "missing": 0,
+   "play": {
+    "added": 47,
+    "removed": 5,
+    "runs": 740
+   },
+   "removed": 0
+  },
+  "RL-GSN-strategy_confidence_relation": {
+   "added": 0,
+   "expected": 5,
+   "missing": 0,
+   "removed": 0
+  },
+  "RL-GSN-substitution_invalidation": {
+   "added": 0,
+   "expected": 1,
+   "missing": 0,
+   "removed": 0
+  },
+  "RL-GSN-support_closure": {
+   "added": 522,
+   "expected": 1,
+   "missing": 0,
+   "removed": 0
+  },
+  "RL-GSN-support_cycle_invalidation": {
+   "added": 0,
+   "expected": 1,
+   "missing": 0,
+   "removed": 0
+  },
+  "RL-GSN-support_cycle_relationship_invalidation": {
+   "added": 0,
+   "expected": 1,
+   "missing": 0,
+   "removed": 0
+  },
+  "RL-GSN-support_doubt_propagation": {
+   "added": 0,
+   "expected": 1,
+   "missing": 0,
+   "removed": 0
+  },
+  "RL-GSN-support_relation_creation": {
+   "added": 640,
+   "expected": 3,
+   "missing": 0,
+   "removed": 0
+  },
+  "RL-GSN-template_undeveloped_invalidation_a": {
+   "added": 0,
+   "expected": 2,
+   "missing": 0,
+   "removed": 0
+  },
+  "RL-GSN-template_undeveloped_invalidation_b": {
+   "added": 0,
+   "expected": 2,
+   "missing": 0,
+   "removed": 0
+  },
+  "RL-GSN-undeveloped_defeat": {
+   "added": 0,
+   "expected": 1,
+   "missing": 0,
+   "removed": 0
+  }
+ },
+ "sha256": "684e1a216be72629c8ee55881a706420c786d7f69da7a848c79e6b4f1540352e",
+ "triples": 8606,
+ "version": "sparql",
+ "world": "n10",
+ "writes": {
+  "WQ-GSN-create_assurance_case_skeleton": {
+   "added": 20,
+   "removed": 0,
+   "status": "ok",
+   "values": {}
+  },
+  "WQ-GSN-create_challenge_to_element": {
+   "added": 6,
+   "removed": 0,
+   "status": "ok",
+   "values": {
+    "challengeId": "\"CAT-CG1\"",
+    "challengeStatement": "\"A challenge that the evaluation of the catalog adds.\"",
+    "challengeType": "gsn:Goal",
+    "targetId": "\"RSC.2025.G1.1\""
+   }
+  },
+  "WQ-GSN-create_context_for_goal": {
+   "added": 6,
+   "removed": 0,
+   "status": "ok",
+   "values": {
+    "artefactId": "\"Artefact_UUID\"",
+    "contextId": "\"CAT-C1\"",
+    "contextStatement": "\"A context that the evaluation of the catalog adds.\"",
+    "elementId": "\"RSC.2025.G1.1\""
+   }
+  },
+  "WQ-GSN-create_goal_under_parent": {
+   "added": 7,
+   "removed": 0,
+   "status": "ok",
+   "values": {
+    "newId": "\"CAT-G1\"",
+    "newStatement": "\"A goal that the evaluation of the catalog adds.\"",
+    "parentId": "\"RSC.2025.G1.1\""
+   }
+  },
+  "WQ-GSN-create_solution_with_artefact": {
+   "added": 11,
+   "removed": 0,
+   "status": "ok",
+   "values": {
+    "artefactId": "\"CAT-Ev1\"",
+    "artefactLabel": "\"CAT-EVIDENCE-1\"",
+    "created": "\"2026-01-01\"^^xsd:date",
+    "goalId": "\"RSC.2025.G1.1\"",
+    "solutionId": "\"CAT-Sn1\"",
+    "solutionStatement": "\"A solution that the evaluation of the catalog adds.\""
+   }
+  },
+  "WQ-GSN-create_solutions_for_unreferenced_artefacts": {
+   "added": 35,
+   "removed": 0,
+   "status": "ok",
+   "values": {}
+  },
+  "WQ-GSN-create_strategy_between_goals": {
+   "added": 8,
+   "removed": 2,
+   "status": "ok",
+   "values": {
+    "parentId": "\"RSC.2025.G1.1.Dorsendor.POL08-U3\"",
+    "strategyId": "\"CAT-S1\"",
+    "strategyStatement": "\"A strategy that the evaluation of the catalog adds.\""
+   }
+  },
+  "WQ-GSN-delete_assurance_case": {
+   "added": 0,
+   "removed": 4034,
+   "status": "ok",
+   "values": {
+    "caseId": "\"Arg-Audit.RSC-case\""
+   }
+  },
+  "WQ-GSN-delete_challenge_and_its_effects": {
+   "added": 0,
+   "removed": 29,
+   "status": "ok",
+   "values": {
+    "challengeId": "\"RSC.2025.G1.1.Dorsendor.POL08_I13\""
+   }
+  },
+  "WQ-GSN-delete_element_and_its_links": {
+   "added": 0,
+   "removed": 19,
+   "status": "ok",
+   "values": {
+    "elementId": "\"RSC.2025.G1.1.Dorsendor.POL08-U3\""
+   }
+  },
+  "WQ-GSN-delete_materialised_inferences": {
+   "added": 0,
+   "removed": 123,
+   "status": "ok",
+   "values": {}
+  },
+  "WQ-GSN-delete_support_link": {
+   "added": 0,
+   "removed": 8,
+   "status": "ok",
+   "values": {
+    "fromId": "\"RSC.2025.G1.1.Dorsendor.POL08\"",
+    "predicate": "gsn:supportedBy",
+    "toId": "\"RSC.2025.Sn1.1.Dorsendor.POL08.bfaf9e2f-ToE\""
+   }
+  },
+  "WQ-GSN-delete_unreferenced_artefacts": {
+   "added": 0,
+   "removed": 55,
+   "status": "ok",
+   "values": {}
+  },
+  "WQ-GSN-update_element_statement": {
+   "added": 1,
+   "removed": 1,
+   "status": "ok",
+   "values": {
+    "elementId": "\"RSC.2025.G1.1\"",
+    "new": "\"A statement that the evaluation of the catalog writes.\""
+   }
+  },
+  "WQ-GSN-update_mark_element_invalid": {
+   "added": 1,
+   "removed": 0,
+   "status": "ok",
+   "values": {
+    "elementId": "\"RSC.2025.G1.1.Dorsendor.POL08_I13\""
+   }
+  },
+  "WQ-GSN-update_solution_artefact": {
+   "added": 1,
+   "removed": 1,
+   "status": "ok",
+   "values": {
+    "newArtefactId": "\"17647fa2\"",
+    "solutionId": "\"RSC.2025.Sn1.1.Dorsendor.POL08.bfaf9e2f-ToE-U3\""
+   }
+  }
+ }
+}

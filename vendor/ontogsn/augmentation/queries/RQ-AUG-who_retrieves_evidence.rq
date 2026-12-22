@@ -1,0 +1,17 @@
+PREFIX gsn:     <https://w3id.org/OntoGSN/ontology#>
+PREFIX gsnaug:  <https://w3id.org/OntoGSN/augmentation#>
+PREFIX schema:  <http://schema.org/>
+
+SELECT ?system ?solutionId ?owner ?author
+WHERE {
+  ?goal gsnaug:assures ?system .
+  ?goal gsn:supportedBy* ?descendant .
+  ?descendant a gsn:Solution ;
+              schema:identifier ?solutionId .
+  OPTIONAL { ?descendant gsnaug:ownedBy ?owner }
+  OPTIONAL {
+    ?descendant gsn:refersTo ?artefact .
+    ?artefact gsnaug:generatedBy ?author
+  }
+}
+ORDER BY ?system ?solutionId

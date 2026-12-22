@@ -1,0 +1,19 @@
+__pycache__/
+*.pyc
+
+# The libraries and the compiled bridges of the reasoner modules, and the
+# unpacked inputs of the reasoners: archives/inputs-reasoners.zip.
+tools/reasoners/.cache/
+
+# The unpacked worlds: archives/worlds.zip. The manifest worlds.json stays tracked.
+evaluation/databases/worlds/*/
+
+# The unpacked input graphs of the change impact analysis: archives/inputs-cia.zip.
+evaluation/cia/inputs/
+
+# The checkpoint of a play that did not end, and a request to pause a play.
+evaluation/audit/*/partial/
+evaluation/audit/*/STOP
+
+# The result folders of a reduced evaluation: python replicate.py n1
+replicated/

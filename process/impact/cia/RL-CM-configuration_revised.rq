@@ -1,0 +1,26 @@
+PREFIX gsn: <https://w3id.org/OntoGSN/ontology#>
+PREFIX gsnaug: <https://w3id.org/OntoGSN/augmentation#>
+PREFIX dom: <https://w3id.org/OntoGSN/example/audit-domain#>
+PREFIX ado: <https://w3id.org/OntoGSN/example/n-financials/ado#>
+PREFIX nf: <https://w3id.org/OntoGSN/example/n-financials/nf#>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX schema: <http://schema.org/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX sh: <http://www.w3.org/ns/shacl#>
+
+# name:      Configuration Revised
+DELETE { ?c gsn:valid ?old }
+INSERT {
+  ?c gsn:valid false .
+}
+WHERE {
+  ?p a ado:ADOPolicy .
+  ?p ado:revisionNum ?v .
+  ?a prov:wasDerivedFrom ?p .
+  ?a dom:sourceRevision ?q .
+  FILTER(?v > ?q)
+  ?c gsn:refersTo ?a .
+  ?c a gsn:Context .
+  OPTIONAL { ?c gsn:valid ?old }
+  FILTER(!BOUND(?old) || STR(?old) != "false")
+}

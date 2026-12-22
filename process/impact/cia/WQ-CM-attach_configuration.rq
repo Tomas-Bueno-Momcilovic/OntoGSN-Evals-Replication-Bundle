@@ -1,0 +1,40 @@
+PREFIX gsn: <https://w3id.org/OntoGSN/ontology#>
+PREFIX gsnaug: <https://w3id.org/OntoGSN/augmentation#>
+PREFIX dom: <https://w3id.org/OntoGSN/example/audit-domain#>
+PREFIX ado: <https://w3id.org/OntoGSN/example/n-financials/ado#>
+PREFIX nf: <https://w3id.org/OntoGSN/example/n-financials/nf#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX schema: <http://schema.org/>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+INSERT {
+  ?context a gsn:Context ;
+    schema:identifier ?id ;
+    gsn:statement ?statement ;
+    gsn:refersTo ?configuration .
+  ?configuration a gsn:Artefact ;
+    schema:identifier ?aid ;
+    rdfs:label ?statement ;
+    prov:wasDerivedFrom ?policy .
+  ?goal gsn:inContextOf ?context .
+}
+WHERE {
+  ?policy a ado:ADOPolicy ;
+    ado:scopedToProject ?project ;
+    ado:overrides ?local .
+  ?project rdfs:label ?name .
+  ?local ado:implementedIn ?branch .
+  ?branch ado:hasRepository ?repository .
+  ?store dom:source ?repository .
+  ?file gsnaug:storedIn ?store ;
+    gsnaug:generatedFrom ?product .
+  ?goal gsnaug:assures ?product .
+  BIND(REPLACE(STR(?policy), "^.*[#/]", "") AS ?key)
+  BIND(CONCAT("C-ADO-", ?key) AS ?id)
+  BIND(CONCAT("Ev-ADO-", ?key) AS ?aid)
+  BIND(CONCAT("Policy of the Azure DevOps project ", STR(?name), " that overrides the branch policies of its repositories, as the audit read it.") AS ?statement)
+  BIND(IRI(CONCAT(REPLACE(STR(?goal), "[^#/]*$", ""), ?id)) AS ?context)
+  BIND(IRI(CONCAT(REPLACE(STR(?goal), "[^#/]*$", ""), ?aid)) AS ?configuration)
+}

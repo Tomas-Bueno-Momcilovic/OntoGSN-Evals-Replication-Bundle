@@ -1,0 +1,27 @@
+<https://w3id.org/OntoGSN/example/rsc-audit#R-Sn-Ev-PullRequest_2001_iskdaxorb_main-RSC_2025_G1_1_Iskdaxorb_NEL02-challenges-RSC_2025_G1_1_Iskdaxorb_NEL02> <http://schema.org/identifier> "R-RSC.2025.G1.1.Iskdaxorb.NEL02.counter.PR-2001-challenges-RSC.2025.G1.1.Iskdaxorb.NEL02" .
+<https://w3id.org/OntoGSN/example/rsc-audit#R-Sn-Ev-PullRequest_2001_iskdaxorb_main-RSC_2025_G1_1_Iskdaxorb_NEL02-challenges-RSC_2025_G1_1_Iskdaxorb_NEL02> <http://www.w3.org/1999/02/22-rdf-syntax-ns#object> <https://w3id.org/OntoGSN/example/rsc-audit#RSC_2025_G1_1_Iskdaxorb_NEL02> .
+<https://w3id.org/OntoGSN/example/rsc-audit#R-Sn-Ev-PullRequest_2001_iskdaxorb_main-RSC_2025_G1_1_Iskdaxorb_NEL02-challenges-RSC_2025_G1_1_Iskdaxorb_NEL02> <http://www.w3.org/1999/02/22-rdf-syntax-ns#predicate> <https://w3id.org/OntoGSN/ontology#challenges> .
+<https://w3id.org/OntoGSN/example/rsc-audit#R-Sn-Ev-PullRequest_2001_iskdaxorb_main-RSC_2025_G1_1_Iskdaxorb_NEL02-challenges-RSC_2025_G1_1_Iskdaxorb_NEL02> <http://www.w3.org/1999/02/22-rdf-syntax-ns#subject> <https://w3id.org/OntoGSN/example/rsc-audit#Sn-Ev-PullRequest_2001_iskdaxorb_main-RSC_2025_G1_1_Iskdaxorb_NEL02> .
+<https://w3id.org/OntoGSN/example/rsc-audit#R-Sn-Ev-PullRequest_2001_iskdaxorb_main-RSC_2025_G1_1_Iskdaxorb_NEL02-challenges-RSC_2025_G1_1_Iskdaxorb_NEL02> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/OntoGSN/ontology#Relationship> .
+<https://w3id.org/OntoGSN/example/rsc-audit#R-Sn-Ev-PullRequest_2001_iskdaxorb_main-RSC_2025_G1_1_Iskdaxorb_NEL02-challenges-RSC_2025_G1_1_Iskdaxorb_NEL02> <https://w3id.org/OntoGSN/ontology#relationshipType> "dialectic" .
+<https://w3id.org/OntoGSN/example/rsc-audit#RSC_2025_G1_1> <https://w3id.org/OntoGSN/ontology#valid> "false"^^<http://www.w3.org/2001/XMLSchema#boolean> .
+<https://w3id.org/OntoGSN/example/rsc-audit#RSC_2025_G1_1_Iskdaxorb> <https://w3id.org/OntoGSN/ontology#valid> "false"^^<http://www.w3.org/2001/XMLSchema#boolean> .
+<https://w3id.org/OntoGSN/example/rsc-audit#RSC_2025_G1_1_Iskdaxorb_NEL02> <https://w3id.org/OntoGSN/ontology#defeated> "true"^^<http://www.w3.org/2001/XMLSchema#boolean> .
+<https://w3id.org/OntoGSN/example/rsc-audit#RSC_2025_G1_1_Iskdaxorb_NEL02> <https://w3id.org/OntoGSN/ontology#valid> "false"^^<http://www.w3.org/2001/XMLSchema#boolean> .
+<https://w3id.org/OntoGSN/example/rsc-audit#RSC_2025_S1_1_Iskdaxorb> <https://w3id.org/OntoGSN/ontology#valid> "false"^^<http://www.w3.org/2001/XMLSchema#boolean> .
+<https://w3id.org/OntoGSN/example/rsc-audit#RSC_G1> <https://w3id.org/OntoGSN/ontology#valid> "false"^^<http://www.w3.org/2001/XMLSchema#boolean> .
+<https://w3id.org/OntoGSN/example/rsc-audit#RSC_S1> <https://w3id.org/OntoGSN/ontology#valid> "false"^^<http://www.w3.org/2001/XMLSchema#boolean> .
+<https://w3id.org/OntoGSN/example/rsc-audit#Sn-Ev-PullRequest_2001_iskdaxorb_main-RSC_2025_G1_1_Iskdaxorb_NEL02> <http://schema.org/identifier> "RSC.2025.G1.1.Iskdaxorb.NEL02.counter.PR-2001" .
+<https://w3id.org/OntoGSN/example/rsc-audit#Sn-Ev-PullRequest_2001_iskdaxorb_main-RSC_2025_G1_1_Iskdaxorb_NEL02> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/OntoGSN/ontology#Defeater> .
+<https://w3id.org/OntoGSN/example/rsc-audit#Sn-Ev-PullRequest_2001_iskdaxorb_main-RSC_2025_G1_1_Iskdaxorb_NEL02> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/OntoGSN/ontology#Solution> .
+<https://w3id.org/OntoGSN/example/rsc-audit#Sn-Ev-PullRequest_2001_iskdaxorb_main-RSC_2025_G1_1_Iskdaxorb_NEL02> <https://w3id.org/OntoGSN/ontology#challenges> <https://w3id.org/OntoGSN/example/rsc-audit#RSC_2025_G1_1_Iskdaxorb_NEL02> .
+<https://w3id.org/OntoGSN/example/rsc-audit#Sn-Ev-PullRequest_2001_iskdaxorb_main-RSC_2025_G1_1_Iskdaxorb_NEL02> <https://w3id.org/OntoGSN/ontology#refersTo> <https://w3id.org/OntoGSN/example/synthetic/mirsenhux/audit-domain/2025#Ev-PullRequest_2001_iskdaxorb_main> .
+<https://w3id.org/OntoGSN/example/rsc-audit#Sn-Ev-PullRequest_2001_iskdaxorb_main-RSC_2025_G1_1_Iskdaxorb_NEL02> <https://w3id.org/OntoGSN/ontology#statement> "Pull request 2001, which its creator approved after the audited period: Hotfix after the audit in iskdaxorb_main" .
+<https://w3id.org/OntoGSN/example/rsc-audit#Sn-Ev-PullRequest_2001_iskdaxorb_main-RSC_2025_G1_1_Iskdaxorb_NEL02> <https://w3id.org/OntoGSN/ontology#transitivelyChallenges> <https://w3id.org/OntoGSN/example/rsc-audit#RSC_2025_G1_1_Iskdaxorb_NEL02> .
+<https://w3id.org/OntoGSN/example/rsc-audit#Sn-Ev-PullRequest_2001_iskdaxorb_main-RSC_2025_G1_1_Iskdaxorb_NEL02> <https://w3id.org/OntoGSN/ontology#valid> "true"^^<http://www.w3.org/2001/XMLSchema#boolean> .
+<https://w3id.org/OntoGSN/example/synthetic/mirsenhux/audit-domain/2025#Ev-PullRequest_2001_iskdaxorb_main> <http://schema.org/identifier> "Ev.PR-2001" .
+<https://w3id.org/OntoGSN/example/synthetic/mirsenhux/audit-domain/2025#Ev-PullRequest_2001_iskdaxorb_main> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/OntoGSN/ontology#Artefact> .
+<https://w3id.org/OntoGSN/example/synthetic/mirsenhux/audit-domain/2025#Ev-PullRequest_2001_iskdaxorb_main> <http://www.w3.org/ns/prov#wasDerivedFrom> <https://w3id.org/OntoGSN/example/n-financials/ado#PullRequest_2001_iskdaxorb_main> .
+<https://w3id.org/OntoGSN/example/synthetic/mirsenhux/audit-domain/2025#Ev-PullRequest_2001_iskdaxorb_main> <https://w3id.org/OntoGSN/augmentation#storedIn> <https://w3id.org/OntoGSN/example/synthetic/mirsenhux/audit-domain/2025#Store_Repoiskdaxorb> .
+# removed
+

@@ -1,0 +1,28 @@
+PREFIX gsn: <https://w3id.org/OntoGSN/ontology#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX schema: <http://schema.org/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT DISTINCT ?audit ?cycle ?software ?control ?evidence
+WHERE {
+  ?instantiation gsn:contains ?solution .
+  ?solution a gsn:Solution ;
+    gsn:refersTo ?artefact ;
+    gsn:true true .
+  ?claim gsn:supportedBy ?solution .
+  FILTER NOT EXISTS { ?claim gsn:challenges ?challenged }
+  ?kref_solution_software gsn:attachedTo ?solution ;
+    rdfs:label "<software>" ;
+    gsn:refersTo ?kitem_solution_software .
+  ?kitem_solution_software schema:identifier ?software .
+  ?kref_solution_control gsn:attachedTo ?solution ;
+    rdfs:label "<control>" ;
+    gsn:refersTo ?kitem_solution_control .
+  ?kitem_solution_control schema:identifier ?control .
+  ?kref_solution_evidence gsn:attachedTo ?solution ;
+    rdfs:label "<evidence>" ;
+    gsn:refersTo ?kitem_solution_evidence .
+  ?kitem_solution_evidence schema:identifier ?evidence .
+  FILTER(BOUND(?argument) && BOUND(?audit) && BOUND(?cycle) && BOUND(?software) && BOUND(?control) && BOUND(?evidence) && ?instantiation = IRI(CONCAT(STR(?argument), "_", ?audit)))
+}
+ORDER BY ?claim ?solution ?audit ?cycle ?software ?control ?evidence

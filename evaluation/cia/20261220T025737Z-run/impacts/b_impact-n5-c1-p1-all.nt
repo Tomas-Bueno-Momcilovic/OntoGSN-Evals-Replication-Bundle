@@ -1,0 +1,15 @@
+<https://w3id.org/OntoGSN/example/n-financials/nf#Licence_Kelzimdax_Jadfen> <https://w3id.org/OntoGSN/example/n-financials/nf#underReview> "true"^^<http://www.w3.org/2001/XMLSchema#boolean> .
+<https://w3id.org/OntoGSN/example/n-financials/nf#Operation_Kelzimdax_Jadfen> <https://w3id.org/OntoGSN/example/n-financials/nf#suspended> "true"^^<http://www.w3.org/2001/XMLSchema#boolean> .
+<https://w3id.org/OntoGSN/example/n-financials/nf#Process_Kelzimdax_Brejunpim> <https://w3id.org/OntoGSN/example/n-financials/nf#atRisk> "true"^^<http://www.w3.org/2001/XMLSchema#boolean> .
+<https://w3id.org/OntoGSN/example/n-financials/nf#Process_Kelzimdax_Eldquotov> <https://w3id.org/OntoGSN/example/n-financials/nf#atRisk> "true"^^<http://www.w3.org/2001/XMLSchema#boolean> .
+<https://w3id.org/OntoGSN/example/n-financials/nf#Process_Kelzimdax_Grinavdax> <https://w3id.org/OntoGSN/example/n-financials/nf#atRisk> "true"^^<http://www.w3.org/2001/XMLSchema#boolean> .
+<https://w3id.org/OntoGSN/example/n-financials/nf#Process_Kelzimdax_Iskmirnav> <https://w3id.org/OntoGSN/example/n-financials/nf#atRisk> "true"^^<http://www.w3.org/2001/XMLSchema#boolean> .
+<https://w3id.org/OntoGSN/example/rsc-audit#RSC_2025_G1_1> <https://w3id.org/OntoGSN/ontology#valid> "false"^^<http://www.w3.org/2001/XMLSchema#boolean> .
+<https://w3id.org/OntoGSN/example/rsc-audit#RSC_G1> <https://w3id.org/OntoGSN/ontology#valid> "false"^^<http://www.w3.org/2001/XMLSchema#boolean> .
+<https://w3id.org/OntoGSN/example/rsc-audit#RSC_S1> <https://w3id.org/OntoGSN/ontology#valid> "false"^^<http://www.w3.org/2001/XMLSchema#boolean> .
+# removed
+<https://w3id.org/OntoGSN/example/n-financials/nf#Operation_Kelzimdax_Jadfen> <https://w3id.org/OntoGSN/example/n-financials/nf#suspended> "false"^^<http://www.w3.org/2001/XMLSchema#boolean> .
+<https://w3id.org/OntoGSN/example/n-financials/nf#Process_Kelzimdax_Brejunpim> <https://w3id.org/OntoGSN/example/n-financials/nf#atRisk> "false"^^<http://www.w3.org/2001/XMLSchema#boolean> .
+<https://w3id.org/OntoGSN/example/n-financials/nf#Process_Kelzimdax_Eldquotov> <https://w3id.org/OntoGSN/example/n-financials/nf#atRisk> "false"^^<http://www.w3.org/2001/XMLSchema#boolean> .
+<https://w3id.org/OntoGSN/example/n-financials/nf#Process_Kelzimdax_Grinavdax> <https://w3id.org/OntoGSN/example/n-financials/nf#atRisk> "false"^^<http://www.w3.org/2001/XMLSchema#boolean> .
+<https://w3id.org/OntoGSN/example/n-financials/nf#Process_Kelzimdax_Iskmirnav> <https://w3id.org/OntoGSN/example/n-financials/nf#atRisk> "false"^^<http://www.w3.org/2001/XMLSchema#boolean> .

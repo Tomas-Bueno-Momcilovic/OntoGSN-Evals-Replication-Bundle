@@ -1,0 +1,52 @@
+PREFIX gsn: <https://w3id.org/OntoGSN/ontology#>
+PREFIX gsnaug: <https://w3id.org/OntoGSN/augmentation#>
+PREFIX dom: <https://w3id.org/OntoGSN/example/audit-domain#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX schema: <http://schema.org/>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX sh: <http://www.w3.org/ns/shacl#>
+
+DELETE {
+  ?element gsn:inDoubt ?doubt .
+  ?element gsn:valid ?invalid .
+  ?element gsn:defeated ?defeated .
+  ?element gsn:true ?false .
+  ?failed gsn:challenges ?claim .
+  ?failed gsn:transitivelyChallenges ?claim .
+  ?failed gsnaug:raisedAgainst ?claim .
+}
+INSERT {
+  ?failed dom:settledAgainst ?claim .
+}
+WHERE {
+  {
+    ?element gsn:inDoubt ?doubt .
+  }
+  UNION
+  {
+    ?element gsn:valid ?invalid .
+    FILTER(?invalid = false)
+  }
+  UNION
+  {
+    ?failed a gsnaug:Issue ;
+      gsnaug:issueOutcome ?how ;
+      gsnaug:raisedAgainst|gsn:challenges ?claim .
+    FILTER(?how IN ("declined", "infeasible"))
+    FILTER NOT EXISTS { ?later prov:wasRevisionOf ?claim }
+    OPTIONAL {
+      ?claim gsn:defeated ?defeated .
+      FILTER(?defeated = true)
+    }
+    OPTIONAL {
+      ?claim gsn:true ?false .
+      FILTER(?false = false)
+    }
+    BIND(?claim AS ?element)
+  }
+  FILTER NOT EXISTS {
+    ?issue a gsnaug:Issue .
+    FILTER NOT EXISTS { ?issue gsnaug:issueOutcome ?outcome }
+  }
+}

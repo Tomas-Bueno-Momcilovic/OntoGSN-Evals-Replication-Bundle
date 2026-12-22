@@ -1,0 +1,78 @@
+# 2026-12-19T19:31:15Z  python tools/eval_cia.py run --worlds worst --scenarios mixed --settings all --repeat 1 --out ../cia-probe-20261213T193516Z-worst
+the result folder: ../cia-probe-20261213T193516Z-worst
+20:31:26  mixed over worst with 20 changes under sparql, rules all, pass 1 of 1
+20:40:50  mixed over worst with 20 changes under swrl, rules all, pass 1 of 1
+    sparql  ok  20 changes of  77 triples, impact +264 -68 triples on 207 subjects, next cycle 189 items, analysis 320845.1 ms (rules 316294.3 ms), baseline rules 224671.0 ms  the reference
+    swrl    error    RuleError: the reasoner openllet did not finish a pass: openllet failed: java.lang.StackOverflowError
+
+	at openllet.core.utils.ATermUtils.makeList(ATermUtils.java:670)
+
+	at openllet.core.utils.ATermUtils.makeList(ATermUtils.java:670)
+
+	at openllet.core.utils.ATermUtils.makeList(ATermUtils.java:670)
+
+
+The analysis of a change. A time is the median of the passes that ended, in milliseconds.
+"analysis" is the whole step after the changes, and "rules" the part of it in which the rules ran.
+"baseline" is the time of the rules before the changes, over the whole graph. "rules" all is every rule of
+the scenario, and "rules" analysis the rules of its groups alone: no rule of OntoGSN, so its impact is
+not complete.
+"expected items" are the items that the changes must reach, by the structure of the argument and of the domain data. "extra" items are in the answer and not expected, and "missing" items are expected and not in the answer. The answer is the items that the change adds to the read of the next cycle.
+"made" is the number of changes that a cell entered: a world with a failed control has fewer targets of some changes than the cell asks for.
+Each pass draws its own targets. So a count of triples or items is the median of the passes, where they differ.
+| scenario | world | changes | made | version | rules | passes | not ended | start triples | change triples | impact added | impact removed | subjects | next cycle items | expected items | extra | missing | analysis ms | rules ms | baseline rules ms | impact against the reference |
+| -------- | ----- | ------- | ---- | ------- | ----- | ------ | --------- | ------------- | -------------- | ------------ | -------------- | -------- | ---------------- | -------------- | ----- | ------- | ----------- | -------- | ----------------- | ---------------------------- |
+| mixed    | worst | 20      | 20   | sparql  | all   | 1      | 0         | 183657        | 77             | 264          | 68             | 207      | 189              | 189            | 0     | 0       | 320845.1    | 316294.3 | 224671.0          | the reference                |
+| mixed    | worst | 20      |      | swrl    | all   | 0      | 1         |               |                |              |                |          |                  |                |       |         |             |          |                   |                              |
+
+The series: one row per world, series and rule setting. "one change per product" has n changes over a world
+of size n, "one change" 1, and "mixed" the mixed cell. A
+time is the median over the scenarios of the row, each the median of its passes, in milliseconds. The
+analysis has the shortest and the longest scenario in brackets. "store" is the part of the analysis outside
+the rules: the store reads the graph after each round. "share of the audit play" is the analysis against
+the median play of the audit of the same world and version.
+| world | triples | series | rules | changes | scenarios | sparql analysis ms | sparql rules ms | sparql store ms | sparql share of the audit play | swrl analysis ms | swrl rules ms | swrl store ms | swrl share of the audit play | swrl against sparql | not ended |
+| ----- | ------- | ------ | ----- | ------- | --------- | ------------------ | --------------- | --------------- | ------------------------------ | ---------------- | ------------- | ------------- | ---------------------------- | ------------------- | --------- |
+| worst | 183657  | mixed  | all   | 20      | 1         | 320845.1           | 316294.3        | 4550.8          | 0.9 %                          |                  |               |               |                              |                     | 1         |
+The plays of the audit are those of 20261214T055735Z-run.
+
+The items of the next cycle as a share of the elements of the case, under the rules all and the version
+sparql. A count is the median over the scenarios of the row, each the median of its passes. "elements of
+the case" are the goals, strategies, solutions, contexts, assumptions and justifications of the graph at
+the start of a cell, those of the pattern among them. The share counts only the items of the next cycle
+that are elements of the case.
+| world | series | changes | elements of the case | next cycle items | of them elements of the case | share of the case |
+| ----- | ------ | ------- | -------------------- | ---------------- | ---------------------------- | ----------------- |
+| worst | mixed  | 20      | 2348                 | 189              | 69                           | 2.9 %             |
+
+The time of the analysis by the size of the graph and the number of changes: per scenario, version and rules, one row per world (with the triples at the start of a cell), one column per number of changes. The median, in milliseconds.
+| scenario | version | rules | world | triples | 20       |
+| -------- | ------- | ----- | ----- | ------- | -------- |
+| mixed    | sparql  | all   | worst | 183657  | 320845.1 |
+
+The items of the next cycle by the size of the graph and the number of changes: per scenario, version and rules, one row per world (with the triples at the start of a cell), one column per number of changes.
+| scenario | version | rules | world | triples | 20  |
+| -------- | ------- | ----- | ----- | ------- | --- |
+| mixed    | sparql  | all   | worst | 183657  | 189 |
+
+The rules of the interfaces and the rules of OntoGSN in the analysis, under sparql: the rounds, the
+time of each group in milliseconds, and the triples that it added. Only a cell that compares the graph
+after each rule knows the triples per group (run --counts).
+| scenario | world | changes | rules | rounds | interface rules: ms | added | rules of OntoGSN: ms | added |
+| -------- | ----- | ------- | ----- | ------ | ------------------- | ----- | -------------------- | ----- |
+| mixed    | worst | 20      | all   | 6      | 263540.1            |       | 52754.2              |       |
+
+The impact per scenario in the world worst with 20 changes, under sparql and the rules all, in the first pass that ended: the triples by property and kind of element.
+
+The 8 rules that run behind the guard under swrl: RL-AUG-conforming_part_report_confirms_solution, RL-AUG-conforming_report_confirms_solution, RL-AUG-issue_goal_context, RL-AUG-issue_goal_context_from_solution, RL-AUG-issue_goal_statement, RL-AUG-revise_issue_challenges_goal, RL-AUG-revise_issue_challenges_solution, RL-GSN-solution_propagation_true
+
+The cells that did not end:
+  mixed over worst with 20 changes under swrl, rules all, pass 1: error. RuleError: the reasoner openllet did not finish a pass: openllet failed: java.lang.StackOverflowError
+
+	at openllet.core.utils.ATermUtils.makeList(ATermUtils.java:670)
+
+	at openllet.core.utils.ATermUtils.makeList(ATermUtils.java:670)
+
+	at openllet.core.utils.ATermUtils.makeList(ATermUtils.java:670)
+
+# 2026-12-19T19:41:13Z  exit code 1

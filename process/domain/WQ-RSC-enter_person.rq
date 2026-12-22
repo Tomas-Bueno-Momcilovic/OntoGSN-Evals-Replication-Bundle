@@ -1,0 +1,28 @@
+PREFIX dom: <https://w3id.org/OntoGSN/example/audit-domain#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+DELETE {
+  ?someone rdfs:label ?oldName ;
+    dom:role ?oldRole .
+}
+INSERT {
+  ?someone a dom:Person ;
+    dom:code ?person ;
+    rdfs:label ?person_name ;
+    dom:role ?role ;
+    dom:develops ?product .
+  ?someone dom:source ?origin .
+}
+WHERE {
+  {
+    FILTER(BOUND(?namespace) && BOUND(?person) && REGEX(STR(?person), "^[A-Za-z0-9.]+$") && BOUND(?person_name) && BOUND(?role)
+           && ?role IN ("Developer", "Process/Software Owner", "Compliance Officer", "Auditor"))
+    BIND(IRI(CONCAT(?namespace, "Person_", ?person)) AS ?someone)
+    BIND(IF(BOUND(?source), IRI(?source), ?none) AS ?origin)
+    BIND(IF(BOUND(?software), IRI(CONCAT(?namespace, "Software_", ?software)), ?none) AS ?product)
+    FILTER(BOUND(?someone) && BOUND(?product) = BOUND(?software))
+  }
+  FILTER(!BOUND(?software) || EXISTS { ?product a dom:SoftwareProduct })
+  OPTIONAL { ?someone rdfs:label ?oldName }
+  OPTIONAL { ?someone dom:role ?oldRole }
+}

@@ -1,0 +1,29 @@
+PREFIX gsn: <https://w3id.org/OntoGSN/ontology#>
+PREFIX gsnaug: <https://w3id.org/OntoGSN/augmentation#>
+PREFIX dom: <https://w3id.org/OntoGSN/example/audit-domain#>
+PREFIX ado: <https://w3id.org/OntoGSN/example/n-financials/ado#>
+PREFIX nf: <https://w3id.org/OntoGSN/example/n-financials/nf#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX schema: <http://schema.org/>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+DELETE {
+  ?target skos:definition ?old ;
+    dcterms:modified ?before ;
+    dom:revisedAt ?read .
+}
+INSERT {
+  ?target skos:definition ?definition ;
+    dcterms:modified ?time ;
+    dom:revisedAt ?time .
+}
+WHERE {
+  ?mechanism gsnaug:readsTerm ?target .
+  OPTIONAL { ?target skos:definition ?old }
+  OPTIONAL { ?target dcterms:modified ?before }
+  OPTIONAL { ?target dom:revisedAt ?read }
+}

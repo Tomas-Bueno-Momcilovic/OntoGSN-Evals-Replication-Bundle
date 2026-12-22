@@ -1,0 +1,18 @@
+PREFIX gsn: <https://w3id.org/OntoGSN/ontology#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX schema: <http://schema.org/>
+
+INSERT {
+  ?case a gsn:AssuranceCase ;
+    schema:identifier ?id ;
+    gsn:contains ?instantiation .
+}
+WHERE {
+  ?argument a gsn:Template ;
+    schema:identifier ?tid .
+  FILTER(BOUND(?audit))
+  BIND(IRI(CONCAT(STR(?argument), "_", ?audit)) AS ?instantiation)
+  BIND(IRI(CONCAT(STR(?argument), "_", ?audit, "-case")) AS ?case)
+  FILTER EXISTS { ?instantiation a gsn:Argument }
+  BIND(CONCAT(?tid, ".", ?audit, "-case") AS ?id)
+}

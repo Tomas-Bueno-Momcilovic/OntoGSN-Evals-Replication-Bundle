@@ -1,0 +1,5 @@
+SELECT ?e WHERE {
+  ?e gsn:refersTo ?a .
+  ?e a ?t .
+  FILTER(?t IN (gsn:Goal, gsn:Solution, gsn:Strategy, gsn:Context, gsn:Assumption, gsn:Justification))
+}

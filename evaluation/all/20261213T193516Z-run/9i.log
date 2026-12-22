@@ -1,0 +1,742 @@
+# 2026-12-20T02:57:37Z  python tools/eval_cia.py run --versions sparql --repeat 1 --counts --out evaluation/cia/20261220T025737Z-run
+the result folder: evaluation/cia/20261220T025737Z-run
+03:57:46  a_instantiation over n1 with 1 changes under sparql, rules all, pass 1 of 1
+    sparql  ok   1 changes of   8 triples, impact +13 -4 triples on 9 subjects, next cycle 11 items, analysis   3387.6 ms (rules    159.5 ms), baseline rules    189.5 ms  the reference
+03:57:54  a_instantiation over n5 with 1 changes under sparql, rules all, pass 1 of 1
+    sparql  ok   1 changes of   8 triples, impact +11 -3 triples on 8 subjects, next cycle 10 items, analysis  10607.3 ms (rules    248.6 ms), baseline rules    386.7 ms  the reference
+03:58:20  a_instantiation over n5 with 5 changes under sparql, rules all, pass 1 of 1
+    sparql  ok   5 changes of  40 triples, impact +41 -14 triples on 27 subjects, next cycle 37 items, analysis  10381.6 ms (rules    244.2 ms), baseline rules    283.0 ms  the reference
+03:58:43  a_instantiation over n10 with 1 changes under sparql, rules all, pass 1 of 1
+    sparql  ok   1 changes of   8 triples, impact +13 -4 triples on 9 subjects, next cycle 11 items, analysis  28381.2 ms (rules    804.4 ms), baseline rules    855.4 ms  the reference
+03:59:46  a_instantiation over n10 with 10 changes under sparql, rules all, pass 1 of 1
+    sparql  ok  10 changes of  80 triples, impact +89 -33 triples on 56 subjects, next cycle 76 items, analysis  28864.3 ms (rules    814.2 ms), baseline rules    722.5 ms  the reference
+04:00:44  a_instantiation over n20 with 1 changes under sparql, rules all, pass 1 of 1
+    sparql  ok   1 changes of   8 triples, impact +13 -4 triples on 9 subjects, next cycle 11 items, analysis  49631.1 ms (rules   2016.4 ms), baseline rules   2619.3 ms  the reference
+04:02:41  a_instantiation over n20 with 20 changes under sparql, rules all, pass 1 of 1
+    sparql  ok  20 changes of 160 triples, impact +175 -66 triples on 109 subjects, next cycle 149 items, analysis  62227.9 ms (rules   2516.6 ms), baseline rules   2309.1 ms  the reference
+04:04:48  a_instantiation over worst with 1 changes under sparql, rules all, pass 1 of 1
+    sparql  ok   1 changes of 122 triples, impact +205 -81 triples on 124 subjects, next cycle 145 items, analysis 454495.1 ms (rules  57109.9 ms), baseline rules  58877.2 ms  the reference
+04:20:57  a_instantiation over worst with 20 changes under sparql, rules all, pass 1 of 1
+    sparql  ok  20 changes of 2440 triples, impact +3263 -1610 triples on 1653 subjects, next cycle 2073 items, analysis 457339.2 ms (rules  55066.5 ms), baseline rules  55839.8 ms  the reference
+04:37:00  a_instantiation over n1 with 1 changes under sparql, rules analysis, pass 1 of 1
+    sparql  ok   1 changes of   8 triples, impact +4 -4 triples on 4 subjects, next cycle 6 items, analysis     19.6 ms (rules      1.3 ms), baseline rules      0.7 ms  the reference
+04:37:00  a_instantiation over n5 with 1 changes under sparql, rules analysis, pass 1 of 1
+    sparql  ok   1 changes of   8 triples, impact +3 -3 triples on 3 subjects, next cycle 5 items, analysis     44.9 ms (rules      1.3 ms), baseline rules      0.8 ms  the reference
+04:37:00  a_instantiation over n5 with 5 changes under sparql, rules analysis, pass 1 of 1
+    sparql  ok   5 changes of  40 triples, impact +14 -14 triples on 14 subjects, next cycle 24 items, analysis    538.6 ms (rules      2.0 ms), baseline rules      0.8 ms  the reference
+04:37:01  a_instantiation over n10 with 1 changes under sparql, rules analysis, pass 1 of 1
+    sparql  ok   1 changes of   8 triples, impact +4 -4 triples on 4 subjects, next cycle 6 items, analysis    372.1 ms (rules      1.6 ms), baseline rules      0.9 ms  the reference
+04:37:02  a_instantiation over n10 with 10 changes under sparql, rules analysis, pass 1 of 1
+    sparql  ok  10 changes of  80 triples, impact +33 -33 triples on 33 subjects, next cycle 53 items, analysis     98.7 ms (rules      3.4 ms), baseline rules      1.0 ms  the reference
+04:37:03  a_instantiation over n20 with 1 changes under sparql, rules analysis, pass 1 of 1
+    sparql  ok   1 changes of   8 triples, impact +4 -4 triples on 4 subjects, next cycle 6 items, analysis    202.3 ms (rules      2.3 ms), baseline rules      1.2 ms  the reference
+04:37:04  a_instantiation over n20 with 20 changes under sparql, rules analysis, pass 1 of 1
+    sparql  ok  20 changes of 160 triples, impact +66 -66 triples on 66 subjects, next cycle 106 items, analysis    206.9 ms (rules      7.0 ms), baseline rules      1.2 ms  the reference
+04:37:06  a_instantiation over worst with 1 changes under sparql, rules analysis, pass 1 of 1
+    sparql  ok   1 changes of 122 triples, impact +81 -81 triples on 81 subjects, next cycle 102 items, analysis   2541.3 ms (rules      5.5 ms), baseline rules      1.5 ms  the reference
+04:37:20  a_instantiation over worst with 20 changes under sparql, rules analysis, pass 1 of 1
+    sparql  ok  20 changes of 2440 triples, impact +1610 -1610 triples on 1610 subjects, next cycle 2030 items, analysis   2608.4 ms (rules     45.5 ms), baseline rules      1.6 ms  the reference
+04:37:35  a_evidence over n1 with 1 changes under sparql, rules all, pass 1 of 1
+    sparql  ok   1 changes of   4 triples, impact +12 -0 triples on 9 subjects, next cycle 8 items, analysis   3595.9 ms (rules    179.0 ms), baseline rules    185.0 ms  the reference
+04:37:42  a_evidence over n5 with 1 changes under sparql, rules all, pass 1 of 1
+    sparql  ok   1 changes of   4 triples, impact +12 -0 triples on 9 subjects, next cycle 8 items, analysis  12040.4 ms (rules    288.0 ms), baseline rules    283.3 ms  the reference
+04:38:06  a_evidence over n5 with 5 changes under sparql, rules all, pass 1 of 1
+    sparql  ok   4 changes of  16 triples, impact +39 -0 triples on 27 subjects, next cycle 23 items, analysis  14575.7 ms (rules    374.6 ms), baseline rules    306.8 ms  the reference
+04:38:34  a_evidence over n10 with 1 changes under sparql, rules all, pass 1 of 1
+    sparql  ok   1 changes of   4 triples, impact +12 -0 triples on 9 subjects, next cycle 8 items, analysis  31450.0 ms (rules    885.2 ms), baseline rules    738.1 ms  the reference
+04:39:34  a_evidence over n10 with 10 changes under sparql, rules all, pass 1 of 1
+    sparql  ok  10 changes of  40 triples, impact +87 -0 triples on 57 subjects, next cycle 47 items, analysis  28498.9 ms (rules    853.4 ms), baseline rules    742.5 ms  the reference
+04:40:31  a_evidence over n20 with 1 changes under sparql, rules all, pass 1 of 1
+    sparql  ok   1 changes of   4 triples, impact +12 -0 triples on 9 subjects, next cycle 8 items, analysis  59639.5 ms (rules   2698.5 ms), baseline rules   2483.2 ms  the reference
+04:42:35  a_evidence over n20 with 20 changes under sparql, rules all, pass 1 of 1
+    sparql  ok  20 changes of  80 triples, impact +171 -0 triples on 111 subjects, next cycle 91 items, analysis  62211.5 ms (rules   3114.4 ms), baseline rules   2372.0 ms  the reference
+04:44:39  a_evidence over worst with 1 changes under sparql, rules all, pass 1 of 1
+    sparql  ok   1 changes of   4 triples, impact +12 -0 triples on 9 subjects, next cycle 8 items, analysis 703445.7 ms (rules 245857.1 ms), baseline rules 222895.0 ms  the reference
+05:07:45  a_evidence over worst with 20 changes under sparql, rules all, pass 1 of 1
+    sparql  ok  20 changes of  80 triples, impact +169 -0 triples on 109 subjects, next cycle 89 items, analysis 873102.9 ms (rules 427161.9 ms), baseline rules 243403.3 ms  the reference
+05:34:15  a_evidence over n1 with 1 changes under sparql, rules analysis, pass 1 of 1
+    sparql  ok   1 changes of   4 triples, impact +5 -0 triples on 2 subjects, next cycle 1 items, analysis     16.2 ms (rules      1.6 ms), baseline rules      1.0 ms  the reference
+05:34:15  a_evidence over n5 with 1 changes under sparql, rules analysis, pass 1 of 1
+    sparql  ok   1 changes of   4 triples, impact +5 -0 triples on 2 subjects, next cycle 1 items, analysis     30.7 ms (rules      2.0 ms), baseline rules      2.0 ms  the reference
+05:34:15  a_evidence over n5 with 5 changes under sparql, rules analysis, pass 1 of 1
+    sparql  ok   4 changes of  16 triples, impact +20 -0 triples on 8 subjects, next cycle 4 items, analysis     45.4 ms (rules      4.0 ms), baseline rules      1.2 ms  the reference
+05:34:16  a_evidence over n10 with 1 changes under sparql, rules analysis, pass 1 of 1
+    sparql  ok   1 changes of   4 triples, impact +5 -0 triples on 2 subjects, next cycle 1 items, analysis     99.1 ms (rules     14.6 ms), baseline rules      5.3 ms  the reference
+05:34:17  a_evidence over n10 with 10 changes under sparql, rules analysis, pass 1 of 1
+    sparql  ok  10 changes of  40 triples, impact +50 -0 triples on 20 subjects, next cycle 10 items, analysis    461.1 ms (rules     25.9 ms), baseline rules      7.4 ms  the reference
+05:34:18  a_evidence over n20 with 1 changes under sparql, rules analysis, pass 1 of 1
+    sparql  ok   1 changes of   4 triples, impact +5 -0 triples on 2 subjects, next cycle 1 items, analysis    239.3 ms (rules     68.6 ms), baseline rules     31.4 ms  the reference
+05:34:21  a_evidence over n20 with 20 changes under sparql, rules analysis, pass 1 of 1
+    sparql  ok  20 changes of  80 triples, impact +100 -0 triples on 40 subjects, next cycle 20 items, analysis    664.9 ms (rules    151.6 ms), baseline rules     29.1 ms  the reference
+05:34:23  a_evidence over worst with 1 changes under sparql, rules analysis, pass 1 of 1
+    sparql  ok   1 changes of   4 triples, impact +5 -0 triples on 2 subjects, next cycle 1 items, analysis  52693.9 ms (rules  51342.5 ms), baseline rules  23062.4 ms  the reference
+05:35:51  a_evidence over worst with 20 changes under sparql, rules analysis, pass 1 of 1
+    sparql  ok  20 changes of  80 triples, impact +100 -0 triples on 40 subjects, next cycle 20 items, analysis  82149.7 ms (rules  80930.9 ms), baseline rules  24539.3 ms  the reference
+05:37:49  a_defeater over n1 with 1 changes under sparql, rules all, pass 1 of 1
+    sparql  ok   1 changes of  19 triples, impact +25 -0 triples on 9 subjects, next cycle 8 items, analysis   3192.6 ms (rules    157.2 ms), baseline rules    188.0 ms  the reference
+05:37:56  a_defeater over n5 with 1 changes under sparql, rules all, pass 1 of 1
+    sparql  ok   1 changes of  19 triples, impact +25 -0 triples on 9 subjects, next cycle 8 items, analysis  10484.9 ms (rules    252.3 ms), baseline rules    295.9 ms  the reference
+05:38:19  a_defeater over n5 with 5 changes under sparql, rules all, pass 1 of 1
+    sparql  ok   4 changes of  76 triples, impact +91 -0 triples on 27 subjects, next cycle 23 items, analysis  10657.3 ms (rules    258.8 ms), baseline rules    390.5 ms  the reference
+05:38:45  a_defeater over n10 with 1 changes under sparql, rules all, pass 1 of 1
+    sparql  ok   1 changes of  19 triples, impact +25 -0 triples on 9 subjects, next cycle 8 items, analysis  31424.1 ms (rules    913.1 ms), baseline rules    725.0 ms  the reference
+05:39:45  a_defeater over n10 with 10 changes under sparql, rules all, pass 1 of 1
+    sparql  ok   8 changes of 152 triples, impact +179 -0 triples on 51 subjects, next cycle 43 items, analysis  24966.7 ms (rules    671.6 ms), baseline rules    722.0 ms  the reference
+05:40:39  a_defeater over n20 with 1 changes under sparql, rules all, pass 1 of 1
+    sparql  ok   1 changes of  19 triples, impact +25 -0 triples on 9 subjects, next cycle 8 items, analysis  53305.8 ms (rules   2135.7 ms), baseline rules   2243.9 ms  the reference
+05:42:35  a_defeater over n20 with 20 changes under sparql, rules all, pass 1 of 1
+    sparql  ok  16 changes of 304 triples, impact +355 -0 triples on 99 subjects, next cycle 83 items, analysis  54047.7 ms (rules   2296.1 ms), baseline rules   2323.2 ms  the reference
+05:44:31  a_defeater over worst with 1 changes under sparql, rules all, pass 1 of 1
+    sparql  ok   1 changes of  19 triples, impact +25 -0 triples on 9 subjects, next cycle 8 items, analysis 442647.0 ms (rules  53907.8 ms), baseline rules  56041.4 ms  the reference
+06:00:27  a_defeater over worst with 20 changes under sparql, rules all, pass 1 of 1
+    sparql  ok  20 changes of 380 triples, impact +443 -0 triples on 123 subjects, next cycle 103 items, analysis 450193.2 ms (rules  52222.1 ms), baseline rules  58750.8 ms  the reference
+06:16:47  a_defeater over n1 with 1 changes under sparql, rules analysis, pass 1 of 1
+    sparql  ok   1 changes of  19 triples, impact +10 -0 triples on 2 subjects, next cycle 2 items, analysis     20.4 ms (rules      2.5 ms), baseline rules      1.5 ms  the reference
+06:16:47  a_defeater over n5 with 1 changes under sparql, rules analysis, pass 1 of 1
+    sparql  ok   1 changes of  19 triples, impact +10 -0 triples on 2 subjects, next cycle 2 items, analysis     48.1 ms (rules      3.6 ms), baseline rules      2.1 ms  the reference
+06:16:47  a_defeater over n5 with 5 changes under sparql, rules analysis, pass 1 of 1
+    sparql  ok   4 changes of  76 triples, impact +40 -0 triples on 8 subjects, next cycle 8 items, analysis    539.9 ms (rules      4.5 ms), baseline rules      2.0 ms  the reference
+06:16:48  a_defeater over n10 with 1 changes under sparql, rules analysis, pass 1 of 1
+    sparql  ok   1 changes of  19 triples, impact +10 -0 triples on 2 subjects, next cycle 2 items, analysis    372.7 ms (rules      5.2 ms), baseline rules      2.7 ms  the reference
+06:16:49  a_defeater over n10 with 10 changes under sparql, rules analysis, pass 1 of 1
+    sparql  ok   8 changes of 152 triples, impact +80 -0 triples on 16 subjects, next cycle 16 items, analysis    106.7 ms (rules      8.3 ms), baseline rules      2.8 ms  the reference
+06:16:50  a_defeater over n20 with 1 changes under sparql, rules analysis, pass 1 of 1
+    sparql  ok   1 changes of  19 triples, impact +10 -0 triples on 2 subjects, next cycle 2 items, analysis    211.9 ms (rules      8.4 ms), baseline rules      4.3 ms  the reference
+06:16:52  a_defeater over n20 with 20 changes under sparql, rules analysis, pass 1 of 1
+    sparql  ok  16 changes of 304 triples, impact +160 -0 triples on 32 subjects, next cycle 32 items, analysis    223.2 ms (rules     20.5 ms), baseline rules      4.3 ms  the reference
+06:16:53  a_defeater over worst with 1 changes under sparql, rules analysis, pass 1 of 1
+    sparql  ok   1 changes of  19 triples, impact +10 -0 triples on 2 subjects, next cycle 2 items, analysis   2523.2 ms (rules     19.5 ms), baseline rules      4.7 ms  the reference
+06:17:07  a_defeater over worst with 20 changes under sparql, rules analysis, pass 1 of 1
+    sparql  ok  20 changes of 380 triples, impact +200 -0 triples on 40 subjects, next cycle 40 items, analysis   2722.0 ms (rules    173.5 ms), baseline rules      6.4 ms  the reference
+06:17:22  a_context over n1 with 1 changes under sparql, rules all, pass 1 of 1
+    sparql  ok   1 changes of   4 triples, impact +10 -0 triples on 10 subjects, next cycle 11 items, analysis   2374.3 ms (rules    102.9 ms), baseline rules    185.3 ms  the reference
+06:17:27  a_context over n5 with 1 changes under sparql, rules all, pass 1 of 1
+    sparql  ok   1 changes of   4 triples, impact +9 -0 triples on 9 subjects, next cycle 10 items, analysis   6872.1 ms (rules    160.8 ms), baseline rules    281.9 ms  the reference
+06:17:47  a_context over n5 with 5 changes under sparql, rules all, pass 1 of 1
+    sparql  ok   5 changes of  20 triples, impact +32 -0 triples on 32 subjects, next cycle 37 items, analysis   7119.4 ms (rules    164.5 ms), baseline rules    281.3 ms  the reference
+06:18:06  a_context over n10 with 1 changes under sparql, rules all, pass 1 of 1
+    sparql  ok   1 changes of   4 triples, impact +9 -0 triples on 9 subjects, next cycle 10 items, analysis  16097.7 ms (rules    426.5 ms), baseline rules    804.1 ms  the reference
+06:18:53  a_context over n10 with 10 changes under sparql, rules all, pass 1 of 1
+    sparql  ok  10 changes of  40 triples, impact +66 -0 triples on 66 subjects, next cycle 76 items, analysis  16094.7 ms (rules    428.5 ms), baseline rules    843.7 ms  the reference
+06:19:41  a_context over n20 with 1 changes under sparql, rules all, pass 1 of 1
+    sparql  ok   1 changes of   4 triples, impact +9 -0 triples on 9 subjects, next cycle 10 items, analysis  36436.0 ms (rules   1516.2 ms), baseline rules   2172.5 ms  the reference
+06:21:18  a_context over n20 with 20 changes under sparql, rules all, pass 1 of 1
+    sparql  ok  20 changes of  80 triples, impact +129 -0 triples on 129 subjects, next cycle 149 items, analysis  33043.0 ms (rules   1350.3 ms), baseline rules   2761.3 ms  the reference
+06:22:59  a_context over worst with 1 changes under sparql, rules all, pass 1 of 1
+    sparql  ok   1 changes of   4 triples, impact +86 -0 triples on 86 subjects, next cycle 87 items, analysis 290353.7 ms (rules  34359.1 ms), baseline rules  60191.8 ms  the reference
+06:36:19  a_context over worst with 20 changes under sparql, rules all, pass 1 of 1
+    sparql  ok  20 changes of  80 triples, impact +1673 -0 triples on 1673 subjects, next cycle 1693 items, analysis 295921.6 ms (rules  33976.2 ms), baseline rules  55923.2 ms  the reference
+06:49:48  a_context over n1 with 1 changes under sparql, rules analysis, pass 1 of 1
+    sparql  ok   1 changes of   4 triples, impact +1 -0 triples on 1 subjects, next cycle 2 items, analysis      9.8 ms (rules      0.3 ms), baseline rules      0.2 ms  the reference
+06:49:48  a_context over n5 with 1 changes under sparql, rules analysis, pass 1 of 1
+    sparql  ok   1 changes of   4 triples, impact +1 -0 triples on 1 subjects, next cycle 2 items, analysis     28.7 ms (rules      0.7 ms), baseline rules      0.3 ms  the reference
+06:49:48  a_context over n5 with 5 changes under sparql, rules analysis, pass 1 of 1
+    sparql  ok   5 changes of  20 triples, impact +5 -0 triples on 5 subjects, next cycle 10 items, analysis     22.6 ms (rules      0.4 ms), baseline rules      0.3 ms  the reference
+06:49:49  a_context over n10 with 1 changes under sparql, rules analysis, pass 1 of 1
+    sparql  ok   1 changes of   4 triples, impact +1 -0 triples on 1 subjects, next cycle 2 items, analysis     49.2 ms (rules      0.5 ms), baseline rules      0.4 ms  the reference
+06:49:49  a_context over n10 with 10 changes under sparql, rules analysis, pass 1 of 1
+    sparql  ok  10 changes of  40 triples, impact +10 -0 triples on 10 subjects, next cycle 20 items, analysis     48.8 ms (rules      0.6 ms), baseline rules      0.4 ms  the reference
+06:49:50  a_context over n20 with 1 changes under sparql, rules analysis, pass 1 of 1
+    sparql  ok   1 changes of   4 triples, impact +1 -0 triples on 1 subjects, next cycle 2 items, analysis    380.1 ms (rules      0.7 ms), baseline rules      0.5 ms  the reference
+06:49:52  a_context over n20 with 20 changes under sparql, rules analysis, pass 1 of 1
+    sparql  ok  20 changes of  80 triples, impact +20 -0 triples on 20 subjects, next cycle 40 items, analysis    100.5 ms (rules      1.1 ms), baseline rules      0.5 ms  the reference
+06:49:53  a_context over worst with 1 changes under sparql, rules analysis, pass 1 of 1
+    sparql  ok   1 changes of   4 triples, impact +1 -0 triples on 1 subjects, next cycle 2 items, analysis   1633.2 ms (rules      1.1 ms), baseline rules      0.5 ms  the reference
+06:50:06  a_context over worst with 20 changes under sparql, rules analysis, pass 1 of 1
+    sparql  ok  20 changes of  80 triples, impact +20 -0 triples on 20 subjects, next cycle 40 items, analysis   1234.4 ms (rules      1.3 ms), baseline rules      0.5 ms  the reference
+06:50:20  a_term over n1 with 1 changes under sparql, rules all, pass 1 of 1
+    sparql  ok   1 changes of   3 triples, impact +1 -0 triples on 1 subjects, next cycle 4 items, analysis    968.1 ms (rules     50.6 ms), baseline rules    184.2 ms  the reference
+06:50:25  a_term over n5 with 1 changes under sparql, rules all, pass 1 of 1
+    sparql  ok   1 changes of   3 triples, impact +4 -0 triples on 4 subjects, next cycle 13 items, analysis   3606.0 ms (rules     81.7 ms), baseline rules    285.8 ms  the reference
+06:50:41  a_term over n5 with 5 changes under sparql, rules all, pass 1 of 1
+    sparql  ok   2 changes of   6 triples, impact +9 -0 triples on 9 subjects, next cycle 30 items, analysis   5326.2 ms (rules    142.2 ms), baseline rules    282.9 ms  the reference
+06:50:59  a_term over n10 with 1 changes under sparql, rules all, pass 1 of 1
+    sparql  ok   1 changes of   3 triples, impact +8 -0 triples on 8 subjects, next cycle 25 items, analysis   8580.0 ms (rules    216.9 ms), baseline rules    749.0 ms  the reference
+06:51:39  a_term over n10 with 10 changes under sparql, rules all, pass 1 of 1
+    sparql  ok   2 changes of   6 triples, impact +21 -0 triples on 21 subjects, next cycle 68 items, analysis   8163.9 ms (rules    214.2 ms), baseline rules    712.5 ms  the reference
+06:52:16  a_term over n20 with 1 changes under sparql, rules all, pass 1 of 1
+    sparql  ok   1 changes of   3 triples, impact +16 -0 triples on 16 subjects, next cycle 49 items, analysis  19677.4 ms (rules    873.0 ms), baseline rules   2235.5 ms  the reference
+06:53:40  a_term over n20 with 20 changes under sparql, rules all, pass 1 of 1
+    sparql  ok   2 changes of   6 triples, impact +42 -0 triples on 42 subjects, next cycle 132 items, analysis  19951.5 ms (rules    814.4 ms), baseline rules   2167.9 ms  the reference
+06:55:00  a_term over worst with 1 changes under sparql, rules all, pass 1 of 1
+    sparql  ok   1 changes of   3 triples, impact +20 -0 triples on 20 subjects, next cycle 61 items, analysis 159931.4 ms (rules  20900.5 ms), baseline rules  55244.3 ms  the reference
+07:06:14  a_term over worst with 20 changes under sparql, rules all, pass 1 of 1
+    sparql  ok   2 changes of   6 triples, impact +1201 -0 triples on 1201 subjects, next cycle 3609 items, analysis 152158.2 ms (rules  18483.9 ms), baseline rules  62918.1 ms  the reference
+07:17:55  a_term over n1 with 1 changes under sparql, rules analysis, pass 1 of 1
+    sparql  ok   1 changes of   3 triples, impact +1 -0 triples on 1 subjects, next cycle 4 items, analysis     27.4 ms (rules      1.2 ms), baseline rules      0.9 ms  the reference
+07:17:55  a_term over n5 with 1 changes under sparql, rules analysis, pass 1 of 1
+    sparql  ok   1 changes of   3 triples, impact +4 -0 triples on 4 subjects, next cycle 13 items, analysis     67.7 ms (rules      1.7 ms), baseline rules      1.1 ms  the reference
+07:17:56  a_term over n5 with 5 changes under sparql, rules analysis, pass 1 of 1
+    sparql  ok   2 changes of   6 triples, impact +9 -0 triples on 9 subjects, next cycle 30 items, analysis     69.5 ms (rules      1.7 ms), baseline rules      1.1 ms  the reference
+07:17:56  a_term over n10 with 1 changes under sparql, rules analysis, pass 1 of 1
+    sparql  ok   1 changes of   3 triples, impact +8 -0 triples on 8 subjects, next cycle 25 items, analysis    152.3 ms (rules      2.9 ms), baseline rules      1.9 ms  the reference
+07:17:57  a_term over n10 with 10 changes under sparql, rules analysis, pass 1 of 1
+    sparql  ok   2 changes of   6 triples, impact +21 -0 triples on 21 subjects, next cycle 68 items, analysis    413.7 ms (rules      3.0 ms), baseline rules      1.7 ms  the reference
+07:17:58  a_term over n20 with 1 changes under sparql, rules analysis, pass 1 of 1
+    sparql  ok   1 changes of   3 triples, impact +16 -0 triples on 16 subjects, next cycle 49 items, analysis    591.3 ms (rules      5.6 ms), baseline rules      3.2 ms  the reference
+07:18:00  a_term over n20 with 20 changes under sparql, rules analysis, pass 1 of 1
+    sparql  ok   2 changes of   6 triples, impact +42 -0 triples on 42 subjects, next cycle 132 items, analysis    581.6 ms (rules      6.1 ms), baseline rules      3.3 ms  the reference
+07:18:02  a_term over worst with 1 changes under sparql, rules analysis, pass 1 of 1
+    sparql  ok   1 changes of   3 triples, impact +20 -0 triples on 20 subjects, next cycle 61 items, analysis   3398.3 ms (rules     51.2 ms), baseline rules     25.4 ms  the reference
+07:18:17  a_term over worst with 20 changes under sparql, rules analysis, pass 1 of 1
+    sparql  ok   2 changes of   6 triples, impact +1201 -0 triples on 1201 subjects, next cycle 3609 items, analysis   5320.0 ms (rules     83.9 ms), baseline rules     36.3 ms  the reference
+07:18:36  b_impact over n1 with 1 changes under sparql, rules all, pass 1 of 1
+    sparql  ok   1 changes of   1 triples, impact +10 -5 triples on 10 subjects, next cycle 11 items, analysis   2291.7 ms (rules    102.8 ms), baseline rules    191.1 ms  the reference
+07:18:43  b_impact over n5 with 1 changes under sparql, rules all, pass 1 of 1
+    sparql  ok   1 changes of   1 triples, impact +9 -5 triples on 9 subjects, next cycle 10 items, analysis   7354.4 ms (rules    165.4 ms), baseline rules    291.7 ms  the reference
+07:19:03  b_impact over n5 with 5 changes under sparql, rules all, pass 1 of 1
+    sparql  ok   5 changes of   5 triples, impact +33 -23 triples on 33 subjects, next cycle 38 items, analysis  10161.1 ms (rules    232.2 ms), baseline rules    300.3 ms  the reference
+07:19:26  b_impact over n10 with 1 changes under sparql, rules all, pass 1 of 1
+    sparql  ok   1 changes of   1 triples, impact +9 -5 triples on 9 subjects, next cycle 10 items, analysis  18125.8 ms (rules    462.2 ms), baseline rules    934.5 ms  the reference
+07:20:21  b_impact over n10 with 10 changes under sparql, rules all, pass 1 of 1
+    sparql  ok  10 changes of  10 triples, impact +72 -48 triples on 72 subjects, next cycle 82 items, analysis  18190.9 ms (rules    452.8 ms), baseline rules    762.9 ms  the reference
+07:21:11  b_impact over n20 with 1 changes under sparql, rules all, pass 1 of 1
+    sparql  ok   1 changes of   1 triples, impact +9 -5 triples on 9 subjects, next cycle 10 items, analysis  37418.7 ms (rules   1396.6 ms), baseline rules   2313.9 ms  the reference
+07:22:54  b_impact over n20 with 20 changes under sparql, rules all, pass 1 of 1
+    sparql  ok  20 changes of  20 triples, impact +148 -100 triples on 148 subjects, next cycle 168 items, analysis  35122.4 ms (rules   1355.6 ms), baseline rules   2274.4 ms  the reference
+07:24:35  b_impact over worst with 1 changes under sparql, rules all, pass 1 of 1
+    sparql  ok   1 changes of   1 triples, impact +9 -5 triples on 9 subjects, next cycle 10 items, analysis 311885.7 ms (rules  36910.5 ms), baseline rules  55629.7 ms  the reference
+07:38:41  b_impact over worst with 20 changes under sparql, rules all, pass 1 of 1
+    sparql  ok  20 changes of  20 triples, impact +148 -100 triples on 148 subjects, next cycle 168 items, analysis 307148.8 ms (rules  34972.3 ms), baseline rules  55153.1 ms  the reference
+07:52:47  b_impact over n1 with 1 changes under sparql, rules analysis, pass 1 of 1
+    sparql  ok   1 changes of   1 triples, impact +7 -5 triples on 7 subjects, next cycle 8 items, analysis     52.8 ms (rules      1.6 ms), baseline rules      1.2 ms  the reference
+07:52:47  b_impact over n5 with 1 changes under sparql, rules analysis, pass 1 of 1
+    sparql  ok   1 changes of   1 triples, impact +6 -5 triples on 6 subjects, next cycle 7 items, analysis    134.0 ms (rules      1.9 ms), baseline rules      1.3 ms  the reference
+07:52:48  b_impact over n5 with 5 changes under sparql, rules analysis, pass 1 of 1
+    sparql  ok   5 changes of   5 triples, impact +30 -23 triples on 30 subjects, next cycle 35 items, analysis    132.6 ms (rules      2.2 ms), baseline rules      1.3 ms  the reference
+07:52:49  b_impact over n10 with 1 changes under sparql, rules analysis, pass 1 of 1
+    sparql  ok   1 changes of   1 triples, impact +6 -5 triples on 6 subjects, next cycle 7 items, analysis    551.8 ms (rules      2.5 ms), baseline rules      1.7 ms  the reference
+07:52:50  b_impact over n10 with 10 changes under sparql, rules analysis, pass 1 of 1
+    sparql  ok  10 changes of  10 triples, impact +69 -48 triples on 69 subjects, next cycle 79 items, analysis    704.2 ms (rules      4.8 ms), baseline rules      1.8 ms  the reference
+07:52:52  b_impact over n20 with 1 changes under sparql, rules analysis, pass 1 of 1
+    sparql  ok   1 changes of   1 triples, impact +6 -5 triples on 6 subjects, next cycle 7 items, analysis   1150.0 ms (rules      4.1 ms), baseline rules      2.5 ms  the reference
+07:52:54  b_impact over n20 with 20 changes under sparql, rules analysis, pass 1 of 1
+    sparql  ok  20 changes of  20 triples, impact +145 -100 triples on 145 subjects, next cycle 165 items, analysis   1706.0 ms (rules      9.8 ms), baseline rules      2.7 ms  the reference
+07:52:58  b_impact over worst with 1 changes under sparql, rules analysis, pass 1 of 1
+    sparql  ok   1 changes of   1 triples, impact +6 -5 triples on 6 subjects, next cycle 7 items, analysis   7187.4 ms (rules      7.3 ms), baseline rules      3.9 ms  the reference
+07:53:21  b_impact over worst with 20 changes under sparql, rules analysis, pass 1 of 1
+    sparql  ok  20 changes of  20 triples, impact +145 -100 triples on 145 subjects, next cycle 165 items, analysis  10783.4 ms (rules     14.7 ms), baseline rules      4.0 ms  the reference
+07:53:46  mixed over n1 with 1 changes under sparql, rules all, pass 1 of 1
+    sparql  ok   1 changes of   8 triples, impact +20 -9 triples on 16 subjects, next cycle 18 items, analysis   5759.3 ms (rules    280.4 ms), baseline rules    269.3 ms  the reference
+07:53:57  mixed over n5 with 5 changes under sparql, rules all, pass 1 of 1
+    sparql  ok   5 changes of  10 triples, impact +30 -13 triples on 29 subjects, next cycle 42 items, analysis   8111.5 ms (rules    182.9 ms), baseline rules    318.2 ms  the reference
+07:54:19  mixed over n10 with 10 changes under sparql, rules all, pass 1 of 1
+    sparql  ok  10 changes of  50 triples, impact +114 -36 triples on 87 subjects, next cycle 142 items, analysis  18759.1 ms (rules    473.8 ms), baseline rules    776.6 ms  the reference
+07:55:11  mixed over n20 with 20 changes under sparql, rules all, pass 1 of 1
+    sparql  ok  20 changes of  92 triples, impact +201 -70 triples on 156 subjects, next cycle 165 items, analysis  44929.2 ms (rules   1847.9 ms), baseline rules   2517.8 ms  the reference
+07:57:09  mixed over worst with 20 changes under sparql, rules all, pass 1 of 1
+    sparql  ok  20 changes of  77 triples, impact +264 -68 triples on 207 subjects, next cycle 189 items, analysis 784538.5 ms (rules 330724.6 ms), baseline rules 237191.7 ms  the reference
+08:23:04  mixed over n1 with 1 changes under sparql, rules analysis, pass 1 of 1
+    sparql  ok   1 changes of   8 triples, impact +4 -4 triples on 4 subjects, next cycle 6 items, analysis    212.2 ms (rules     11.5 ms), baseline rules      8.8 ms  the reference
+08:23:05  mixed over n5 with 5 changes under sparql, rules analysis, pass 1 of 1
+    sparql  ok   5 changes of  10 triples, impact +22 -13 triples on 22 subjects, next cycle 35 items, analysis    560.4 ms (rules     18.9 ms), baseline rules     13.1 ms  the reference
+08:23:06  mixed over n10 with 10 changes under sparql, rules analysis, pass 1 of 1
+    sparql  ok  10 changes of  50 triples, impact +62 -22 triples on 52 subjects, next cycle 108 items, analysis   1933.6 ms (rules     35.6 ms), baseline rules     20.4 ms  the reference
+08:23:10  mixed over n20 with 20 changes under sparql, rules analysis, pass 1 of 1
+    sparql  ok  20 changes of  92 triples, impact +97 -38 triples on 71 subjects, next cycle 81 items, analysis   3598.7 ms (rules    119.5 ms), baseline rules     29.9 ms  the reference
+08:23:17  mixed over worst with 20 changes under sparql, rules analysis, pass 1 of 1
+    sparql  ok  20 changes of  77 triples, impact +101 -5 triples on 44 subjects, next cycle 26 items, analysis  94713.6 ms (rules  76479.0 ms), baseline rules  23242.1 ms  the reference
+
+The analysis of a change. A time is the median of the passes that ended, in milliseconds.
+"analysis" is the whole step after the changes, and "rules" the part of it in which the rules ran.
+"baseline" is the time of the rules before the changes, over the whole graph. "rules" all is every rule of
+the scenario, and "rules" analysis the rules of its groups alone: no rule of OntoGSN, so its impact is
+not complete.
+"expected items" are the items that the changes must reach, by the structure of the argument and of the domain data. "extra" items are in the answer and not expected, and "missing" items are expected and not in the answer. The answer is the items that the change adds to the read of the next cycle.
+"made" is the number of changes that a cell entered: a world with a failed control has fewer targets of some changes than the cell asks for.
+Each pass draws its own targets. So a count of triples or items is the median of the passes, where they differ.
+| scenario        | world | changes | made | version | rules    | passes | not ended | start triples | change triples | impact added | impact removed | subjects | next cycle items | expected items | extra | missing | analysis ms | rules ms | baseline rules ms | impact against the reference |
+| --------------- | ----- | ------- | ---- | ------- | -------- | ------ | --------- | ------------- | -------------- | ------------ | -------------- | -------- | ---------------- | -------------- | ----- | ------- | ----------- | -------- | ----------------- | ---------------------------- |
+| a_instantiation | n1    | 1       | 1    | sparql  | all      | 1      | 0         | 2505          | 8              | 13           | 4              | 9        | 11               | 11             | 0     | 0       | 3387.6      | 159.5    | 189.5             | the reference                |
+| a_instantiation | n5    | 1       | 1    | sparql  | all      | 1      | 0         | 5899          | 8              | 11           | 3              | 8        | 10               | 10             | 0     | 0       | 10607.3     | 248.6    | 386.7             | the reference                |
+| a_instantiation | n5    | 5       | 5    | sparql  | all      | 1      | 0         | 5899          | 40             | 41           | 14             | 27       | 37               | 37             | 0     | 0       | 10381.6     | 244.2    | 283.0             | the reference                |
+| a_instantiation | n10   | 1       | 1    | sparql  | all      | 1      | 0         | 12733         | 8              | 13           | 4              | 9        | 11               | 11             | 0     | 0       | 28381.2     | 804.4    | 855.4             | the reference                |
+| a_instantiation | n10   | 10      | 10   | sparql  | all      | 1      | 0         | 12733         | 80             | 89           | 33             | 56       | 76               | 76             | 0     | 0       | 28864.3     | 814.2    | 722.5             | the reference                |
+| a_instantiation | n20   | 1       | 1    | sparql  | all      | 1      | 0         | 24915         | 8              | 13           | 4              | 9        | 11               | 11             | 0     | 0       | 49631.1     | 2016.4   | 2619.3            | the reference                |
+| a_instantiation | n20   | 20      | 20   | sparql  | all      | 1      | 0         | 24915         | 160            | 175          | 66             | 109      | 149              | 149            | 0     | 0       | 62227.9     | 2516.6   | 2309.1            | the reference                |
+| a_instantiation | worst | 1       | 1    | sparql  | all      | 1      | 0         | 183657        | 122            | 205          | 81             | 124      | 145              | 145            | 0     | 0       | 454495.1    | 57109.9  | 58877.2           | the reference                |
+| a_instantiation | worst | 20      | 20   | sparql  | all      | 1      | 0         | 183657        | 2440           | 3263         | 1610           | 1653     | 2073             | 2073           | 0     | 0       | 457339.2    | 55066.5  | 55839.8           | the reference                |
+| a_instantiation | n1    | 1       | 1    | sparql  | analysis | 1      | 0         | 2505          | 8              | 4            | 4              | 4        | 6                | 11             | 0     | 5       | 19.6        | 1.3      | 0.7               | the reference                |
+| a_instantiation | n5    | 1       | 1    | sparql  | analysis | 1      | 0         | 5899          | 8              | 3            | 3              | 3        | 5                | 10             | 0     | 5       | 44.9        | 1.3      | 0.8               | the reference                |
+| a_instantiation | n5    | 5       | 5    | sparql  | analysis | 1      | 0         | 5899          | 40             | 14           | 14             | 14       | 24               | 37             | 0     | 13      | 538.6       | 2.0      | 0.8               | the reference                |
+| a_instantiation | n10   | 1       | 1    | sparql  | analysis | 1      | 0         | 12733         | 8              | 4            | 4              | 4        | 6                | 11             | 0     | 5       | 372.1       | 1.6      | 0.9               | the reference                |
+| a_instantiation | n10   | 10      | 10   | sparql  | analysis | 1      | 0         | 12733         | 80             | 33           | 33             | 33       | 53               | 76             | 0     | 23      | 98.7        | 3.4      | 1.0               | the reference                |
+| a_instantiation | n20   | 1       | 1    | sparql  | analysis | 1      | 0         | 24915         | 8              | 4            | 4              | 4        | 6                | 11             | 0     | 5       | 202.3       | 2.3      | 1.2               | the reference                |
+| a_instantiation | n20   | 20      | 20   | sparql  | analysis | 1      | 0         | 24915         | 160            | 66           | 66             | 66       | 106              | 149            | 0     | 43      | 206.9       | 7.0      | 1.2               | the reference                |
+| a_instantiation | worst | 1       | 1    | sparql  | analysis | 1      | 0         | 183657        | 122            | 81           | 81             | 81       | 102              | 145            | 0     | 43      | 2541.3      | 5.5      | 1.5               | the reference                |
+| a_instantiation | worst | 20      | 20   | sparql  | analysis | 1      | 0         | 183657        | 2440           | 1610         | 1610           | 1610     | 2030             | 2073           | 0     | 43      | 2608.4      | 45.5     | 1.6               | the reference                |
+| a_evidence      | n1    | 1       | 1    | sparql  | all      | 1      | 0         | 2505          | 4              | 12           | 0              | 9        | 8                | 8              | 0     | 0       | 3595.9      | 179.0    | 185.0             | the reference                |
+| a_evidence      | n5    | 1       | 1    | sparql  | all      | 1      | 0         | 5899          | 4              | 12           | 0              | 9        | 8                | 8              | 0     | 0       | 12040.4     | 288.0    | 283.3             | the reference                |
+| a_evidence      | n5    | 5       | 4    | sparql  | all      | 1      | 0         | 5899          | 16             | 39           | 0              | 27       | 23               | 23             | 0     | 0       | 14575.7     | 374.6    | 306.8             | the reference                |
+| a_evidence      | n10   | 1       | 1    | sparql  | all      | 1      | 0         | 12733         | 4              | 12           | 0              | 9        | 8                | 8              | 0     | 0       | 31450.0     | 885.2    | 738.1             | the reference                |
+| a_evidence      | n10   | 10      | 10   | sparql  | all      | 1      | 0         | 12733         | 40             | 87           | 0              | 57       | 47               | 47             | 0     | 0       | 28498.9     | 853.4    | 742.5             | the reference                |
+| a_evidence      | n20   | 1       | 1    | sparql  | all      | 1      | 0         | 24915         | 4              | 12           | 0              | 9        | 8                | 8              | 0     | 0       | 59639.5     | 2698.5   | 2483.2            | the reference                |
+| a_evidence      | n20   | 20      | 20   | sparql  | all      | 1      | 0         | 24915         | 80             | 171          | 0              | 111      | 91               | 91             | 0     | 0       | 62211.5     | 3114.4   | 2372.0            | the reference                |
+| a_evidence      | worst | 1       | 1    | sparql  | all      | 1      | 0         | 183657        | 4              | 12           | 0              | 9        | 8                | 8              | 0     | 0       | 703445.7    | 245857.1 | 222895.0          | the reference                |
+| a_evidence      | worst | 20      | 20   | sparql  | all      | 1      | 0         | 183657        | 80             | 169          | 0              | 109      | 89               | 89             | 0     | 0       | 873102.9    | 427161.9 | 243403.3          | the reference                |
+| a_evidence      | n1    | 1       | 1    | sparql  | analysis | 1      | 0         | 2505          | 4              | 5            | 0              | 2        | 1                | 8              | 0     | 7       | 16.2        | 1.6      | 1.0               | the reference                |
+| a_evidence      | n5    | 1       | 1    | sparql  | analysis | 1      | 0         | 5899          | 4              | 5            | 0              | 2        | 1                | 8              | 0     | 7       | 30.7        | 2.0      | 2.0               | the reference                |
+| a_evidence      | n5    | 5       | 4    | sparql  | analysis | 1      | 0         | 5899          | 16             | 20           | 0              | 8        | 4                | 23             | 0     | 19      | 45.4        | 4.0      | 1.2               | the reference                |
+| a_evidence      | n10   | 1       | 1    | sparql  | analysis | 1      | 0         | 12733         | 4              | 5            | 0              | 2        | 1                | 8              | 0     | 7       | 99.1        | 14.6     | 5.3               | the reference                |
+| a_evidence      | n10   | 10      | 10   | sparql  | analysis | 1      | 0         | 12733         | 40             | 50           | 0              | 20       | 10               | 47             | 0     | 37      | 461.1       | 25.9     | 7.4               | the reference                |
+| a_evidence      | n20   | 1       | 1    | sparql  | analysis | 1      | 0         | 24915         | 4              | 5            | 0              | 2        | 1                | 8              | 0     | 7       | 239.3       | 68.6     | 31.4              | the reference                |
+| a_evidence      | n20   | 20      | 20   | sparql  | analysis | 1      | 0         | 24915         | 80             | 100          | 0              | 40       | 20               | 91             | 0     | 71      | 664.9       | 151.6    | 29.1              | the reference                |
+| a_evidence      | worst | 1       | 1    | sparql  | analysis | 1      | 0         | 183657        | 4              | 5            | 0              | 2        | 1                | 8              | 0     | 7       | 52693.9     | 51342.5  | 23062.4           | the reference                |
+| a_evidence      | worst | 20      | 20   | sparql  | analysis | 1      | 0         | 183657        | 80             | 100          | 0              | 40       | 20               | 89             | 0     | 69      | 82149.7     | 80930.9  | 24539.3           | the reference                |
+| a_defeater      | n1    | 1       | 1    | sparql  | all      | 1      | 0         | 2505          | 19             | 25           | 0              | 9        | 8                | 7              | 0     | 0       | 3192.6      | 157.2    | 188.0             | the reference                |
+| a_defeater      | n5    | 1       | 1    | sparql  | all      | 1      | 0         | 5899          | 19             | 25           | 0              | 9        | 8                | 7              | 0     | 0       | 10484.9     | 252.3    | 295.9             | the reference                |
+| a_defeater      | n5    | 5       | 4    | sparql  | all      | 1      | 0         | 5899          | 76             | 91           | 0              | 27       | 23               | 19             | 0     | 0       | 10657.3     | 258.8    | 390.5             | the reference                |
+| a_defeater      | n10   | 1       | 1    | sparql  | all      | 1      | 0         | 12733         | 19             | 25           | 0              | 9        | 8                | 7              | 0     | 0       | 31424.1     | 913.1    | 725.0             | the reference                |
+| a_defeater      | n10   | 10      | 8    | sparql  | all      | 1      | 0         | 12733         | 152            | 179          | 0              | 51       | 43               | 35             | 0     | 0       | 24966.7     | 671.6    | 722.0             | the reference                |
+| a_defeater      | n20   | 1       | 1    | sparql  | all      | 1      | 0         | 24915         | 19             | 25           | 0              | 9        | 8                | 7              | 0     | 0       | 53305.8     | 2135.7   | 2243.9            | the reference                |
+| a_defeater      | n20   | 20      | 16   | sparql  | all      | 1      | 0         | 24915         | 304            | 355          | 0              | 99       | 83               | 67             | 0     | 0       | 54047.7     | 2296.1   | 2323.2            | the reference                |
+| a_defeater      | worst | 1       | 1    | sparql  | all      | 1      | 0         | 183657        | 19             | 25           | 0              | 9        | 8                | 7              | 0     | 0       | 442647.0    | 53907.8  | 56041.4           | the reference                |
+| a_defeater      | worst | 20      | 20   | sparql  | all      | 1      | 0         | 183657        | 380            | 443          | 0              | 123      | 103              | 83             | 0     | 0       | 450193.2    | 52222.1  | 58750.8           | the reference                |
+| a_defeater      | n1    | 1       | 1    | sparql  | analysis | 1      | 0         | 2505          | 19             | 10           | 0              | 2        | 2                | 7              | 0     | 6       | 20.4        | 2.5      | 1.5               | the reference                |
+| a_defeater      | n5    | 1       | 1    | sparql  | analysis | 1      | 0         | 5899          | 19             | 10           | 0              | 2        | 2                | 7              | 0     | 6       | 48.1        | 3.6      | 2.1               | the reference                |
+| a_defeater      | n5    | 5       | 4    | sparql  | analysis | 1      | 0         | 5899          | 76             | 40           | 0              | 8        | 8                | 19             | 0     | 15      | 539.9       | 4.5      | 2.0               | the reference                |
+| a_defeater      | n10   | 1       | 1    | sparql  | analysis | 1      | 0         | 12733         | 19             | 10           | 0              | 2        | 2                | 7              | 0     | 6       | 372.7       | 5.2      | 2.7               | the reference                |
+| a_defeater      | n10   | 10      | 8    | sparql  | analysis | 1      | 0         | 12733         | 152            | 80           | 0              | 16       | 16               | 35             | 0     | 27      | 106.7       | 8.3      | 2.8               | the reference                |
+| a_defeater      | n20   | 1       | 1    | sparql  | analysis | 1      | 0         | 24915         | 19             | 10           | 0              | 2        | 2                | 7              | 0     | 6       | 211.9       | 8.4      | 4.3               | the reference                |
+| a_defeater      | n20   | 20      | 16   | sparql  | analysis | 1      | 0         | 24915         | 304            | 160          | 0              | 32       | 32               | 67             | 0     | 51      | 223.2       | 20.5     | 4.3               | the reference                |
+| a_defeater      | worst | 1       | 1    | sparql  | analysis | 1      | 0         | 183657        | 19             | 10           | 0              | 2        | 2                | 7              | 0     | 6       | 2523.2      | 19.5     | 4.7               | the reference                |
+| a_defeater      | worst | 20      | 20   | sparql  | analysis | 1      | 0         | 183657        | 380            | 200          | 0              | 40       | 40               | 83             | 0     | 63      | 2722.0      | 173.5    | 6.4               | the reference                |
+| a_context       | n1    | 1       | 1    | sparql  | all      | 1      | 0         | 2505          | 4              | 10           | 0              | 10       | 11               | 11             | 0     | 0       | 2374.3      | 102.9    | 185.3             | the reference                |
+| a_context       | n5    | 1       | 1    | sparql  | all      | 1      | 0         | 5899          | 4              | 9            | 0              | 9        | 10               | 10             | 0     | 0       | 6872.1      | 160.8    | 281.9             | the reference                |
+| a_context       | n5    | 5       | 5    | sparql  | all      | 1      | 0         | 5899          | 20             | 32           | 0              | 32       | 37               | 37             | 0     | 0       | 7119.4      | 164.5    | 281.3             | the reference                |
+| a_context       | n10   | 1       | 1    | sparql  | all      | 1      | 0         | 12733         | 4              | 9            | 0              | 9        | 10               | 10             | 0     | 0       | 16097.7     | 426.5    | 804.1             | the reference                |
+| a_context       | n10   | 10      | 10   | sparql  | all      | 1      | 0         | 12733         | 40             | 66           | 0              | 66       | 76               | 76             | 0     | 0       | 16094.7     | 428.5    | 843.7             | the reference                |
+| a_context       | n20   | 1       | 1    | sparql  | all      | 1      | 0         | 24915         | 4              | 9            | 0              | 9        | 10               | 10             | 0     | 0       | 36436.0     | 1516.2   | 2172.5            | the reference                |
+| a_context       | n20   | 20      | 20   | sparql  | all      | 1      | 0         | 24915         | 80             | 129          | 0              | 129      | 149              | 149            | 0     | 0       | 33043.0     | 1350.3   | 2761.3            | the reference                |
+| a_context       | worst | 1       | 1    | sparql  | all      | 1      | 0         | 183657        | 4              | 86           | 0              | 86       | 87               | 87             | 0     | 0       | 290353.7    | 34359.1  | 60191.8           | the reference                |
+| a_context       | worst | 20      | 20   | sparql  | all      | 1      | 0         | 183657        | 80             | 1673         | 0              | 1673     | 1693             | 1693           | 0     | 0       | 295921.6    | 33976.2  | 55923.2           | the reference                |
+| a_context       | n1    | 1       | 1    | sparql  | analysis | 1      | 0         | 2505          | 4              | 1            | 0              | 1        | 2                | 11             | 0     | 9       | 9.8         | 0.3      | 0.2               | the reference                |
+| a_context       | n5    | 1       | 1    | sparql  | analysis | 1      | 0         | 5899          | 4              | 1            | 0              | 1        | 2                | 10             | 0     | 8       | 28.7        | 0.7      | 0.3               | the reference                |
+| a_context       | n5    | 5       | 5    | sparql  | analysis | 1      | 0         | 5899          | 20             | 5            | 0              | 5        | 10               | 37             | 0     | 27      | 22.6        | 0.4      | 0.3               | the reference                |
+| a_context       | n10   | 1       | 1    | sparql  | analysis | 1      | 0         | 12733         | 4              | 1            | 0              | 1        | 2                | 10             | 0     | 8       | 49.2        | 0.5      | 0.4               | the reference                |
+| a_context       | n10   | 10      | 10   | sparql  | analysis | 1      | 0         | 12733         | 40             | 10           | 0              | 10       | 20               | 76             | 0     | 56      | 48.8        | 0.6      | 0.4               | the reference                |
+| a_context       | n20   | 1       | 1    | sparql  | analysis | 1      | 0         | 24915         | 4              | 1            | 0              | 1        | 2                | 10             | 0     | 8       | 380.1       | 0.7      | 0.5               | the reference                |
+| a_context       | n20   | 20      | 20   | sparql  | analysis | 1      | 0         | 24915         | 80             | 20           | 0              | 20       | 40               | 149            | 0     | 109     | 100.5       | 1.1      | 0.5               | the reference                |
+| a_context       | worst | 1       | 1    | sparql  | analysis | 1      | 0         | 183657        | 4              | 1            | 0              | 1        | 2                | 87             | 0     | 85      | 1633.2      | 1.1      | 0.5               | the reference                |
+| a_context       | worst | 20      | 20   | sparql  | analysis | 1      | 0         | 183657        | 80             | 20           | 0              | 20       | 40               | 1693           | 0     | 1653    | 1234.4      | 1.3      | 0.5               | the reference                |
+| a_term          | n1    | 1       | 1    | sparql  | all      | 1      | 0         | 2505          | 3              | 1            | 0              | 1        | 4                | 4              | 0     | 0       | 968.1       | 50.6     | 184.2             | the reference                |
+| a_term          | n5    | 1       | 1    | sparql  | all      | 1      | 0         | 5899          | 3              | 4            | 0              | 4        | 13               | 13             | 0     | 0       | 3606.0      | 81.7     | 285.8             | the reference                |
+| a_term          | n5    | 5       | 2    | sparql  | all      | 1      | 0         | 5899          | 6              | 9            | 0              | 9        | 30               | 30             | 0     | 0       | 5326.2      | 142.2    | 282.9             | the reference                |
+| a_term          | n10   | 1       | 1    | sparql  | all      | 1      | 0         | 12733         | 3              | 8            | 0              | 8        | 25               | 25             | 0     | 0       | 8580.0      | 216.9    | 749.0             | the reference                |
+| a_term          | n10   | 10      | 2    | sparql  | all      | 1      | 0         | 12733         | 6              | 21           | 0              | 21       | 68               | 68             | 0     | 0       | 8163.9      | 214.2    | 712.5             | the reference                |
+| a_term          | n20   | 1       | 1    | sparql  | all      | 1      | 0         | 24915         | 3              | 16           | 0              | 16       | 49               | 49             | 0     | 0       | 19677.4     | 873.0    | 2235.5            | the reference                |
+| a_term          | n20   | 20      | 2    | sparql  | all      | 1      | 0         | 24915         | 6              | 42           | 0              | 42       | 132              | 132            | 0     | 0       | 19951.5     | 814.4    | 2167.9            | the reference                |
+| a_term          | worst | 1       | 1    | sparql  | all      | 1      | 0         | 183657        | 3              | 20           | 0              | 20       | 61               | 61             | 0     | 0       | 159931.4    | 20900.5  | 55244.3           | the reference                |
+| a_term          | worst | 20      | 2    | sparql  | all      | 1      | 0         | 183657        | 6              | 1201         | 0              | 1201     | 3609             | 3609           | 0     | 0       | 152158.2    | 18483.9  | 62918.1           | the reference                |
+| a_term          | n1    | 1       | 1    | sparql  | analysis | 1      | 0         | 2505          | 3              | 1            | 0              | 1        | 4                | 4              | 0     | 0       | 27.4        | 1.2      | 0.9               | the reference                |
+| a_term          | n5    | 1       | 1    | sparql  | analysis | 1      | 0         | 5899          | 3              | 4            | 0              | 4        | 13               | 13             | 0     | 0       | 67.7        | 1.7      | 1.1               | the reference                |
+| a_term          | n5    | 5       | 2    | sparql  | analysis | 1      | 0         | 5899          | 6              | 9            | 0              | 9        | 30               | 30             | 0     | 0       | 69.5        | 1.7      | 1.1               | the reference                |
+| a_term          | n10   | 1       | 1    | sparql  | analysis | 1      | 0         | 12733         | 3              | 8            | 0              | 8        | 25               | 25             | 0     | 0       | 152.3       | 2.9      | 1.9               | the reference                |
+| a_term          | n10   | 10      | 2    | sparql  | analysis | 1      | 0         | 12733         | 6              | 21           | 0              | 21       | 68               | 68             | 0     | 0       | 413.7       | 3.0      | 1.7               | the reference                |
+| a_term          | n20   | 1       | 1    | sparql  | analysis | 1      | 0         | 24915         | 3              | 16           | 0              | 16       | 49               | 49             | 0     | 0       | 591.3       | 5.6      | 3.2               | the reference                |
+| a_term          | n20   | 20      | 2    | sparql  | analysis | 1      | 0         | 24915         | 6              | 42           | 0              | 42       | 132              | 132            | 0     | 0       | 581.6       | 6.1      | 3.3               | the reference                |
+| a_term          | worst | 1       | 1    | sparql  | analysis | 1      | 0         | 183657        | 3              | 20           | 0              | 20       | 61               | 61             | 0     | 0       | 3398.3      | 51.2     | 25.4              | the reference                |
+| a_term          | worst | 20      | 2    | sparql  | analysis | 1      | 0         | 183657        | 6              | 1201         | 0              | 1201     | 3609             | 3609           | 0     | 0       | 5320.0      | 83.9     | 36.3              | the reference                |
+| b_impact        | n1    | 1       | 1    | sparql  | all      | 1      | 0         | 2505          | 1              | 10           | 5              | 10       | 11               | 11             | 0     | 0       | 2291.7      | 102.8    | 191.1             | the reference                |
+| b_impact        | n5    | 1       | 1    | sparql  | all      | 1      | 0         | 5899          | 1              | 9            | 5              | 9        | 10               | 10             | 0     | 0       | 7354.4      | 165.4    | 291.7             | the reference                |
+| b_impact        | n5    | 5       | 5    | sparql  | all      | 1      | 0         | 5899          | 5              | 33           | 23             | 33       | 38               | 38             | 0     | 0       | 10161.1     | 232.2    | 300.3             | the reference                |
+| b_impact        | n10   | 1       | 1    | sparql  | all      | 1      | 0         | 12733         | 1              | 9            | 5              | 9        | 10               | 10             | 0     | 0       | 18125.8     | 462.2    | 934.5             | the reference                |
+| b_impact        | n10   | 10      | 10   | sparql  | all      | 1      | 0         | 12733         | 10             | 72           | 48             | 72       | 82               | 82             | 0     | 0       | 18190.9     | 452.8    | 762.9             | the reference                |
+| b_impact        | n20   | 1       | 1    | sparql  | all      | 1      | 0         | 24915         | 1              | 9            | 5              | 9        | 10               | 10             | 0     | 0       | 37418.7     | 1396.6   | 2313.9            | the reference                |
+| b_impact        | n20   | 20      | 20   | sparql  | all      | 1      | 0         | 24915         | 20             | 148          | 100            | 148      | 168              | 168            | 0     | 0       | 35122.4     | 1355.6   | 2274.4            | the reference                |
+| b_impact        | worst | 1       | 1    | sparql  | all      | 1      | 0         | 183657        | 1              | 9            | 5              | 9        | 10               | 10             | 0     | 0       | 311885.7    | 36910.5  | 55629.7           | the reference                |
+| b_impact        | worst | 20      | 20   | sparql  | all      | 1      | 0         | 183657        | 20             | 148          | 100            | 148      | 168              | 168            | 0     | 0       | 307148.8    | 34972.3  | 55153.1           | the reference                |
+| b_impact        | n1    | 1       | 1    | sparql  | analysis | 1      | 0         | 2505          | 1              | 7            | 5              | 7        | 8                | 11             | 0     | 3       | 52.8        | 1.6      | 1.2               | the reference                |
+| b_impact        | n5    | 1       | 1    | sparql  | analysis | 1      | 0         | 5899          | 1              | 6            | 5              | 6        | 7                | 10             | 0     | 3       | 134.0       | 1.9      | 1.3               | the reference                |
+| b_impact        | n5    | 5       | 5    | sparql  | analysis | 1      | 0         | 5899          | 5              | 30           | 23             | 30       | 35               | 38             | 0     | 3       | 132.6       | 2.2      | 1.3               | the reference                |
+| b_impact        | n10   | 1       | 1    | sparql  | analysis | 1      | 0         | 12733         | 1              | 6            | 5              | 6        | 7                | 10             | 0     | 3       | 551.8       | 2.5      | 1.7               | the reference                |
+| b_impact        | n10   | 10      | 10   | sparql  | analysis | 1      | 0         | 12733         | 10             | 69           | 48             | 69       | 79               | 82             | 0     | 3       | 704.2       | 4.8      | 1.8               | the reference                |
+| b_impact        | n20   | 1       | 1    | sparql  | analysis | 1      | 0         | 24915         | 1              | 6            | 5              | 6        | 7                | 10             | 0     | 3       | 1150.0      | 4.1      | 2.5               | the reference                |
+| b_impact        | n20   | 20      | 20   | sparql  | analysis | 1      | 0         | 24915         | 20             | 145          | 100            | 145      | 165              | 168            | 0     | 3       | 1706.0      | 9.8      | 2.7               | the reference                |
+| b_impact        | worst | 1       | 1    | sparql  | analysis | 1      | 0         | 183657        | 1              | 6            | 5              | 6        | 7                | 10             | 0     | 3       | 7187.4      | 7.3      | 3.9               | the reference                |
+| b_impact        | worst | 20      | 20   | sparql  | analysis | 1      | 0         | 183657        | 20             | 145          | 100            | 145      | 165              | 168            | 0     | 3       | 10783.4     | 14.7     | 4.0               | the reference                |
+| mixed           | n1    | 1       | 1    | sparql  | all      | 1      | 0         | 2505          | 8              | 20           | 9              | 16       | 18               | 18             | 0     | 0       | 5759.3      | 280.4    | 269.3             | the reference                |
+| mixed           | n5    | 5       | 5    | sparql  | all      | 1      | 0         | 5899          | 10             | 30           | 13             | 29       | 42               | 42             | 0     | 0       | 8111.5      | 182.9    | 318.2             | the reference                |
+| mixed           | n10   | 10      | 10   | sparql  | all      | 1      | 0         | 12733         | 50             | 114          | 36             | 87       | 142              | 141            | 0     | 0       | 18759.1     | 473.8    | 776.6             | the reference                |
+| mixed           | n20   | 20      | 20   | sparql  | all      | 1      | 0         | 24915         | 92             | 201          | 70             | 156      | 165              | 164            | 0     | 0       | 44929.2     | 1847.9   | 2517.8            | the reference                |
+| mixed           | worst | 20      | 20   | sparql  | all      | 1      | 0         | 183657        | 77             | 264          | 68             | 207      | 189              | 189            | 0     | 0       | 784538.5    | 330724.6 | 237191.7          | the reference                |
+| mixed           | n1    | 1       | 1    | sparql  | analysis | 1      | 0         | 2505          | 8              | 4            | 4              | 4        | 6                | 18             | 0     | 12      | 212.2       | 11.5     | 8.8               | the reference                |
+| mixed           | n5    | 5       | 5    | sparql  | analysis | 1      | 0         | 5899          | 10             | 22           | 13             | 22       | 35               | 42             | 0     | 7       | 560.4       | 18.9     | 13.1              | the reference                |
+| mixed           | n10   | 10      | 10   | sparql  | analysis | 1      | 0         | 12733         | 50             | 62           | 22             | 52       | 108              | 141            | 0     | 34      | 1933.6      | 35.6     | 20.4              | the reference                |
+| mixed           | n20   | 20      | 20   | sparql  | analysis | 1      | 0         | 24915         | 92             | 97           | 38             | 71       | 81               | 164            | 0     | 84      | 3598.7      | 119.5    | 29.9              | the reference                |
+| mixed           | worst | 20      | 20   | sparql  | analysis | 1      | 0         | 183657        | 77             | 101          | 5              | 44       | 26               | 189            | 0     | 163     | 94713.6     | 76479.0  | 23242.1           | the reference                |
+
+The series: one row per world, series and rule setting. "one change per product" has n changes over a world
+of size n, "one change" 1, and "mixed" the mixed cell. A
+time is the median over the scenarios of the row, each the median of its passes, in milliseconds. The
+analysis has the shortest and the longest scenario in brackets. "store" is the part of the analysis outside
+the rules: the store reads the graph after each round. "share of the audit play" is the analysis against
+the median play of the audit of the same world and version.
+| world | triples | series                 | rules    | changes | scenarios | sparql analysis ms              | sparql rules ms | sparql store ms | sparql share of the audit play | not ended |
+| ----- | ------- | ---------------------- | -------- | ------- | --------- | ------------------------------- | --------------- | --------------- | ------------------------------ | --------- |
+| n1    | 2505    | one change per product | all      | 1       | 6         | 2783.4 (968.1 to 3595.9)        | 130.1           | 2653.4          | 40.3 %                         |           |
+| n1    | 2505    | one change per product | analysis | 1       | 6         | 20.0 (9.8 to 52.8)              | 1.5             | 18.1            | 0.3 %                          |           |
+| n1    | 2505    | one change             | all      | 1       | 6         | 2783.4 (968.1 to 3595.9)        | 130.1           | 2653.4          | 40.3 %                         |           |
+| n1    | 2505    | one change             | analysis | 1       | 6         | 20.0 (9.8 to 52.8)              | 1.5             | 18.1            | 0.3 %                          |           |
+| n1    | 2505    | mixed                  | all      | 1       | 1         | 5759.3                          | 280.4           | 5478.9          | 83.5 %                         |           |
+| n1    | 2505    | mixed                  | analysis | 1       | 1         | 212.2                           | 11.5            | 200.7           | 3.1 %                          |           |
+| n5    | 5899    | one change per product | all      | 5       | 6         | 10271.4 (5326.2 to 14575.7)     | 238.2           | 10033.1         | 95.1 %                         |           |
+| n5    | 5899    | one change per product | analysis | 5       | 6         | 101.0 (22.6 to 539.9)           | 2.1             | 99.1            | 0.9 %                          |           |
+| n5    | 5899    | one change             | all      | 1       | 6         | 8919.6 (3606.0 to 12040.4)      | 207.0           | 8710.8          | 82.6 %                         |           |
+| n5    | 5899    | one change             | analysis | 1       | 6         | 46.5 (28.7 to 134.0)            | 1.8             | 44.0            | 0.4 %                          |           |
+| n5    | 5899    | mixed                  | all      | 5       | 1         | 8111.5                          | 182.9           | 7928.6          | 75.1 %                         |           |
+| n5    | 5899    | mixed                  | analysis | 5       | 1         | 560.4                           | 18.9            | 541.5           | 5.2 %                          |           |
+| n10   | 12733   | one change per product | all      | 10      | 6         | 21578.8 (8163.9 to 28864.3)     | 562.2           | 21016.6         | 47.4 %                         |           |
+| n10   | 12733   | one change per product | analysis | 10      | 6         | 260.2 (48.8 to 704.2)           | 4.1             | 254.6           | 0.6 %                          |           |
+| n10   | 12733   | one change             | all      | 1       | 6         | 23253.5 (8580.0 to 31450.0)     | 633.3           | 22620.2         | 51.1 %                         |           |
+| n10   | 12733   | one change             | analysis | 1       | 6         | 262.2 (49.2 to 551.8)           | 2.7             | 258.4           | 0.6 %                          |           |
+| n10   | 12733   | mixed                  | all      | 10      | 1         | 18759.1                         | 473.8           | 18285.3         | 41.2 %                         |           |
+| n10   | 12733   | mixed                  | analysis | 10      | 1         | 1933.6                          | 35.6            | 1898.0          | 4.2 %                          |           |
+| n20   | 24915   | one change per product | all      | 20      | 6         | 44585.1 (19951.5 to 62227.9)    | 1825.8          | 42759.2         | 23.4 %                         |           |
+| n20   | 24915   | one change per product | analysis | 20      | 6         | 402.4 (100.5 to 1706.0)         | 8.4             | 358.0           | 0.2 %                          |           |
+| n20   | 24915   | one change             | all      | 1       | 6         | 43524.9 (19677.4 to 59639.5)    | 1766.3          | 41818.4         | 22.8 %                         |           |
+| n20   | 24915   | one change             | analysis | 1       | 6         | 309.7 (202.3 to 1150.0)         | 4.8             | 291.5           | 0.2 %                          |           |
+| n20   | 24915   | mixed                  | all      | 20      | 1         | 44929.2                         | 1847.9          | 43081.3         | 23.6 %                         |           |
+| n20   | 24915   | mixed                  | analysis | 20      | 1         | 3598.7                          | 119.5           | 3479.2          | 1.9 %                          |           |
+| worst | 183657  | one change per product | all      | 20      | 6         | 378671.0 (152158.2 to 873102.9) | 43597.2         | 335073.8        | 1.1 %                          |           |
+| worst | 183657  | one change per product | analysis | 20      | 6         | 4021.0 (1234.4 to 82149.7)      | 64.7            | 2555.7          | 0.0 %                          |           |
+| worst | 183657  | one change             | all      | 1       | 6         | 377266.3 (159931.4 to 703445.7) | 45409.2         | 331857.2        | 1.0 %                          |           |
+| worst | 183657  | one change             | analysis | 1       | 6         | 2969.8 (1633.2 to 52693.9)      | 13.4            | 2519.8          | 0.0 %                          |           |
+| worst | 183657  | mixed                  | all      | 20      | 1         | 784538.5                        | 330724.6        | 453813.9        | 2.2 %                          |           |
+| worst | 183657  | mixed                  | analysis | 20      | 1         | 94713.6                         | 76479.0         | 18234.6         | 0.3 %                          |           |
+The plays of the audit: 20261213T222733Z-run: n1 sparql, n5 sparql, n10 sparql, n20 sparql. 20261214T055735Z-run: worst sparql.
+
+The items of the next cycle as a share of the elements of the case, under the rules all and the version
+sparql. A count is the median over the scenarios of the row, each the median of its passes. "elements of
+the case" are the goals, strategies, solutions, contexts, assumptions and justifications of the graph at
+the start of a cell, those of the pattern among them. The share counts only the items of the next cycle
+that are elements of the case.
+| world | series                 | changes | elements of the case | next cycle items | of them elements of the case | share of the case |
+| ----- | ---------------------- | ------- | -------------------- | ---------------- | ---------------------------- | ----------------- |
+| n1    | one change per product | 1       | 76                   | 9.5              | 7                            | 9.2 %             |
+| n1    | one change             | 1       | 76                   | 9.5              | 7                            | 9.2 %             |
+| n1    | mixed                  | 1       | 76                   | 18               | 9                            | 11.8 %            |
+| n5    | one change per product | 5       | 143                  | 33.5             | 19                           | 13.3 %            |
+| n5    | one change             | 1       | 143                  | 10               | 7                            | 4.9 %             |
+| n5    | mixed                  | 5       | 143                  | 42               | 15                           | 10.5 %            |
+| n10   | one change per product | 10      | 304                  | 72               | 36                           | 11.8 %            |
+| n10   | one change             | 1       | 304                  | 10               | 7.5                          | 2.5 %             |
+| n10   | mixed                  | 10      | 304                  | 142              | 44                           | 14.5 %            |
+| n20   | one change per product | 20      | 580                  | 140.5            | 69                           | 11.9 %            |
+| n20   | one change             | 1       | 580                  | 10               | 8                            | 1.4 %             |
+| n20   | mixed                  | 20      | 580                  | 165              | 60                           | 10.3 %            |
+| worst | one change per product | 20      | 2348                 | 930.5            | 642                          | 27.3 %            |
+| worst | one change             | 1       | 2348                 | 35.5             | 13.5                         | 0.6 %             |
+| worst | mixed                  | 20      | 2348                 | 189              | 69                           | 2.9 %             |
+
+The time of the analysis by the size of the graph and the number of changes: per scenario, version and rules, one row per world (with the triples at the start of a cell), one column per number of changes. The median, in milliseconds.
+| scenario        | version | rules    | world | triples | 1        | 5       | 10      | 20       |
+| --------------- | ------- | -------- | ----- | ------- | -------- | ------- | ------- | -------- |
+| a_instantiation | sparql  | all      | n1    | 2505    | 3387.6   |         |         |          |
+| a_instantiation | sparql  | all      | n5    | 5899    | 10607.3  | 10381.6 |         |          |
+| a_instantiation | sparql  | all      | n10   | 12733   | 28381.2  |         | 28864.3 |          |
+| a_instantiation | sparql  | all      | n20   | 24915   | 49631.1  |         |         | 62227.9  |
+| a_instantiation | sparql  | all      | worst | 183657  | 454495.1 |         |         | 457339.2 |
+| a_instantiation | sparql  | analysis | n1    | 2505    | 19.6     |         |         |          |
+| a_instantiation | sparql  | analysis | n5    | 5899    | 44.9     | 538.6   |         |          |
+| a_instantiation | sparql  | analysis | n10   | 12733   | 372.1    |         | 98.7    |          |
+| a_instantiation | sparql  | analysis | n20   | 24915   | 202.3    |         |         | 206.9    |
+| a_instantiation | sparql  | analysis | worst | 183657  | 2541.3   |         |         | 2608.4   |
+| a_evidence      | sparql  | all      | n1    | 2505    | 3595.9   |         |         |          |
+| a_evidence      | sparql  | all      | n5    | 5899    | 12040.4  | 14575.7 |         |          |
+| a_evidence      | sparql  | all      | n10   | 12733   | 31450.0  |         | 28498.9 |          |
+| a_evidence      | sparql  | all      | n20   | 24915   | 59639.5  |         |         | 62211.5  |
+| a_evidence      | sparql  | all      | worst | 183657  | 703445.7 |         |         | 873102.9 |
+| a_evidence      | sparql  | analysis | n1    | 2505    | 16.2     |         |         |          |
+| a_evidence      | sparql  | analysis | n5    | 5899    | 30.7     | 45.4    |         |          |
+| a_evidence      | sparql  | analysis | n10   | 12733   | 99.1     |         | 461.1   |          |
+| a_evidence      | sparql  | analysis | n20   | 24915   | 239.3    |         |         | 664.9    |
+| a_evidence      | sparql  | analysis | worst | 183657  | 52693.9  |         |         | 82149.7  |
+| a_defeater      | sparql  | all      | n1    | 2505    | 3192.6   |         |         |          |
+| a_defeater      | sparql  | all      | n5    | 5899    | 10484.9  | 10657.3 |         |          |
+| a_defeater      | sparql  | all      | n10   | 12733   | 31424.1  |         | 24966.7 |          |
+| a_defeater      | sparql  | all      | n20   | 24915   | 53305.8  |         |         | 54047.7  |
+| a_defeater      | sparql  | all      | worst | 183657  | 442647.0 |         |         | 450193.2 |
+| a_defeater      | sparql  | analysis | n1    | 2505    | 20.4     |         |         |          |
+| a_defeater      | sparql  | analysis | n5    | 5899    | 48.1     | 539.9   |         |          |
+| a_defeater      | sparql  | analysis | n10   | 12733   | 372.7    |         | 106.7   |          |
+| a_defeater      | sparql  | analysis | n20   | 24915   | 211.9    |         |         | 223.2    |
+| a_defeater      | sparql  | analysis | worst | 183657  | 2523.2   |         |         | 2722.0   |
+| a_context       | sparql  | all      | n1    | 2505    | 2374.3   |         |         |          |
+| a_context       | sparql  | all      | n5    | 5899    | 6872.1   | 7119.4  |         |          |
+| a_context       | sparql  | all      | n10   | 12733   | 16097.7  |         | 16094.7 |          |
+| a_context       | sparql  | all      | n20   | 24915   | 36436.0  |         |         | 33043.0  |
+| a_context       | sparql  | all      | worst | 183657  | 290353.7 |         |         | 295921.6 |
+| a_context       | sparql  | analysis | n1    | 2505    | 9.8      |         |         |          |
+| a_context       | sparql  | analysis | n5    | 5899    | 28.7     | 22.6    |         |          |
+| a_context       | sparql  | analysis | n10   | 12733   | 49.2     |         | 48.8    |          |
+| a_context       | sparql  | analysis | n20   | 24915   | 380.1    |         |         | 100.5    |
+| a_context       | sparql  | analysis | worst | 183657  | 1633.2   |         |         | 1234.4   |
+| a_term          | sparql  | all      | n1    | 2505    | 968.1    |         |         |          |
+| a_term          | sparql  | all      | n5    | 5899    | 3606.0   | 5326.2  |         |          |
+| a_term          | sparql  | all      | n10   | 12733   | 8580.0   |         | 8163.9  |          |
+| a_term          | sparql  | all      | n20   | 24915   | 19677.4  |         |         | 19951.5  |
+| a_term          | sparql  | all      | worst | 183657  | 159931.4 |         |         | 152158.2 |
+| a_term          | sparql  | analysis | n1    | 2505    | 27.4     |         |         |          |
+| a_term          | sparql  | analysis | n5    | 5899    | 67.7     | 69.5    |         |          |
+| a_term          | sparql  | analysis | n10   | 12733   | 152.3    |         | 413.7   |          |
+| a_term          | sparql  | analysis | n20   | 24915   | 591.3    |         |         | 581.6    |
+| a_term          | sparql  | analysis | worst | 183657  | 3398.3   |         |         | 5320.0   |
+| b_impact        | sparql  | all      | n1    | 2505    | 2291.7   |         |         |          |
+| b_impact        | sparql  | all      | n5    | 5899    | 7354.4   | 10161.1 |         |          |
+| b_impact        | sparql  | all      | n10   | 12733   | 18125.8  |         | 18190.9 |          |
+| b_impact        | sparql  | all      | n20   | 24915   | 37418.7  |         |         | 35122.4  |
+| b_impact        | sparql  | all      | worst | 183657  | 311885.7 |         |         | 307148.8 |
+| b_impact        | sparql  | analysis | n1    | 2505    | 52.8     |         |         |          |
+| b_impact        | sparql  | analysis | n5    | 5899    | 134.0    | 132.6   |         |          |
+| b_impact        | sparql  | analysis | n10   | 12733   | 551.8    |         | 704.2   |          |
+| b_impact        | sparql  | analysis | n20   | 24915   | 1150.0   |         |         | 1706.0   |
+| b_impact        | sparql  | analysis | worst | 183657  | 7187.4   |         |         | 10783.4  |
+| mixed           | sparql  | all      | n1    | 2505    | 5759.3   |         |         |          |
+| mixed           | sparql  | all      | n5    | 5899    |          | 8111.5  |         |          |
+| mixed           | sparql  | all      | n10   | 12733   |          |         | 18759.1 |          |
+| mixed           | sparql  | all      | n20   | 24915   |          |         |         | 44929.2  |
+| mixed           | sparql  | all      | worst | 183657  |          |         |         | 784538.5 |
+| mixed           | sparql  | analysis | n1    | 2505    | 212.2    |         |         |          |
+| mixed           | sparql  | analysis | n5    | 5899    |          | 560.4   |         |          |
+| mixed           | sparql  | analysis | n10   | 12733   |          |         | 1933.6  |          |
+| mixed           | sparql  | analysis | n20   | 24915   |          |         |         | 3598.7   |
+| mixed           | sparql  | analysis | worst | 183657  |          |         |         | 94713.6  |
+
+The items of the next cycle by the size of the graph and the number of changes: per scenario, version and rules, one row per world (with the triples at the start of a cell), one column per number of changes.
+| scenario        | version | rules | world | triples | 1   | 5  | 10  | 20   |
+| --------------- | ------- | ----- | ----- | ------- | --- | --- | --- | ---- |
+| a_instantiation | sparql  | all   | n1    | 2505    | 11  |    |     |      |
+| a_instantiation | sparql  | all   | n5    | 5899    | 10  | 37 |     |      |
+| a_instantiation | sparql  | all   | n10   | 12733   | 11  |    | 76  |      |
+| a_instantiation | sparql  | all   | n20   | 24915   | 11  |    |     | 149  |
+| a_instantiation | sparql  | all   | worst | 183657  | 145 |    |     | 2073 |
+| a_evidence      | sparql  | all   | n1    | 2505    | 8   |    |     |      |
+| a_evidence      | sparql  | all   | n5    | 5899    | 8   | 23 |     |      |
+| a_evidence      | sparql  | all   | n10   | 12733   | 8   |    | 47  |      |
+| a_evidence      | sparql  | all   | n20   | 24915   | 8   |    |     | 91   |
+| a_evidence      | sparql  | all   | worst | 183657  | 8   |    |     | 89   |
+| a_defeater      | sparql  | all   | n1    | 2505    | 8   |    |     |      |
+| a_defeater      | sparql  | all   | n5    | 5899    | 8   | 23 |     |      |
+| a_defeater      | sparql  | all   | n10   | 12733   | 8   |    | 43  |      |
+| a_defeater      | sparql  | all   | n20   | 24915   | 8   |    |     | 83   |
+| a_defeater      | sparql  | all   | worst | 183657  | 8   |    |     | 103  |
+| a_context       | sparql  | all   | n1    | 2505    | 11  |    |     |      |
+| a_context       | sparql  | all   | n5    | 5899    | 10  | 37 |     |      |
+| a_context       | sparql  | all   | n10   | 12733   | 10  |    | 76  |      |
+| a_context       | sparql  | all   | n20   | 24915   | 10  |    |     | 149  |
+| a_context       | sparql  | all   | worst | 183657  | 87  |    |     | 1693 |
+| a_term          | sparql  | all   | n1    | 2505    | 4   |    |     |      |
+| a_term          | sparql  | all   | n5    | 5899    | 13  | 30 |     |      |
+| a_term          | sparql  | all   | n10   | 12733   | 25  |    | 68  |      |
+| a_term          | sparql  | all   | n20   | 24915   | 49  |    |     | 132  |
+| a_term          | sparql  | all   | worst | 183657  | 61  |    |     | 3609 |
+| b_impact        | sparql  | all   | n1    | 2505    | 11  |    |     |      |
+| b_impact        | sparql  | all   | n5    | 5899    | 10  | 38 |     |      |
+| b_impact        | sparql  | all   | n10   | 12733   | 10  |    | 82  |      |
+| b_impact        | sparql  | all   | n20   | 24915   | 10  |    |     | 168  |
+| b_impact        | sparql  | all   | worst | 183657  | 10  |    |     | 168  |
+| mixed           | sparql  | all   | n1    | 2505    | 18  |    |     |      |
+| mixed           | sparql  | all   | n5    | 5899    |     | 42 |     |      |
+| mixed           | sparql  | all   | n10   | 12733   |     |    | 142 |      |
+| mixed           | sparql  | all   | n20   | 24915   |     |    |     | 165  |
+| mixed           | sparql  | all   | worst | 183657  |     |    |     | 189  |
+
+The rules of the interfaces and the rules of OntoGSN in the analysis, under sparql: the rounds, the
+time of each group in milliseconds, and the triples that it added. Only a cell that compares the graph
+after each rule knows the triples per group (run --counts).
+| scenario        | world | changes | rules    | rounds | interface rules: ms | added | rules of OntoGSN: ms | added |
+| --------------- | ----- | ------- | -------- | ------ | ------------------- | ----- | -------------------- | ----- |
+| a_instantiation | n1    | 1       | all      | 6      | 3.9                 | 4     | 155.6                | 9     |
+| a_instantiation | n5    | 1       | all      | 6      | 4.2                 | 3     | 244.4                | 8     |
+| a_instantiation | n5    | 5       | all      | 6      | 5.7                 | 14    | 238.5                | 27    |
+| a_instantiation | n10   | 1       | all      | 6      | 6.4                 | 4     | 798.0                | 9     |
+| a_instantiation | n10   | 10      | all      | 6      | 14.2                | 33    | 800.0                | 56    |
+| a_instantiation | n20   | 1       | all      | 6      | 7.4                 | 4     | 2009.0               | 9     |
+| a_instantiation | n20   | 20      | all      | 6      | 31.2                | 66    | 2485.4               | 109   |
+| a_instantiation | worst | 1       | all      | 6      | 19.5                | 81    | 57090.4              | 124   |
+| a_instantiation | worst | 20      | all      | 6      | 149.2               | 1610  | 54917.3              | 1653  |
+| a_instantiation | n1    | 1       | analysis | 2      | 1.3                 | 4     | 0.0                  | 0     |
+| a_instantiation | n5    | 1       | analysis | 2      | 1.3                 | 3     | 0.0                  | 0     |
+| a_instantiation | n5    | 5       | analysis | 2      | 2.0                 | 14    | 0.0                  | 0     |
+| a_instantiation | n10   | 1       | analysis | 2      | 1.6                 | 4     | 0.0                  | 0     |
+| a_instantiation | n10   | 10      | analysis | 2      | 3.4                 | 33    | 0.0                  | 0     |
+| a_instantiation | n20   | 1       | analysis | 2      | 2.3                 | 4     | 0.0                  | 0     |
+| a_instantiation | n20   | 20      | analysis | 2      | 7.0                 | 66    | 0.0                  | 0     |
+| a_instantiation | worst | 1       | analysis | 2      | 5.5                 | 81    | 0.0                  | 0     |
+| a_instantiation | worst | 20      | analysis | 2      | 45.5                | 1610  | 0.0                  | 0     |
+| a_evidence      | n1    | 1       | all      | 7      | 3.3                 | 5     | 175.7                | 7     |
+| a_evidence      | n5    | 1       | all      | 7      | 6.8                 | 5     | 281.2                | 7     |
+| a_evidence      | n5    | 5       | all      | 7      | 11.3                | 20    | 363.3                | 19    |
+| a_evidence      | n10   | 1       | all      | 7      | 34.7                | 5     | 850.5                | 7     |
+| a_evidence      | n10   | 10      | all      | 7      | 63.9                | 50    | 789.5                | 37    |
+| a_evidence      | n20   | 1       | all      | 7      | 146.6               | 5     | 2551.9               | 7     |
+| a_evidence      | n20   | 20      | all      | 7      | 483.7               | 100   | 2630.7               | 71    |
+| a_evidence      | worst | 1       | all      | 7      | 181486.2            | 5     | 64370.9              | 7     |
+| a_evidence      | worst | 20      | all      | 7      | 352535.9            | 100   | 74626.0              | 69    |
+| a_evidence      | n1    | 1       | analysis | 2      | 1.6                 | 5     | 0.0                  | 0     |
+| a_evidence      | n5    | 1       | analysis | 2      | 2.0                 | 5     | 0.0                  | 0     |
+| a_evidence      | n5    | 5       | analysis | 2      | 4.0                 | 20    | 0.0                  | 0     |
+| a_evidence      | n10   | 1       | analysis | 2      | 14.6                | 5     | 0.0                  | 0     |
+| a_evidence      | n10   | 10      | analysis | 2      | 25.9                | 50    | 0.0                  | 0     |
+| a_evidence      | n20   | 1       | analysis | 2      | 68.6                | 5     | 0.0                  | 0     |
+| a_evidence      | n20   | 20      | analysis | 2      | 151.6               | 100   | 0.0                  | 0     |
+| a_evidence      | worst | 1       | analysis | 2      | 51342.5             | 5     | 0.0                  | 0     |
+| a_evidence      | worst | 20      | analysis | 2      | 80930.9             | 100   | 0.0                  | 0     |
+| a_defeater      | n1    | 1       | all      | 6      | 7.7                 | 10    | 149.5                | 15    |
+| a_defeater      | n5    | 1       | all      | 6      | 11.0                | 10    | 241.3                | 15    |
+| a_defeater      | n5    | 5       | all      | 6      | 14.1                | 40    | 244.7                | 51    |
+| a_defeater      | n10   | 1       | all      | 6      | 20.6                | 10    | 892.5                | 15    |
+| a_defeater      | n10   | 10      | all      | 6      | 26.2                | 80    | 645.4                | 99    |
+| a_defeater      | n20   | 1       | all      | 6      | 28.0                | 10    | 2107.7               | 15    |
+| a_defeater      | n20   | 20      | all      | 6      | 74.2                | 160   | 2221.9               | 195   |
+| a_defeater      | worst | 1       | all      | 6      | 69.7                | 10    | 53838.1              | 15    |
+| a_defeater      | worst | 20      | all      | 6      | 557.5               | 200   | 51664.6              | 243   |
+| a_defeater      | n1    | 1       | analysis | 2      | 2.5                 | 10    | 0.0                  | 0     |
+| a_defeater      | n5    | 1       | analysis | 2      | 3.6                 | 10    | 0.0                  | 0     |
+| a_defeater      | n5    | 5       | analysis | 2      | 4.5                 | 40    | 0.0                  | 0     |
+| a_defeater      | n10   | 1       | analysis | 2      | 5.2                 | 10    | 0.0                  | 0     |
+| a_defeater      | n10   | 10      | analysis | 2      | 8.3                 | 80    | 0.0                  | 0     |
+| a_defeater      | n20   | 1       | analysis | 2      | 8.4                 | 10    | 0.0                  | 0     |
+| a_defeater      | n20   | 20      | analysis | 2      | 20.5                | 160   | 0.0                  | 0     |
+| a_defeater      | worst | 1       | analysis | 2      | 19.5                | 10    | 0.0                  | 0     |
+| a_defeater      | worst | 20      | analysis | 2      | 173.5               | 200   | 0.0                  | 0     |
+| a_context       | n1    | 1       | all      | 4      | 0.6                 | 1     | 102.3                | 9     |
+| a_context       | n5    | 1       | all      | 4      | 0.8                 | 1     | 160.0                | 8     |
+| a_context       | n5    | 5       | all      | 4      | 0.9                 | 5     | 163.6                | 27    |
+| a_context       | n10   | 1       | all      | 4      | 1.0                 | 1     | 425.5                | 8     |
+| a_context       | n10   | 10      | all      | 4      | 1.2                 | 10    | 427.3                | 56    |
+| a_context       | n20   | 1       | all      | 4      | 1.8                 | 1     | 1514.4               | 8     |
+| a_context       | n20   | 20      | all      | 4      | 1.8                 | 20    | 1348.5               | 109   |
+| a_context       | worst | 1       | all      | 4      | 2.3                 | 1     | 34356.8              | 85    |
+| a_context       | worst | 20      | all      | 4      | 2.5                 | 20    | 33973.7              | 1653  |
+| a_context       | n1    | 1       | analysis | 2      | 0.3                 | 1     | 0.0                  | 0     |
+| a_context       | n5    | 1       | analysis | 2      | 0.7                 | 1     | 0.0                  | 0     |
+| a_context       | n5    | 5       | analysis | 2      | 0.4                 | 5     | 0.0                  | 0     |
+| a_context       | n10   | 1       | analysis | 2      | 0.5                 | 1     | 0.0                  | 0     |
+| a_context       | n10   | 10      | analysis | 2      | 0.6                 | 10    | 0.0                  | 0     |
+| a_context       | n20   | 1       | analysis | 2      | 0.7                 | 1     | 0.0                  | 0     |
+| a_context       | n20   | 20      | analysis | 2      | 1.1                 | 20    | 0.0                  | 0     |
+| a_context       | worst | 1       | analysis | 2      | 1.1                 | 1     | 0.0                  | 0     |
+| a_context       | worst | 20      | analysis | 2      | 1.3                 | 20    | 0.0                  | 0     |
+| a_term          | n1    | 1       | all      | 2      | 1.2                 | 1     | 49.4                 | 0     |
+| a_term          | n5    | 1       | all      | 2      | 1.8                 | 4     | 79.9                 | 0     |
+| a_term          | n5    | 5       | all      | 2      | 2.8                 | 9     | 139.4                | 0     |
+| a_term          | n10   | 1       | all      | 2      | 3.1                 | 8     | 213.8                | 0     |
+| a_term          | n10   | 10      | all      | 2      | 3.2                 | 21    | 211.0                | 0     |
+| a_term          | n20   | 1       | all      | 2      | 7.2                 | 16    | 865.8                | 0     |
+| a_term          | n20   | 20      | all      | 2      | 7.4                 | 42    | 807.0                | 0     |
+| a_term          | worst | 1       | all      | 2      | 61.8                | 20    | 20838.7              | 0     |
+| a_term          | worst | 20      | all      | 2      | 76.1                | 1201  | 18407.8              | 0     |
+| a_term          | n1    | 1       | analysis | 2      | 1.2                 | 1     | 0.0                  | 0     |
+| a_term          | n5    | 1       | analysis | 2      | 1.7                 | 4     | 0.0                  | 0     |
+| a_term          | n5    | 5       | analysis | 2      | 1.7                 | 9     | 0.0                  | 0     |
+| a_term          | n10   | 1       | analysis | 2      | 2.9                 | 8     | 0.0                  | 0     |
+| a_term          | n10   | 10      | analysis | 2      | 3.0                 | 21    | 0.0                  | 0     |
+| a_term          | n20   | 1       | analysis | 2      | 5.6                 | 16    | 0.0                  | 0     |
+| a_term          | n20   | 20      | analysis | 2      | 6.1                 | 42    | 0.0                  | 0     |
+| a_term          | worst | 1       | analysis | 2      | 51.2                | 20    | 0.0                  | 0     |
+| a_term          | worst | 20      | analysis | 2      | 83.9                | 1201  | 0.0                  | 0     |
+| b_impact        | n1    | 1       | all      | 4      | 3.1                 | 7     | 99.7                 | 3     |
+| b_impact        | n5    | 1       | all      | 4      | 3.7                 | 6     | 161.7                | 3     |
+| b_impact        | n5    | 5       | all      | 4      | 7.6                 | 30    | 224.6                | 3     |
+| b_impact        | n10   | 1       | all      | 4      | 6.2                 | 6     | 456.0                | 3     |
+| b_impact        | n10   | 10      | all      | 4      | 7.5                 | 69    | 445.3                | 3     |
+| b_impact        | n20   | 1       | all      | 4      | 9.2                 | 6     | 1387.4               | 3     |
+| b_impact        | n20   | 20      | all      | 4      | 12.6                | 145   | 1343.0               | 3     |
+| b_impact        | worst | 1       | all      | 4      | 17.6                | 6     | 36892.9              | 3     |
+| b_impact        | worst | 20      | all      | 4      | 24.9                | 145   | 34947.4              | 3     |
+| b_impact        | n1    | 1       | analysis | 2      | 1.6                 | 7     | 0.0                  | 0     |
+| b_impact        | n5    | 1       | analysis | 2      | 1.9                 | 6     | 0.0                  | 0     |
+| b_impact        | n5    | 5       | analysis | 2      | 2.2                 | 30    | 0.0                  | 0     |
+| b_impact        | n10   | 1       | analysis | 2      | 2.5                 | 6     | 0.0                  | 0     |
+| b_impact        | n10   | 10      | analysis | 3      | 4.8                 | 69    | 0.0                  | 0     |
+| b_impact        | n20   | 1       | analysis | 2      | 4.1                 | 6     | 0.0                  | 0     |
+| b_impact        | n20   | 20      | analysis | 3      | 9.8                 | 145   | 0.0                  | 0     |
+| b_impact        | worst | 1       | analysis | 2      | 7.3                 | 6     | 0.0                  | 0     |
+| b_impact        | worst | 20      | analysis | 3      | 14.7                | 145   | 0.0                  | 0     |
+| mixed           | n1    | 1       | all      | 6      | 29.8                | 11    | 250.6                | 9     |
+| mixed           | n5    | 5       | all      | 4      | 21.4                | 22    | 161.5                | 8     |
+| mixed           | n10   | 10      | all      | 4      | 44.5                | 82    | 429.3                | 32    |
+| mixed           | n20   | 20      | all      | 4      | 196.4               | 143   | 1651.5               | 58    |
+| mixed           | worst | 20      | all      | 6      | 277305.0            | 196   | 53419.6              | 68    |
+| mixed           | n1    | 1       | analysis | 2      | 11.5                | 4     | 0.0                  | 0     |
+| mixed           | n5    | 5       | analysis | 2      | 18.9                | 22    | 0.0                  | 0     |
+| mixed           | n10   | 10      | analysis | 2      | 35.6                | 62    | 0.0                  | 0     |
+| mixed           | n20   | 20      | analysis | 3      | 119.5               | 97    | 0.0                  | 0     |
+| mixed           | worst | 20      | analysis | 2      | 76479.0             | 101   | 0.0                  | 0     |
+
+The impact per scenario in the world worst with 1 changes, under sparql and the rules all, in the first pass that ended: the triples by property and kind of element.
+  a_instantiation
+    + gsn:uninstantiated true        gsn:Goal 20, gsn:Solution 61
+    + gsn:valid false                gsn:Goal 42, gsn:Solution 61, gsn:Strategy 21
+    - gsn:uninstantiated false       gsn:Goal 20, gsn:Solution 61
+    next cycle: gsn:Goal: instantiate again              20
+    next cycle: gsn:Goal: make valid again               42
+    next cycle: gsn:Solution: instantiate again          61
+    next cycle: gsn:Solution: make valid again           61
+    next cycle: gsn:Strategy: make valid again           21
+    next cycle: nf:Control: review the new revision      1
+    next cycle: nf:File: collect the evidence            20
+  a_evidence
+    + a sh:ValidationReport          other 1
+    + gsn:valid false                gsn:Goal 4, gsn:Solution 1, gsn:Strategy 2
+    + gsnaug:currentReport           gsnaug:ArtefactPart 1
+    + prov:used                      other 1
+    + prov:wasGeneratedBy            other 1
+    + sh:conforms false              other 1
+    next cycle: gsn:Goal: make valid again               4
+    next cycle: gsn:Solution: make valid again           1
+    next cycle: gsn:Strategy: make valid again           2
+    next cycle: nf:Excerpt: review the changed text      1
+  a_defeater
+    + a gsn:Artefact                 gsn:Artefact 1
+    + a gsn:Defeater                 gsn:Solution 1
+    + a gsn:Relationship             gsn:Relationship 1
+    + a gsn:Solution                 gsn:Solution 1
+    + gsn:challenges                 gsn:Solution 1
+    + gsn:defeated true              gsn:Goal 1
+    + gsn:refersTo                   gsn:Solution 1
+    + gsn:relationshipType dialectic gsn:Relationship 1
+    + gsn:statement Pull request 2001, which its creator approved after the audited period: Hotfix after the audit in orbrudsul_main gsn:Solution 1
+    + gsn:transitivelyChallenges     gsn:Solution 1
+    + gsn:valid false                gsn:Goal 4, gsn:Strategy 2
+    + gsn:valid true                 gsn:Solution 1
+    + gsnaug:storedIn                gsn:Artefact 1
+    + prov:wasDerivedFrom ado:PullRequest_2001_orbrudsul_main gsn:Artefact 1
+    + rdf:object                     gsn:Relationship 1
+    + rdf:predicate gsn:challenges   gsn:Relationship 1
+    + rdf:subject                    gsn:Relationship 1
+    + schema:identifier Ev.PR-2001   gsn:Artefact 1
+    + schema:identifier R-RSC.2025.G1.1.Orbrudsul.BAL19.counter.PR-2001-challenges-RSC.2025.G1.1.Orbrudsul.BAL19 gsn:Relationship 1
+    + schema:identifier RSC.2025.G1.1.Orbrudsul.BAL19.counter.PR-2001 gsn:Solution 1
+    next cycle: ado:ADOPullRequest: correct the violation 1
+    next cycle: gsn:Goal: answer the defeat              1
+    next cycle: gsn:Goal: make valid again               4
+    next cycle: gsn:Solution: assess the counterevidence 1
+    next cycle: gsn:Strategy: make valid again           2
+  a_context
+    + gsn:valid false                gsn:Context 1, gsn:Goal 23, gsn:Solution 60, gsn:Strategy 2
+    next cycle: ado:ADOPolicy: review the new revision   1
+    next cycle: gsn:Context: make valid again            1
+    next cycle: gsn:Goal: make valid again               23
+    next cycle: gsn:Solution: make valid again           60
+    next cycle: gsn:Strategy: make valid again           2
+  a_term
+    + gsn:inDoubt true               gsn:Solution 20
+    next cycle: gsn:Solution: settle the doubt           20
+    next cycle: gsnaug:Mechanism: adapt the mechanism to the new definition 40
+    next cycle: owl:Class: review the new definition     1
+  b_impact
+    + gsn:valid false                gsn:Goal 2, gsn:Strategy 1
+    + nf:atRisk true                 nf:BusinessProcess 4
+    + nf:suspended true              nf:Operation 1
+    + nf:underReview true            nf:Licence 1
+    - nf:atRisk false                nf:BusinessProcess 4
+    - nf:suspended false             nf:Operation 1
+    next cycle: gsn:Goal: make valid again               3
+    next cycle: gsn:Strategy: make valid again           1
+    next cycle: nf:BusinessProcess: plan for the loss of the process 4
+    next cycle: nf:Licence: report to the authority      1
+    next cycle: nf:Operation: resume the operation       1
+# 2026-12-20T07:25:34Z  exit code 0

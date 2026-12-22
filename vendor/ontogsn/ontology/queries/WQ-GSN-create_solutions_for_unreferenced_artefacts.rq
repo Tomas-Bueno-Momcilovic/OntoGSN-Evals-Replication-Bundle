@@ -1,0 +1,26 @@
+# expect: insert
+
+PREFIX gsn:    <https://w3id.org/OntoGSN/ontology#>
+PREFIX rdfs:   <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX schema: <http://schema.org/>
+
+INSERT {
+  ?solution a gsn:Solution ;
+            schema:identifier ?solutionId ;
+            rdfs:label ?label ;
+            gsn:statement ?statement ;
+            gsn:refersTo ?artefact .
+}
+WHERE {
+  ?artefact a gsn:Artefact ;
+            schema:identifier ?artefactId .
+  FILTER NOT EXISTS { ?anySolution gsn:refersTo ?artefact }
+
+  OPTIONAL { ?artefact rdfs:label ?artefactLabel }
+  BIND(CONCAT("Sn-", ?artefactId) AS ?solutionId)
+  BIND(CONCAT("Solution ", ?solutionId) AS ?label)
+  BIND(CONCAT("Reference to ", COALESCE(STR(?artefactLabel), ?artefactId), ".") AS ?statement)
+  BIND(IRI(CONCAT(REPLACE(STR(?artefact), "[^#/]*$", ""),
+                  ENCODE_FOR_URI(?solutionId))) AS ?solution)
+  FILTER NOT EXISTS { ?existing schema:identifier ?solutionId }
+}

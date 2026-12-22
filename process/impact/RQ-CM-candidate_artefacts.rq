@@ -1,0 +1,5 @@
+SELECT ?a (SAMPLE(?id) AS ?i) (SAMPLE(?lab) AS ?l) WHERE {
+  ?a a gsn:Artefact .
+  OPTIONAL { ?a schema:identifier ?id }
+  OPTIONAL { ?a rdfs:label ?lab }
+} GROUP BY ?a ORDER BY ?i

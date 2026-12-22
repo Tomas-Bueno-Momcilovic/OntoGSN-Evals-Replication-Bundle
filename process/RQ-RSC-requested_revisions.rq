@@ -1,0 +1,35 @@
+PREFIX gsn: <https://w3id.org/OntoGSN/ontology#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX schema: <http://schema.org/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT DISTINCT ?audit ?cycle ?software ?control ?evidence ?issue
+WHERE {
+  ?instantiation gsn:contains ?challenger .
+  ?challenger gsn:challenges ?challenged ;
+    gsn:supportedBy ?issueSolution ;
+    gsn:uninstantiated false .
+  { ?challenged a gsn:Solution . BIND(?challenged AS ?solution) }
+  UNION
+  { ?challenged a gsn:Relationship ; rdf:object ?solution }
+  ?issueSolution gsn:statement ?issueStatement .
+  ?issueSolution gsn:true true .
+  ?kref_challenger_software gsn:attachedTo ?challenger ;
+    rdfs:label "<software>" ;
+    gsn:refersTo ?kitem_challenger_software .
+  ?kitem_challenger_software schema:identifier ?software .
+  ?kref_challenger_control gsn:attachedTo ?challenger ;
+    rdfs:label "<control>" ;
+    gsn:refersTo ?kitem_challenger_control .
+  ?kitem_challenger_control schema:identifier ?control .
+  ?kref_challenger_evidence gsn:attachedTo ?challenger ;
+    rdfs:label "<evidence>" ;
+    gsn:refersTo ?kitem_challenger_evidence .
+  ?kitem_challenger_evidence schema:identifier ?evidence .
+  ?kref_challenger_issue gsn:attachedTo ?challenger ;
+    rdfs:label "<issue>" ;
+    gsn:refersTo ?kitem_challenger_issue .
+  ?kitem_challenger_issue schema:identifier ?issue .
+  FILTER(BOUND(?argument) && BOUND(?audit) && BOUND(?cycle) && BOUND(?software) && BOUND(?control) && BOUND(?evidence) && BOUND(?issue) && ?instantiation = IRI(CONCAT(STR(?argument), "_", ?audit)))
+}
+ORDER BY ?challenger ?audit ?cycle ?software ?control ?evidence ?issue

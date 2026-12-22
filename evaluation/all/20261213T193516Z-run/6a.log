@@ -1,0 +1,7 @@
+# 2026-12-13T20:24:50Z  python tools/eval_databases.py check
+domain     is there: 1229 files, 20 regulations, 40 requirements, 20 products, 44 people, 20 controls, 20 policies, 800 procedures, 1216 evidence files, 50 issues, 50 responses, 36 questions, 36 answers, 20 scripts, 21 findings, 12 resolutions, 9 refusals, 2 losses, 22 mechanisms
+n1         is there: 36 files, 1 regulations, 2 requirements, 1 products, 6 people, 1 controls, 1 policies, 2 procedures, 3 evidence files, 3 issues, 3 responses, 4 questions, 4 answers, 1 scripts, 1 findings, 1 resolutions, 0 refusals, 0 losses, 3 mechanisms
+rdflib             ok   198 actions,   1834 triples, queries  174481.5 ms, rules   78911.9 ms, runner     885.4 ms, play  253.2 s  the reference
+oxigraph           ok   198 actions,   1834 triples, queries    2160.0 ms, rules     898.0 ms, runner     940.1 ms, play    4.5 s  the same graph apart from the types of 8 literals
+graphdb            ok   198 actions,   1834 triples, queries  124340.0 ms, rules  255539.5 ms, runner    8276.7 ms, play  382.8 s  the same graph
+# 2026-12-13T20:35:44Z  exit code 0

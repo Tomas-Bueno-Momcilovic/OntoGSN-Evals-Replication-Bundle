@@ -1,0 +1,32 @@
+PREFIX gsn: <https://w3id.org/OntoGSN/ontology#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX schema: <http://schema.org/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX gsnaug: <https://w3id.org/OntoGSN/augmentation#>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX sh: <http://www.w3.org/ns/shacl#>
+
+DELETE {
+  ?issueNode gsnaug:heldBy ?holder .
+}
+INSERT {
+  ?issueNode gsnaug:heldBy ?agent .
+}
+WHERE {
+  {
+    ?argument gsn:contains ?issueTemplate .
+    ?issueTemplate gsn:challenges ?challenged .
+    FILTER(BOUND(?audit) && BOUND(?cycle) && BOUND(?software) && BOUND(?control) && BOUND(?evidence) && BOUND(?issue) && BOUND(?role))
+  }
+  BIND(IRI(CONCAT(STR(?argument), "_", ?audit)) AS ?instantiation)
+  BIND(IRI(CONCAT(REPLACE(STR(?issueTemplate), "[^#/]*$", "", ""), REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(CONCAT("_", REPLACE(STR(?issueTemplate), "^.*[#/]", "", ""), "_", "|audit=", REPLACE(?audit, "[^A-Za-z0-9_-]", "_", ""), "|cycle=", REPLACE(STR(?cycle), "[^A-Za-z0-9_-]", "_", ""), "|software=", REPLACE(?software, "[^A-Za-z0-9_-]", "_", ""), "|control=", REPLACE(?control, "[^A-Za-z0-9_-]", "_", ""), "|evidence=", REPLACE(CONCAT(?evidence, COALESCE(CONCAT("-", ?test), "")), "[^A-Za-z0-9_-]", "_", ""), "|issue=", REPLACE(?issue, "[^A-Za-z0-9_-]", "_", "")), "^([^|]*_)a(_[^|]*)(.*)[|]audit=([^|]*)(.*)$", "$1$4$2$3$5", ""), "^([^|]*_)cy(_[^|]*)(.*)[|]cycle=([^|]*)(.*)$", "$1$4$2$3$5", ""), "^([^|]*_)s(_[^|]*)(.*)[|]software=([^|]*)(.*)$", "$1$4$2$3$5", ""), "^([^|]*_)ct(_[^|]*)(.*)[|]control=([^|]*)(.*)$", "$1$4$2$3$5", ""), "^([^|]*_)e(_[^|]*)(.*)[|]evidence=([^|]*)(.*)$", "$1$4$2$3$5", ""), "^([^|]*_)i(_[^|]*)(.*)[|]issue=([^|]*)(.*)$", "$1$4$2$3$5", ""), "[|]evidence=[^|]*", "", ""), "[|][a-z]+=([^|]*)", "_$1_", ""), "^_(.*)_$", "$1", ""))) AS ?issueNode)
+  ?issueNode a gsnaug:Issue .
+  ?issueNode gsnaug:raisedAgainst ?target .
+  OPTIONAL { ?target rdf:object ?object }
+  BIND(COALESCE(?object, ?target) AS ?X)
+  ?responsible gsn:supportedBy* ?X ;
+    gsnaug:ownedBy|gsnaug:reviewedBy ?agent .
+  ?agent gsnaug:hasRole ?role .
+  OPTIONAL { ?issueNode gsnaug:heldBy ?holder }
+}

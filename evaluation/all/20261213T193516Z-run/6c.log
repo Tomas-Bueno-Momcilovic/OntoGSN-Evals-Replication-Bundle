@@ -1,0 +1,47 @@
+# 2026-12-13T22:24:20Z  python tools/eval_databases.py run --stores oxigraph --worlds n20 --out evaluation/databases/20261213T222420Z-run
+domain     is there: 1229 files, 20 regulations, 40 requirements, 20 products, 44 people, 20 controls, 20 policies, 800 procedures, 1216 evidence files, 50 issues, 50 responses, 36 questions, 36 answers, 20 scripts, 21 findings, 12 resolutions, 9 refusals, 2 losses, 22 mechanisms
+n20        is there: 83 files, 20 regulations, 40 requirements, 20 products, 44 people, 20 controls, 20 policies, 40 procedures, 50 evidence files, 30 issues, 30 responses, 24 questions, 24 answers, 20 scripts, 14 findings, 8 resolutions, 6 refusals, 2 losses, 22 mechanisms
+the result folder: evaluation/databases/20261213T222420Z-run
+23:24:21  n20 on oxigraph, play 1 of 1
+    oxigraph           ok  2146 actions,  15416 triples, queries   95058.7 ms, rules   31507.7 ms, runner   60733.8 ms, play  188.2 s  the reference
+
+The result folder evaluation/databases/20261213T222420Z-run: 1 cells. Times in milliseconds, the median of the plays of a cell.
+
+The form of the queries per store:
+Store     Version                Join order              A write of a box                        A rule               The values of a query
+--------  -------  ------------------------  ----------------------------  ----------------------------  ----------------------------------
+oxigraph   0.5.13  the planner of the store  the SPARQL Update as written  the SPARQL Update as written  written into the text (substitute)
+
+World n20
+Store     Plays  Not ok  Same graph  Actions  Triples  Queries   Rules  Runner  Play (s)
+--------  -----  ------  ----------  -------  -------  -------  ------  ------  --------
+oxigraph      1       0   reference     2146    15416   95,059  31,508  60,734     188.2
+
+Per kind of query: the total, and the median per action in brackets.
+Kind            Count     oxigraph
+--------------  -----  -----------
+box              1360  84,718 (20)
+arrow            1183    6,592 (3)
+instantiation      29    1,796 (0)
+fanout             30       18 (1)
+domain           1000    1,762 (1)
+entry             260      172 (1)
+runner              1        0 (0)
+rules (sparql)   1360  31,508 (24)
+
+The 12 query files with the largest total on oxigraph: the total per store.
+File                                                        Kind  oxigraph
+-------------------------------------------------  -------------  --------
+WQ-RSC-provide_evidence.rq                                   box    30,111
+augmentation/WQ-RSC-provide_evidence_replaces.rq             box    16,697
+RQ-RSC-retrieved_evidence.rq                               arrow     2,846
+augmentation/WQ-RSC-clarification_hold.rq                    box     2,686
+WQ-RSC-end.rq                                                box     2,344
+WQ-RSC-check_control_compliance_issue.rq                     box     2,312
+WQ-RSC-fail_cannot_resolve.rq                                box     2,291
+WQ-RSC-retrieve_evidence.rq                                  box     1,955
+augmentation/WQ-RSC-clarification_answer.rq                  box     1,816
+augmentation/WQ-RSC-instantiate.rq                 instantiation     1,784
+augmentation/WQ-RSC-clarification_issue.rq                   box     1,757
+augmentation/WQ-RSC-clarification_answer_owner.rq            box     1,335
+# 2026-12-13T22:27:33Z  exit code 0

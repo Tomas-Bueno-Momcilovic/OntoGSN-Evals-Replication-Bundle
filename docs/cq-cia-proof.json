@@ -1,0 +1,476 @@
+{
+ "actions": 1073,
+ "call": [
+  "--world",
+  "n10",
+  "--seed",
+  "1"
+ ],
+ "close": {
+  "failed": 4,
+  "open": 0,
+  "settled": 71
+ },
+ "database": "oxigraph",
+ "domain_triples": 3691,
+ "scenarios": [
+  {
+   "change_triples": 8,
+   "changes": 1,
+   "changes_made": 1,
+   "derived": {
+    "RL-AUG-invalid_support": 5,
+    "RL-AUG-uninstantiated_invalid": 4,
+    "RL-CM-control_revised_claim": 1,
+    "RL-CM-control_revised_evidence": 3
+   },
+   "expected": {
+    "answer": 11,
+    "extra": 0,
+    "items": 11,
+    "made": 0,
+    "missing": 0
+   },
+   "id": "a_instantiation",
+   "impact": {
+    "added": 13,
+    "removed": 4,
+    "subjects": 9
+   },
+   "next_cycle": {
+    "before": 101,
+    "by": {
+     "gsn:Goal: instantiate again": 1,
+     "gsn:Goal: make valid again": 4,
+     "gsn:Solution: instantiate again": 3,
+     "gsn:Solution: make valid again": 3,
+     "gsn:Strategy: make valid again": 2,
+     "nf:Control: review the new revision": 1,
+     "nf:File: collect the evidence": 1
+    },
+    "items": 11,
+    "rows": 15
+   },
+   "question": {
+    "after": 4,
+    "before": 0,
+    "columns": [
+     "control",
+     "element",
+     "kind"
+    ],
+    "read": "RQ-CM-impact_control_version"
+   },
+   "rules": 84,
+   "seed": "1|control|1|1",
+   "status": "ok",
+   "targets": [
+    "nf:ZOR-09"
+   ],
+   "triples_start": 12733
+  },
+  {
+   "change_triples": 4,
+   "changes": 1,
+   "changes_made": 1,
+   "derived": {
+    "RL-AUG-failing_part_report_invalidates_solution": 1,
+    "RL-AUG-invalid_support": 6,
+    "RL-CM-excerpt_changed_report": 5
+   },
+   "expected": {
+    "answer": 8,
+    "extra": 0,
+    "items": 8,
+    "made": 0,
+    "missing": 0
+   },
+   "id": "a_evidence",
+   "impact": {
+    "added": 12,
+    "removed": 0,
+    "subjects": 9
+   },
+   "next_cycle": {
+    "before": 101,
+    "by": {
+     "gsn:Goal: make valid again": 4,
+     "gsn:Solution: make valid again": 1,
+     "gsn:Strategy: make valid again": 2,
+     "nf:Excerpt: review the changed text": 1
+    },
+    "items": 8,
+    "rows": 8
+   },
+   "question": {
+    "after": 1,
+    "before": 0,
+    "columns": [
+     "excerpt",
+     "part",
+     "solution"
+    ],
+    "read": "RQ-CM-impact_changed_excerpt"
+   },
+   "rules": 83,
+   "seed": "1|excerpt|1|1",
+   "status": "ok",
+   "targets": [
+    "nf:Excerpt_e09edd5a_1"
+   ],
+   "triples_start": 12733
+  },
+  {
+   "change_triples": 19,
+   "changes": 1,
+   "changes_made": 1,
+   "derived": {
+    "RL-AUG-invalid_support": 5,
+    "RL-CM-counterevidence_challenges_claim": 6,
+    "RL-CM-self_approval_counterevidence": 4,
+    "RL-GSN-challenge_closure": 1,
+    "RL-GSN-challenge_defeat": 1,
+    "RL-GSN-challenge_relation_creation": 6,
+    "RL-GSN-defeated_invalidation": 1,
+    "RL-GSN-defeater_declaration": 1
+   },
+   "expected": {
+    "answer": 7,
+    "extra": 0,
+    "items": 7,
+    "made": 1,
+    "missing": 0
+   },
+   "id": "a_defeater",
+   "impact": {
+    "added": 25,
+    "removed": 0,
+    "subjects": 9
+   },
+   "next_cycle": {
+    "before": 101,
+    "by": {
+     "ado:ADOPullRequest: correct the violation": 1,
+     "gsn:Goal: answer the defeat": 1,
+     "gsn:Goal: make valid again": 4,
+     "gsn:Solution: assess the counterevidence": 1,
+     "gsn:Strategy: make valid again": 2
+    },
+    "items": 8,
+    "rows": 9
+   },
+   "question": {
+    "after": 4,
+    "before": 0,
+    "columns": [
+     "request",
+     "solution",
+     "claim",
+     "goal"
+    ],
+    "read": "RQ-CM-impact_counterevidence"
+   },
+   "rules": 84,
+   "seed": "1|pull_request|1|1",
+   "status": "ok",
+   "targets": [
+    "ado:Branch_tovtulkor_main"
+   ],
+   "triples_start": 12733
+  },
+  {
+   "change_triples": 4,
+   "changes": 1,
+   "changes_made": 1,
+   "derived": {
+    "RL-AUG-invalid_context": 5,
+    "RL-AUG-invalid_support": 3,
+    "RL-CM-configuration_revised": 1
+   },
+   "expected": {
+    "answer": 10,
+    "extra": 0,
+    "items": 10,
+    "made": 0,
+    "missing": 0
+   },
+   "id": "a_context",
+   "impact": {
+    "added": 9,
+    "removed": 0,
+    "subjects": 9
+   },
+   "next_cycle": {
+    "before": 101,
+    "by": {
+     "ado:ADOPolicy: review the new revision": 1,
+     "gsn:Context: make valid again": 1,
+     "gsn:Goal: make valid again": 4,
+     "gsn:Solution: make valid again": 2,
+     "gsn:Strategy: make valid again": 2
+    },
+    "items": 10,
+    "rows": 10
+   },
+   "question": {
+    "after": 5,
+    "before": 0,
+    "columns": [
+     "policy",
+     "context",
+     "element",
+     "kind"
+    ],
+    "read": "RQ-CM-impact_context_revision"
+   },
+   "rules": 83,
+   "seed": "1|project_policy|1|1",
+   "status": "ok",
+   "targets": [
+    "ado:Policy_1151"
+   ],
+   "triples_start": 12733
+  },
+  {
+   "change_triples": 3,
+   "changes": 1,
+   "changes_made": 1,
+   "derived": {
+    "RL-CM-term_revised_retrieval": 8
+   },
+   "expected": {
+    "answer": 25,
+    "extra": 0,
+    "items": 25,
+    "made": 0,
+    "missing": 0
+   },
+   "id": "a_term",
+   "impact": {
+    "added": 8,
+    "removed": 0,
+    "subjects": 8
+   },
+   "next_cycle": {
+    "before": 101,
+    "by": {
+     "gsn:Solution: settle the doubt": 8,
+     "gsnaug:Mechanism: adapt the mechanism to the new definition": 16,
+     "owl:Class: review the new definition": 1
+    },
+    "items": 25,
+    "rows": 25
+   },
+   "question": {
+    "after": 16,
+    "before": 0,
+    "columns": [
+     "term",
+     "mechanism",
+     "use",
+     "artefact",
+     "solution",
+     "claim"
+    ],
+    "read": "RQ-CM-impact_revised_term"
+   },
+   "rules": 85,
+   "seed": "1|term|1|1",
+   "status": "ok",
+   "targets": [
+    "ado:ADOBranch"
+   ],
+   "triples_start": 12733
+  },
+  {
+   "change_triples": 1,
+   "changes": 1,
+   "changes_made": 1,
+   "derived": {
+    "RL-AUG-invalid_support": 3,
+    "RL-CM-invalid_goal_risks_dependent": 2,
+    "RL-CM-invalid_goal_suspends_operation": 1,
+    "RL-CM-risk_reaches_dependent": 2,
+    "RL-CM-suspension_reviews_licence": 1
+   },
+   "expected": {
+    "answer": 10,
+    "extra": 0,
+    "items": 10,
+    "made": 0,
+    "missing": 0
+   },
+   "id": "b_impact",
+   "impact": {
+    "added": 9,
+    "removed": 5,
+    "subjects": 9
+   },
+   "next_cycle": {
+    "before": 101,
+    "by": {
+     "gsn:Goal: make valid again": 3,
+     "gsn:Strategy: make valid again": 1,
+     "nf:BusinessProcess: plan for the loss of the process": 4,
+     "nf:Licence: report to the authority": 1,
+     "nf:Operation: resume the operation": 1
+    },
+    "items": 10,
+    "rows": 10
+   },
+   "question": {
+    "after": 6,
+    "before": 0,
+    "columns": [
+     "goal",
+     "product",
+     "item",
+     "kind",
+     "state"
+    ],
+    "read": "RQ-CM-impact_on_organization"
+   },
+   "rules": 88,
+   "seed": "1|goal|1|1",
+   "status": "ok",
+   "targets": [
+    "https://w3id.org/OntoGSN/example/rsc-audit#RSC_2025_G1_1_Kelzimdax"
+   ],
+   "triples_start": 12733
+  },
+  {
+   "change_triples": 50,
+   "changes": 10,
+   "changes_made": 10,
+   "derived": {
+    "RL-AUG-invalid_context": 11,
+    "RL-AUG-invalid_support": 7,
+    "RL-AUG-uninstantiated_invalid": 4,
+    "RL-CM-configuration_revised": 2,
+    "RL-CM-control_revised_claim": 2,
+    "RL-CM-control_revised_evidence": 2,
+    "RL-CM-counterevidence_challenges_claim": 6,
+    "RL-CM-invalid_goal_risks_dependent": 14,
+    "RL-CM-invalid_goal_suspends_operation": 13,
+    "RL-CM-risk_reaches_dependent": 5,
+    "RL-CM-self_approval_counterevidence": 4,
+    "RL-CM-suspension_reviews_licence": 13,
+    "RL-CM-term_revised_retrieval": 21,
+    "RL-GSN-challenge_closure": 1,
+    "RL-GSN-challenge_defeat": 1,
+    "RL-GSN-challenge_relation_creation": 6,
+    "RL-GSN-defeated_invalidation": 1,
+    "RL-GSN-defeater_declaration": 1
+   },
+   "expected": {
+    "answer": 141,
+    "extra": 0,
+    "items": 141,
+    "made": 1,
+    "missing": 0
+   },
+   "id": "mixed",
+   "impact": {
+    "added": 114,
+    "removed": 36,
+    "subjects": 87
+   },
+   "next_cycle": {
+    "before": 101,
+    "by": {
+     "ado:ADOPolicy: review the new revision": 2,
+     "ado:ADOPullRequest: correct the violation": 1,
+     "gsn:Context: make valid again": 2,
+     "gsn:Goal: answer the defeat": 1,
+     "gsn:Goal: instantiate again": 2,
+     "gsn:Goal: make valid again": 14,
+     "gsn:Solution: assess the counterevidence": 1,
+     "gsn:Solution: instantiate again": 2,
+     "gsn:Solution: make valid again": 7,
+     "gsn:Solution: settle the doubt": 21,
+     "gsn:Strategy: make valid again": 6,
+     "gsnaug:Mechanism: adapt the mechanism to the new definition": 45,
+     "nf:BusinessProcess: plan for the loss of the process": 19,
+     "nf:Control: review the new revision": 2,
+     "nf:File: collect the evidence": 2,
+     "nf:Licence: report to the authority": 13,
+     "nf:Operation: resume the operation": 13,
+     "owl:Class: review the new definition": 1
+    },
+    "items": 142,
+    "rows": 154
+   },
+   "rules": 97,
+   "seed": "1|mixed|10|1",
+   "status": "ok",
+   "targets": [
+    "nf:GAN-03",
+    "nf:PIM-05",
+    "ado:Branch_iskdaxorb_main",
+    "ado:Policy_1851",
+    "ado:Policy_751",
+    "nf:File",
+    "https://w3id.org/OntoGSN/example/rsc-audit#RSC_2025_G1_1_Hibmurdor",
+    "https://w3id.org/OntoGSN/example/rsc-audit#RSC_2025_G1_1_Iskdaxorb",
+    "https://w3id.org/OntoGSN/example/rsc-audit#RSC_2025_G1_1_Kelzimdax",
+    "https://w3id.org/OntoGSN/example/rsc-audit#RSC_2025_G1_1_Tovtulkor"
+   ],
+   "triples_start": 12733
+  }
+ ],
+ "setting": "all",
+ "sha256": "684e1a216be72629c8ee55881a706420c786d7f69da7a848c79e6b4f1540352e",
+ "sources": {
+  "RL-CM-configuration_revised.rq": "b7b6a21fcbcec13f4b0ebd6441528419fd84a446a51f39b2a97ca67aea601d28",
+  "RL-CM-control_revised_claim.rq": "3bd0995ccf1ccaa9e90df8ae83adf2776fab957280717026aab6c0c9b5c13769",
+  "RL-CM-control_revised_evidence.rq": "c5303b3104494badb2f5d5dc0c2a6ce4c2421d1f6f936b4283b0be803728c170",
+  "RL-CM-counterevidence_challenges_claim.rq": "2ede9608e812e076357a59eb5449b3c5b20675ea1404cd3e62958798dce82b97",
+  "RL-CM-excerpt_changed_report.rq": "ed5530b63535922bf317f35654a5c98625b6b1d52864be16c6e36ae9a955c024",
+  "RL-CM-false_goal_risks_dependent.rq": "00127ea306f5e5fadf9702cae0e995958ee30b32897f9b8bea08f89417411293",
+  "RL-CM-false_goal_suspends_operation.rq": "83f21893ce3fa308bef46d2a3d6da0ec1d7c4eb26ccb425ce75ff59f624c5843",
+  "RL-CM-invalid_goal_risks_dependent.rq": "3e8ed1d7e1cf0359251575f07f060704f744962613d7c3e89044eff9a1979213",
+  "RL-CM-invalid_goal_suspends_operation.rq": "9143f153c8ebb22bd2dceaf651f55a3dc06ee9804fa463b489e40307b2cfcdfc",
+  "RL-CM-risk_reaches_dependent.rq": "e1b7186c76413787d735a18409d6b329bb190ceccb2144336628650b0609d8bc",
+  "RL-CM-self_approval_counterevidence.rq": "2666b8f3f869e88025c179116d6bc0ecced153cfd58678663b964192190ed7a0",
+  "RL-CM-suspension_reviews_licence.rq": "efb762074ae4a6085fdfcfef16602c44281b64ff00b5bd3581b5fb549dd6058a",
+  "RL-CM-term_revised_check.rq": "39020c98b7e35fc4b857691c857932365959a2e340fff704690f4fc428f8152d",
+  "RL-CM-term_revised_generation.rq": "51f7536e4ea817b5ff23f886374a9c23073b1959b199c50c989bbc491f1702eb",
+  "RL-CM-term_revised_retrieval.rq": "560d4d368dcefcc982b50c8a81a525b81b853d8943b5c97143ab7561073c9d3e",
+  "RQ-CM-change_targets.rq": "5fdae6fad150a075185e23635458810693eb2a6acc6be56cd1b7b6b05df243ef",
+  "RQ-CM-cycle_end.rq": "39e031f884a4f83a898eff2b4969dbaedbb755b17fa8908a22eaa5c55349fd88",
+  "RQ-CM-expected_items.rq": "3f58308dc3a4a35761945c819c7dc8724d7046360f5cd88dec0bbbce04954428",
+  "RQ-CM-impact_changed_excerpt.rq": "6897786ca91cc9e68751561a68a679bfa1a9fbe7cc8fccc45fe6d588a9303849",
+  "RQ-CM-impact_context_revision.rq": "53e6bfbf08acca5a369d8283e8b623697768835eb167b00f1515114820e11116",
+  "RQ-CM-impact_control_version.rq": "1675df1c547a2f8e12a5044e179d20b57cc55edd5ec16bddb3c9ddcb7367ff1c",
+  "RQ-CM-impact_counterevidence.rq": "624fb926d787b9477c7d33af57e2b92eb49cffc284842d493a3f5fee30dacdff",
+  "RQ-CM-impact_on_organization.rq": "4969d36566cb4026e9d5a5baefeaac6a6424ab501dabacc67d210032b5310749",
+  "RQ-CM-impact_revised_term.rq": "8aa76de606ceb85ad197fb037859f92cc95677e0faa96304ed96279a09ce7649",
+  "RQ-CM-next_cycle.rq": "45b9779504245f15ed542991280a7428918ce38844318915f7e4a18bd65e306f",
+  "WQ-CM-attach_configuration.rq": "028ac9e3e7dae5ea7c5badc194ed09e826c6b42907c9153df46e2c5d902655fb",
+  "WQ-CM-attach_entries.rq": "b8091a681eca72490f7e0f859f736cc68bbcff3a9ecc1d5ae74189d4acfcb92a",
+  "WQ-CM-attach_evidence.rq": "5f55f5d65542c3753a5df866681cd55bc3fc796da897a8af6c7fe3f0b5725ce4",
+  "WQ-CM-attach_mechanisms.rq": "6010327539fb6a37cdabd2053ed6667a3ed9c8b14804bfd06a7a132629cfd54e",
+  "WQ-CM-attach_parts.rq": "5ca953f07aa7edb40593a6b068afd01314e5578d34cefb5de2621e20100f2e7a",
+  "WQ-CM-attach_readings.rq": "eee9e52419985ba73eaf732d463cebf12568c6caf3900414c09f749980a785af",
+  "WQ-CM-attach_review_table.rq": "0a81c9b37f94907877fbda905637554a7c716a7636d80388051dfbda7d217359",
+  "WQ-CM-attach_terms.rq": "90550d8260ec74fcf33924f5e8b2f75bae88a347b527d85bed574f3a5e1e4ee5",
+  "WQ-CM-change_control.rq": "98db6da86abc9669c170caa1d02600d8faa0285354d737980f8c195499e22966",
+  "WQ-CM-change_excerpt.rq": "78df07cba042792a7143da11066afcd91a8d3aec7be289dab6b1db155213e50a",
+  "WQ-CM-change_goal.rq": "95ab7b8bc7b474c78ff4b96830b912629048c2fe939dd1ff03a4951e70ba48fe",
+  "WQ-CM-change_project_policy.rq": "9c987a59389a164d56ece7f5ee2ae606e1907698ca1f1605c46464ad5b55936d",
+  "WQ-CM-change_pull_request.rq": "3420e81e240f702ccb36259ad434eef17748788f61c74d5c4eef31ed5f33fb4a",
+  "WQ-CM-change_term.rq": "4ed53f556f29b458286c3a5b167f7c492ecb01cb4c7744d5781427268cdd94bf",
+  "WQ-CM-close_cycle.rq": "ef1ea237f4d630539cfd33f606d86b9107dee5365607597c549bc8587a4baecd"
+ },
+ "targets": {
+  "control": 10,
+  "excerpt": 10,
+  "goal": 10,
+  "project_policy": 10,
+  "pull_request": 8,
+  "term": 2
+ },
+ "triples": 8539,
+ "version": "sparql",
+ "world": "n10"
+}

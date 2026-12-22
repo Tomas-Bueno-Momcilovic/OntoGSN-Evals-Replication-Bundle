@@ -1,0 +1,76 @@
+PREFIX gsn: <https://w3id.org/OntoGSN/ontology#>
+PREFIX gsnaug: <https://w3id.org/OntoGSN/augmentation#>
+PREFIX dom: <https://w3id.org/OntoGSN/example/audit-domain#>
+PREFIX ado: <https://w3id.org/OntoGSN/example/n-financials/ado#>
+PREFIX nf: <https://w3id.org/OntoGSN/example/n-financials/nf#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX schema: <http://schema.org/>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT DISTINCT ?change ?target
+WHERE {
+  {
+    ?target a nf:Control ;
+      nf:hasVersion ?version .
+    ?artefact prov:wasDerivedFrom ?target ;
+      dom:sourceRevision ?read .
+    BIND("control" AS ?change)
+  }
+  UNION
+  {
+    {
+      SELECT ?file (MIN(?excerpt) AS ?target)
+      WHERE {
+        ?excerpt a nf:Excerpt ;
+          nf:excerptOf ?file .
+        ?part prov:wasDerivedFrom ?excerpt ;
+          dom:sourceChecksum ?read .
+      }
+      GROUP BY ?file
+    }
+    BIND("excerpt" AS ?change)
+  }
+  UNION
+  {
+    ?target a ado:ADOBranch ;
+      rdfs:label ?name .
+    FILTER(STR(?name) IN ("main", "master"))
+    FILTER EXISTS {
+      ?earlier a ado:ADOPullRequest ;
+        ado:targetBranch ?target ;
+        ado:createdBy ?person .
+    }
+    FILTER EXISTS {
+      ?table prov:wasDerivedFrom ?target .
+      ?solution gsn:refersTo ?table .
+      ?claim gsn:supportedBy ?solution .
+    }
+    BIND("pull_request" AS ?change)
+  }
+  UNION
+  {
+    ?target a ado:ADOPolicy ;
+      ado:scopedToProject ?project ;
+      ado:revisionNum ?revision .
+    BIND("project_policy" AS ?change)
+  }
+  UNION
+  {
+    ?mechanism gsnaug:readsTerm ?target .
+    ?artefact gsnaug:retrievedWith|gsnaug:generatedWith|gsnaug:checkedWith ?mechanism .
+    ?solution a gsn:Solution ;
+      gsn:refersTo ?artefact .
+    BIND("term" AS ?change)
+  }
+  UNION
+  {
+    ?target a gsn:Goal ;
+      gsnaug:assures ?system .
+    ?system dom:source ?product .
+    FILTER EXISTS { ?dependent nf:ofProduct|nf:dependsOn ?product }
+    BIND("goal" AS ?change)
+  }
+}
+ORDER BY ?change ?target

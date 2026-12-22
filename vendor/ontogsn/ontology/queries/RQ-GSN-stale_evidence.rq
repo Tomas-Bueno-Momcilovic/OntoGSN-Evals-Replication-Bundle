@@ -1,0 +1,28 @@
+# expect: rows
+
+PREFIX gsn:    <https://w3id.org/OntoGSN/ontology#>
+PREFIX rdfs:   <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX schema: <http://schema.org/>
+PREFIX terms:  <http://purl.org/dc/terms/>
+PREFIX xsd:    <http://www.w3.org/2001/XMLSchema#>
+
+SELECT ?artefactId ?artefactLabel ?created ?solutionId ?goalId
+WHERE {
+  VALUES ?cutoff { "2025-01-01"^^xsd:date }
+
+  ?artefact a gsn:Artefact ;
+            schema:identifier ?artefactId ;
+            terms:created ?created .
+  FILTER(?created < ?cutoff)
+  OPTIONAL { ?artefact rdfs:label ?artefactLabel }
+  OPTIONAL {
+    ?solution gsn:refersTo ?artefact ;
+              schema:identifier ?solutionId .
+    OPTIONAL {
+      ?goal gsn:supportedBy+ ?solution ;
+            a gsn:Goal ;
+            schema:identifier ?goalId .
+    }
+  }
+}
+ORDER BY ?created ?artefactId

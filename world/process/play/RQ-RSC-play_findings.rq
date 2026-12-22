@@ -1,0 +1,33 @@
+PREFIX rdf:   <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs:  <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX nf: <https://w3id.org/OntoGSN/example/n-financials/nf#>
+SELECT DISTINCT ?issue ?issueDoc ?software ?control ?compliant ?round ?response ?responseDoc
+WHERE {
+  ?f a nf:Finding ;
+    rdfs:label ?flabel ;
+    nf:raisedAgainst ?procedure .
+  ?procedure nf:controls ?product ;
+    nf:implements ?ctrl .
+  ?product rdfs:label ?software .
+  FILTER(LANG(?software) = "en")
+  BIND(REPLACE(STRAFTER(STR(?ctrl), "#"), "[^A-Za-z0-9.]", "") AS ?control)
+  OPTIONAL {
+    ?r a nf:Resolution ;
+      nf:responds ?f ;
+      rdfs:label ?rlabel .
+  }
+  BIND(REPLACE(STR(?flabel), "[^A-Za-z0-9.]", "") AS ?issue)
+  BIND(STRAFTER(STR(?f), "#") AS ?issueDoc)
+  BIND(REPLACE(STR(?rlabel), "[^A-Za-z0-9.]", "") AS ?response)
+  BIND(STRAFTER(STR(?r), "#") AS ?responseDoc)
+  BIND("false" AS ?compliant)
+  BIND(IF(EXISTS {
+    ?q a nf:Question ;
+      nf:raisedAgainst ?other ;
+      nf:raisedBy ?who .
+    ?who nf:hasRole nf:Role_Auditor .
+    ?other nf:implements ?ctrl ;
+      nf:controls ?product .
+  }, 2, 1) AS ?round)
+}
+ORDER BY ?issue

@@ -1,0 +1,135 @@
+# 2026-12-13T19:59:22Z  python tools/reasoners/smoke.py --ontogsn --verbose
+
+The small case: 3 rules, 8 triples
+reasoner  data value  blank node  different  new node  rules  skipped  inferred  consistent  reason ms  total ms
+--------  ----------  ----------  ---------  --------  -----  -------  --------  ----------  ---------  --------
+swrlapi   yes         yes         yes        yes       3      0        18        -           77.9       5557.4
+openllet  yes         yes         yes        skipped   2      1        9         yes         0.8        1281.8
+owlready  yes         yes         yes        skipped   2      1        9         yes         1442.9     1455.5
+hermit    skipped     skipped     yes        skipped   1      2        6         yes         39.5       1269.3
+graphdb   yes         yes         yes        yes       3      0        18        -           243.3      2646.2
+swrlapi: ms {'prepare': 0.4, 'write': 0.3, 'parse': 13.8, 'add': 0.4, 'engine': 1289.9, 'import': 59.3, 'reason': 77.9, 'read': 5.5, 'read_file': 0.4, 'diff': 0.3, 'pass': 1450.0, 'total': 5557.4, 'warmup': 4107.4}
+swrlapi: note: 1 blank nodes of the data got an IRI for the pass
+swrlapi: note: 4 declarations added for terms that the ontology does not declare
+swrlapi: note: all 4 named individuals of the data are stated to differ
+swrlapi: note: SWRLAPI with Drools read 3 rules, with 0 OWL 2 RL rules on, and inferred 18 axioms
+openllet: ms {'prepare': 0.3, 'write': 0.4, 'parse': 22.5, 'add': 1.3, 'consistency': 49.5, 'reason': 0.8, 'extract': 9.5, 'remove': 4.4, 'read': 0.5, 'diff': 0.3, 'pass': 92.0, 'total': 1281.8, 'warmup': 1189.8}
+openllet: note: 1 blank nodes of the data got an IRI for the pass
+openllet: note: 4 declarations added for terms that the ontology does not declare
+openllet: note: all 4 named individuals of the data are stated to differ
+openllet: note: Openllet 0.0.0 read 2 rules and 4 individuals, and entailed 10 assertions
+openllet: skipped Relation creation: the engine does not run the built-in http://swrl.stanford.edu/ontologies/built-ins/3.3/swrlx.owl#makeOWLThing
+owlready: ms {'prepare': 0.3, 'load': 4.2, 'reason': 1442.9, 'read': 1.7, 'diff': 0.2, 'pass': 1453.3, 'total': 1455.5, 'warmup': 2.2}
+owlready: note: 1 blank nodes of the data got an IRI for the pass
+owlready: note: 4 declarations added for terms that the ontology does not declare
+owlready: note: all 4 named individuals of the data are stated to differ
+owlready: skipped Relation creation: the engine does not run the built-in http://swrl.stanford.edu/ontologies/built-ins/3.3/swrlx.owl#makeOWLThing
+hermit: ms {'prepare': 0.2, 'write': 0.4, 'parse': 20.3, 'add': 0.8, 'consistency': 103.4, 'reason': 39.5, 'extract': 4.2, 'remove': 2.6, 'read': 0.3, 'diff': 0.2, 'pass': 173.9, 'total': 1269.3, 'warmup': 1095.4}
+hermit: note: 1 blank nodes of the data got an IRI for the pass
+hermit: note: 4 declarations added for terms that the ontology does not declare
+hermit: note: all 4 named individuals of the data are stated to differ
+hermit: note: HermiT 1.4.1.513 read 1 rules and 4 individuals, and entailed 6 assertions
+hermit: skipped Relation creation: the engine does not run the built-in http://swrl.stanford.edu/ontologies/built-ins/3.3/swrlx.owl#makeOWLThing
+hermit: skipped Solution lifts goal: HermiT does not apply a rule whose body and head hold the same data property with the same constant
+graphdb: ms {'prepare': 0.2, 'load_and_reason': 243.3, 'read': 86.0, 'diff': 0.5, 'pass': 336.5, 'total': 2646.2, 'warmup': 2309.7}
+graphdb: note: 1 blank nodes of the data got an IRI for the pass
+graphdb: note: GraphDB ran a translation of the rules, not the SWRL text. Only these rules inferred: no RDFS or OWL rule ran.
+graphdb: note: the rule set was already in the repository, so GraphDB did not compile it
+graphdb: note: the graph and its inferences stay in the repository fincomp_ac_reasoner until the next pass
+
+One constant: one rule sets `holds true`, and another rule tests it. 2 rules, 2 triples
+reasoner  form         a holds true  a holding  b holding  verdict
+--------  -----------  ------------  ---------  ---------  -----------------------
+swrlapi   as prepared  yes           yes        yes        yes
+openllet  as prepared  yes           yes        yes        yes
+owlready  as prepared  yes           yes        yes        yes
+hermit    as prepared  yes           yes        yes        yes
+graphdb   as prepared  yes           yes        yes        yes
+hermit    as stated    NO            yes        yes        the defect, as expected
+swrlapi, as prepared: note: 2 declarations added for terms that the ontology does not declare
+swrlapi, as prepared: note: SWRLAPI with Drools read 2 rules, with 0 OWL 2 RL rules on, and inferred 3 axioms
+openllet, as prepared: note: 2 declarations added for terms that the ontology does not declare
+openllet, as prepared: note: Openllet 0.0.0 read 2 rules and 2 individuals, and entailed 4 assertions
+owlready, as prepared: note: 2 declarations added for terms that the ontology does not declare
+hermit, as prepared: note: 2 declarations added for terms that the ontology does not declare
+hermit, as prepared: note: 1 entailment tests for the data values that a rule head can set
+hermit, as prepared: note: HermiT 1.4.1.513 read 2 rules and 2 individuals, and entailed 3 assertions
+hermit, as prepared: note: HermiT got 1 body atoms p(?x, c) with a literal c as p(?x, ?v), {c}(?v)
+graphdb, as prepared: note: GraphDB ran a translation of the rules, not the SWRL text. Only these rules inferred: no RDFS or OWL rule ran.
+graphdb, as prepared: note: the rule set was already in the repository, so GraphDB did not compile it
+graphdb, as prepared: note: the graph and its inferences stay in the repository fincomp_ac_reasoner until the next pass
+hermit, as stated: note: 2 declarations added for terms that the ontology does not declare
+hermit, as stated: note: 1 entailment tests for the data values that a rule head can set
+hermit, as stated: note: HermiT 1.4.1.513 read 2 rules and 2 individuals, and entailed 2 assertions
+
+The vendored OntoGSN files with all their rules, over 4 triples
+reasoner  RL-GSN-solution_propagation_true: goal true  RL-GSN-support_relation_creation: relationship  rules  skipped  inferred  consistent  reason ms  total ms
+--------  -------------------------------------------  ----------------------------------------------  -----  -------  --------  ----------  ---------  --------
+swrlapi   yes                                          yes                                             82     0        6         -           217.1      12091.8
+openllet  yes                                          skipped                                         70     12       2         yes         167.8      2266.5
+owlready  yes                                          skipped                                         73     9        2         yes         2233.0     2540.9
+hermit    skipped                                      skipped                                         54     28       1         yes         169.1      2288.1
+graphdb   yes                                          yes                                             82     0        6         -           249.9      1547.0
+swrlapi: ms {'prepare': 6.4, 'write': 0.5, 'parse': 16.2, 'add': 8.2, 'engine': 2537.2, 'import': 1267.3, 'reason': 217.1, 'read': 5.5, 'read_file': 0.5, 'diff': 0.4, 'pass': 4061.7, 'total': 12091.8, 'warmup': 8030.1}
+swrlapi: note: 2 owl:imports left out: pass every needed file in `ontology`
+swrlapi: note: 2 declarations added for terms that the ontology does not declare
+swrlapi: note: all 2 named individuals of the data are stated to differ
+swrlapi: note: SWRLAPI with Drools read 82 rules, with 0 OWL 2 RL rules on, and inferred 6 axioms
+openllet: ms {'prepare': 5.2, 'write': 0.4, 'parse': 22.4, 'add': 0.4, 'consistency': 49.9, 'reason': 167.8, 'extract': 7.5, 'remove': 2.1, 'read': 0.4, 'diff': 0.2, 'pass': 258.7, 'total': 2266.5, 'warmup': 2007.8}
+openllet: note: 2 owl:imports left out: pass every needed file in `ontology`
+openllet: note: 2 declarations added for terms that the ontology does not declare
+openllet: note: all 2 named individuals of the data are stated to differ
+openllet: note: Openllet 0.0.0 read 70 rules and 5 individuals, and entailed 5 assertions
+openllet: skipped Challenge Chain Invalidation: the engine does not run the built-in http://swrl.stanford.edu/ontologies/built-ins/3.3/swrlx.owl#makeOWLThing
+openllet: skipped Challenge Cycle Invalidation: Openllet applies an atom with one variable twice to every pair, next to a rule that reads the same property with two variables
+openllet: skipped Challenge Relation Creation: the engine does not run the built-in http://swrl.stanford.edu/ontologies/built-ins/3.3/swrlx.owl#makeOWLThing
+openllet: skipped Confidence Relation Creation: the engine does not run the built-in http://swrl.stanford.edu/ontologies/built-ins/3.3/swrlx.owl#makeOWLThing
+openllet: skipped Context Relation Creation: the engine does not run the built-in http://swrl.stanford.edu/ontologies/built-ins/3.3/swrlx.owl#makeOWLThing
+openllet: skipped Goal Confidence Relation: the engine does not run the built-in http://swrl.stanford.edu/ontologies/built-ins/3.3/swrlx.owl#makeOWLThing
+openllet: skipped Goal-Strategy Confidence: the engine does not run the built-in http://swrl.stanford.edu/ontologies/built-ins/3.3/swrlx.owl#makeOWLThing
+openllet: skipped Module Context Cycle Invalidation: Openllet applies an atom with one variable twice to every pair, next to a rule that reads the same property with two variables
+openllet: skipped Solution Confidence Relation: the engine does not run the built-in http://swrl.stanford.edu/ontologies/built-ins/3.3/swrlx.owl#makeOWLThing
+openllet: skipped Strategy Confidence Relation: the engine does not run the built-in http://swrl.stanford.edu/ontologies/built-ins/3.3/swrlx.owl#makeOWLThing
+openllet: skipped Support Cycle Invalidation: Openllet applies an atom with one variable twice to every pair, next to a rule that reads the same property with two variables
+openllet: skipped Support Relation Creation: the engine does not run the built-in http://swrl.stanford.edu/ontologies/built-ins/3.3/swrlx.owl#makeOWLThing
+owlready: ms {'prepare': 5.6, 'load': 56.6, 'reason': 2233.0, 'read': 0.9, 'diff': 0.2, 'pass': 2304.1, 'total': 2540.9, 'warmup': 236.8}
+owlready: note: 2 owl:imports left out: pass every needed file in `ontology`
+owlready: note: 2 declarations added for terms that the ontology does not declare
+owlready: note: all 2 named individuals of the data are stated to differ
+owlready: skipped Challenge Chain Invalidation: the engine does not run the built-in http://swrl.stanford.edu/ontologies/built-ins/3.3/swrlx.owl#makeOWLThing
+owlready: skipped Challenge Relation Creation: the engine does not run the built-in http://swrl.stanford.edu/ontologies/built-ins/3.3/swrlx.owl#makeOWLThing
+owlready: skipped Confidence Relation Creation: the engine does not run the built-in http://swrl.stanford.edu/ontologies/built-ins/3.3/swrlx.owl#makeOWLThing
+owlready: skipped Context Relation Creation: the engine does not run the built-in http://swrl.stanford.edu/ontologies/built-ins/3.3/swrlx.owl#makeOWLThing
+owlready: skipped Goal Confidence Relation: the engine does not run the built-in http://swrl.stanford.edu/ontologies/built-ins/3.3/swrlx.owl#makeOWLThing
+owlready: skipped Goal-Strategy Confidence: the engine does not run the built-in http://swrl.stanford.edu/ontologies/built-ins/3.3/swrlx.owl#makeOWLThing
+owlready: skipped Solution Confidence Relation: the engine does not run the built-in http://swrl.stanford.edu/ontologies/built-ins/3.3/swrlx.owl#makeOWLThing
+owlready: skipped Strategy Confidence Relation: the engine does not run the built-in http://swrl.stanford.edu/ontologies/built-ins/3.3/swrlx.owl#makeOWLThing
+owlready: skipped Support Relation Creation: the engine does not run the built-in http://swrl.stanford.edu/ontologies/built-ins/3.3/swrlx.owl#makeOWLThing
+hermit: ms {'prepare': 8.9, 'write': 0.6, 'parse': 20.4, 'add': 0.5, 'consistency': 52.5, 'reason': 169.1, 'extract': 59.5, 'remove': 2.8, 'read': 0.5, 'diff': 0.2, 'pass': 317.9, 'total': 2288.1, 'warmup': 1970.2}
+hermit: note: 2 owl:imports left out: pass every needed file in `ontology`
+hermit: note: 2 declarations added for terms that the ontology does not declare
+hermit: note: all 2 named individuals of the data are stated to differ
+hermit: note: 39 entailment tests for the data values that a rule head can set
+hermit: note: HermiT 1.4.1.513 read 54 rules and 5 individuals, and entailed 4 assertions
+hermit: note: HermiT got 30 body atoms p(?x, c) with a literal c as p(?x, ?v), {c}(?v)
+hermit: skipped Assumption False Propagation: HermiT does not apply a rule whose body and head hold the same data property with the same constant
+hermit: skipped Assumption Invalidation: HermiT does not apply a rule whose body and head hold the same data property with the same constant
+hermit: skipped Away Goal Invalidation: HermiT loses a data value that another rule sets, next to a rule that tests that data property with one constant and sets a data value with another constant
+hermit: skipped Challenge Chain Invalidation: the engine does not run the built-in http://swrl.stanford.edu/ontologies/built-ins/3.3/swrlx.owl#makeOWLThing
+hermit: skipped Challenge Relation Creation: the engine does not run the built-in http://swrl.stanford.edu/ontologies/built-ins/3.3/swrlx.owl#makeOWLThing
+hermit: skipped Confidence Relation Creation: the engine does not run the built-in http://swrl.stanford.edu/ontologies/built-ins/3.3/swrlx.owl#makeOWLThing
+hermit: skipped Context Contract Invalidation: HermiT loses a data value that another rule sets, next to a rule that tests that data property with one constant and sets a data value with another constant
+hermit: skipped Context Doubt Propagation: HermiT does not apply a rule whose body and head hold the same data property with the same constant
+hermit: skipped Context Relation Creation: the engine does not run the built-in http://swrl.stanford.edu/ontologies/built-ins/3.3/swrlx.owl#makeOWLThing
+hermit: skipped Contract Support Invalidation: HermiT loses a data value that another rule sets, next to a rule that tests that data property with one constant and sets a data value with another constant
+hermit: skipped Contract Violation Relation: HermiT loses a data value that another rule sets, next to a rule that tests that data property with one constant and sets a data value with another constant
+hermit: skipped Contradictory Goal Truth: HermiT loses a data value that another rule sets, next to a rule whose body tests that data property with two constants
+hermit: and 16 more skipped rules
+graphdb: ms {'prepare': 0.1, 'load_and_reason': 249.9, 'read': 30.7, 'diff': 9.4, 'pass': 299.0, 'total': 1547.0, 'warmup': 1248.0}
+graphdb: note: 2 owl:imports left out: pass every needed file in `ontology`
+graphdb: note: GraphDB ran a translation of the rules, not the SWRL text. Only these rules inferred: no RDFS or OWL rule ran.
+graphdb: note: the rule set was already in the repository, so GraphDB did not compile it
+graphdb: note: the graph and its inferences stay in the repository fincomp_ac_reasoner until the next pass
+
+All checks passed.
+# 2026-12-13T20:00:08Z  exit code 0

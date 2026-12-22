@@ -1,0 +1,1083 @@
+{
+ "hermit": [
+  {
+   "file": "animal-sniffer-annotations-1.14.jar",
+   "bytes": 3482,
+   "sha256": "2068320bd6bad744c3673ab048f67e30bef8f518996fa380033556600669905d"
+  },
+  {
+   "file": "apache-mime4j-core-0.7.2.jar",
+   "bytes": 95536,
+   "sha256": "4d7434c68f94b81a253c12f28e6bbb4d6239c361d6086a46e22e594bb43ac660"
+  },
+  {
+   "file": "automaton-1.11-8.jar",
+   "bytes": 176285,
+   "sha256": "a24475f6ccfe1cc7a4fe9e34e05ce687b0ce0c6e8cb781e0eced3b186482c61e"
+  },
+  {
+   "file": "axiom-api-1.2.14.jar",
+   "bytes": 421631,
+   "sha256": "c17b35199ff938240ac18f70e0750888269432375029e15d8e5d49ce294a654d"
+  },
+  {
+   "file": "axiom-c14n-1.2.14.jar",
+   "bytes": 59805,
+   "sha256": "082da81c99890e2007452c6231483120c6c7d0374fcb4b8bfcc61ba858833a87"
+  },
+  {
+   "file": "axiom-dom-1.2.14.jar",
+   "bytes": 212170,
+   "sha256": "7f3aaf83dfbcfbec5d5ad915f77349d884323f6a28134e1a11e28de0d1792bb1"
+  },
+  {
+   "file": "axiom-impl-1.2.14.jar",
+   "bytes": 170746,
+   "sha256": "cfafc9dab48292b86932b29b1e3c08b4dd2fa1f1e2a7bc9cd0f0f88868edf222"
+  },
+  {
+   "file": "caffeine-2.6.1.jar",
+   "bytes": 657368,
+   "sha256": "e45e7995bd0f9924e105691127d9b092f37ef314fab8364a2302a4dfb416d1ca"
+  },
+  {
+   "file": "commons-codec-1.10.jar",
+   "bytes": 284184,
+   "sha256": "4241dfa94e711d435f29a4604a3e2de5c4aa3c165e23bd066be6fc1fc4309569"
+  },
+  {
+   "file": "commons-io-2.5.jar",
+   "bytes": 208700,
+   "sha256": "a10418348d234968600ccb1d988efcbbd08716e1d96936ccc1880e7d22513474"
+  },
+  {
+   "file": "commons-logging-1.1.3.jar",
+   "bytes": 62050,
+   "sha256": "70903f6fc82e9908c8da9f20443f61d90f0870a312642991fe8462a0b9391784"
+  },
+  {
+   "file": "commons-rdf-api-0.5.0.jar",
+   "bytes": 22565,
+   "sha256": "360fd9197008502cbc3fd09afe2ad45d8c8c905e21f42e7cd5b2aa1c39742b5e"
+  },
+  {
+   "file": "error_prone_annotations-2.0.18.jar",
+   "bytes": 12078,
+   "sha256": "cb4cfad870bf563a07199f3ebea5763f0dec440fcda0b318640b1feaa788656b"
+  },
+  {
+   "file": "fluent-hc-4.5.5.jar",
+   "bytes": 31427,
+   "sha256": "497a7a52e3293bba775ab151f0e0e2bc387eaf16cdaa15fdd8622deb2cb85a77"
+  },
+  {
+   "file": "geronimo-activation_1.1_spec-1.1.jar",
+   "bytes": 47465,
+   "sha256": "3910d9f8b331b2ae573e16591ac246058e088cac97f3ec064f46b10a8801fcb9"
+  },
+  {
+   "file": "geronimo-javamail_1.4_spec-1.7.1.jar",
+   "bytes": 223298,
+   "sha256": "6f1e85d9c66135f5a9dbc9f78cbf8132e52f8a85884d618ccf0dbe9344c5a330"
+  },
+  {
+   "file": "geronimo-stax-api_1.0_spec-1.0.1.jar",
+   "bytes": 28804,
+   "sha256": "124235815fba376b0c20ed37f79d691fa26b4e00297a4ab27b6ca05ceb591348"
+  },
+  {
+   "file": "guava-22.0.jar",
+   "bytes": 2575022,
+   "sha256": "1158e94c7de4da480873f0b4ab4a1da14c0d23d4b1902cc94a58a6f0f9ab579e"
+  },
+  {
+   "file": "hppcrt-0.7.5.jar",
+   "bytes": 1935920,
+   "sha256": "f3cfbd511d0bd5a29b72bcca97fcaa81889cf6698f045c5f658744829c8784b9"
+  },
+  {
+   "file": "httpclient-4.5.2.jar",
+   "bytes": 736658,
+   "sha256": "0dffc621400d6c632f55787d996b8aeca36b30746a716e079a985f24d8074057"
+  },
+  {
+   "file": "httpclient-cache-4.5.2.jar",
+   "bytes": 158984,
+   "sha256": "343cbee681f2b57ecdda0102a4b7ac247db1be1b36b8ff71c40ceea8cd56f239"
+  },
+  {
+   "file": "httpclient-osgi-4.5.5.jar",
+   "bytes": 1306354,
+   "sha256": "ba76819cc553111347f4a58ae82b83cf4f2b74aff46a2fa3b080d44ccbd93ab8"
+  },
+  {
+   "file": "httpcore-4.4.4.jar",
+   "bytes": 326724,
+   "sha256": "f7bc09dc8a7003822d109634ffd3845d579d12e725ae54673e323a7ce7f5e325"
+  },
+  {
+   "file": "httpcore-nio-4.4.9.jar",
+   "bytes": 364991,
+   "sha256": "366c7def45fb27816bb2d1ec4017fb1a5855940669123177234c4091ee269fdb"
+  },
+  {
+   "file": "httpcore-osgi-4.4.9.jar",
+   "bytes": 689242,
+   "sha256": "38b93bf15d43efe65ad5ceffd672b9077dfab205c41314af09e6d911423351f2"
+  },
+  {
+   "file": "httpmime-4.5.5.jar",
+   "bytes": 41753,
+   "sha256": "e46206931b7426102e658f086f74ee582761264a8f9977fba02c1e200c51a9c5"
+  },
+  {
+   "file": "j2objc-annotations-1.1.jar",
+   "bytes": 8782,
+   "sha256": "2994a7eb78f2710bd3d3bfb639b2c94e219cedac0d4d084d516e78c16dddecf6"
+  },
+  {
+   "file": "jackson-annotations-2.9.7.jar",
+   "bytes": 66981,
+   "sha256": "8bf8c224e9205f77a0e239e96e473bdb263772db4ab85ecd1810e14c04132c5e"
+  },
+  {
+   "file": "jackson-core-2.9.7.jar",
+   "bytes": 324036,
+   "sha256": "9e5bc0efabd9f0cac5c1fdd9ae35b16332ed22a0ee19a356de370a18a8cb6c84"
+  },
+  {
+   "file": "jackson-databind-2.9.7.jar",
+   "bytes": 1350857,
+   "sha256": "675376decfc070b039d2be773a97002f1ee1e1346d95bd99feee0d56683a92bf"
+  },
+  {
+   "file": "java-getopt-1.0.13.jar",
+   "bytes": 59788,
+   "sha256": "f09dc6369ffc4fe4362cbd49b6ac6c4a7471375ac5d884c71b0a625a889c38c4"
+  },
+  {
+   "file": "javax.inject-1.jar",
+   "bytes": 2497,
+   "sha256": "91c77044a50c481636c32d916fd89c9118a72195390452c81065080f957de7ff"
+  },
+  {
+   "file": "jaxen-1.1.4.jar",
+   "bytes": 226161,
+   "sha256": "5da6c3bfc2aaf0fd7d43dc76829164a815fb9a9567eca9b7ccf67998fa70e3b5"
+  },
+  {
+   "file": "jcl-over-slf4j-1.7.22.jar",
+   "bytes": 16521,
+   "sha256": "e1ab57ae2e46a4a0dcbbd15b329187600b76ce54882834b4681b24f0c083cee0"
+  },
+  {
+   "file": "jsonld-java-0.12.0.jar",
+   "bytes": 1653444,
+   "sha256": "57e60ed820590a43670898222ef4b6c711732b5060d9b060726b3b1e6d08181c"
+  },
+  {
+   "file": "jsr305-3.0.2.jar",
+   "bytes": 19936,
+   "sha256": "766ad2a0783f2687962c8ad74ceecc38a28b9f72a2d085ee438b7813e928d0c7"
+  },
+  {
+   "file": "org.semanticweb.hermit-1.4.5.519.jar",
+   "bytes": 1928486,
+   "sha256": "722e79b4d1e11dd08ecc90b1bf65a7c7342cd25ca7ec2664e3a18235bfc6f278"
+  },
+  {
+   "file": "owlapi-api-5.1.9.jar",
+   "bytes": 1124740,
+   "sha256": "654872dd1c2dad1ea8fd8cb0180d92432d9258b686b5659257bfd5289c361367"
+  },
+  {
+   "file": "owlapi-apibinding-5.1.9.jar",
+   "bytes": 14649,
+   "sha256": "e00d4cf74621357bc7384711acda3e7f8a749479562faba651e17a44255c5363"
+  },
+  {
+   "file": "owlapi-compatibility-5.1.9.jar",
+   "bytes": 122123,
+   "sha256": "9ea0d2add93f9f72c60b4cd51a19fa39a248a7751d578dc4a17ae01550460922"
+  },
+  {
+   "file": "owlapi-distribution-5.1.9.jar",
+   "bytes": 3016669,
+   "sha256": "692b0ce51c6f5d081645bc0d85ec042b7d26f9922f9b488690d415e2931860b3"
+  },
+  {
+   "file": "owlapi-impl-5.1.9.jar",
+   "bytes": 339625,
+   "sha256": "cd80d0678db8cf5b47d05c1e2be4c16bfcace76ce9380ed39699f0fe4fb241c5"
+  },
+  {
+   "file": "owlapi-oboformat-5.1.9.jar",
+   "bytes": 190473,
+   "sha256": "17df803b45df3e6deefdc96be06ff533495c028378130aa76a83ecefa8e7d209"
+  },
+  {
+   "file": "owlapi-parsers-5.1.9.jar",
+   "bytes": 868004,
+   "sha256": "e1b6520ff9e4276d9067854474fd61310a7d9eba6f1cc3dbef718dcf59361a92"
+  },
+  {
+   "file": "owlapi-rio-5.1.9.jar",
+   "bytes": 61052,
+   "sha256": "03dd4a719dd11ce5b715e44f8a159891c1a89ad061a611eaa152a22bf873e96d"
+  },
+  {
+   "file": "owlapi-tools-5.1.9.jar",
+   "bytes": 266882,
+   "sha256": "9bb1d38cf65a12f9d2bf94da879f0907a492fcb24194db02200ae528bfa0fa21"
+  },
+  {
+   "file": "rdf4j-model-2.3.2.jar",
+   "bytes": 232174,
+   "sha256": "3743db4ea34aea9e71a184d8cd7a47c96f65befb091d3e4e8e88a10b762e9077"
+  },
+  {
+   "file": "rdf4j-rio-api-2.3.2.jar",
+   "bytes": 70327,
+   "sha256": "63ecaf147f4795f53c25a7c34d617eac16bbd0ac6375b80fce9a947cc0e2a1b4"
+  },
+  {
+   "file": "rdf4j-rio-binary-2.3.2.jar",
+   "bytes": 12101,
+   "sha256": "dff3fd9986c9a6109bea469831f80511f5c962d5757475609c2777c007726309"
+  },
+  {
+   "file": "rdf4j-rio-datatypes-2.3.2.jar",
+   "bytes": 9065,
+   "sha256": "91347e39d3a9525da894912317490d5334561f30e32f30d18eeb822afa1b4185"
+  },
+  {
+   "file": "rdf4j-rio-jsonld-2.3.2.jar",
+   "bytes": 15404,
+   "sha256": "a6f9e30a3457dd5aec2bfe11e9474d3245124bad90a2aa58deafac9a7538f5b7"
+  },
+  {
+   "file": "rdf4j-rio-languages-2.3.2.jar",
+   "bytes": 5030,
+   "sha256": "86c7a299be3a7b549e7ed641842eb76ed7c2b155342a51eef179db07029223f1"
+  },
+  {
+   "file": "rdf4j-rio-n3-2.3.2.jar",
+   "bytes": 5184,
+   "sha256": "3fb7d7b81f5c0274da198c7acee061f05ea1f856062572d9020d64945ae12118"
+  },
+  {
+   "file": "rdf4j-rio-nquads-2.3.2.jar",
+   "bytes": 7877,
+   "sha256": "1fcd903ee5d512eeb6c38b3646399ebaaefb2484a80eaac501935d950989f6b4"
+  },
+  {
+   "file": "rdf4j-rio-ntriples-2.3.2.jar",
+   "bytes": 18706,
+   "sha256": "803c83f6b6fcf8a578daec1b7912c030ae15923f2e0c20eddfb00e3b9fd1d770"
+  },
+  {
+   "file": "rdf4j-rio-rdfjson-2.3.2.jar",
+   "bytes": 14052,
+   "sha256": "50e449c6fc0b9f9fa1058ccc07931729c25b5b76c11651e1b9a0b1172ebb53f5"
+  },
+  {
+   "file": "rdf4j-rio-rdfxml-2.3.2.jar",
+   "bytes": 39639,
+   "sha256": "c3163d9ac8e7ecc8b11887952b8f86895fc850361408c2b9be3f642a67d24a1b"
+  },
+  {
+   "file": "rdf4j-rio-trig-2.3.2.jar",
+   "bytes": 9024,
+   "sha256": "c140ff124e7c1c3388064f723486d38a98db3f8c47295ee46ed7502aae822a5f"
+  },
+  {
+   "file": "rdf4j-rio-trix-2.3.2.jar",
+   "bytes": 13470,
+   "sha256": "2aea0394601e5699c2b8b8155463770ed9ffcdbfcc306ee1b452a433ac6506ab"
+  },
+  {
+   "file": "rdf4j-rio-turtle-2.3.2.jar",
+   "bytes": 36254,
+   "sha256": "21c5852401c370c51faf37de1c04ced64e497338a280c5ddd7482be80ac24c1b"
+  },
+  {
+   "file": "rdf4j-util-2.3.2.jar",
+   "bytes": 109034,
+   "sha256": "1f04337201d3a8c23eb15af29c48d25b904e435e49fdc288aa42cf788b06745c"
+  },
+  {
+   "file": "slf4j-api-1.7.22.jar",
+   "bytes": 41077,
+   "sha256": "3a4cd4969015f3beb4b5b4d81dbafc01765fb60b8a439955ca64d8476fef553e"
+  },
+  {
+   "file": "stax2-api-3.1.1.jar",
+   "bytes": 182112,
+   "sha256": "850bbbbaaa1e7ecc4ebecdb8a283ff36d1f2451c6797b0175bc40ae2ad9b31c4"
+  },
+  {
+   "file": "trove4j-3.0.3.jar",
+   "bytes": 2523218,
+   "sha256": "3c8616203d61a12a7e3487e8b34f3c198c2b5ba9e90da0c7ea32d99cd4958012"
+  },
+  {
+   "file": "woodstox-core-asl-4.1.4.jar",
+   "bytes": 479104,
+   "sha256": "d24cf82fa3f2b30a847036ff4c198dde397e43c4599aef9e93fcbe1e49186bc2"
+  },
+  {
+   "file": "xz-1.6.jar",
+   "bytes": 103131,
+   "sha256": "a594643d73cc01928cf6ca5ce100e094ea9d73af760a5d4fb6b75fa673ecec96"
+  }
+ ],
+ "openllet": [
+  {
+   "file": "antlr-runtime-3.5.3.jar",
+   "bytes": 173220,
+   "sha256": "68bf9f5a33dfcb34033495c587e6236bef4e37aa6612919f5b1e843b90669fb9"
+  },
+  {
+   "file": "antlr4-runtime-4.6.jar",
+   "bytes": 308316,
+   "sha256": "08b519ce8883f9e0c92d5e16b911dbbb3d29faa434efc4c3c62435341ec4b332"
+  },
+  {
+   "file": "caffeine-3.1.8.jar",
+   "bytes": 889211,
+   "sha256": "7dd15f9df1be238ffaa367ce6f556737a88031de4294dad18eef57c474ddf1d3"
+  },
+  {
+   "file": "checker-qual-3.37.0.jar",
+   "bytes": 224460,
+   "sha256": "e4ce1376cc2735e1dde220b62ad0913f51297704daad155a33f386bc5db0d9f7"
+  },
+  {
+   "file": "commons-codec-1.15.jar",
+   "bytes": 353793,
+   "sha256": "b3e9f6d63a790109bf0d056611fbed1cf69055826defeb9894a71369d246ed63"
+  },
+  {
+   "file": "commons-io-2.15.1.jar",
+   "bytes": 501218,
+   "sha256": "a58af12ee1b68cfd2ebb0c27caef164f084381a00ec81a48cc275fd7ea54e154"
+  },
+  {
+   "file": "commons-lang3-3.5.jar",
+   "bytes": 479881,
+   "sha256": "8ac96fc686512d777fca85e144f196cd7cfe0c0aec23127229497d1a38ff651c"
+  },
+  {
+   "file": "commons-rdf-api-0.5.0.jar",
+   "bytes": 22565,
+   "sha256": "360fd9197008502cbc3fd09afe2ad45d8c8c905e21f42e7cd5b2aa1c39742b5e"
+  },
+  {
+   "file": "error_prone_annotations-2.21.1.jar",
+   "bytes": 16830,
+   "sha256": "d1f3c66aa91ac52549e00ae3b208ba4b9af7d72d68f230643553beb38e6118ac"
+  },
+  {
+   "file": "failureaccess-1.0.2.jar",
+   "bytes": 4740,
+   "sha256": "8a8f81cf9b359e3f6dfa691a1e776985c061ef2f223c9b2c80753e1b458e8064"
+  },
+  {
+   "file": "fluent-hc-4.5.13.jar",
+   "bytes": 31547,
+   "sha256": "f883b6b027d5e05c53e48e4fe3548715c52dbd590ffa3f52d039574f1a4d0728"
+  },
+  {
+   "file": "guava-33.0.0-jre.jar",
+   "bytes": 3047503,
+   "sha256": "f4d85c3e4d411694337cb873abea09b242b664bb013320be6105327c45991537"
+  },
+  {
+   "file": "hasmac-json-ld-0.9.0.jar",
+   "bytes": 316411,
+   "sha256": "72782170501af33f4af0d7964cac6fe0e296c37915bbb6b67adbddd1d05fec89"
+  },
+  {
+   "file": "hppcrt-0.7.5.jar",
+   "bytes": 1935920,
+   "sha256": "f3cfbd511d0bd5a29b72bcca97fcaa81889cf6698f045c5f658744829c8784b9"
+  },
+  {
+   "file": "httpclient-4.5.14.jar",
+   "bytes": 785639,
+   "sha256": "c8bc7e1c51a6d4ce72f40d2ebbabf1c4b68bfe76e732104b04381b493478e9d6"
+  },
+  {
+   "file": "httpclient-cache-4.5.14.jar",
+   "bytes": 164023,
+   "sha256": "5324d2cbc2d311c9f91b82bcbc746ec2a29f1f5b744395a50ff3afb873db1cee"
+  },
+  {
+   "file": "httpclient-osgi-4.5.13.jar",
+   "bytes": 1370788,
+   "sha256": "e18dd56f0719dec4fdea58fe79c178770fc09fee9a5b481ccd3eea4c07978e1e"
+  },
+  {
+   "file": "httpcore-4.4.16.jar",
+   "bytes": 327891,
+   "sha256": "6c9b3dd142a09dc468e23ad39aad6f75a0f2b85125104469f026e52a474e464f"
+  },
+  {
+   "file": "httpcore-nio-4.4.14.jar",
+   "bytes": 369365,
+   "sha256": "88c695f7342ba76dafd4035fa9bebbf82837c573de0d81324ba7921b4e14f5c8"
+  },
+  {
+   "file": "httpcore-osgi-4.4.14.jar",
+   "bytes": 696143,
+   "sha256": "b4f97b82f7385a0bb224b091ee5e93bf9c013a104e2ea03f510702f527d06982"
+  },
+  {
+   "file": "httpmime-4.5.13.jar",
+   "bytes": 41790,
+   "sha256": "06e754d99245b98dcc2860dcb43d20e737d650da2bf2077a105f68accbd5c5cc"
+  },
+  {
+   "file": "j2objc-annotations-2.8.jar",
+   "bytes": 9301,
+   "sha256": "f02a95fa1a5e95edb3ed859fd0fb7df709d121a35290eff8b74dce2ab7f4d6ed"
+  },
+  {
+   "file": "jackson-annotations-2.16.1.jar",
+   "bytes": 78480,
+   "sha256": "a4730771e6a495dd3793a42cdb8ce6bddb96c77e15f40c98fd8d9a7ae09e7286"
+  },
+  {
+   "file": "jackson-core-2.16.1.jar",
+   "bytes": 578125,
+   "sha256": "f5f8ef90609e64fec82eb908e497dc7d81b2eb983fe509b870292a193cde4dfb"
+  },
+  {
+   "file": "jackson-databind-2.16.1.jar",
+   "bytes": 1637611,
+   "sha256": "baf8a8ebee8f45ef68cdd5e2dd3923b3e296c0937b96ec0b4806aa3a31bccd1d"
+  },
+  {
+   "file": "jakarta.json-2.0.1.jar",
+   "bytes": 143846,
+   "sha256": "52539b39498b86ca9910b0eacc608a8c78de8db3842caa84bc87169372202cc0"
+  },
+  {
+   "file": "jakarta.json-api-2.0.1.jar",
+   "bytes": 45295,
+   "sha256": "6152cdc29c3e99ad4bfb367d43464c9fe97ac800ddc1952b2452c5e0c21f89fd"
+  },
+  {
+   "file": "javax.inject-1.jar",
+   "bytes": 2497,
+   "sha256": "91c77044a50c481636c32d916fd89c9118a72195390452c81065080f957de7ff"
+  },
+  {
+   "file": "jaxb-api-2.3.0.jar",
+   "bytes": 125632,
+   "sha256": "883007989d373d19f352ba9792b25dec21dc7d0e205a710a93a3815101bb3d03"
+  },
+  {
+   "file": "jcl-over-slf4j-2.0.11.jar",
+   "bytes": 18425,
+   "sha256": "55e96f9830d732c81f0709e9090f308798381be7dc5aa67dd423c02831b5b4bb"
+  },
+  {
+   "file": "jgraph-5.13.0.0.jar",
+   "bytes": 296115,
+   "sha256": "e42f37890cbe5129e922363b5da490e267a5491ac080a526825612144e843346"
+  },
+  {
+   "file": "jgrapht-core-1.1.0.jar",
+   "bytes": 589841,
+   "sha256": "6ef4a34eac5c99f72c4e81e37143c6d1ac93d7158c13a77d84b5e73aa43263e1"
+  },
+  {
+   "file": "jgrapht-ext-1.1.0.jar",
+   "bytes": 78118,
+   "sha256": "0433613ba0def4f09b8019474cbaac9c1e59500286841127bcfdd543b28a297c"
+  },
+  {
+   "file": "jgrapht-io-1.1.0.jar",
+   "bytes": 165387,
+   "sha256": "8dcc206d979a30ec50f7a8509447d6d0bb7446512cb407377d7b2145213a506b"
+  },
+  {
+   "file": "jgraphx-2.0.0.1.jar",
+   "bytes": 819906,
+   "sha256": "8e81ee74fb6982e1c7308b8d3e3be527139b65f18fa76cb047fb3a1a1d7ce933"
+  },
+  {
+   "file": "jsonld-java-0.13.6.jar",
+   "bytes": 3336943,
+   "sha256": "ac158c23504fa76dc1a5f43436df2cb34b4b435b79b38c9b941d1c75e2efbe90"
+  },
+  {
+   "file": "jsr305-3.0.2.jar",
+   "bytes": 19936,
+   "sha256": "766ad2a0783f2687962c8ad74ceecc38a28b9f72a2d085ee438b7813e928d0c7"
+  },
+  {
+   "file": "listenablefuture-9999.0-empty-to-avoid-conflict-with-guava.jar",
+   "bytes": 2199,
+   "sha256": "b372a037d4230aa57fbeffdef30fd6123f9c0c2db85d0aced00c91b974f33f99"
+  },
+  {
+   "file": "openllet-core-2.6.5.jar",
+   "bytes": 1183610,
+   "sha256": "47dd4466bc3400f123bed04e809613500604b1c85516f2e6f3b09a4f7d7e6aab"
+  },
+  {
+   "file": "openllet-functions-2.6.5.jar",
+   "bytes": 120622,
+   "sha256": "b9050dedc08ab0118e4f89c3bc8a8ffa1fba5a4b82e1670ea293ed4db6638636"
+  },
+  {
+   "file": "openllet-owlapi-2.6.5.jar",
+   "bytes": 211309,
+   "sha256": "c9f9376f59b0103ac8fe19d715a1f205dc2b4a1b677e8a4289659346c72da588"
+  },
+  {
+   "file": "openllet-query-2.6.5.jar",
+   "bytes": 110452,
+   "sha256": "c325e14e9e7374a98ed5ba24dd2302d5ac6eb83b2d031c09bea2ecd805dcd5a4"
+  },
+  {
+   "file": "owlapi-api-5.5.1.jar",
+   "bytes": 1161326,
+   "sha256": "fdf7e310bb75c70b35ae74944e53fa3e6ab78514fbcf72388de8b4074f2d642e"
+  },
+  {
+   "file": "owlapi-apibinding-5.5.1.jar",
+   "bytes": 15313,
+   "sha256": "07c63d21b6e9f72f7102eaca3fa0734a53603d330e3692cd7b7885a1169dd537"
+  },
+  {
+   "file": "owlapi-compatibility-5.5.1.jar",
+   "bytes": 128569,
+   "sha256": "e87ea83a7502d7dd6d60f92a12343152d4da915236ad9508195e1c4155a1a882"
+  },
+  {
+   "file": "owlapi-distribution-5.5.1.jar",
+   "bytes": 3199677,
+   "sha256": "747b1a5269fee2992487dcde946f16dfbc14aa458d50854994a0485cf263ce07"
+  },
+  {
+   "file": "owlapi-impl-5.5.1.jar",
+   "bytes": 350950,
+   "sha256": "843780c9536823c017d650c2dc74d37c7669d2276a56b022b169bd0afce8edea"
+  },
+  {
+   "file": "owlapi-oboformat-5.5.1.jar",
+   "bytes": 199322,
+   "sha256": "df62e774e15fbb2fa968f7d35903144e3a4780c758615ed43ac522b7bbd5e4d2"
+  },
+  {
+   "file": "owlapi-parsers-5.5.1.jar",
+   "bytes": 932277,
+   "sha256": "59dd6c8c8f594add489ffb80b037a2e893d33c6d09be9bdfd3fe9c85d9f118a1"
+  },
+  {
+   "file": "owlapi-rio-5.5.1.jar",
+   "bytes": 69444,
+   "sha256": "3198df9bac194df528c575244dcfde29f980e4c95d7236a37cd7390c6c6c0353"
+  },
+  {
+   "file": "owlapi-tools-5.5.1.jar",
+   "bytes": 311993,
+   "sha256": "c8ea9bd5cc646542070dbde7ef6496e053abb5ed9048f00bda2a4ad292ebf7a9"
+  },
+  {
+   "file": "rdf4j-common-annotation-5.0.2.jar",
+   "bytes": 3249,
+   "sha256": "8860c175c0ac1ac7aa2e195b4895502a15060c44bc1092ece7a59db24d2423c5"
+  },
+  {
+   "file": "rdf4j-common-exception-5.0.2.jar",
+   "bytes": 4302,
+   "sha256": "ae5aa914291b4cebeb5fd3657cb0fd4097bfc7df43cb4aeeed36343b94c5eca9"
+  },
+  {
+   "file": "rdf4j-common-io-5.0.2.jar",
+   "bytes": 42431,
+   "sha256": "2268c55e5c7f968020fba63b1c917c87955624c691ad827485a2d2b9e444b05e"
+  },
+  {
+   "file": "rdf4j-common-iterator-5.0.2.jar",
+   "bytes": 46437,
+   "sha256": "cf53dce94ca08c24e3f3a6ef0a23c3d21b5baeafd482139c8a00155891c65c8f"
+  },
+  {
+   "file": "rdf4j-common-order-5.0.2.jar",
+   "bytes": 5146,
+   "sha256": "c3f43a907aaac7446fbac6b95f9e60d0c3a2a645798a7ee3f9a9d657afa57e73"
+  },
+  {
+   "file": "rdf4j-common-text-5.0.2.jar",
+   "bytes": 4674,
+   "sha256": "4e37650e9f124ab13dd5a5464630c83539ea6b70f4f7f024d60174853e57595b"
+  },
+  {
+   "file": "rdf4j-common-xml-5.0.2.jar",
+   "bytes": 19208,
+   "sha256": "f908c335f4127a395ab33bc5a463842cdde0cf944029bd8908c5b8eaa42fd56d"
+  },
+  {
+   "file": "rdf4j-model-5.0.2.jar",
+   "bytes": 173983,
+   "sha256": "c56becf8915a8e27d74ed6accc391d4cd6d231844766b07101aebae0c5eeab71"
+  },
+  {
+   "file": "rdf4j-model-api-5.0.2.jar",
+   "bytes": 57501,
+   "sha256": "9e13d31c4e090aa9f0af912ba2da0f46d0018414a8413e161dbbc208538e2029"
+  },
+  {
+   "file": "rdf4j-model-vocabulary-5.0.2.jar",
+   "bytes": 98855,
+   "sha256": "b44d8d219a01377cb6b20b96baea4ba3e7549041112023117a183d40e8968ebf"
+  },
+  {
+   "file": "rdf4j-rio-api-5.0.2.jar",
+   "bytes": 99688,
+   "sha256": "7a4c190d974c2090f6d88b78427934b453dff34ad90ff520283df7f4adc82951"
+  },
+  {
+   "file": "rdf4j-rio-binary-5.0.2.jar",
+   "bytes": 16089,
+   "sha256": "92095b0e5e967693f678792703fad5822c13dc13c01ffb84b3e60847b37f3d33"
+  },
+  {
+   "file": "rdf4j-rio-datatypes-5.0.2.jar",
+   "bytes": 9311,
+   "sha256": "44bdaa515ea28c962d036560a44530f24aea7cd10b4966053c3dee933bbcbf03"
+  },
+  {
+   "file": "rdf4j-rio-hdt-5.0.2.jar",
+   "bytes": 40999,
+   "sha256": "5afa049723e69fe70aae7575ab44bd52ee2aef11ab323285aa360f8d2dc26605"
+  },
+  {
+   "file": "rdf4j-rio-jsonld-5.0.2.jar",
+   "bytes": 39216,
+   "sha256": "e11b682c8688ccd6be62a519a8f4d86c438f76497ed64b7910f328d7edd1bbab"
+  },
+  {
+   "file": "rdf4j-rio-languages-5.0.2.jar",
+   "bytes": 5282,
+   "sha256": "10de37ce1a132ab9ed6cb735c2be7a2fda9eb7289e83b0695aa2af6af93749d2"
+  },
+  {
+   "file": "rdf4j-rio-n3-5.0.2.jar",
+   "bytes": 7114,
+   "sha256": "9d13afdc134eb460a5199163c10fa2d701cf4ba90775f470c940c1d57767a853"
+  },
+  {
+   "file": "rdf4j-rio-nquads-5.0.2.jar",
+   "bytes": 7012,
+   "sha256": "e8c0612c6c1750dd5123378909d8e7e4a4f79e5271a78a37493a37c3feee96d1"
+  },
+  {
+   "file": "rdf4j-rio-ntriples-5.0.2.jar",
+   "bytes": 14666,
+   "sha256": "4b774744a461d6939de98f3e37aff8faeac99cf233328f95933d0df8b5eb92ad"
+  },
+  {
+   "file": "rdf4j-rio-rdfjson-5.0.2.jar",
+   "bytes": 18203,
+   "sha256": "0e923f6f2003ac8d1fd1e10c758fe14a767782a43ce45a8e6257008a90751ac3"
+  },
+  {
+   "file": "rdf4j-rio-rdfxml-5.0.2.jar",
+   "bytes": 42267,
+   "sha256": "fcd8ee30ae466ad44843308bce39173af1a71a3c8523bcd4678a696e3a4b64b2"
+  },
+  {
+   "file": "rdf4j-rio-trig-5.0.2.jar",
+   "bytes": 12702,
+   "sha256": "1958859b71979e5e3e09ee82821a1bc7d41bb2725ac873e115e279f89fd7c208"
+  },
+  {
+   "file": "rdf4j-rio-trix-5.0.2.jar",
+   "bytes": 14882,
+   "sha256": "ee4b4337a80a86d226398750952d2352ba19fcf9f6074d1a2cfc99038ab8e716"
+  },
+  {
+   "file": "rdf4j-rio-turtle-5.0.2.jar",
+   "bytes": 38573,
+   "sha256": "68b5f3b70ebbcf6505bda7f10a0febf45e2da17daa98b0ae0ec5730894ea97d4"
+  },
+  {
+   "file": "slf4j-api-1.7.36.jar",
+   "bytes": 41125,
+   "sha256": "d3ef575e3e4979678dc01bf1dcce51021493b4d11fb7f1be8ad982877c16a1c0"
+  },
+  {
+   "file": "xz-1.9.jar",
+   "bytes": 116013,
+   "sha256": "211b306cfc44f8f96df3a0a3ddaf75ba8c5289eed77d60d72f889bb855f535e5"
+  }
+ ],
+ "swrlapi": [
+  {
+   "file": "antlr-runtime-3.5.2.jar",
+   "bytes": 167761,
+   "sha256": "ce3fc8ecb10f39e9a3cddcbb2ce350d272d9cd3d0b1e18e6fe73c3b9389c8734"
+  },
+  {
+   "file": "axis-1.4_2.jar",
+   "bytes": 1624737,
+   "sha256": "dfe4d9631d81f1904b727bf5d96523ab30c4afbd8ac14711c4939fa30bea262a"
+  },
+  {
+   "file": "big-math-2.3.2.jar",
+   "bytes": 58140,
+   "sha256": "693e1bb7c7f5184b448f03c2a2c0c45d07d8e89e4641fdc31ab0a8057027f43d"
+  },
+  {
+   "file": "caffeine-2.9.3.jar",
+   "bytes": 912143,
+   "sha256": "1e0a7bbef1dd791653143f3f05d0e489934bf5481e58a87c9e619cd46b68729b"
+  },
+  {
+   "file": "checker-1.9.13.jar",
+   "bytes": 2866717,
+   "sha256": "a8d953cb903617dc604093cc950dc668e24dd75f775cabe1fd016b5d220719ca"
+  },
+  {
+   "file": "checker-qual-1.9.13.jar",
+   "bytes": 176734,
+   "sha256": "06cbf3d57596cb65b828de6e16ab05a68cb99343593d5a5376281a6874ba185e"
+  },
+  {
+   "file": "commons-codec-1.16.0.jar",
+   "bytes": 360738,
+   "sha256": "56595fb20b0b85bc91d0d503dad50bb7f1b9afc0eed5dffa6cbb25929000484d"
+  },
+  {
+   "file": "commons-io-2.15.1.jar",
+   "bytes": 501218,
+   "sha256": "a58af12ee1b68cfd2ebb0c27caef164f084381a00ec81a48cc275fd7ea54e154"
+  },
+  {
+   "file": "commons-logging-1.3.0.jar",
+   "bytes": 70816,
+   "sha256": "66d3c980470b99b0c511dad3dfc0ae7b265ec1fb144e96bc0253a8a175fd34d9"
+  },
+  {
+   "file": "drools-compiler-7.74.1.Final.jar",
+   "bytes": 1465967,
+   "sha256": "2131d0320181d6f809e80e8c64a26fd6186795f74b1292483a772dbaf42e525a"
+  },
+  {
+   "file": "drools-core-7.74.1.Final.jar",
+   "bytes": 2543300,
+   "sha256": "720be3a398f15ba37c3b3fa471fd9f2fd4357df1c849906d25f3ca41197e41de"
+  },
+  {
+   "file": "drools-core-dynamic-7.74.1.Final.jar",
+   "bytes": 13549,
+   "sha256": "b1be8ab8fa9468fb39f1ad99232cf9f1880f5e91890ed477650f1b904196a328"
+  },
+  {
+   "file": "drools-core-reflective-7.74.1.Final.jar",
+   "bytes": 29811,
+   "sha256": "326722ff746305fb06bc9962a7a27045b9afc846c9aa9f2cda0d6e4d48f90408"
+  },
+  {
+   "file": "drools-ecj-7.74.1.Final.jar",
+   "bytes": 2938554,
+   "sha256": "d7f5649fd2c1d240e91ce86a120392a4b0624d57b5e0ce1c7dd83b09a8b0bbd5"
+  },
+  {
+   "file": "drools-mvel-7.74.1.Final.jar",
+   "bytes": 470868,
+   "sha256": "c992f0ba2e1f2ef7ef3921708ebf0eafb7923eae1be1fc0eb76ee311ea657f4a"
+  },
+  {
+   "file": "error_prone_annotations-2.10.0.jar",
+   "bytes": 15992,
+   "sha256": "a249d4d25dfb86d41e6c82fc335df580189f0c9feeabdc53233fc1e5060724a1"
+  },
+  {
+   "file": "fluent-hc-4.5.13.jar",
+   "bytes": 31547,
+   "sha256": "f883b6b027d5e05c53e48e4fe3548715c52dbd590ffa3f52d039574f1a4d0728"
+  },
+  {
+   "file": "guava-18.0.jar",
+   "bytes": 2256213,
+   "sha256": "d664fbfc03d2e5ce9cab2a44fb01f1d0bf9dfebeccc1a473b1f9ea31f79f6f99"
+  },
+  {
+   "file": "hppcrt-0.7.5.jar",
+   "bytes": 1935920,
+   "sha256": "f3cfbd511d0bd5a29b72bcca97fcaa81889cf6698f045c5f658744829c8784b9"
+  },
+  {
+   "file": "httpclient-4.5.14.jar",
+   "bytes": 785639,
+   "sha256": "c8bc7e1c51a6d4ce72f40d2ebbabf1c4b68bfe76e732104b04381b493478e9d6"
+  },
+  {
+   "file": "httpclient-cache-4.5.14.jar",
+   "bytes": 164023,
+   "sha256": "5324d2cbc2d311c9f91b82bcbc746ec2a29f1f5b744395a50ff3afb873db1cee"
+  },
+  {
+   "file": "httpclient-osgi-4.5.13.jar",
+   "bytes": 1370788,
+   "sha256": "e18dd56f0719dec4fdea58fe79c178770fc09fee9a5b481ccd3eea4c07978e1e"
+  },
+  {
+   "file": "httpcore-4.4.16.jar",
+   "bytes": 327891,
+   "sha256": "6c9b3dd142a09dc468e23ad39aad6f75a0f2b85125104469f026e52a474e464f"
+  },
+  {
+   "file": "httpcore-nio-4.4.14.jar",
+   "bytes": 369365,
+   "sha256": "88c695f7342ba76dafd4035fa9bebbf82837c573de0d81324ba7921b4e14f5c8"
+  },
+  {
+   "file": "httpcore-osgi-4.4.14.jar",
+   "bytes": 696143,
+   "sha256": "b4f97b82f7385a0bb224b091ee5e93bf9c013a104e2ea03f510702f527d06982"
+  },
+  {
+   "file": "httpmime-4.5.13.jar",
+   "bytes": 41790,
+   "sha256": "06e754d99245b98dcc2860dcb43d20e737d650da2bf2077a105f68accbd5c5cc"
+  },
+  {
+   "file": "jackson-annotations-2.16.1.jar",
+   "bytes": 78480,
+   "sha256": "a4730771e6a495dd3793a42cdb8ce6bddb96c77e15f40c98fd8d9a7ae09e7286"
+  },
+  {
+   "file": "jackson-core-2.16.1.jar",
+   "bytes": 578125,
+   "sha256": "f5f8ef90609e64fec82eb908e497dc7d81b2eb983fe509b870292a193cde4dfb"
+  },
+  {
+   "file": "jackson-databind-2.16.1.jar",
+   "bytes": 1637611,
+   "sha256": "baf8a8ebee8f45ef68cdd5e2dd3923b3e296c0937b96ec0b4806aa3a31bccd1d"
+  },
+  {
+   "file": "jama-1.0.3.jar",
+   "bytes": 37424,
+   "sha256": "c7325ee29be1aac1287ddac690f73671f1cd911ca9eca7c619990e86310556fd"
+  },
+  {
+   "file": "javax.activation-api-1.2.0.jar",
+   "bytes": 56674,
+   "sha256": "43fdef0b5b6ceb31b0424b208b930c74ab58fac2ceeb7b3f6fd3aeb8b5ca4393"
+  },
+  {
+   "file": "jaxb-api-2.3.1.jar",
+   "bytes": 128076,
+   "sha256": "88b955a0df57880a26a74708bc34f74dcaf8ebf4e78843a28b50eae945732b06"
+  },
+  {
+   "file": "jcl-over-slf4j-2.0.11.jar",
+   "bytes": 18425,
+   "sha256": "55e96f9830d732c81f0709e9090f308798381be7dc5aa67dd423c02831b5b4bb"
+  },
+  {
+   "file": "jdk8-1.9.13.jar",
+   "bytes": 433827,
+   "sha256": "baedf0628ef0e0fe5e2c7592e96ec1889d623d17d3cd23f42939a5b7af08340f"
+  },
+  {
+   "file": "jep-2.4.2.jar",
+   "bytes": 553984,
+   "sha256": "8c0fc6ec8645cb2bf9351cf76be17674dadf57579cd20da31df145bbbe63457c"
+  },
+  {
+   "file": "jsonld-java-0.13.6.jar",
+   "bytes": 3336943,
+   "sha256": "ac158c23504fa76dc1a5f43436df2cb34b4b435b79b38c9b941d1c75e2efbe90"
+  },
+  {
+   "file": "jsr305-3.0.2.jar",
+   "bytes": 19936,
+   "sha256": "766ad2a0783f2687962c8ad74ceecc38a28b9f72a2d085ee438b7813e928d0c7"
+  },
+  {
+   "file": "kie-api-7.74.1.Final.jar",
+   "bytes": 275095,
+   "sha256": "c2694cec4afac255933000152dac9557c23026339951fcfcf17451b0f4aae026"
+  },
+  {
+   "file": "kie-internal-7.74.1.Final.jar",
+   "bytes": 302623,
+   "sha256": "2670da7d70ba7b37fd7203680106cf7a7436492eeb8814120b59cd669ff184cf"
+  },
+  {
+   "file": "kie-memory-compiler-7.74.1.Final.jar",
+   "bytes": 39440,
+   "sha256": "d77966319079de663e446765d21e53bb17514cfacf52c94a46c5734ffc6aa896"
+  },
+  {
+   "file": "kie-soup-commons-7.74.1.Final.jar",
+   "bytes": 21730,
+   "sha256": "77705dc8cd2c9df1613da0be7fd91e73c073d1458b0e73463948b305f25445b9"
+  },
+  {
+   "file": "kie-soup-maven-support-7.74.1.Final.jar",
+   "bytes": 16970,
+   "sha256": "05922e22e4377ef1e19c4a1bbde2fa66579f140fe37df9c1980e20a8dedb7da8"
+  },
+  {
+   "file": "kie-soup-project-datamodel-api-7.74.1.Final.jar",
+   "bytes": 41279,
+   "sha256": "61b9669b8f260b83be11444e7eab09979cdc0359f1a9c05b538603610eb02b70"
+  },
+  {
+   "file": "kie-soup-project-datamodel-commons-7.74.1.Final.jar",
+   "bytes": 43565,
+   "sha256": "0444c99e3ef9c1bc9e8d832835040c14ac9eced5b80546e611f974d26e93fdb7"
+  },
+  {
+   "file": "kie-soup-xstream-7.74.1.Final.jar",
+   "bytes": 15033,
+   "sha256": "aa8e030ba2d5964a9a647f0574f9a98140510ef5eed7e491cd6aef0bf5bac41d"
+  },
+  {
+   "file": "mvel2-2.4.15.Final.jar",
+   "bytes": 808868,
+   "sha256": "d18565f42c41ec87509baa835eba8b26abf4e633c71e943c9ebeb28dbfd79d5c"
+  },
+  {
+   "file": "mxparser-1.2.2.jar",
+   "bytes": 29680,
+   "sha256": "aeeee23a3303d811bca8790ea7f25b534314861c03cff36dafdcc2180969eb97"
+  },
+  {
+   "file": "org.apache.servicemix.bundles.javax-inject-1_3.jar",
+   "bytes": 21850,
+   "sha256": "69e2e0e824a1b66a4356642eed892dec96c9c1510618a91fb9bcad71d56d07d3"
+  },
+  {
+   "file": "owlapi-osgidistribution-4.5.29.jar",
+   "bytes": 13387318,
+   "sha256": "90856a7763f2b875c79acbd71d5884a9caca8eba0c6b6e5dc0091f219bd22d13"
+  },
+  {
+   "file": "rdf4j-model-3.7.7.jar",
+   "bytes": 169660,
+   "sha256": "f4668fce5f5e4f2e236e557610f43695df210d4333a79b6bee69f6a3c94e063b"
+  },
+  {
+   "file": "rdf4j-model-api-3.7.7.jar",
+   "bytes": 46443,
+   "sha256": "c8b713be97b889f4baf2578878c70e23698b19d52b41f6a104b88ee4c24fb63a"
+  },
+  {
+   "file": "rdf4j-model-vocabulary-3.7.7.jar",
+   "bytes": 91513,
+   "sha256": "f7c6423939e4704967e8abe12c31b4d8729ee8e0c9c61e69663f2b8637f40263"
+  },
+  {
+   "file": "rdf4j-rio-api-3.7.7.jar",
+   "bytes": 96040,
+   "sha256": "5f747c4c9fbea5632565f72b3dd4278cd48f25fe1c201d42921318e0e3592750"
+  },
+  {
+   "file": "rdf4j-rio-binary-3.7.7.jar",
+   "bytes": 12533,
+   "sha256": "1a8d169d51a2e62153871a706084d65ee838c2a42677c3f91242d2a451e2abe5"
+  },
+  {
+   "file": "rdf4j-rio-datatypes-3.7.7.jar",
+   "bytes": 9027,
+   "sha256": "dac5b3db4f4119494c907894e1a1b2f4cd8c22e305373d1dfe39da0a9219ec63"
+  },
+  {
+   "file": "rdf4j-rio-jsonld-3.7.7.jar",
+   "bytes": 28730,
+   "sha256": "ddf7689d2f4b47ca9368d297537c9cce27dda7f8d102445e1d7a8be57ff113be"
+  },
+  {
+   "file": "rdf4j-rio-languages-3.7.7.jar",
+   "bytes": 4991,
+   "sha256": "8b95d06ababc8ddb3fbfba0e69d8024f4ad1964fc4805137d05d497d5647528d"
+  },
+  {
+   "file": "rdf4j-rio-n3-3.7.7.jar",
+   "bytes": 6742,
+   "sha256": "eccc8f093447ac62adc7c105c473b5ef44da1fba694157af8f96d27494ee8a48"
+  },
+  {
+   "file": "rdf4j-rio-nquads-3.7.7.jar",
+   "bytes": 6719,
+   "sha256": "26cec9ca3a517db0eb4443d1ef9e533d4e5721062e7985464c327bd94f81ba48"
+  },
+  {
+   "file": "rdf4j-rio-ntriples-3.7.7.jar",
+   "bytes": 12946,
+   "sha256": "185316c85d27bcb5866264c4ba2e480fd5a807dfb86c9c56aed10a2d531e72c7"
+  },
+  {
+   "file": "rdf4j-rio-rdfjson-3.7.7.jar",
+   "bytes": 15488,
+   "sha256": "15e1dc9021e45ba03d176e7c9f3db91b9a3dc461b18abc61db0f394dc8cbc79b"
+  },
+  {
+   "file": "rdf4j-rio-rdfxml-3.7.7.jar",
+   "bytes": 39547,
+   "sha256": "096a7db2ab40c88f0092bee14141f04b60f8d47411397d7ac5869dad5e1c0b60"
+  },
+  {
+   "file": "rdf4j-rio-trig-3.7.7.jar",
+   "bytes": 12196,
+   "sha256": "c7f2f32338a6cc1f9f4f73bd278c7858d38f62587da07bc7aa5f8c86401d2cab"
+  },
+  {
+   "file": "rdf4j-rio-trix-3.7.7.jar",
+   "bytes": 13581,
+   "sha256": "039bc43b58f2c919ff0f5ed3ad37d1946e9243cac4a5a48ce343d22b3a4b9ed9"
+  },
+  {
+   "file": "rdf4j-rio-turtle-3.7.7.jar",
+   "bytes": 43601,
+   "sha256": "cfe478b916f16c01ed0556ccd7be1665c7aa23efcb603e5061bb63e6324a49c4"
+  },
+  {
+   "file": "rdf4j-util-3.7.7.jar",
+   "bytes": 117371,
+   "sha256": "27b0e3ff5b77f32c1b2700751d7043131218da6470d24d82fa2e57be7999ff48"
+  },
+  {
+   "file": "slf4j-api-1.7.36.jar",
+   "bytes": 41125,
+   "sha256": "d3ef575e3e4979678dc01bf1dcce51021493b4d11fb7f1be8ad982877c16a1c0"
+  },
+  {
+   "file": "swrlapi-2.1.4.jar",
+   "bytes": 1273113,
+   "sha256": "25108d83f316439432a5b9a54ecfb6ea26c3c1e10e4922699148868077108b38"
+  },
+  {
+   "file": "swrlapi-drools-engine-2.1.4.jar",
+   "bytes": 262671,
+   "sha256": "744dd224fc070424f8c04e76ae8ab20a1346a0ca07cb1efa0f5baedb3b2f98d9"
+  },
+  {
+   "file": "xmlpull-1.1.3.1.jar",
+   "bytes": 7188,
+   "sha256": "34e08ee62116071cbb69c0ed70d15a7a5b208d62798c59f2120bb8929324cb63"
+  },
+  {
+   "file": "xstream-1.4.20.jar",
+   "bytes": 644649,
+   "sha256": "87df0f0be57c92037d0110fbb225a30b651702dc275653d285afcfef31bc2e81"
+  },
+  {
+   "file": "xz-1.9.jar",
+   "bytes": 116013,
+   "sha256": "211b306cfc44f8f96df3a0a3ddaf75ba8c5289eed77d60d72f889bb855f535e5"
+  }
+ ]
+}

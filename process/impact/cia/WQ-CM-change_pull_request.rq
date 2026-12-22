@@ -1,0 +1,48 @@
+PREFIX gsn: <https://w3id.org/OntoGSN/ontology#>
+PREFIX gsnaug: <https://w3id.org/OntoGSN/augmentation#>
+PREFIX dom: <https://w3id.org/OntoGSN/example/audit-domain#>
+PREFIX ado: <https://w3id.org/OntoGSN/example/n-financials/ado#>
+PREFIX nf: <https://w3id.org/OntoGSN/example/n-financials/nf#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX schema: <http://schema.org/>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+INSERT {
+  ?request a ado:ADOPullRequest ;
+    rdfs:label ?label ;
+    ado:pullRequestId ?number ;
+    ado:title ?title ;
+    ado:hasStatus "completed" ;
+    ado:isDraft false ;
+    ado:hasDate ?time ;
+    ado:createdOn ?time ;
+    ado:closedOn ?time ;
+    ado:createdBy ?creator ;
+    ado:targetBranch ?target ;
+    ado:reviewedBy ?creator ;
+    ado:hasVote ?vote .
+  ?vote a ado:ADOVote ;
+    ado:votedBy ?creator ;
+    ado:voteValue "Approved" ;
+    ado:isRequired true ;
+    ado:isFlagged false ;
+    ado:reviewerHasDeclined false .
+}
+WHERE {
+  ?earlier a ado:ADOPullRequest ;
+    ado:targetBranch ?target ;
+    ado:createdBy ?creator .
+  FILTER NOT EXISTS {
+    ?other a ado:ADOPullRequest ;
+      ado:targetBranch ?target ;
+      ado:createdBy ?before .
+    FILTER(STR(?before) < STR(?creator))
+  }
+  BIND(REPLACE(STR(?target), "^.*[#/]Branch_", "") AS ?local)
+  BIND(CONCAT("Pull Request ", STR(?number)) AS ?label)
+  BIND(CONCAT("Hotfix after the audit in ", ?local) AS ?title)
+  BIND(IRI(CONCAT(REPLACE(STR(?target), "[^#/]*$", ""), "PullRequest_", STR(?number), "_", ?local)) AS ?request)
+  BIND(IRI(CONCAT(REPLACE(STR(?target), "[^#/]*$", ""), "Vote_", STR(?number), "_", ?local)) AS ?vote)
+}

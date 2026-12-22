@@ -1,0 +1,12 @@
+reasoner,profile,rule_set,mode,input,triples_in,individuals,rules_run,rules_skipped,k,n,slow,passes,not_finished,statuses,pass_ms_median,pass_ms_min,pass_ms_max,reason_ms_median,reason_ms_noise,engine_ms_median,python_ms_median,warmup_ms_median,new_triples,rule_triples,rule_triples_hash,expected,expected_missing,peak_heap_mb_max
+swrlapi,rules,all,vote,rules-k1,411,242,82,0,0,1,,1,0,ok,5511.5,5511.5,5511.5,869.3,,5483.1,28.4,8481.1,560,560,aafb342ad484c98c1b1cb4c6765b8a53a228452f781080fcc3fa9f29a5c08438,116,0,255
+graphdb,rules,all,vote,rules-k1,411,242,82,0,0,1,,1,0,ok,360.4,360.4,360.4,,,314.4,46.0,5387.5,560,560,27dc94bea9750b5769ec4dc0c9a9bbd22ce1df44dcddfc13f6496b64f67dae22,116,0,
+sparql,,all,vote,rules-k1,411,242,82,0,0,1,,1,0,ok,112.9,112.9,112.9,92.3,,99.7,13.2,621.0,297,271,9586168890436949bc25630c0aaca31d5faff699b1530e33efc2803eec1c55e7,116,0,
+swrlapi,rules,runs:openllet,vote,rules-k1,411,242,70,0,0,1,,1,0,ok,5018.5,5018.5,5018.5,718.8,,4999.8,18.7,8764.8,195,195,cbd456ec3197cae0e8d679b80431f7839cff908130a4f6cfbd2e74a3f14d8a23,82,0,220
+openllet,rules,runs:openllet,vote,rules-k1,411,242,70,0,0,1,,1,0,ok,403.5,403.5,403.5,300.3,,382.1,21.4,2060.4,195,195,cbd456ec3197cae0e8d679b80431f7839cff908130a4f6cfbd2e74a3f14d8a23,82,0,52
+graphdb,rules,runs:openllet,vote,rules-k1,411,242,70,0,0,1,,1,0,ok,292.5,292.5,292.5,,,258.3,34.2,4975.9,195,195,cbd456ec3197cae0e8d679b80431f7839cff908130a4f6cfbd2e74a3f14d8a23,82,0,
+sparql,,runs:openllet,vote,rules-k1,411,242,70,0,0,1,,1,0,ok,59.8,59.8,59.8,47.2,,51.5,8.3,557.5,197,197,d42f435cbd89cea99dd548922e8cb61e5ba5c0274c8d5d712b1424c59f58b54d,82,0,
+swrlapi,rules,runs:hermit,vote,rules-k1,411,242,54,0,0,1,,1,0,ok,4228.0,4228.0,4228.0,776.4,,4207.9,20.1,7638.1,174,174,2fef2d797cbbfc584ead6f43746a2461faa35c6a27017693bed53b615d4e0dca,65,0,301
+hermit,rules,runs:hermit,vote,rules-k1,411,242,54,0,0,1,,1,0,ok,53284.7,53284.7,53284.7,53187.1,,53267.4,17.3,1639.8,174,174,2fef2d797cbbfc584ead6f43746a2461faa35c6a27017693bed53b615d4e0dca,65,0,169
+graphdb,rules,runs:hermit,vote,rules-k1,411,242,54,0,0,1,,1,0,ok,286.1,286.1,286.1,,,245.3,40.8,3979.8,174,174,2fef2d797cbbfc584ead6f43746a2461faa35c6a27017693bed53b615d4e0dca,65,0,
+sparql,,runs:hermit,vote,rules-k1,411,242,54,0,0,1,,1,0,ok,49.7,49.7,49.7,37.8,,42.5,7.2,644.2,176,176,fdb5bb0be70e6013bd3507295c5d2c5f9c4038eb1ee3ca9277b158b2d479f086,65,0,

@@ -1,0 +1,6 @@
+# Every text file keeps LF line endings in the working copy, whatever
+# core.autocrlf says: the generators write LF, and their --check compares
+# byte for byte.
+* text=auto eol=lf
+*.png binary
+*.ico binary

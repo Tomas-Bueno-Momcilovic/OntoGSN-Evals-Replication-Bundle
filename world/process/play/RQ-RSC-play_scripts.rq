@@ -1,0 +1,17 @@
+PREFIX rdf:   <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs:  <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX nf: <https://w3id.org/OntoGSN/example/n-financials/nf#>
+SELECT DISTINCT ?software ?control ?evidence ?script
+WHERE {
+  ?procedure nf:groundedBy ?nfFile .
+  ?nfFile nf:generatedBy ?made .
+  ?made a nf:Script ;
+    rdfs:label ?script .
+  ?procedure nf:controls ?product ;
+    nf:implements ?ctrl .
+  ?product rdfs:label ?software .
+  FILTER(LANG(?software) = "en")
+  BIND(REPLACE(STRAFTER(STR(?ctrl), "#"), "[^A-Za-z0-9.]", "") AS ?control)
+  BIND(SUBSTR(STRAFTER(STR(?nfFile), "#File_"), 1, 8) AS ?evidence)
+}
+ORDER BY ?software ?control ?evidence

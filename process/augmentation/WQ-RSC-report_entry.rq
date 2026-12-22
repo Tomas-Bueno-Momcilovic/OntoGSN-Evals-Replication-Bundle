@@ -1,0 +1,79 @@
+PREFIX gsn: <https://w3id.org/OntoGSN/ontology#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX schema: <http://schema.org/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX gsnaug: <https://w3id.org/OntoGSN/augmentation#>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX sh: <http://www.w3.org/ns/shacl#>
+
+DELETE {
+  ?entry schema:description ?was .
+}
+INSERT {
+  ?case gsn:contains ?report , ?entry .
+  ?report a gsn:Artefact ;
+    schema:identifier ?rid ;
+    rdfs:label ?reportLabel ;
+    gsnaug:generatedBy ?agent .
+  ?entry a gsn:Artefact , gsnaug:ArtefactPart ;
+    schema:identifier ?eid ;
+    rdfs:label ?statement ;
+    schema:description ?verdict ;
+    gsnaug:partOf ?report ;
+    gsnaug:generatedBy ?agent .
+}
+WHERE {
+  {
+    ?argument gsn:contains ?element , ?parent .
+    ?parent gsn:supportedBy ?element .
+    ?element a gsn:Goal .
+    FILTER(BOUND(?audit) && BOUND(?cycle) && BOUND(?role))
+  }
+  BIND(IRI(CONCAT(STR(?argument), "_", ?audit)) AS ?instantiation)
+  BIND(IRI(CONCAT(STR(?argument), "_", ?audit, "-case")) AS ?case)
+  BIND(IRI(CONCAT(REPLACE(STR(?element), "[^#/]*$", "", ""), REPLACE(REPLACE(REPLACE(REPLACE(CONCAT("_", REPLACE(STR(?element), "^.*[#/]", "", ""), "_", "|audit=", REPLACE(?audit, "[^A-Za-z0-9_-]", "_", ""), "|cycle=", REPLACE(STR(?cycle), "[^A-Za-z0-9_-]", "_", "")), "^([^|]*_)a(_[^|]*)(.*)[|]audit=([^|]*)(.*)$", "$1$4$2$3$5", ""), "^([^|]*_)cy(_[^|]*)(.*)[|]cycle=([^|]*)(.*)$", "$1$4$2$3$5", ""), "[|][a-z]+=([^|]*)", "_$1_", ""), "^_(.*)_$", "$1", ""))) AS ?X)
+  ?instantiation gsn:contains ?X .
+  BIND(IRI(CONCAT(REPLACE(STR(?parent), "[^#/]*$", "", ""), REPLACE(REPLACE(REPLACE(CONCAT("_", REPLACE(STR(?parent), "^.*[#/]", "", ""), "_", "|audit=", REPLACE(?audit, "[^A-Za-z0-9_-]", "_", "")), "^([^|]*_)a(_[^|]*)(.*)[|]audit=([^|]*)(.*)$", "$1$4$2$3$5", ""), "[|][a-z]+=([^|]*)", "_$1_", ""), "^_(.*)_$", "$1", ""))) AS ?above)
+  ?instantiation gsn:contains ?above .
+  ?above gsn:supportedBy ?X .
+  ?responsible gsn:supportedBy* ?X ;
+    gsnaug:ownedBy|gsnaug:reviewedBy ?agent .
+  ?agent gsnaug:hasRole ?role .
+  ?argument schema:identifier ?aid .
+  BIND(IRI(CONCAT(STR(?argument), "_", ?audit, "-", STR(?cycle), "-report")) AS ?report)
+  BIND(CONCAT(?aid, ".", ?audit, "-", STR(?cycle), "-report") AS ?rid)
+  BIND(IF(EXISTS { ?report rdfs:label ?named }, ?none,
+          COALESCE(?report_label, CONCAT("Audit report ", ?audit, " ", STR(?cycle)))) AS ?reportLabel)
+  ?instantiation gsn:contains ?claim .
+  ?claim a gsn:Goal ;
+    gsn:statement ?statement ;
+    schema:identifier ?cid ;
+    gsn:instantiationOf ?claimTemplate .
+  FILTER(?claim != IRI(CONCAT(REPLACE(STR(?claimTemplate), "[^#/]*$", "", ""), REPLACE(REPLACE(REPLACE(REPLACE(CONCAT("_", REPLACE(STR(?claimTemplate), "^.*[#/]", "", ""), "_", "|audit=", REPLACE(?audit, "[^A-Za-z0-9_-]", "_", ""), "|cycle=", REPLACE(STR(?cycle), "[^A-Za-z0-9_-]", "_", "")), "^([^|]*_)a(_[^|]*)(.*)[|]audit=([^|]*)(.*)$", "$1$4$2$3$5", ""), "^([^|]*_)cy(_[^|]*)(.*)[|]cycle=([^|]*)(.*)$", "$1$4$2$3$5", ""), "[|][a-z]+=([^|]*)", "_$1_", ""), "^_(.*)_$", "$1", ""))))
+  {
+    SELECT DISTINCT ?argument ?claimTemplate
+    WHERE {
+      ?argument gsn:contains ?cycleGoal .
+      ?cycleGoal gsn:statement ?cycleWords .
+      FILTER(CONTAINS(?cycleWords, "<cycle>"))
+      ?cycleGoal (gsn:supportedBy|gsn:challenges)* ?claimLevel .
+      ?claimLevel gsn:inContextOf? ?claimTemplate .
+    }
+  }
+  FILTER(EXISTS { ?claim gsn:supportedBy ?decided . ?decided a gsn:Solution ; gsn:true ?any }
+         || EXISTS { ?claim gsn:true ?own } || EXISTS { ?claim gsn:defeated true })
+  FILTER NOT EXISTS { ?claim gsn:challenges ?challenged }
+  BIND(NOT EXISTS { ?claim gsn:supportedBy ?rejected . ?rejected a gsn:Solution ; gsn:true false }
+       && NOT EXISTS {
+    ?issueGoal gsn:challenges ?claim ;
+      gsn:supportedBy ?issueSolution .
+    ?issueSolution gsn:true true .
+  }
+       && NOT EXISTS { ?claim gsn:true false }
+       && NOT EXISTS { ?claim gsn:defeated true } AS ?compliant)
+  BIND(IF(?compliant, "compliant", "not compliant") AS ?verdict)
+  BIND(IRI(CONCAT(REPLACE(STR(?argument), "[^#/]*$", "", ""), "Part_", REPLACE(STR(?report), "^.*[#/]", "", ""), "-", REPLACE(?cid, "[^A-Za-z0-9._-]+", "_", ""))) AS ?entry)
+  BIND(CONCAT("Part_", ?rid, "-", REPLACE(?cid, "[^A-Za-z0-9._-]+", "_", "")) AS ?eid)
+  OPTIONAL { ?entry schema:description ?was FILTER(?was != ?verdict) }
+}

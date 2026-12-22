@@ -1,0 +1,7 @@
+<https://w3id.org/OntoGSN/example/rsc-audit#Artefact_UUID-part-cb06718c_1> <https://w3id.org/OntoGSN/augmentation#currentReport> <https://w3id.org/OntoGSN/example/rsc-audit#Report-Artefact_UUID-part-cb06718c_1> .
+<https://w3id.org/OntoGSN/example/rsc-audit#Report-Artefact_UUID-part-cb06718c_1> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#ValidationReport> .
+<https://w3id.org/OntoGSN/example/rsc-audit#Report-Artefact_UUID-part-cb06718c_1> <http://www.w3.org/ns/prov#used> <https://w3id.org/OntoGSN/example/rsc-audit#Artefact_UUID-part-cb06718c_1> .
+<https://w3id.org/OntoGSN/example/rsc-audit#Report-Artefact_UUID-part-cb06718c_1> <http://www.w3.org/ns/prov#wasGeneratedBy> <https://w3id.org/OntoGSN/example/rsc-audit#CIA-check-excerpt_text> .
+<https://w3id.org/OntoGSN/example/rsc-audit#Report-Artefact_UUID-part-cb06718c_1> <http://www.w3.org/ns/shacl#conforms> "false"^^<http://www.w3.org/2001/XMLSchema#boolean> .
+# removed
+

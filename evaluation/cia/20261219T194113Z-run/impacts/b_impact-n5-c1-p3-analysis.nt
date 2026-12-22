@@ -1,0 +1,10 @@
+<https://w3id.org/OntoGSN/example/n-financials/nf#Licence_Iskdaxorb_Jadfen> <https://w3id.org/OntoGSN/example/n-financials/nf#underReview> "true"^^<http://www.w3.org/2001/XMLSchema#boolean> .
+<https://w3id.org/OntoGSN/example/n-financials/nf#Operation_Iskdaxorb_Jadfen> <https://w3id.org/OntoGSN/example/n-financials/nf#suspended> "true"^^<http://www.w3.org/2001/XMLSchema#boolean> .
+<https://w3id.org/OntoGSN/example/n-financials/nf#Process_Iskdaxorb_Fennavyal> <https://w3id.org/OntoGSN/example/n-financials/nf#atRisk> "true"^^<http://www.w3.org/2001/XMLSchema#boolean> .
+<https://w3id.org/OntoGSN/example/n-financials/nf#Process_Iskdaxorb_Murquonel> <https://w3id.org/OntoGSN/example/n-financials/nf#atRisk> "true"^^<http://www.w3.org/2001/XMLSchema#boolean> .
+<https://w3id.org/OntoGSN/example/n-financials/nf#Process_Iskdaxorb_Polgrijun> <https://w3id.org/OntoGSN/example/n-financials/nf#atRisk> "true"^^<http://www.w3.org/2001/XMLSchema#boolean> .
+# removed
+<https://w3id.org/OntoGSN/example/n-financials/nf#Operation_Iskdaxorb_Jadfen> <https://w3id.org/OntoGSN/example/n-financials/nf#suspended> "false"^^<http://www.w3.org/2001/XMLSchema#boolean> .
+<https://w3id.org/OntoGSN/example/n-financials/nf#Process_Iskdaxorb_Fennavyal> <https://w3id.org/OntoGSN/example/n-financials/nf#atRisk> "false"^^<http://www.w3.org/2001/XMLSchema#boolean> .
+<https://w3id.org/OntoGSN/example/n-financials/nf#Process_Iskdaxorb_Murquonel> <https://w3id.org/OntoGSN/example/n-financials/nf#atRisk> "false"^^<http://www.w3.org/2001/XMLSchema#boolean> .
+<https://w3id.org/OntoGSN/example/n-financials/nf#Process_Iskdaxorb_Polgrijun> <https://w3id.org/OntoGSN/example/n-financials/nf#atRisk> "false"^^<http://www.w3.org/2001/XMLSchema#boolean> .

@@ -1,0 +1,22 @@
+# 2026-12-13T20:18:05Z  python tools/eval_reasoners.py agree --vote --only-together
+[1/3, 0 min] all            rules-k1       2 voters: swrlapi agrees, openllet runs 70 of the 82 rules, hermit runs 54 of the 82 rules, graphdb agrees, sparql forms differ
+[2/3, 0 min] runs:openllet  rules-k1       3 voters: swrlapi agrees, openllet agrees, hermit runs 52 of the 70 rules, graphdb agrees, sparql forms differ
+[3/3, 2 min] runs:hermit    rules-k1       3 voters: swrlapi agrees, openllet runs 51 of the 54 rules, hermit agrees, graphdb agrees, sparql forms differ
+
+The cells of each line by verdict. "no part": the line does not run every rule of the cell.
+| line     | agrees | differs | forms differ | undecided | not tested | did not finish | no part |
+| -------- | ------ | ------- | ------------ | --------- | ---------- | -------------- | ------- |
+| swrlapi  | 3      | 0       | 0            | 0         | 0          | 0              | 0       |
+| openllet | 1      | 0       | 0            | 0         | 0          | 0              | 2       |
+| hermit   | 1      | 0       | 0            | 0         | 0          | 0              | 2       |
+| graphdb  | 3      | 0       | 0            | 0         | 0          | 0              | 0       |
+| sparql   | 0      | 0       | 3            | 0         | 0          | 0              | 0       |
+
+The cells that are not in agreement. The counts are rule triples.
+| rule set      | input    | line   | verdict      | voters | derived | right | missing | extra | undecided |
+| ------------- | -------- | ------ | ------------ | ------ | ------- | ----- | ------- | ----- | --------- |
+| all           | rules-k1 | sparql | forms differ | 2      | 272     | 562   | 303     | 13    | 0         |
+| runs:openllet | rules-k1 | sparql | forms differ | 3      | 197     | 195   | 0       | 2     | 0         |
+| runs:hermit   | rules-k1 | sparql | forms differ | 3      | 176     | 174   | 0       | 2     | 0         |
+the result folder is evaluation/reasoners/20261213T201808Z-vote
+# 2026-12-13T20:20:12Z  exit code 0

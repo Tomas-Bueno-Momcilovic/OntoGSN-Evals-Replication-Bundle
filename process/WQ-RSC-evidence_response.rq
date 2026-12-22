@@ -1,0 +1,99 @@
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX gsn: <https://w3id.org/OntoGSN/ontology#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX schema: <http://schema.org/>
+
+INSERT {
+  ?instantiation gsn:contains ?copy .
+  ?copy a ?type ;
+    schema:identifier ?id ;
+    gsn:statement ?statement ;
+    gsn:uninstantiated ?uninstantiated .
+  ?copy gsn:instantiationOf ?element .
+  ?kref_software a gsn:InstantiationDataReference ;
+    schema:identifier ?kid_software ;
+    rdfs:label "<software>" ;
+    gsn:refersTo ?kitem_software ;
+    gsn:attachedTo ?copy .
+  ?kitem_software a gsn:Artefact ;
+    schema:identifier ?software .
+  ?kref_control a gsn:InstantiationDataReference ;
+    schema:identifier ?kid_control ;
+    rdfs:label "<control>" ;
+    gsn:refersTo ?kitem_control ;
+    gsn:attachedTo ?copy .
+  ?kitem_control a gsn:Artefact ;
+    schema:identifier ?control .
+  ?kref_evidence a gsn:InstantiationDataReference ;
+    schema:identifier ?kid_evidence ;
+    rdfs:label "<evidence>" ;
+    gsn:refersTo ?kitem_evidence ;
+    gsn:attachedTo ?copy .
+  ?kitem_evidence a gsn:Artefact ;
+    schema:identifier ?evidence .
+  ?kref_test a gsn:InstantiationDataReference ;
+    schema:identifier ?kid_test ;
+    rdfs:label "<test>" ;
+    gsn:refersTo ?kitem_test ;
+    gsn:attachedTo ?copy .
+  ?kitem_test a gsn:Artefact ;
+    schema:identifier ?test .
+  ?kref_issue a gsn:InstantiationDataReference ;
+    schema:identifier ?kid_issue ;
+    rdfs:label "<issue>" ;
+    gsn:refersTo ?kitem_issue ;
+    gsn:attachedTo ?copy .
+  ?kitem_issue a gsn:Artefact ;
+    schema:identifier ?issue .
+  ?kref_response a gsn:InstantiationDataReference ;
+    schema:identifier ?kid_response ;
+    rdfs:label "<response>" ;
+    gsn:refersTo ?kitem_response ;
+    gsn:attachedTo ?copy .
+  ?kitem_response a gsn:Artefact ;
+    schema:identifier ?response .
+}
+WHERE {
+  ?argument gsn:contains ?element , ?level .
+  ?element schema:identifier ?eid .
+  ?level gsn:inContextOf? ?element .
+  FILTER EXISTS {
+    ?responder gsn:challenges ?issueTemplate ;
+      gsn:supportedBy* ?level .
+    ?issueTemplate gsn:challenges ?challenged .
+  }
+  FILTER(BOUND(?audit) && BOUND(?cycle) && BOUND(?software) && BOUND(?control) && BOUND(?evidence) && BOUND(?issue) && BOUND(?issue_label) && BOUND(?response) && BOUND(?response_label))
+  BIND(IRI(CONCAT(STR(?argument), "_", ?audit)) AS ?instantiation)
+  FILTER EXISTS {
+    ?responder gsn:challenges ?issueTemplate .
+    ?issueTemplate gsn:challenges ?challenged .
+    BIND(IRI(CONCAT(REPLACE(STR(?issueTemplate), "[^#/]*$", "", ""), REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(CONCAT("_", REPLACE(STR(?issueTemplate), "^.*[#/]", "", ""), "_", "|audit=", REPLACE(?audit, "[^A-Za-z0-9_-]", "_", ""), "|cycle=", REPLACE(STR(?cycle), "[^A-Za-z0-9_-]", "_", ""), "|software=", REPLACE(?software, "[^A-Za-z0-9_-]", "_", ""), "|control=", REPLACE(?control, "[^A-Za-z0-9_-]", "_", ""), "|evidence=", REPLACE(CONCAT(?evidence, COALESCE(CONCAT("-", ?test), "")), "[^A-Za-z0-9_-]", "_", ""), "|issue=", REPLACE(?issue, "[^A-Za-z0-9_-]", "_", "")), "^([^|]*_)a(_[^|]*)(.*)[|]audit=([^|]*)(.*)$", "$1$4$2$3$5", ""), "^([^|]*_)cy(_[^|]*)(.*)[|]cycle=([^|]*)(.*)$", "$1$4$2$3$5", ""), "^([^|]*_)s(_[^|]*)(.*)[|]software=([^|]*)(.*)$", "$1$4$2$3$5", ""), "^([^|]*_)ct(_[^|]*)(.*)[|]control=([^|]*)(.*)$", "$1$4$2$3$5", ""), "^([^|]*_)e(_[^|]*)(.*)[|]evidence=([^|]*)(.*)$", "$1$4$2$3$5", ""), "^([^|]*_)i(_[^|]*)(.*)[|]issue=([^|]*)(.*)$", "$1$4$2$3$5", ""), "[|]evidence=[^|]*", "", ""), "[|][a-z]+=([^|]*)", "_$1_", ""), "^_(.*)_$", "$1", ""))) AS ?issueGoal)
+    ?instantiation gsn:contains ?issueGoal .
+  }
+  BIND(IRI(CONCAT(REPLACE(STR(?element), "[^#/]*$", "", ""), REPLACE(REPLACE(REPLACE(REPLACE(CONCAT("_", REPLACE(STR(?element), "^.*[#/]", "", ""), "_", "|audit=", REPLACE(?audit, "[^A-Za-z0-9_-]", "_", ""), "|cycle=", REPLACE(STR(?cycle), "[^A-Za-z0-9_-]", "_", "")), "^([^|]*_)a(_[^|]*)(.*)[|]audit=([^|]*)(.*)$", "$1$4$2$3$5", ""), "^([^|]*_)cy(_[^|]*)(.*)[|]cycle=([^|]*)(.*)$", "$1$4$2$3$5", ""), "[|][a-z]+=([^|]*)", "_$1_", ""), "^_(.*)_$", "$1", ""))) AS ?source)
+  ?instantiation gsn:contains ?source .
+  ?source a ?type ;
+    gsn:statement ?pattern .
+  BIND(REPLACE(REPLACE(?pattern, "<issue>", ?issue_label, ""), "<response>", ?response_label, "") AS ?statement)
+  BIND(REGEX(?statement, "<[^>]+>") AS ?uninstantiated)
+  BIND(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(CONCAT(?eid, "|audit=", ?audit, "|cycle=", STR(?cycle), "|software=", ?software, "|control=", ?control, "|evidence=", CONCAT(?evidence, COALESCE(CONCAT("-", ?test), "")), "|issue=", ?issue, "|response=", ?response), "^([^|]*)<a>([^|]*)(.*)[|]audit=([^|]*)(.*)$", "$1$4$2$3$5", ""), "^([^|]*)<cy>([^|]*)(.*)[|]cycle=([^|]*)(.*)$", "$1$4$2$3$5", ""), "^([^|]*)<s>([^|]*)(.*)[|]software=([^|]*)(.*)$", "$1$4$2$3$5", ""), "^([^|]*)<ct>([^|]*)(.*)[|]control=([^|]*)(.*)$", "$1$4$2$3$5", ""), "^([^|]*)<e>([^|]*)(.*)[|]evidence=([^|]*)(.*)$", "$1$4$2$3$5", ""), "^([^|]*)<i>([^|]*)(.*)[|]issue=([^|]*)(.*)$", "$1$4$2$3$5", ""), "^([^|]*)<r>([^|]*)(.*)[|]response=([^|]*)(.*)$", "$1$4$2$3$5", ""), "[|]evidence=[^|]*", "", ""), "[|][a-z]+=", ".", "") AS ?id)
+  BIND(IRI(CONCAT(REPLACE(STR(?element), "[^#/]*$", "", ""), REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(CONCAT("_", REPLACE(STR(?element), "^.*[#/]", "", ""), "_", "|audit=", REPLACE(?audit, "[^A-Za-z0-9_-]", "_", ""), "|cycle=", REPLACE(STR(?cycle), "[^A-Za-z0-9_-]", "_", ""), "|software=", REPLACE(?software, "[^A-Za-z0-9_-]", "_", ""), "|control=", REPLACE(?control, "[^A-Za-z0-9_-]", "_", ""), "|evidence=", REPLACE(CONCAT(?evidence, COALESCE(CONCAT("-", ?test), "")), "[^A-Za-z0-9_-]", "_", ""), "|issue=", REPLACE(?issue, "[^A-Za-z0-9_-]", "_", ""), "|response=", REPLACE(?response, "[^A-Za-z0-9_-]", "_", "")), "^([^|]*_)a(_[^|]*)(.*)[|]audit=([^|]*)(.*)$", "$1$4$2$3$5", ""), "^([^|]*_)cy(_[^|]*)(.*)[|]cycle=([^|]*)(.*)$", "$1$4$2$3$5", ""), "^([^|]*_)s(_[^|]*)(.*)[|]software=([^|]*)(.*)$", "$1$4$2$3$5", ""), "^([^|]*_)ct(_[^|]*)(.*)[|]control=([^|]*)(.*)$", "$1$4$2$3$5", ""), "^([^|]*_)e(_[^|]*)(.*)[|]evidence=([^|]*)(.*)$", "$1$4$2$3$5", ""), "^([^|]*_)i(_[^|]*)(.*)[|]issue=([^|]*)(.*)$", "$1$4$2$3$5", ""), "^([^|]*_)r(_[^|]*)(.*)[|]response=([^|]*)(.*)$", "$1$4$2$3$5", ""), "[|]evidence=[^|]*", "", ""), "[|][a-z]+=([^|]*)", "_$1_", ""), "^_(.*)_$", "$1", ""))) AS ?copy)
+  BIND(IRI(CONCAT(?namespace, "Software_", ?software)) AS ?kitem_software)
+  BIND(IRI(CONCAT(REPLACE(STR(?argument), "[^#/]*$", "", ""), "IDR-software-", REPLACE(STR(?software), "[^A-Za-z0-9_-]", "_", ""))) AS ?kref_software)
+  BIND(CONCAT("IDR.software.", STR(?software)) AS ?kid_software)
+  BIND(IRI(CONCAT(?namespace, "Control_", ?control)) AS ?kitem_control)
+  BIND(IRI(CONCAT(REPLACE(STR(?argument), "[^#/]*$", "", ""), "IDR-control-", REPLACE(STR(?control), "[^A-Za-z0-9_-]", "_", ""))) AS ?kref_control)
+  BIND(CONCAT("IDR.control.", STR(?control)) AS ?kid_control)
+  BIND(IRI(CONCAT(REPLACE(STR(?argument), "[^#/]*$", "", ""), "Record_evidence_", REPLACE(STR(?evidence), "[^A-Za-z0-9_-]", "_", ""))) AS ?kitem_evidence)
+  BIND(IRI(CONCAT(REPLACE(STR(?argument), "[^#/]*$", "", ""), "IDR-evidence-", REPLACE(STR(?evidence), "[^A-Za-z0-9_-]", "_", ""))) AS ?kref_evidence)
+  BIND(CONCAT("IDR.evidence.", STR(?evidence)) AS ?kid_evidence)
+  BIND(IRI(CONCAT(?namespace, "Test_", ?test)) AS ?kitem_test)
+  BIND(IRI(CONCAT(REPLACE(STR(?argument), "[^#/]*$", "", ""), "IDR-test-", REPLACE(STR(?test), "[^A-Za-z0-9_-]", "_", ""))) AS ?kref_test)
+  BIND(CONCAT("IDR.test.", STR(?test)) AS ?kid_test)
+  BIND(IRI(CONCAT(REPLACE(STR(?argument), "[^#/]*$", "", ""), "Record_issue_", REPLACE(STR(?issue), "[^A-Za-z0-9_-]", "_", ""))) AS ?kitem_issue)
+  BIND(IRI(CONCAT(REPLACE(STR(?argument), "[^#/]*$", "", ""), "IDR-issue-", REPLACE(STR(?issue), "[^A-Za-z0-9_-]", "_", ""))) AS ?kref_issue)
+  BIND(CONCAT("IDR.issue.", STR(?issue)) AS ?kid_issue)
+  BIND(IRI(CONCAT(REPLACE(STR(?argument), "[^#/]*$", "", ""), "Record_response_", REPLACE(STR(?response), "[^A-Za-z0-9_-]", "_", ""))) AS ?kitem_response)
+  BIND(IRI(CONCAT(REPLACE(STR(?argument), "[^#/]*$", "", ""), "IDR-response-", REPLACE(STR(?response), "[^A-Za-z0-9_-]", "_", ""))) AS ?kref_response)
+  BIND(CONCAT("IDR.response.", STR(?response)) AS ?kid_response)
+}

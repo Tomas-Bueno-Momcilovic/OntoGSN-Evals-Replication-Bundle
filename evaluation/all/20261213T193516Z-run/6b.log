@@ -1,0 +1,139 @@
+# 2026-12-13T20:35:44Z  python tools/eval_databases.py run --out evaluation/databases/20261213T203544Z-run
+domain     is there: 1229 files, 20 regulations, 40 requirements, 20 products, 44 people, 20 controls, 20 policies, 800 procedures, 1216 evidence files, 50 issues, 50 responses, 36 questions, 36 answers, 20 scripts, 21 findings, 12 resolutions, 9 refusals, 2 losses, 22 mechanisms
+n1         is there: 36 files, 1 regulations, 2 requirements, 1 products, 6 people, 1 controls, 1 policies, 2 procedures, 3 evidence files, 3 issues, 3 responses, 4 questions, 4 answers, 1 scripts, 1 findings, 1 resolutions, 0 refusals, 0 losses, 3 mechanisms
+n5         is there: 44 files, 5 regulations, 10 requirements, 5 products, 14 people, 5 controls, 5 policies, 10 procedures, 11 evidence files, 5 issues, 5 responses, 6 questions, 6 answers, 5 scripts, 4 findings, 2 resolutions, 2 refusals, 1 losses, 7 mechanisms
+n10        is there: 58 files, 10 regulations, 20 requirements, 10 products, 24 people, 10 controls, 10 policies, 20 procedures, 25 evidence files, 15 issues, 15 responses, 12 questions, 12 answers, 10 scripts, 7 findings, 4 resolutions, 3 refusals, 1 losses, 12 mechanisms
+the result folder: evaluation/databases/20261213T203544Z-run
+21:35:45  n1 on rdflib, play 1 of 1
+    rdflib             ok   198 actions,   1834 triples, queries  165865.9 ms, rules   74611.1 ms, runner     846.4 ms, play  240.2 s  the reference
+21:39:48  n1 on oxigraph, play 1 of 1
+    oxigraph           ok   198 actions,   1834 triples, queries    2026.5 ms, rules     832.1 ms, runner     856.6 ms, play    4.2 s  the same graph apart from the types of 8 literals
+21:39:52  n1 on graphdb, play 1 of 1
+    graphdb            ok   198 actions,   1834 triples, queries  123095.3 ms, rules  260134.3 ms, runner    7777.2 ms, play  386.1 s  the same graph
+21:46:27  n5 on rdflib, play 1 of 1
+    rdflib             ok   452 actions,   3552 triples, queries  430009.4 ms, rules  182280.7 ms, runner    3069.7 ms, play  609.3 s  the reference
+21:56:44  n5 on oxigraph, play 1 of 1
+    oxigraph           ok   452 actions,   3552 triples, queries    4843.4 ms, rules    2022.7 ms, runner    2888.7 ms, play   10.3 s  the same graph apart from the types of 8 literals
+21:56:55  n5 on graphdb, play 1 of 1
+    graphdb            ok   452 actions,   3552 triples, queries  250104.2 ms, rules  539773.7 ms, runner   26402.4 ms, play  802.2 s  the same graph
+22:10:35  n10 on rdflib, play 1 of 1
+    rdflib             ok  1073 actions,   7967 triples, queries 1671801.2 ms, rules  627093.4 ms, runner   14811.7 ms, play 2301.4 s  the reference
+22:49:12  n10 on oxigraph, play 1 of 1
+    oxigraph           ok  1073 actions,   7967 triples, queries   20272.2 ms, rules    8137.6 ms, runner   15294.0 ms, play   44.4 s  the same graph apart from the types of 8 literals
+22:49:58  n10 on graphdb, play 1 of 1
+    graphdb            ok  1073 actions,   7967 triples, queries  613497.7 ms, rules 1313148.3 ms, runner  129426.3 ms, play 2030.8 s  the same graph
+
+The result folder evaluation/databases/20261213T203544Z-run: 9 cells. Times in milliseconds, the median of the plays of a cell.
+
+The form of the queries per store:
+Store     Version                                    Join order              A write of a box                        A rule               The values of a query
+--------  -------  --------------------------------------------  ----------------------------  ----------------------------  ----------------------------------
+rdflib      7.6.0  the greedy order of tools/ac/sparql_order.py  the SPARQL Update as written  the SPARQL Update as written              initBindings of rdflib
+oxigraph   0.5.13                      the planner of the store  the SPARQL Update as written  the SPARQL Update as written  written into the text (substitute)
+graphdb    10.5.0                      the planner of the store  the SPARQL Update as written  the SPARQL Update as written    bindings of the protocol ($name)
+
+World n1
+Store     Plays  Not ok              Same graph  Actions  Triples  Queries    Rules  Runner  Play (s)
+--------  -----  ------  ----------------------  -------  -------  -------  -------  ------  --------
+rdflib        1       0               reference      198     1834  165,866   74,611     846     240.2
+oxigraph      1       0  yes, but literal types      198     1834    2,026      832     857       4.2
+graphdb       1       0                     yes      198     1834  123,095  260,134   7,777     386.1
+
+Per kind of query: the total, and the median per action in brackets.
+Kind            Count         rdflib    oxigraph          graphdb
+--------------  -----  -------------  ----------  ---------------
+box               131  153,651 (803)  1,716 (11)    114,935 (815)
+arrow             115     6,526 (54)     208 (2)        1,617 (9)
+instantiation       3    1,520 (701)     32 (15)        447 (212)
+fanout              4        87 (21)       2 (0)           13 (3)
+domain             90     2,904 (22)      51 (0)          760 (7)
+entry              23     1,167 (43)      18 (1)      5,316 (183)
+runner              1        11 (11)       0 (0)            7 (7)
+rules (sparql)    131   74,611 (513)     832 (6)  260,134 (1,720)
+
+The 12 query files with the largest total on rdflib: the total per store.
+File                                           Kind  rdflib  oxigraph  graphdb
+---------------------------------------------  ----  ------  --------  -------
+WQ-RSC-end.rq                                   box   8,864         8      190
+WQ-RSC-provide_evidence.rq                      box   7,962       132    6,584
+augmentation/WQ-RSC-clarification_escalate.rq   box   7,215        14    1,337
+WQ-RSC-end_optional.rq                          box   5,395        21      145
+augmentation/WQ-RSC-clarification_hold.rq       box   4,756        32    1,400
+augmentation/WQ-RSC-provide_evidence_part.rq    box   4,728        23    3,767
+augmentation/WQ-RSC-evidence_issue_closure.rq   box   4,225        51    4,942
+WQ-RSC-check_evidence_correctness_response.rq   box   4,129        50    3,043
+augmentation/WQ-RSC-evidence_owner.rq           box   4,123        63    7,302
+WQ-RSC-check_evidence_correctness_issue.rq      box   4,082        51    3,075
+augmentation/WQ-RSC-check_evidence_review.rq    box   4,035        58    5,902
+augmentation/WQ-RSC-check_evidence_report.rq    box   3,948        58    5,798
+
+World n5
+Store     Plays  Not ok              Same graph  Actions  Triples  Queries    Rules  Runner  Play (s)
+--------  -----  ------  ----------------------  -------  -------  -------  -------  ------  --------
+rdflib        1       0               reference      452     3552  430,009  182,281   3,070     609.3
+oxigraph      1       0  yes, but literal types      452     3552    4,843    2,023   2,889      10.3
+graphdb       1       0                     yes      452     3552  250,104  539,774  26,402     802.2
+
+Per kind of query: the total, and the median per action in brackets.
+Kind            Count         rdflib    oxigraph          graphdb
+--------------  -----  -------------  ----------  ---------------
+box               273  391,712 (877)  4,007 (11)    229,177 (761)
+arrow             234    14,551 (54)     468 (2)       2,402 (10)
+instantiation       8     9,163 (10)     164 (0)        2,428 (8)
+fanout              9       292 (26)       4 (0)           39 (4)
+domain            218    10,174 (33)     157 (0)        2,018 (6)
+entry              71     4,104 (54)      42 (0)     14,034 (171)
+runner              1        14 (14)       0 (0)            6 (6)
+rules (sparql)    273  182,281 (607)   2,023 (7)  539,774 (1,747)
+
+The 12 query files with the largest total on rdflib: the total per store.
+File                                                Kind  rdflib  oxigraph  graphdb
+--------------------------------------------------  ----  ------  --------  -------
+augmentation/WQ-RSC-clarification_escalate.rq        box  29,225        31    2,767
+augmentation/WQ-RSC-clarification_hold.rq            box  19,881        71    2,846
+WQ-RSC-provide_evidence.rq                           box  18,840       465   12,014
+augmentation/WQ-RSC-clarification_issue.rq           box  12,976        56    1,845
+augmentation/WQ-RSC-retrieve_evidence_mechanism.rq   box  10,612       109    5,834
+augmentation/WQ-RSC-generate_evidence_mechanism.rq   box  10,350        82    3,830
+augmentation/WQ-RSC-clarification_answer_owner.rq    box  10,080        70    1,293
+augmentation/WQ-RSC-evidence_owner.rq                box   9,923       131   14,958
+augmentation/WQ-RSC-provide_evidence_replaces.rq     box   9,808       311    6,876
+augmentation/WQ-RSC-clarification_answer.rq          box   9,658        55    1,306
+WQ-RSC-end.rq                                        box   9,610        49      161
+augmentation/WQ-RSC-check_evidence_review.rq         box   9,548       125   11,652
+
+World n10
+Store     Plays  Not ok              Same graph  Actions  Triples    Queries      Rules   Runner  Play (s)
+--------  -----  ------  ----------------------  -------  -------  ---------  ---------  -------  --------
+rdflib        1       0               reference     1073     7967  1,671,801    627,093   14,812    2301.4
+oxigraph      1       0  yes, but literal types     1073     7967     20,272      8,138   15,294      44.4
+graphdb       1       0                     yes     1073     7967    613,498  1,313,148  129,426    2030.8
+
+Per kind of query: the total, and the median per action in brackets.
+Kind            Count             rdflib     oxigraph            graphdb
+--------------  -----  -----------------  -----------  -----------------
+box               678  1,576,079 (1,032)  17,397 (14)      573,024 (749)
+arrow             589        39,704 (52)    1,652 (2)          6,049 (9)
+instantiation      15        20,556 (11)      502 (0)          4,438 (8)
+fanout             16           482 (23)        9 (0)             76 (5)
+domain            505        27,217 (37)      582 (1)          5,474 (7)
+entry             135         7,753 (46)      131 (1)       24,432 (164)
+runner              1            11 (11)        0 (0)              5 (5)
+rules (sparql)    678      627,093 (849)   8,138 (11)  1,313,148 (1,735)
+
+The 12 query files with the largest total on rdflib: the total per store.
+File                                                Kind   rdflib  oxigraph  graphdb
+--------------------------------------------------  ----  -------  --------  -------
+augmentation/WQ-RSC-clarification_escalate.rq        box  193,275       111    5,003
+augmentation/WQ-RSC-clarification_hold.rq            box  176,750       380    4,159
+augmentation/WQ-RSC-clarification_issue.rq           box   72,613       254    2,789
+WQ-RSC-provide_evidence.rq                           box   70,375     4,232   33,383
+augmentation/WQ-RSC-clarification_answer.rq          box   57,073       248    3,416
+augmentation/WQ-RSC-clarification_answer_owner.rq    box   56,815       186    2,708
+augmentation/WQ-RSC-clarification_type.rq            box   54,858         7      806
+augmentation/WQ-RSC-retrieve_evidence_mechanism.rq   box   41,905       342   14,868
+augmentation/WQ-RSC-check_evidence_review.rq         box   39,709       432   32,330
+augmentation/WQ-RSC-provide_evidence_replaces.rq     box   39,480     2,407   18,366
+WQ-RSC-control_response.rq                           box   38,631       196    2,299
+augmentation/WQ-RSC-generate_evidence_mechanism.rq   box   38,004       354    9,293
+# 2026-12-13T22:24:20Z  exit code 0
