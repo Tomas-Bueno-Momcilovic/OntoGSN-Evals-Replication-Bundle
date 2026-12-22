@@ -7,6 +7,29 @@ uses.
 
 The code and the documents call the runner of the audit process, with its CLI `hub.py`, "the hub".
 
+One command installs what the bundle needs and runs the three levels of this guide, one after the
+other. Give it from the root of a clone of the bundle:
+
+```bash
+python replicate.py all
+```
+
+The command needs Python, git and a network, and nobody at the machine. It makes a virtual
+environment in `.venv/` with the Python packages. If the machine has no JDK 11 or newer, it gets
+the JDK 18 of Eclipse Temurin into `.jdk/`. It writes each line also into `replicated/all.log`.
+After a break, the same command goes on, and a level that passed does not run again.
+
+| Command | What runs | Time on the machine of the evaluation runs |
+| --- | --- | --- |
+| `python replicate.py all --level 2` | The installation, level 1 and level 2 | About 45 minutes |
+| `python replicate.py all --to 10c` | Also level 3 up to the call `10c`: each evaluation but the change impact analysis | About 11 hours |
+| `python replicate.py all` | Also the change impact analysis | About 23 hours |
+
+Level 3 leaves out the lines of GraphDB, the play of the world `worst` and the two calls of HermiT.
+The options `--graphdb`, `--worst` and `--hermit` add them. The times are from a run with the lines
+of GraphDB, so a run without them is shorter. On Linux and macOS, turn off the sleep of the machine
+first.
+
 ## 1. What you can compare
 
 A time depends on the machine. A derived triple does not. So the bundle has two kinds of result.
@@ -23,7 +46,7 @@ The evaluation runs are from one laptop: Windows 11, an Intel Core i7-1165G7 wit
 
 | Level | What you need |
 | --- | --- |
-| 1. Read and check the results | Python 3.12, and the packages of `requirements-lock.txt` |
+| 1. Read and check the results | Python 3.12, and the packages of `requirements-lock.txt`. A JDK is not necessary |
 | 2. Run a reduced evaluation | Also a JDK 11 or newer, and a network for the first use: the reasoner modules get their Java libraries from Maven Central |
 | 3. Run each evaluation | Also a quiet machine with 16 GB of memory. GraphDB 10.5.0 is necessary only for the lines of GraphDB. Download it from Ontotext: the bundle cannot ship it |
 
@@ -49,6 +72,10 @@ python replicate.py check
 The command takes about 4 minutes. It unpacks the three archives of the inputs, and it runs the
 self-tests, the checks of the three qualitative evaluations, the checks of the inputs against their
 manifests, and the report of each result folder. It prints one line for each call.
+
+If the machine has a JDK, the self-test of the runner also tests the rules under SWRL. For these
+tests, it gets the Java libraries of two reasoner modules from Maven Central at the first use.
+Without a JDK, the self-test leaves these tests out, and it passes.
 
 To read the numbers of one evaluation, run its report from the root of the bundle. A report reads
 a result folder and writes nothing.
@@ -113,7 +140,9 @@ differs between the shipped passes too, and the comparison leaves it out for the
 ## 5. Level 3: run each evaluation
 
 `docs/EVALS.md`, section 3, holds the commands of each step in their order, with the time of each
-one. `python tools/eval_all.py run` starts steps 1 to 10. On the machine of the evaluation runs,
+one. `python tools/eval_all.py run --new` starts steps 1 to 10 in a run of its own. Without
+`--new`, the tool goes on in the shipped run, which waits for HermiT. `python replicate.py all`
+gives the option itself. On the machine of the evaluation runs,
 these calls took about 34 hours without HermiT. The play of `worst` in step 7 took 12.5 hours of
 them, and step 9 took 12 hours.
 
@@ -130,7 +159,7 @@ commit of its own in step 4. So run level 3 in a clone of the bundle.
 | The calls ran at four commits | `state.json` names the commit of each call. Between these commits, only `tools/eval_all.py`, `tools/eval_audit.py`, documents, the records of the three proofs and two manifests of inputs changed. The folder of the play of `worst` names the commit of its first start, and the play went on at a later commit |
 | Two logs differ from their first form | In `7c.log` and `7d.log`, `<hub>` stands for the folder of the repository and `<home>` for the home folder of the user. `PACKAGE.json` names both files |
 | The two tools of the paper stop | `tools/plot_paper.py` draws the figures of the paper, and `tools/tables_paper.py` writes the tables of its supplement. Until step 11 of `docs/EVALS.md`, the first one names no result folder, and the second one expects the counts of an earlier revision of OntoGSN. So each one ends with a message and the exit code 1. Give each one a folder with `-o`: without it, the tool writes into a folder beside the bundle. The plot tool of each evaluation (`tools/plot_reasoners.py`, `tools/plot_databases.py`, `tools/plot_audit.py`, `tools/plot_cia.py`) works |
-| Level 3 is not tested from the bundle | Levels 1 and 2 pass in the bundle on the machine of the evaluation runs. No call ran on a second machine |
+| Level 3 is not tested from the bundle | Levels 1 and 2 pass in the bundle on the machine of the evaluation runs, and level 1 passes in a new clone there. The installation of `python replicate.py all` is tested on Windows only. No call ran on a second machine |
 
 ## 7. License
 

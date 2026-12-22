@@ -2,6 +2,10 @@
 """
 replicate.py -- check the bundle, run a reduced evaluation, and compare it with the shipped results.
 
+    python replicate.py all                 install, then level 1, level 2 and level 3, one after the other
+    python replicate.py all --level 2       install, then level 1 and level 2
+    python replicate.py all --to 10c        level 3 up to the call 10c: all but the change impact analysis
+    python replicate.py install             the Python packages, and a JDK when the machine has none
     python replicate.py unpack              unpack the three archives of the inputs
     python replicate.py check               the self-tests, the checks of the documents and of the inputs, and each report
     python replicate.py n1                  a reduced evaluation over the world n1, into replicated/, and the comparison
@@ -11,8 +15,28 @@ replicate.py -- check the bundle, run a reduced evaluation, and compare it with 
 This tool measures nothing itself. It starts the verbs of the evaluation
 tools, as `docs/EVALS.md`, section 3, names them, and it reads their records.
 
+`all` needs Python, git and a network, and nobody at the machine. It writes
+each line also into `replicated/all.log`. A level that passed does not run
+again, unless `--again` says so. After a break, the same command goes on.
+
+* `install` makes a virtual environment in `.venv/`, unless one is active,
+  and installs the packages of `requirements-lock.txt` there. If the exact
+  versions do not install on this Python, it takes `requirements.txt` and
+  says so. If the machine has no JDK 11 or newer, it gets the JDK 18 of
+  Eclipse Temurin into `.jdk/` and compares its checksum. Each verb of this
+  tool then finds that JDK.
+* Level 3 is `python tools/eval_all.py run`, in a new run of its own beside
+  the shipped one. It is for a clone of the bundle: the tool records the
+  commit, and it makes two commits there. Without options, it leaves out
+  three parts: the lines of GraphDB, the play of the world `worst` and the
+  two calls of HermiT. `--graphdb`, `--worst` and `--hermit` add them.
+  `--to` names the last call or step. After level 3, `compare` also reads
+  the result folders of that run.
+
 `check` needs Python and the packages of `requirements-lock.txt`. It writes
-nothing but the unpacked inputs.
+nothing but the unpacked inputs. With a JDK on the machine, the self-test of
+the runner also tests the rules under SWRL, and the reasoner modules get
+their Java libraries at the first use.
 
 `n1` also needs a JDK 11 or newer, and a network for the first use of a
 reasoner. It runs each evaluation in a small form: each rule alone over its
@@ -39,12 +63,17 @@ from __future__ import annotations
 
 import argparse
 import glob
+import hashlib
 import json
 import os
+import platform
+import re
 import shutil
 import subprocess
 import sys
+import tarfile
 import time
+import urllib.request
 import zipfile
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
@@ -60,6 +89,21 @@ ARCHIVES = {
 }
 
 LINES = 'sparql,openllet,swrlapi,hermit'
+
+#: Where `install` puts the packages and a JDK. The `.gitignore` of the bundle names both.
+VENV = os.path.join(ROOT, '.venv')
+JDK = os.path.join(ROOT, '.jdk')
+#: The oldest Java that the reasoner modules take, and the Java of the evaluation runs.
+MIN_JAVA, JAVA = 11, 18
+#: The list of the JDK packages of Eclipse Temurin: the Java version, the processor, the system.
+TEMURIN = ('https://api.adoptium.net/v3/assets/latest/%d/hotspot?architecture=%s&image_type=jdk&os=%s'
+           '&vendor=eclipse')
+#: The record of `all`: the levels that passed.
+DONE = os.path.join(OUT, 'all.json')
+#: The statuses of a call of level 3 that ended.
+ENDED = ('ok', 'bad', 'skipped')
+#: The file that `log` also writes, while `all` runs.
+_LOG = []
 
 #: The proofs of the qualitative evaluations: the call, and the files that it writes again.
 PROOFS = (
@@ -124,7 +168,13 @@ PARTS = (
 
 
 def log(text=''):
-    print(text, flush=True)
+    try:
+        print(text, flush=True)
+    except UnicodeEncodeError:
+        print(text.encode('ascii', 'replace').decode('ascii'), flush=True)
+    for file in _LOG:
+        file.write(text + '\n')
+        file.flush()
 
 
 def _call(arguments, quiet=True):
@@ -297,23 +347,57 @@ def _exact(record, kind):
     return {name: _value(record, name) for name in KINDS[kind]['exact']}
 
 
+def _package():
+    with open(os.path.join(ROOT, 'PACKAGE.json'), encoding='utf-8') as f:
+        return json.load(f)
+
+
+def _own(area='*'):
+    """The result folders that the bundle did not ship: those of level 3 on
+    this machine."""
+    shipped = set(_package()['result_folders'])
+    found = []
+    for folder in sorted(glob.glob(os.path.join(ROOT, 'evaluation', area, '*' + os.sep))):
+        name = os.path.relpath(folder, ROOT).replace(os.sep, '/').rstrip('/')
+        if name not in shipped and os.path.basename(name)[:8].isdigit():
+            found.append(name)
+    return found
+
+
+def _own_parts():
+    """Each result folder of level 3 that holds records, with their kind."""
+    parts = []
+    for folder in _own():
+        area, name = folder.split('/')[1:3]
+        kind = 'catalog' if name.endswith('-catalog') else area
+        if kind in KINDS:
+            parts.append((folder, kind, os.path.join(ROOT, *folder.split('/'), KINDS[kind]['file'])))
+    return parts
+
+
+_SHIPPED = {}
+
+
 def _shipped(kind):
     """The shipped cells of a kind: for each key, the exact values of each
-    record, with its folder."""
-    cells = {}
+    record, with its folder. `PACKAGE.json` names the shipped folders."""
+    if kind in _SHIPPED:
+        return _SHIPPED[kind]
+    cells, shipped = {}, set(_package()['result_folders'])
     for path in sorted(glob.glob(os.path.join(ROOT, *KINDS[kind]['shipped'].split('/')))):
         folder = os.path.relpath(os.path.dirname(path), ROOT).replace(os.sep, '/')
-        if kind == 'reasoners' and folder.endswith('-catalog'):
+        if folder not in shipped or (kind == 'reasoners' and folder.endswith('-catalog')):
             continue
         for record in _records(path):
             cells.setdefault(_key(record, kind), []).append((folder, _exact(record, kind)))
+    _SHIPPED[kind] = cells
     return cells
 
 
 def compare():
     total, good = {'same': 0, 'differs': 0, 'new': 0}, True
-    for name, kind, _call in PARTS:
-        path = os.path.join(OUT, name, KINDS[kind]['file'])
+    reduced = [(name, kind, os.path.join(OUT, name, KINDS[kind]['file'])) for name, kind, _call in PARTS]
+    for name, kind, path in reduced + _own_parts():
         if not os.path.isfile(path):
             continue
         shipped, seen, counts, notes, free = _shipped(kind), set(), {'same': 0, 'differs': 0, 'new': 0}, [], {}
@@ -343,6 +427,8 @@ def compare():
             counts['differs' if wrong else 'same'] += 1
         log('%-10s %4d cells: %d the same, %d differ, %d without a shipped cell'
             % (name, len(seen), counts['same'], counts['differs'], counts['new']))
+        # A folder of level 3 can hold only cells that the bundle does not ship, such as those of HermiT.
+        lacks = not counts['same'] and (name, kind, path) in reduced
         for field, cells in sorted(free.items()):
             log('    %s is not compared in %d cells: it differs between the shipped records of the cell too'
                 % (field, cells))
@@ -350,21 +436,281 @@ def compare():
             log('    ' + note)
         if len(notes) > 25:
             log('    and %d more lines' % (len(notes) - 25))
-        if counts['differs'] or not counts['same']:
+        if counts['differs'] or lacks:
             good = False
         for word in total:
             total[word] += counts[word]
     if not any(total.values()):
-        log('replicated/ holds no record: run python replicate.py n1')
+        log('no record of a reduced evaluation and none of level 3: run python replicate.py n1')
         return 1
     log('in all: %d cells the same, %d differ, %d without a shipped cell'
         % (total['same'], total['differs'], total['new']))
     return 0 if good else 1
 
+# ------------------------------------------------------------------ install
+
+def _tool(name):
+    """The path of `java` or `javac`, as the reasoner modules look for it:
+    JAVA_HOME first, then the PATH."""
+    exe = name + ('.exe' if os.name == 'nt' else '')
+    home = os.environ.get('JAVA_HOME')
+    if home and os.path.isfile(os.path.join(home, 'bin', exe)):
+        return os.path.join(home, 'bin', exe)
+    return shutil.which(name)
+
+
+def _java_version():
+    """The Java version of the JDK that the tools find, or 0."""
+    java, javac = _tool('java'), _tool('javac')
+    if not java or not javac:
+        return 0
+    out = subprocess.run([java, '-version'], capture_output=True, text=True)
+    found = re.search(r'version "(\d+)(?:\.(\d+))?', out.stderr + out.stdout)
+    major = int(found.group(1)) if found else 0
+    return int(found.group(2)) if major == 1 and found.group(2) else major
+
+
+def _jdk_home(folder):
+    """The folder under `folder` that holds `bin/java` and `bin/javac`, or None."""
+    exe = '.exe' if os.name == 'nt' else ''
+    for here, _folders, files in os.walk(folder):
+        if os.path.basename(here) == 'bin' and 'java' + exe in files and 'javac' + exe in files:
+            return os.path.dirname(here)
+    return None
+
+
+def _use_jdk():
+    """Make the tools find a JDK. When the machine has none that is new
+    enough, JAVA_HOME names the one of `.jdk/`. Returns the Java version, or 0."""
+    version = _java_version()
+    if version >= MIN_JAVA:
+        return version
+    home = _jdk_home(JDK) if os.path.isdir(JDK) else None
+    if home:
+        os.environ['JAVA_HOME'] = home
+        return _java_version()
+    return 0
+
+
+def _fetch_jdk():
+    """Get the JDK of Eclipse Temurin into `.jdk/`, and compare its checksum."""
+    system = {'win32': 'windows', 'linux': 'linux', 'darwin': 'mac'}.get(sys.platform)
+    machine = {'amd64': 'x64', 'x86_64': 'x64', 'arm64': 'aarch64', 'aarch64': 'aarch64'}.get(
+        platform.machine().lower())
+    if not system or not machine:
+        log('FAILED         no JDK of Eclipse Temurin for %s on %s' % (sys.platform, platform.machine()))
+        return False
+    def ask(address):
+        # The service refuses the client name of urllib.
+        return urllib.request.urlopen(urllib.request.Request(address, headers={'User-Agent': 'replicate.py'}),
+                                      timeout=60)
+
+    try:
+        with ask(TEMURIN % (JAVA, machine, system)) as reply:
+            package = json.load(reply)[0]['binary']['package']
+        os.makedirs(JDK, exist_ok=True)
+        path, digest, got = os.path.join(JDK, package['name']), hashlib.sha256(), 0
+        log('               a JDK %d: %s, %d MB' % (JAVA, package['name'], package['size'] // 1000000))
+        with ask(package['link']) as reply, open(path, 'wb') as file:
+            while True:
+                block = reply.read(1 << 20)
+                if not block:
+                    break
+                file.write(block)
+                digest.update(block)
+                if got // 50000000 != (got + len(block)) // 50000000:
+                    log('               %d MB' % ((got + len(block)) // 1000000))
+                got += len(block)
+    except (OSError, ValueError, LookupError) as error:
+        log('FAILED         the JDK did not arrive: %s' % error)
+        return False
+    if digest.hexdigest() != package['checksum']:
+        os.remove(path)
+        log('FAILED         the checksum of %s is not the one that Eclipse Temurin names' % package['name'])
+        return False
+    if path.endswith('.zip'):
+        with zipfile.ZipFile(path) as archive:
+            archive.extractall(JDK)
+    else:
+        with tarfile.open(path) as archive:
+            try:
+                archive.extractall(JDK, filter='tar')
+            except TypeError:  # a Python before the filters
+                archive.extractall(JDK)
+    os.remove(path)
+    return True
+
+
+def _python():
+    """The Python that runs the tools: this one inside a virtual environment,
+    and the one of `.venv/` otherwise."""
+    if sys.prefix != sys.base_prefix:
+        return sys.executable
+    python = os.path.join(VENV, 'Scripts', 'python.exe') if os.name == 'nt' else os.path.join(VENV, 'bin', 'python')
+    if not os.path.isfile(python):
+        made = subprocess.run([sys.executable, '-m', 'venv', VENV])
+        if made.returncode or not os.path.isfile(python):
+            log('NOTE           python -m venv failed, so the packages go to this Python')
+            return sys.executable
+    return python
+
+
+def install():
+    """Install the packages and make sure of a JDK. Returns the Python that
+    runs the tools, or None when a part is missing."""
+    if sys.version_info[:2] != (3, 12):
+        log('NOTE           this is Python %d.%d, and the evaluation runs used Python 3.12' % sys.version_info[:2])
+    python, good = _python(), False
+    for name in ('requirements-lock.txt', 'requirements.txt'):
+        done = subprocess.run([python, '-m', 'pip', 'install', '--disable-pip-version-check', '-q', '-r',
+                               os.path.join(ROOT, name)], cwd=ROOT)
+        if done.returncode == 0:
+            good = True
+            log('ok             the packages of %s, in %s' % (name, os.path.dirname(os.path.dirname(python))))
+            if name == 'requirements.txt':
+                log('NOTE           the exact versions of requirements-lock.txt do not install on this Python, so '
+                    'the versions differ from those of the evaluation runs')
+            break
+    if not good:
+        log('FAILED         pip installs neither requirements-lock.txt nor requirements.txt')
+    version = _use_jdk()
+    if not version and _fetch_jdk():
+        version = _use_jdk()
+    if version:
+        log('ok             a JDK %d: %s' % (version, _tool('java')))
+    else:
+        log('FAILED         no JDK %d or newer. Install one, for example from https://adoptium.net, and put it on '
+            'the PATH or set JAVA_HOME' % MIN_JAVA)
+    return python if good and version else None
+
+
+# ---------------------------------------------------------------------- all
+
+def _stream(arguments, env):
+    """Start a tool, and pass each line of its output on. Returns its exit code."""
+    process = subprocess.Popen([sys.executable, os.path.join(TOOLS, arguments[0])] + arguments[1:], cwd=ROOT,
+                               stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, env=env,
+                               text=True, encoding='utf-8', errors='replace', bufsize=1)
+    for line in process.stdout:
+        log(line.rstrip('\n'))
+    return process.wait()
+
+
+def _run_state():
+    """The folder of the run of level 3 on this machine and the state of its calls, or (None, {})."""
+    runs = _own('all')
+    if not runs:
+        return None, {}
+    try:
+        with open(os.path.join(ROOT, *runs[-1].split('/'), 'state.json'), encoding='utf-8') as f:
+            return runs[-1], json.load(f).get('calls', {})
+    except (OSError, ValueError):
+        return runs[-1], {}
+
+
+def full(args):
+    """Level 3: each evaluation, in a run of its own beside the shipped one."""
+    if not os.path.exists(os.path.join(ROOT, '.git')):
+        log('FAILED         level 3 needs a clone of the bundle: its tool records the commit, and it makes two commits')
+        return 1
+    folder, calls = _run_state()
+    if '10e' in calls and all(call.get('status') in ENDED for call in calls.values()):
+        log('ok             level 3 ended before, in %s' % folder)
+        return 0
+    # Without --new, the tool goes on in the newest run, and the newest run of a new clone is the shipped one.
+    arguments = ['eval_all.py', 'run'] + ([] if folder else ['--new'])
+    arguments += ([] if args.graphdb else ['--no-graphdb']) + ([] if args.worst else ['--no-worst'])
+    arguments += ([] if args.hermit else ['--skip', 'hermit']) + (['--to', args.to] if args.to else [])
+    env = dict(os.environ, PYTHONUNBUFFERED='1', PYTHONIOENCODING='utf-8')
+    named = subprocess.run(['git', '-C', ROOT, 'config', 'user.name'], capture_output=True, text=True)
+    if not named.stdout.strip():
+        # The two commits of the tool stay in this clone, and they need a name.
+        env.update(GIT_AUTHOR_NAME='replication', GIT_AUTHOR_EMAIL='replication@localhost',
+                   GIT_COMMITTER_NAME='replication', GIT_COMMITTER_EMAIL='replication@localhost')
+    log('python tools/%s' % ' '.join(arguments))
+    code = _stream(arguments, env)
+    folder, calls = _run_state()
+    bad = sorted(id for id, call in calls.items() if call.get('status') == 'bad')
+    log('level 3 ended with the exit code %d, in %s%s' % (code, folder, '. Calls with a bad outcome: %s'
+                                                         % ', '.join(bad) if bad else ''))
+    return code
+
+
+def _awake(on):
+    """Keep Windows from sleep while `all` runs."""
+    if os.name == 'nt':
+        import ctypes
+        ctypes.windll.kernel32.SetThreadExecutionState(0x80000000 | (0x00000001 if on else 0))
+
+
+def everything(args):
+    if not args.no_install:
+        python = install()
+        if python is None:
+            return 1
+        if os.path.normcase(os.path.realpath(python)) != os.path.normcase(os.path.realpath(sys.executable)):
+            # The packages are in the virtual environment, so its Python runs the levels.
+            return subprocess.call([python, os.path.abspath(__file__)] + sys.argv[1:] + ['--no-install'], cwd=ROOT)
+    os.makedirs(OUT, exist_ok=True)
+    done = {}
+    if os.path.isfile(DONE) and not args.again:
+        with open(DONE, encoding='utf-8') as f:
+            done = json.load(f)
+    stages = [('1', 'level 1: the shipped results, checked', check),
+              ('2', 'level 2: the reduced evaluation, compared', lambda: n1([], args.lines)),
+              ('3', 'level 3: each evaluation', lambda: full(args))][:args.level]
+    outcome = []
+    _awake(True)
+    try:
+        with open(os.path.join(OUT, 'all.log'), 'a', encoding='utf-8', newline='\n') as file:
+            _LOG.append(file)
+            log('')
+            log('# %s  python replicate.py %s' % (time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()),
+                                                 ' '.join(sys.argv[1:])))
+            for key, what, stage in stages:
+                if done.get(key):
+                    outcome.append(('ok before', what))
+                    continue
+                log('')
+                log('--- %s' % what)
+                code = stage()
+                outcome.append(('ok' if code == 0 else 'exit %d' % code, what))
+                if key != '3':
+                    done[key] = code == 0
+                    with open(DONE, 'w', encoding='utf-8', newline='\n') as f:
+                        json.dump(done, f)
+            if args.level == 3:
+                log('')
+                log('--- the exact values of level 2 and of level 3, compared with the shipped results')
+                outcome.append(('ok' if compare() == 0 else 'differs', 'the comparison'))
+            log('')
+            for word, what in outcome:
+                log('%-10s %s' % (word, what))
+            log('the log: replicated/all.log')
+            _LOG.clear()
+    except KeyboardInterrupt:
+        _LOG.clear()
+        log('')
+        log('a break. The same command goes on.')
+        return 130
+    finally:
+        _awake(False)
+    return 0 if all(word.startswith('ok') for word, _what in outcome) else 1
+
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     verbs = ap.add_subparsers(dest='verb', required=True)
+    p = verbs.add_parser('all', help='install, then level 1, level 2 and level 3, one after the other')
+    p.add_argument('--level', type=int, choices=(1, 2, 3), default=3, help='the last level (default: %(default)s)')
+    p.add_argument('--to', help='level 3: the last call or step, as python tools/eval_all.py run --to takes it')
+    p.add_argument('--graphdb', action='store_true', help='level 3: also the lines of GraphDB, which must answer')
+    p.add_argument('--worst', action='store_true', help='level 3: also the play of the world worst')
+    p.add_argument('--hermit', action='store_true', help='level 3: also the two calls of HermiT')
+    p.add_argument('--lines', default=LINES, help='level 2: the lines of the reasoners (default: %(default)s)')
+    p.add_argument('--again', action='store_true', help='run a level again that passed before')
+    p.add_argument('--no-install', action='store_true', help='leave the installation out')
+    verbs.add_parser('install', help='the Python packages, and a JDK when the machine has none')
     verbs.add_parser('unpack', help='unpack the three archives of the inputs')
     verbs.add_parser('check', help='the self-tests, the checks of the documents and of the inputs, and each report')
     p = verbs.add_parser('n1', help='a reduced evaluation over the world n1, and the comparison')
@@ -372,6 +718,11 @@ def main(argv=None):
     p.add_argument('--lines', default=LINES, help='the lines of the reasoners (default: %(default)s)')
     verbs.add_parser('compare', help='compare the folders of replicated/ with the shipped results')
     args = ap.parse_args(argv)
+    if args.verb == 'install':
+        return 0 if install() else 1
+    _use_jdk()
+    if args.verb == 'all':
+        return everything(args)
     if args.verb == 'unpack':
         return unpack()
     if args.verb == 'check':

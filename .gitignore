@@ -17,3 +17,7 @@ evaluation/audit/*/STOP
 
 # The result folders of a reduced evaluation: python replicate.py n1
 replicated/
+
+# What python replicate.py install makes: the Python packages, and a JDK when the machine has none.
+.venv/
+.jdk/
