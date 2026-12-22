@@ -386,7 +386,7 @@ class Audit:
             'A change of the domain or of the case reaches the claims that rest on it. The walk of the hub',
             '(`process/impact/`, %d reads) follows the argument from an artefact up to the top goals, and down' % len(walk),
             'from an element to its artefacts. Nothing runs the walk: the change impact analysis of',
-            '`process/impact/cia/` has reads of its own (`process/CLAUDE.md`). The vendored reads of the',
+            '`process/impact/cia/` has reads of its own (`evaluation/cia/README.md`). The vendored reads of the',
             'Augmentation answer the questions of a changed requirement, system, context, domain term, element',
             'or artefact, and Part 4 runs them.', '',
         ] + change

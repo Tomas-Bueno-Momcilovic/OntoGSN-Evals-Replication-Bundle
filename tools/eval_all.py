@@ -116,9 +116,12 @@ GROUPS = {'hermit': ('10d', '10e')}
 #: What no file differs in between the commit of step 4 and a call of HermiT.
 #: A call of HermiT plays no audit, so the audit evaluation is out too, and
 #: so are the documents under tools/ and process/, which change no measurement.
+#: A call of HermiT also loads neither the generator of docs/CQ-AUDIT.md, nor
+#: the selftest of the process, nor the README of the vendored OntoGSN.
 MEASURED = ('tools', 'process', 'vendor', 'world', 'hub.json', ':(exclude)tools/eval_all.py',
             ':(exclude)tools/eval_audit.py', ':(exclude,glob)tools/**/*.md',
-            ':(exclude,glob)process/**/*.md')
+            ':(exclude,glob)process/**/*.md', ':(exclude)tools/gen_cq_audit.py',
+            ':(exclude)tools/selftest_process.py', ':(exclude)vendor/ontogsn/README.md')
 #: The exit code of a call that paused: it goes on at the next start.
 #: `PAUSED` of tools/eval_audit.py has the same number.
 PAUSED = 75

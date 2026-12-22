@@ -266,7 +266,7 @@ ok(ALLOWED and not foreign, 'every term outside gsn: and gsnaug: that a query of
    % len(ALLOWED) + (': %s' % ', '.join(sorted(set(foreign))[:8]) if foreign else ''))
 
 print('\nThe registries')
-# The section "Query IDs" of CLAUDE.md: the file name of a query is its ID, and
+# `docs/QUERY-COMMENTS.md` states it: the file name of a query is its ID, and
 # each registry has one row per query of its folders. Outside vendor/ and
 # process/ontogsn/ the scope is RSC or CM.
 HUB_ID = re.compile(r'^(RQ|WQ|RL)-(RSC|CM)-[a-z0-9]+(?:_[a-z0-9]+)*$')

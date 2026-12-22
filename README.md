@@ -33,6 +33,9 @@ Install the packages from the root of the bundle:
 pip install -r requirements-lock.txt
 ```
 
+`requirements-lock.txt` holds the exact versions of the evaluation runs. `requirements.txt` holds
+the floor of each package, for an installation with newer versions.
+
 `evaluation/libraries.json` names each Java library of the evaluation runs, with its size and its
 SHA-256. After the first use, the libraries are in `tools/reasoners/.cache/lib/`, and you can
 compare them with that file.
@@ -126,7 +129,7 @@ commit of its own in step 4. So run level 3 in a clone of the bundle.
 | 78 cells of Quant3 do not end | Under the version `swrl` with the rule setting `all`, the SWRLAPI fills its heap of 8 GB in each of the 39 cells over `n20`, and Openllet has a `StackOverflowError` in each of the 39 cells over `worst`. Each `sparql` cell ends. These cells are results. A call that holds one ends with the exit code 1 |
 | The calls ran at four commits | `state.json` names the commit of each call. Between these commits, only `tools/eval_all.py`, `tools/eval_audit.py`, documents, the records of the three proofs and two manifests of inputs changed. The folder of the play of `worst` names the commit of its first start, and the play went on at a later commit |
 | Two logs differ from their first form | In `7c.log` and `7d.log`, `<hub>` stands for the folder of the repository and `<home>` for the home folder of the user. `PACKAGE.json` names both files |
-| The figures of the paper | The bundle holds the plot tool of each evaluation (`tools/plot_*.py`), and not yet the tool that draws the figures of the paper from the result folders |
+| The two tools of the paper stop | `tools/plot_paper.py` draws the figures of the paper, and `tools/tables_paper.py` writes the tables of its supplement. Until step 11 of `docs/EVALS.md`, the first one names no result folder, and the second one expects the counts of an earlier revision of OntoGSN. So each one ends with a message and the exit code 1. Give each one a folder with `-o`: without it, the tool writes into a folder beside the bundle. The plot tool of each evaluation (`tools/plot_reasoners.py`, `tools/plot_databases.py`, `tools/plot_audit.py`, `tools/plot_cia.py`) works |
 | Level 3 is not tested from the bundle | Levels 1 and 2 pass in the bundle on the machine of the evaluation runs. No call ran on a second machine |
 
 ## 7. License

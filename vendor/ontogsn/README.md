@@ -61,40 +61,9 @@ The case names the ontology by its IRI
 (`owl:imports <https://w3id.org/OntoGSN/ontology>`), and not by a path of
 this copy.
 
-## Refreshing
-
-1. Run `python tools/eval_impact.py <evaluated> <new>` before the copy. It
-   says which evaluations the new revision makes stale (root `CLAUDE.md`,
-   "Checks").
-2. Copy these files from the commit of `OntoGSN_fortiss` to the same path
-   under `vendor/ontogsn/`: `ontology/ontogsn-main.ttl`,
-   `ontology/shapes/ontogsn-main-shapes.ttl`, the folder `ontology/queries/`
-   with `rules/`, the registry and the READMEs, and from `augmentation/` the
-   ontology `ontogsn-augmentation.ttl`, `shapes/ontogsn-augmentation-shapes.ttl`,
-   the folder `queries/` with `rules/`, `derivations/`, the registry and the
-   READMEs, `README.md` and `HOW-TO.md`. Take the files from the commit, for
-   example with `git archive`, and not from the working tree.
-3. Update the rows `Revision` and `Vendored` and the counts above. Name the
-   upstream revision in the commit message. Say there what the refresh
-   changes for the hub. This file describes the vendored revision only, and
-   the commits hold the record of each refresh.
-4. Run `python tools/selftest_process.py`, `python tools/selftest_runner.py`
-   and `python tools/gen_cq_audit.py --check`. The selftest of the runner
-   makes sure that every selected rule still has its SPARQL and its SWRL
-   twin, and that the selection of the process runs. A new text of a
-   registry makes `docs/CQ-AUDIT.md` stale: `python tools/gen_cq_audit.py`
-   writes it again.
-5. `python tools/tables_paper.py` stops when the count of the rules, the
-   reads or the writes is not the count that it expects (`EXPECT`). It also
-   stops when a rule of OntoGSN-Main has no section in `RULE_SECTIONS`. Copy
-   the section from `development/design/ontogsn-design-sections.ttl` of the
-   new revision.
-
 Some files here can have an improved copy under `process/ontogsn/`, at the
 same path, which replaces them wherever they run. Its README lists each copy
-and what it changes. After a refresh, compare each copy with its new vendored
-file. Delete the copy when upstream has the fix, and otherwise carry the
-fix over to the new upstream text.
+and what it changes.
 
 ## Not vendored
 
