@@ -5,7 +5,7 @@ Three reasoners are Java libraries (the SWRLAPI, Openllet, HermiT). Each gets
 * its libraries, which Maven copies once into `<cache>/lib/<name>/` from the
   file `java/<name>/pom.xml`,
 * its bridge, a small Java program of `java/`, compiled once into
-  `<cache>/classes/<name>/`,
+  `<cache>/classes/<name>/`, for the oldest Java that this module takes,
 * one process per session: the bridge reads the ontology once, and then one
   data file per pass. For each pass it writes the inferred triples as
   N-Triples, and prints one line of JSON with its times (`Bridge`).
@@ -170,19 +170,22 @@ def _java_home(java):
 
 def classes(name, sources):
     """The folder with the compiled bridge of a reasoner. `sources` are file
-    names of `java/`. Compiles on the first call and when a source changes."""
+    names of `java/`. Compiles on the first call and when a source or MIN_JAVA
+    changes. The classes are for MIN_JAVA, so they run on each JDK that `jdk`
+    takes, also when it is not the JDK that compiled them."""
     lib = libraries(name)
     out_dir = os.path.join(CACHE, 'classes', name)
     paths = [os.path.join(JAVA_DIR, s) for s in sources]
     stamp = os.path.join(out_dir, '.src.sha256')
-    digest = _digest(paths)
+    digest = '%s release %d' % (_digest(paths), MIN_JAVA)
     if not _current(stamp, digest):
         _java, javac = jdk()
         if os.path.isdir(out_dir):
             shutil.rmtree(out_dir)
         os.makedirs(out_dir)
-        out = subprocess.run([javac, '-nowarn', '-encoding', 'UTF-8', '-cp', os.path.join(lib, '*'),
-                              '-d', out_dir] + paths, capture_output=True, text=True, errors='replace')
+        out = subprocess.run([javac, '--release', str(MIN_JAVA), '-nowarn', '-encoding', 'UTF-8',
+                              '-cp', os.path.join(lib, '*'), '-d', out_dir] + paths,
+                             capture_output=True, text=True, errors='replace')
         if out.returncode != 0:
             raise ReasonerError('the bridge of %s does not compile:\n%s' % (name, out.stderr[-3000:]))
         _mark(stamp, digest)
