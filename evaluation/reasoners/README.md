@@ -5,7 +5,18 @@ of the reasoners, and the first quantitative evaluation, the GSN operations.
 The tool is `tools/eval_reasoners.py`. `tools/reasoners/README.md`, "The
 evaluation", holds the rules of the measurement.
 
-The folder holds no result yet. Each call writes one result folder.
+Each call writes one result folder.
+
+| Result folder | What it holds |
+| --- | --- |
+| `20261213T200011Z-expect/` | Pre-check: each rule alone, one pass |
+| `20261213T201808Z-vote/` | Pre-check: the vote |
+| `20261213T202013Z-agree/` | Pre-check: the agreement over six states of `n5` |
+| `20261213T231632Z-run/` | Quant1: each rule alone and all rules in one pass, over the rule data |
+| `20261219T185851Z-run/` | Quant1: the rules of the audit over the worlds |
+| `20261219T180932Z-catalog/` | Quant1: the reads and the writes of the catalog |
+
+`docs/EVALS.md`, sections 4.1 and 4.4, holds the results.
 
 | Step | Call of `tools/eval_reasoners.py` | Result folder |
 | --- | --- | --- |

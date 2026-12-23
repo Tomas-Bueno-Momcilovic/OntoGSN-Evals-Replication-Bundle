@@ -479,6 +479,13 @@ reads the value false.
 `run` writes a result folder, `evaluation/cia/<UTC time>-run/`. A result
 folder is a record, and nobody edits it.
 
+| Result folder | What it holds |
+| --- | --- |
+| `20261219T194113Z-run/` | The three series under both versions and both rule settings, with 3 passes |
+| `20261220T025737Z-run/` | The diagnostic pass under `sparql`, with `--counts` |
+
+`docs/EVALS.md`, section 4.6, holds the results.
+
 | File | What it holds |
 | --- | --- |
 | `environment.json` | The machine, the versions of the software, the commit, the number of changed files outside the result folders (`null` without git), and the options |

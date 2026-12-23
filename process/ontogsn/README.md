@@ -19,14 +19,15 @@ The folder holds no copy. A vendored file without a copy here runs as it
 is.
 
 A copy holds no comments, apart from the `# name:` line of a rule and the
-`# expect:` line of a read. `docs/QUERY-COMMENTS.md` keeps the notes of each copy: the
+`# expect:` line of a read. The hub repository keeps the notes of each copy in its file of
+query comments, which the replication bundle leaves out: the
 `derived:` line with the vendored file and the upstream revision, the
 `change:` line with what differs, and the parts marked "added here".
 This table is the list of the files that the hub runs in another form
 than `OntoGSN_fortiss`. `development/TODO.md` of OntoGSN_fortiss holds
 what the hub asks of upstream.
 When upstream has a fix and `vendor/ontogsn/` is refreshed, delete the copy
-here and its section in `docs/QUERY-COMMENTS.md`.
+here and its section in the file of query comments.
 
 | Local file | Vendored file it replaces | What differs | Why |
 | --- | --- | --- | --- |

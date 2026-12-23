@@ -1,30 +1,25 @@
 # Findings
 
-This file holds what the early evaluations showed for the design of `docs/EVALS.md`. An early
-evaluation is a measurement, a trial or a check from before the final configuration. The early
-evaluations ran on earlier versions of OntoGSN and of the tools, and their records are outside the
-repository.
-
-A finding stays in this file only while it explains a part of the method: a parameter, a
-workaround, a guard or a limit. A number in this file gives the reason for such a part. It is no
-result of an evaluation. `docs/EVALS.md`, "Results", holds the results.
+This file explains the method of `docs/EVALS.md`: the reason of each parameter, each workaround,
+each guard and each limit. A number in this file comes from a result folder of the evaluations
+(`docs/EVALS.md`, section 2). `docs/EVALS.md`, "Results", holds the results.
 
 ## The parameters and their reasons
 
 | Parameter of `docs/EVALS.md` | Value | Reason |
 | --- | --- | --- |
-| The database | Oxigraph | It was the fastest store at every size, and its lead grew with the size (section "The stores") |
-| The reasoners of a play under `swrl` | Openllet for each rule that it runs, and the SWRLAPI with Drools for the rest | Openllet was the fastest SWRL engine for one rule and over a played world. Of the SWRL engines, only the SWRLAPI runs the rules that make a node (section "The reasoners") |
-| The heap of a Java reasoner | A limit of 8 GB in the pre-check of the reasoners and in Quant1 to Quant3 | One value for each measurement. The heap grows up to the limit, because a play under `swrl` has two Java sessions and a cell of Quant3 has three, on a machine with 15.7 GB. With the default heap of Java, the SWRLAPI filled the heap over `n20` with the domain data. A larger heap gives no other finding on this machine: with 8 GB, 2 of the 12 rules with a DifferentIndividualsAtom finished 1000 matches in the SWRLAPI, and one such rule needs 26 GB or more |
-| The timeout of a pass | 600 seconds | The slowest pass of HermiT that finished took 335 seconds. A shorter timeout can change an outcome |
-| The passes of a cell | 2 that do not count, then 5 measured | A warm session is much faster than a cold one: 2.6 against 10.3 seconds for the SWRLAPI over about 3,800 triples |
-| The passes of a slow cell | 1 that does not count, then 3 measured, when the first pass takes more than 30 seconds | By an estimate, fewer passes in the slow cells save about 2.9 of the 12.8 hours of the rule measurement |
-| The plays of a configuration | 3, and 1 for `worst` | Three plays of one configuration lay within 5 % of their median on a quiet machine. One play of `worst` takes hours |
-| The limit of noise | A factor of 1.5 between two engines | A play on a busy machine took up to 21 % more time than the median of its row |
+| The database | Oxigraph | It is the fastest store at every size: 52 to 59 times faster than rdflib, and 46 to 92 times faster than GraphDB (section "The stores") |
+| The reasoners of a play under `swrl` | Openllet for each rule that it runs, and the SWRLAPI with Drools for the rest | Openllet is the fastest SWRL engine for one rule up to 100 matches, and over each played world. Of the SWRL engines, only the SWRLAPI runs the rules that make a node (section "The reasoners") |
+| The heap of a Java reasoner | A limit of 8 GB in the pre-check of the reasoners and in Quant1 to Quant3 | One value for each measurement. The heap grows up to the limit, because a play under `swrl` has two Java sessions and a cell of Quant3 has three, on a machine with 15.7 GB. With 8 GB, the SWRLAPI fills the heap in 10 rules over 1000 matches, and in Quant3 over `n20` with all rules |
+| The timeout of a pass | 600 seconds | The slowest pass of HermiT that finished took 442 seconds. A shorter timeout can change an outcome |
+| The passes of a cell | 2 that do not count, then 5 measured | A warm session is faster than its start: the warm-up of the SWRLAPI takes 5.0 seconds, and a warm pass over `n1` 1.6 seconds |
+| The passes of a slow cell | 1 that does not count, then 3 measured, when the first pass takes more than 30 seconds | Fewer passes keep the measurement short. 34 cells of the rule data are slow, 30 of them of HermiT, and 2 cells over the worlds |
+| The plays of a configuration | 3, and 1 for `worst` | The three plays of a configuration lie within 6 % of their median, apart from `n1` under `sparql`. One play of `worst` takes 10.0 hours under `sparql` and 12.4 hours under `swrl` |
+| The limit of noise | A factor of 1.5 between two engines | A play differs from the median of its configuration by up to 25 %, in `n1` under `sparql` |
 | The rule data | 1, 10, 100 and 1000 matches of each rule | A played world makes only the 18 rules of the audit fire (section "The data") |
-| The rule loop | All selected rules after every activity, in rounds until a round changes nothing | With a test that leaves rules out, the two versions did not do the same work (section "The rule loop") |
+| The rule loop | All selected rules after every activity, in rounds until a round changes nothing | The two versions then do the same work (section "The rule loop") |
 | The input of Quant3 | The AC at the end of an audit cycle, with the cycle closed | Without the close, the doubt of a settled issue stays, and a change on that branch adds nothing (section "The change impact analysis") |
-| The rules of Quant3 | All 82 rules, and the rules of the analysis | Most rules that carry a change are not among the 18 rules of the audit |
+| The rules of Quant3 | All 82 rules, and the rules of the analysis | In the diagnostic pass, 9 rules of OntoGSN carry a change, and 7 of them are not among the 18 rules of the audit |
 
 ## The reasoners
 
@@ -43,32 +38,33 @@ The pre-check gives each reasoner all 82 rules in one set.
 
 - The 9 rules that make a node use the built-in `swrlx:makeOWLThing`. Only the SWRLAPI has it. GraphDB makes a blank node in its translation.
 - The 18 rules of the audit are all among the rules of Openllet. HermiT runs 14 of them.
+- A rule alone is a set of its own. Alone, Openllet runs 73 rules and HermiT 62.
 - A reasoner that runs a rule does not always derive the right result. So the pre-check also runs each rule alone against its expected triples, and lets the reasoners vote on each derived triple.
-- The profile `rules` gives a reasoner the declarations and the rules, and no other axiom. Then each reasoner answers the same question. The profile `full` gives it the whole ontology. The profile changed little for the time.
+- The profile `rules` gives a reasoner the declarations and the rules, and no other axiom. Then each reasoner answers the same question. The profile `full` gives it the whole ontology. In the agreement, each reasoner gives the reference triples under both profiles.
 
 ### Openllet
 
-- Openllet was the fastest SWRL engine for one rule alone, and it finished each of its rules at every number of matches.
+- Openllet is the fastest SWRL engine for one rule alone up to 100 matches, and it finishes each of its 73 rules at every number of matches.
 - Openllet 2.6.5 applies an atom with one variable twice, `p(?x, ?x)`, to every pair, when another rule of the set reads `p` with two variables. The cause is in its rule network: `AlphaEdgeNode.matches` accepts every atom of the property with two variables, and does not test that the two variables differ. The fault depends on the order of the two atoms.
 - So Openllet refuses the 3 cycle rules `RL-GSN-support_cycle_invalidation`, `RL-GSN-module_context_cycle_invalidation` and `RL-GSN-challenge_cycle_invalidation` beside their partners `..._cycle_relationship_invalidation` (`refuses` of `tools/reasoners/openllet.py`). Each rule alone is right.
-- A changed rule does not help. With `sameAs(?E, ?F)` in the place of the variable twice, Openllet and Drools miss a real cycle.
-- Openllet fails with all its rules in one pass over about 39,900 triples: a `java.lang.StackOverflowError` in `ATermUtils.makeList`.
+- Openllet fails with all its rules in one pass over 41,100 triples, which are 100 matches of each rule: a `java.lang.StackOverflowError` in `ATermUtils.makeList`. The same error ends each cell of Quant3 over `worst` under `swrl` with all rules.
 
 ### HermiT
 
 - HermiT 1.4.5.519 loses rule results when one rule sets a data property with a constant, for example `gsn:true true`, and another rule tests the same value. Its rule normalizer gives the value one internal class for all rules, and it states only the direction of the first use. If a rule body comes first, a rule head does not entail the value. If a rule head comes first, a rule body does not match a stated value.
 - HermiT takes the rules from a hash set, and the hash of a rule includes its annotations. So a change of an annotation can change which results HermiT loses.
-- `tools/reasoners/hermit.py` gives HermiT each body atom `p(?x, c)` as `p(?x, ?v), {c}(?v)`, which means the same (`body_constants`). With the rewrite, HermiT derived every value of the agreement and of the pass with all rules in a study. The rewrite showed no clear cost in time.
+- `tools/reasoners/hermit.py` gives HermiT each body atom `p(?x, c)` as `p(?x, ?v), {c}(?v)`, which means the same (`body_constants`). With the rewrite, HermiT derives the reference triples of the agreement, and each expected triple of the pass with all rules over one match.
 - HermiT skips 28 of the 82 rules: the 9 rules that make a node, 11 rules whose body and head hold the same data property with the same constant, and 8 more beside rules that test a derived data property with other constants (`refuses` of `tools/reasoners/hermit.py`).
-- HermiT is slow on large inputs. Over 1000 matches of one rule, several of its rules pass the timeout, and its time grows by more than 100 times for 10 times the data with all rules in one pass. These cells stay in Quant1, because a slow engine is a finding.
+- HermiT is slow on large inputs. Over 1000 matches of one rule, 10 of its rules pass the timeout. With all rules in one pass, it takes 50.8 seconds over one match of each rule, and it passes the timeout over 10 matches. Over the worlds, its pass takes 2.1 seconds in `n1` and 385 seconds in `n20`, and it passes the timeout over `worst`. These cells stay in Quant1, because a slow engine is a finding.
 - HermiT names itself `HermiT 1.4.1.513`, because its `getReasonerVersion` returns that version. The jar is 1.4.5.519, and `environment.json` of a result folder names 1.4.5.519.
 
 ### The SWRLAPI with Drools
 
-- The SWRLAPI holds the statement that all individuals differ as one fact per pair of individuals: 1.6 to 6 KB of heap for each pair. The 12 rules with a DifferentIndividualsAtom need the statement. One such rule over 1000 matches fills a heap of 4 GB.
+- The SWRLAPI holds the statement that all individuals differ as one fact per pair of individuals. A rule with a DifferentIndividualsAtom needs the statement. In the rule data, 3 rules run with it, and each one finishes 1000 matches.
+- 10 other rules fill the heap of 8 GB over 1000 matches (`docs/EVALS.md`, section 4.7). The records name the error, and not its cause.
 - The SWRLAPI takes no comparison of names in the place of these facts: its built-in `swrlb:notEqual` refuses an individual.
 - `swrlb:notEqual` also refuses a string without a datatype, which the SWRLAPI reads as `rdf:PlainLiteral`. A rule of the analysis passes both values through `swrlb:stringConcat` first, which gives an `xsd:string`.
-- Each pass creates a new rule engine, because one engine for many passes gave wrong results. So a pass has a floor of about 1 to 2 seconds.
+- Each pass creates a new rule engine, because one engine for many passes gives wrong results. So a pass has a floor: about 1.3 seconds for one rule with one match, of which the reasoning phase is 14 milliseconds.
 - Drools gives a node that a rule makes a random name in each pass. So each pass makes every node again. The runner gives such a node the name that the SPARQL twin of the rule gives it (`Maker`, `made_name` and `name_nodes` of `tools/ac/rules.py`). With the stable name, the passes of the two reasoners end, and a node has one name under both versions.
 - A graph can hold a relationship node for a link already. A SWRL rule cannot test that, so the runner takes the node of the graph for the new node (`Maker.known`).
 
@@ -76,8 +72,8 @@ The pre-check gives each reasoner all 82 rules in one set.
 
 - A head variable without a binding in the body becomes a blank node in the rule format of GraphDB. The new node was a match of the confidence rules again, so GraphDB derived without an end. The guard `schema:identifier(?R1, ?ID)` in the body of these rules stops the loop, and OntoGSN holds it.
 - With the guard, a confidence moves one step only, and a stated relationship without a `schema:identifier` does not match.
-- The timeout of GraphDB applies to each HTTP call, and not to a whole pass.
-- Each write to the repository of GraphDB takes about 0.2 to 0.5 seconds, also for one triple. This varies by more than a rule costs over a small input. So the reasoning phase of GraphDB is its pass less the pass of the line `graphdb-load`, which loads the same input without rules.
+- The timeout of GraphDB applies to each HTTP call, and not to a whole pass. So the pass with all rules over 1000 matches ends after 722 seconds.
+- A write to the repository of GraphDB costs more than a rule over a small input: a pass over one rule with one match takes about 0.36 seconds, and its reasoning phase about 5 milliseconds. So the reasoning phase of GraphDB is its pass less the pass of the line `graphdb-load`, which loads the same input without rules.
 
 ### owlready2 with Pellet
 
@@ -102,10 +98,8 @@ The pre-check gives each reasoner all 82 rules in one set.
 
 ## The SWRL version of a play
 
-A reasoner alone does not play an audit cycle to a right end. A log that was recorded under
-SPARQL did not replay under SWRL, and a play under SWRL ended with goals that were true and false.
 The version `swrl` runs no rule in its SPARQL form, because that defeats the purpose of the
-comparison. Code of the runner complements the reasoners.
+comparison. Code of the runner complements the reasoners where SWRL lacks a means.
 
 | Part of the runner | What it does | What SWRL lacks |
 | --- | --- | --- |
@@ -114,15 +108,16 @@ comparison. Code of the runner complements the reasoners.
 | The pointer `gsnaug:currentReport` | The write of a validation report sets one link from the artefact to the report. The rules of the groups `truth_from_report` and `validity_from_report` read the link | "The newest" |
 
 - A write can state a triple that a rule inferred before. So under `swrl`, the runner reads what a write states before the write, and counts those triples as asserted. The report shows that read apart.
-- The reasoners get only the asserted triples that a rule names, about a quarter of the graph (`Reasoners.named`). A triple that no rule names cannot take part in a match under the profile `rules`. Before this, the transfer of the graph was 85 % of a pass.
-- In a play, the bridge of Openllet and of HermiT keeps the data from one pass to the next (`keep_data` of `tools/reasoners/_owlapi.py`). A pass sends the lines that are new and the lines that left: about 30 lines in place of about 630, in plays of `n1` and `n5`. The reasoner gets the same axioms, and `tools/reasoners/smoke.py --session` compares them. The rule time under `swrl` is 20 to 30 % shorter in `n1` and `n5`. Without kept data, the parse, the add and the removal of the data are about 40 % of a pass of Openllet over the graph at the end of `n1`, and about 3 % of a pass of the SWRLAPI.
-- A bridge that keeps the data only between the passes of one box saves no time: a box has about one pass per session. So the bridge keeps the data from one box to the next, and a pass also sends the lines that left.
+- The reasoners get only the asserted triples that a rule names: 26 to 31 % of the graph in the plays of Quant2 (`Reasoners.named`). A triple that no rule names cannot take part in a match under the profile `rules`.
+- In a play, the bridge of Openllet and of HermiT keeps the data from one box to the next (`keep_data` of `tools/reasoners/_owlapi.py`). A pass sends the lines that are new and the lines that left. The reasoner gets the same axioms, and `tools/reasoners/smoke.py --session` compares them.
 - The axiom of a line depends on the declarations of its terms, and for some statements of OWL and RDFS on other lines and on their order. So a line comes back when a declaration of one of its terms changes, and data with such a statement goes to the bridge whole, for example that two individuals differ. No graph of a world holds such a statement.
 - The measurements of Quant1 leave `keep_data` off. Each of their passes holds the transfer of its whole input.
 - A session of a reasoner belongs to the audit run. A play pays the warm-up once.
 - Openllet takes every rule that it runs, and the SWRLAPI takes the rest (`REASONERS` and `assign` of `tools/ac/rules.py`). A reasoner runs again only when the other added a triple after its last pass.
+- The guard keeps 4,160 triples out in a play of `n1`, and 854,713 in the play of `worst`.
 
-Three differences between the two versions stay, and the paper reports them.
+Three differences between the two versions stay, and the paper reports them. The graphs at the
+end differ in 8 lines in `n1` and in 175 lines in `worst`.
 
 | Difference | `sparql` | `swrl` |
 | --- | --- | --- |
@@ -132,7 +127,7 @@ Three differences between the two versions stay, and the paper reports them.
 
 ## The stores
 
-- Oxigraph was the fastest store at every size, and its lead over rdflib grew from 10 times in `n1` to 15 times in `n10`. `hub.json` names it as the database.
+- Oxigraph is the fastest store at every size. A play of `n10` takes 44 seconds on Oxigraph, 2,031 on GraphDB and 2,301 on rdflib. `hub.json` names it as the database.
 - The time of GraphDB is the number of its updates times the cost of a commit. The pre-check sends each write as its own transaction, as the design asks: an update goes to the store when a person has something to enter.
 - rdflib sorts the triple patterns of a group by their number of unbound terms. So it evaluates every pattern `?x a <Class>` first and forms their cross product. The runner registers its own join order while it runs a query (`tools/ac/sparql_order.py`). The order changes how long a query takes, and never what it answers.
 - The store `rdflib` needs rdflib 7.3.0 or newer. An older rdflib writes while it still evaluates the WHERE clause, and gives another graph.
@@ -147,11 +142,9 @@ Three differences between the two versions stay, and the paper reports them.
 ## The rule loop
 
 - All selected rules run after every activity, under both versions. Under `sparql`, a round runs every rule once, and the rounds repeat until one changes nothing. Under `swrl`, the reasoners get all rules in a pass, and a pass runs them until nothing changes.
-- Before this loop, a SPARQL rule ran only when a write named a term that the rule reads, and a reasoner ran all SWRL rules. So the two versions did not do the same work, and their times did not compare.
-- The test that left rules out hid nothing: the plays ended with the same graphs with and without it. It saved less than the noise under `sparql`.
-- A measured play compares the graph once per round, outside the clock of the engine. So the last round of a box derives nothing. Before this, the store compared the graph after each write and after each rule, and the comparisons took most of the time outside the engines.
+- A measured play compares the graph once per round, outside the clock of the engine. So the last round of a box derives nothing.
 - A measured play does not say what each rule derived. The option `--counts` compares after each rule and says it. That form is a diagnosis: its times are no measurement.
-- One difference stays. A reasoner removes nothing. So after an activity, `swrl` derives again from the asserted triples, and `sparql` changes the graph in place.
+- One difference between the versions stays. A reasoner removes nothing. So after an activity, `swrl` derives again from the asserted triples, and `sparql` changes the graph in place.
 
 ## The data
 
@@ -159,7 +152,6 @@ Three differences between the two versions stay, and the paper reports them.
 - The witnesses of a rule share no individual. So the rule data holds no near miss of a rule, and its scale is the number of matches of one rule, and not the size of a world.
 - The expected triples of a rule are the heads of the rule for its witnesses. They are the least that an engine must derive.
 - The cache of the inputs does not notice a change of the process. So the inputs are made again before the evaluations run.
-- The 18 rules of the audit are a complete selection for the worlds `n1` and `n5`. A play with all 82 rules gives each read and each write of the process the same input and the same answer: 1,028 of them in `n1` and 2,177 in `n5`. The 82 rules add 762 and 1,545 inferred triples to the graph at the end, and the rules take 4 to 5.5 times as long.
 - The turns of a play follow the evidence files, the issues, the questions and the findings. A finding makes each evidence file of its control go through the checks again.
 - The verdict of Check Control Compliance holds for every control issue of the control. With the verdict "not compliant", a claim issue that Revise Controls answered stands again. The report then requests its resolution together with the finding.
 - Fail: Missing Evidence ends its control: no evidence file of the control goes on, and the control gets no compliance check. So a world with one control cannot take this box and reach the end box.
@@ -167,9 +159,8 @@ Three differences between the two versions stay, and the paper reports them.
 - So `n1` holds no control that fails. From `n5` on, a world holds findings that a role refuses to resolve, and one or two evidence files that no person can produce. A play of such a world takes both fail ends.
 - A role refuses a finding at one of three boxes: the compliance officer and the owner decline it, and the developer finds it infeasible. `n5` has two refusals, so its play does not take the arrow from Implement Resolution into Fail: Cannot Resolve.
 - The world `worst` has the size of the largest recorded RSC audit: its software products, its controls, its evidence files and its issues. The real audit did not record its developers, its requirements or its mechanisms. So these counts follow the rule of every world (`tools/gen_world.py`).
-
-- The estimate of `worst` is 96,000 to 99,500 triples of the AC at the end of the audit cycle, and about 9,800 of the domain. One play takes an estimated 3 hours under `sparql` and 6 to 8 hours under `swrl`. The estimate does not count the 36 questions and the 12 findings of `worst`, which add about 10 % to the turns. It rests on worlds with one evidence file for each evidence type: no world with more was played.
-- A play has no resume. A play of `worst` that stops starts again from its first turn.
+- The play of `worst` has 18,471 actions, and its graph has 106,452 triples at the end. It takes 10.0 hours under `sparql` and 12.4 hours under `swrl`.
+- A play writes a checkpoint every 30 minutes, and a play that stops goes on from its last checkpoint.
 - The time of a play grows with its number of actions. A claim issue delivers all evidence of its control again. This is the load that the pre-check of the databases measures.
 
 ## The change impact analysis
@@ -180,18 +171,18 @@ Three differences between the two versions stay, and the paper reports them.
 - A control that failed for missing evidence has no evidence file under its claim. So a world can have fewer targets of a changed excerpt and of a new pull request than software products: `n5` has 4 of each, and `n10` has 10 and 8. A cell of the series changes each target that is there.
 - A term of a domain ontology is a class that a mechanism reads. An audit states the terms of the mechanisms of an instantiation only. So an attach write states that the mechanism that retrieved, generated or checked an evidence artefact reads the class of each item that the artefact was derived from. Each world has two such terms, whatever its size: `nf:File` and `ado:ADOBranch`.
 - A rule cannot read `dcterms:modified` of a term under `swrl`: OntoGSN-Main declares it as an annotation property, and a SWRL rule reads no annotation. So the change of a term states the time as a data value too (`dom:revisedAt`).
-- No rule of OntoGSN takes a doubt from a solution to its claim. `RL-GSN-support_doubt_propagation` lifts a doubt from a support relationship only, and an audit makes that node only for a support that an issue names: 5 of the 33 supports of a solution in `n5`. So the impact of a revised term stays on the solutions, and the question reads the claims by structure.
-- The expected items of a change come from the structure of the argument and of the domain data, and from no rule (`RQ-CM-expected_items`). In the test cells, the answer of each of the six scenarios and of the mixed scenario has no extra and no missing item under `sparql` over the example and over `n5`, and under `swrl` over the example. Under the rule setting `analysis`, the elements above a reached element are missing.
+- No rule of OntoGSN takes a doubt from a solution to its claim. `RL-GSN-support_doubt_propagation` lifts a doubt from a support relationship only, and an audit makes that node only for a support that an issue names. So the impact of a revised term stays on the solutions, and the question reads the claims by structure.
+- The expected items of a change come from the structure of the argument and of the domain data, and from no rule (`RQ-CM-expected_items`). With all rules, each cell of Quant3 that ended has no extra and no missing item, under both versions. Under the rule setting `analysis`, 50 of the 59 cells miss expected items.
 - An item that the analysis makes is in no expected set: the artefact and the solution of counterevidence get their names from a rule.
 - A change counts only against what the audit read. A pull request counts only after the audited period of the cycle. A control, a policy or an excerpt counts only when it differs from what its artefact read. Otherwise a finding that the audit settled is a new defeater in the baseline.
 - An artefact is the one interface from a domain to the AC. No rule derives a class of a domain ontology: a rule reads the domain as the organization has it.
 - A cell first runs its rules over the whole graph (the baseline), then enters the changes, then runs the rules again (the analysis). The impact is what the analysis adds and removes.
 - The read of the next cycle returns rows before any change: the elements of the template that no audit instantiates, the rows of each settled issue, and the claim of each control that failed. The tool subtracts them.
-- The time of an analysis follows the size of the graph, and not the number of changes. A rule takes the whole graph, and not only the changed triples.
-- A cell runs all 82 rules, because nobody knows before the analysis where a change lands. Most rules that derived a triple in an analysis are not among the 18 rules of the audit.
+- The time of an analysis follows the size of the graph, and not the number of changes. A rule takes the whole graph, and not only the changed triples. Over `n20` under `sparql`, the analysis of 1 change takes 2.3 seconds, and the analysis of 20 changes 2.4 seconds.
+- A cell runs all 82 rules, because nobody knows before the analysis where a change lands. In the diagnostic pass, 9 rules of OntoGSN add or remove a triple, and 7 of them are not among the 18 rules of the audit.
 - The rule setting with the rules of the analysis alone shows the cost of the 82 rules. Its impact is not complete, so the report compares its times, and not its impact.
 - The 8 guarded rules of the audit run behind the same guard in the analysis. Without the guard, a settled issue is true again under `swrl`, and the input is not clean.
-- A cell draws the targets of its changes by seed, and each pass has its own draw. Both versions get the same targets in a pass. With the first targets in the order of their names, the cell with 1 change was not the same kind of item in each world.
+- A cell draws the targets of its changes by seed, and each pass has its own draw. Both versions get the same targets in a pass.
 - The GSN standard states the scope of a context (1:2.2.11 and 1:2.2.16). So OntoGSN-Main derives it for each context, as `gsn:inScopeOf`. The standard states no rule that lifts invalidity through one support, so those rules are rules of the Augmentation, in the group `validity_propagation`.
 - The domain data of a world is generated: per software product, a code project with a repository, policies and pull requests, operations under licences, and business processes. It is no data of an organization.
 
@@ -202,13 +193,16 @@ Three differences between the two versions stay, and the paper reports them.
 - GraphDB runs on the same laptop as the measurement.
 - No evaluation measures GraphDB with several writes in one transaction.
 - The world `worst` has 1 play of each version, so it has no median and no spread.
-- One write of the process grows fast with the size of the world: `WQ-RSC-report_entry.rq` runs once in a play, and its time grows with about the square of the size.
+- The line of `swrl` in Quant3 ends at `n10` with all rules. Over `n20` the SWRLAPI fills its heap, and over `worst` Openllet fails (`docs/EVALS.md`, section 4.7).
+- One write of the process grows faster than the graph: `augmentation/WQ-RSC-report_entry.rq` runs 2 times in a play. On Oxigraph, it takes 6.9 milliseconds in `n1` and 225 milliseconds in `n20`, for 8.4 times the triples.
+- One read of the catalog takes 25.1 of the 30.8 seconds of all 68 reads over `worst`: `RQ-GSN-stale_evidence`.
 - The revision write of the process finds no archived copy of a statement, so it binds no `?revised_statement`.
-- The graph at the end of an audit is not a final argument of GSN. A final argument holds no uninstantiated element and no undeveloped element. The audit pattern stays in the graph beside its copies, so the graph holds uninstantiated elements: 21 at the start and 23 at the end of a play of `n10`, and at most 74 during the play. One goal stays undeveloped at the end, because the world loses one evidence file.
+- The graph at the end of an audit is not a final argument of GSN. A final argument holds no uninstantiated element and no undeveloped element. The audit pattern stays in the graph beside its copies, so the graph holds uninstantiated elements: 23 at the end of the play of `n10`, and at most 74 during the play. One goal stays undeveloped at the end, because the world loses one evidence file.
 - Placeholders stay in identifiers and in IRIs. An element of the audit pattern has an identifier such as `<a>.<cy>.G1.1.<s>.<ct>`, and a copy that is made before all values are known keeps the other placeholders (`process/README.md`). A read of the catalog reads the whole graph, so its rows hold these elements beside the copies of the audit.
-- `RQ-RSC-retrieved_evidence.rq` names no evidence item: it returns the item at hand while any artefact of the case waits for a solution. No play meets the case, because Retrieve Evidence runs for the same item in the same action: 0 of 118 reads in `n1`, `n5` and `n10`. The case needs two evidence items with one file, and no world has them. A stricter read must test that the solution of the item does not hold the artefact.
+- `RQ-RSC-retrieved_evidence.rq` names no evidence item: it returns the item at hand while any artefact of the case waits for a solution. No play meets the case, because Retrieve Evidence runs for the same item in the same action. The case needs two evidence items with one file, and no world has them. A stricter read must test that the solution of the item does not hold the artefact.
 - The test of an evidence item is no key. Two items with one evidence identifier and two tests are one item for the runner, and the second test gets no artefact. No world holds such a pair, because `tools/gen_world.py` writes one new file for each procedure. A fix makes the test an optional key, and it changes 11 reads.
-- The runner does not refuse a row that lacks a key which the process can make: a clarification, an evidence item, an issue or a response. The spec does not say which box makes which key. A box that only uses such a key then makes a new identifier, and the play can end early with the status `ok`. No play makes such an identifier: 0 of 19, 42 and 97 new identifiers in `n1`, `n5` and `n10`. Each read that leads into such a box returns the key.
+- The runner does not refuse a row that lacks a key which the process can make: a clarification, an evidence item, an issue or a response. The spec does not say which box makes which key. A box that only uses such a key then makes a new identifier, and the play can end early with the status `ok`. Each read that leads into such a box returns the key.
+- Two reads of the process give no row in a world: `RQ-RSC-mechanisms_generation` and `RQ-RSC-mechanisms_retrieval` suggest a mechanism for a field of a box. The load read of a world gives each mechanism the purpose "check", so no mechanism has the other two purposes.
 
 ## Improvements that the hub did not make
 
@@ -217,7 +211,7 @@ No evaluation needs a row of this table. The rows are material for a later tool.
 | Part | What the hub does | The improvement |
 | --- | --- | --- |
 | The rules of a round | Every rule of a scenario runs in each round, over the whole graph. So the time follows the size of the graph, and not the number of changes. Only a few of the rules derive a triple in an analysis | A form of each rule that starts from the changed triples. It needs another form of each rule file, so the task list of OntoGSN holds the idea |
-| The statement that all individuals differ | The SWRLAPI holds one fact per pair of individuals for it, and it fills the default heap of Java in `n20` with the domain data. Only a rule that tests that two individuals differ needs the statement (`Reasoning.open`, `unique_names` and `HEAP` of `tools/ac/rules.py`) | A tool that makes the statement only when a selected rule needs it. Nobody listed which rules of an analysis need the test |
+| The statement that all individuals differ | The SWRLAPI holds one fact per pair of individuals for it. Only a rule that tests that two individuals differ needs the statement (`Reasoning.open`, `unique_names` and `HEAP` of `tools/ac/rules.py`) | A tool that makes the statement only when a selected rule needs it. Nobody listed which rules of an analysis need the test |
 | The queries of the process | `tools/gen_process_queries.py` writes the 183 queries of `process/`, and it is almost as long as its output | The `.rq` files as the source, and a lint that writes nothing. The lint makes sure that each query that makes a copy carries the right data references of its keys and the right id expression, from `tools/ac/idrule.py`. The queries do not change |
 | The store option `+split` | `tools/eval_databases.py` can name it (`rdflib+split`, `oxigraph+split`, `graphdb+split`). No run of the hub uses it | A copy of `tools/ac/stores.py` without `Store._split` |
 | The reads of a world | The copied reads name the namespaces of `world/kg/`, the audit `nf:RSCAudit` and the year 2025, and they know two tests (DnI, ToE). So a synthetic world uses these names and has two procedures per control | Inputs of the reads for these names (`world/process/load/*.rq`, `play/*.rq`), so that a world can differ |
@@ -234,7 +228,7 @@ projects") holds the task of the reports.
 | HermiT 1.4.5.519 | It loses rule results when one rule sets a data property with a constant and another rule tests the same value | `body_constants` of `tools/reasoners/hermit.py` rewrites each such body atom |
 | HermiT 1.4.5.519 | `getReasonerVersion` returns 1.4.1.513 | `environment.json` names the version of the jar |
 | Openllet 2.6.5 | It applies an atom `p(?x, ?x)` to every pair, beside a rule that reads `p` with two variables | `refuses` of `tools/reasoners/openllet.py` gives these rules to the SWRLAPI |
-| Openllet 2.6.5 | A `java.lang.StackOverflowError` in `ATermUtils.makeList` with all its rules over about 39,900 triples | Nothing. The cell is a result |
+| Openllet 2.6.5 | A `java.lang.StackOverflowError` in `ATermUtils.makeList` with all its rules over 41,100 triples | Nothing. The cell is a result |
 | SWRLAPI 2.1.4 | One fact per pair of individuals for the statement that all individuals differ | A heap limit. A cell that fills it is a result |
 | SWRLAPI 2.1.4 | `swrlb:notEqual` refuses an individual, and it refuses an `rdf:PlainLiteral` | A rule passes both values through `swrlb:stringConcat` |
 | SWRLAPI 2.1.4 | One rule engine for many passes gives wrong results | Each pass creates a new rule engine |

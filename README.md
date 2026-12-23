@@ -134,17 +134,16 @@ compares the folders of `replicated/` again.
 One value is not exact in 10 cells of the part `rules`. Nine rules make a node with the built-in
 `swrlx:makeOWLThing`, and the SWRLAPI gives such a node a random name in each pass
 (`docs/FINDINGS.md`, "Defects of the engines"). So the hash of the rule triples of these rules
-differs between the shipped passes too, and the comparison leaves it out for these cells. The part
-`rules` also prints one cell without a shipped cell: HermiT with all rules in one pass.
+differs between the shipped passes too, and the comparison leaves it out for these cells.
 
 ## 5. Level 3: run each evaluation
 
 `docs/EVALS.md`, section 3, holds the commands of each step in their order, with the time of each
 one. `python tools/eval_all.py run --new` starts steps 1 to 10 in a run of its own. Without
-`--new`, the tool goes on in the shipped run, which waits for HermiT. `python replicate.py all`
+`--new`, the tool goes on in the newest run that did not end. `python replicate.py all`
 gives the option itself. On the machine of the evaluation runs,
 these calls took about 34 hours without HermiT. The play of `worst` in step 7 took 12.5 hours of
-them, and step 9 took 12 hours.
+them, and step 9 took 12 hours. The two calls of HermiT took 6.4 hours more.
 
 The tools record the commit of the repository in each result folder, and `eval_all.py` makes a
 commit of its own in step 4. So run level 3 in a clone of the bundle.
@@ -178,8 +177,6 @@ not depend on that difference. A time can.
 
 | Limit | Detail |
 | --- | --- |
-| HermiT is missing from two result folders | The lines of HermiT in `reasoners/20261213T231632Z-run` and in `reasoners/20261219T185851Z-run` did not run yet. The pre-check of the reasoners holds HermiT |
-| `docs/EVALS.md` holds no results yet | Its section 4 is empty, and its section 2 describes the state before the evaluation runs. The numbers are in the result folders |
 | 78 cells of Quant3 do not end | Under the version `swrl` with the rule setting `all`, the SWRLAPI fills its heap of 8 GB in each of the 39 cells over `n20`, and Openllet has a `StackOverflowError` in each of the 39 cells over `worst`. Each `sparql` cell ends. These cells are results. A call that holds one ends with the exit code 1 |
 | The calls ran at four commits | `state.json` names the commit of each call. Between these commits, only `tools/eval_all.py`, `tools/eval_audit.py`, documents, the records of the three proofs and two manifests of inputs changed. The folder of the play of `worst` names the commit of its first start, and the play went on at a later commit |
 | Two logs differ from their first form | In `7c.log` and `7d.log`, `<hub>` stands for the folder of the repository and `<home>` for the home folder of the user. `PACKAGE.json` names both files |

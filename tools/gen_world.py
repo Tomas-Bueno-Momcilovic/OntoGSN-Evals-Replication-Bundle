@@ -11,7 +11,7 @@ gen_world.py -- writes a synthetic world: a root that a run can load and play.
     python hub.py --root <folder> run load 2025
     python hub.py --root <folder> run play 2025 --no-snapshots
 
-A world is the result of a scope (docs/TERMINOLOGY.md):
+A world is the result of a scope:
 
     Scope : AC_Templates x Criteria x Domain_Ontologies -> Worlds
 

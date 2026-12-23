@@ -4,7 +4,9 @@ This folder holds the runs of `tools/eval_all.py`: one command that starts
 each call of steps 1 to 10 of `docs/EVALS.md`, section 3, in its order.
 `docs/EVALS.md`, section 3.14, says what the tool does.
 
-The folder holds no run yet. A run writes one folder, `<UTC time>-run/`.
+A run writes one folder, `<UTC time>-run/`. The folder holds one run:
+`20261213T193516Z-run/`, with 39 calls in five starts. `docs/EVALS.md`,
+section 2, names the result folder of each evaluation.
 
 | File | Content |
 | --- | --- |

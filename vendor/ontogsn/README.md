@@ -35,9 +35,9 @@ file name of each is its ID. They hold no comments, apart from the
 `# name:` line of a rule, which `tools/ac/rules.py` reads, and the
 `# expect:` line of a query. Upstream keeps no file of query comments:
 the design records give the reasons of each query, and the catalogue of
-each query folder explains it. `docs/QUERY-COMMENTS.md` of this repository
-holds the notes on the hub's own queries, and what each copy under
-`process/ontogsn/` adds.
+each query folder explains it. The hub repository holds the notes on its own
+queries, and what each copy under `process/ontogsn/` adds, in its file of
+query comments. The replication bundle leaves that file out.
 
 ## Where the two forms of a rule differ
 

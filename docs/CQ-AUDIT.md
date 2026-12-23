@@ -476,7 +476,7 @@ Notes on part 3:
 
 | Query | Note |
 | --- | --- |
-| `RQ-CM-artefact_mechanisms` | The read names no term. Its caller binds `?prop` to one of `gsnaug:retrievableWith`, `gsnaug:retrievedWith`, `gsnaug:checkableWith`, `gsnaug:checkedWith`, `gsnaug:generableWith` and `gsnaug:generatedWith` (`docs/QUERY-COMMENTS.md`), so it needs the Augmentation |
+| `RQ-CM-artefact_mechanisms` | The read names no term. Its caller binds `?prop` to one of `gsnaug:retrievableWith`, `gsnaug:retrievedWith`, `gsnaug:checkableWith`, `gsnaug:checkedWith`, `gsnaug:generableWith` and `gsnaug:generatedWith`, so it needs the Augmentation |
 
 ## Part 4: the proof over the world `n10`
 

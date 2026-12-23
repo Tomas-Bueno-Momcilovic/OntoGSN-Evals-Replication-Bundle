@@ -5,8 +5,14 @@ plays of the auditing process on rdflib, Oxigraph and GraphDB, with the times
 of the queries. The question is which database the evaluations use.
 `docs/EVALS.md`, "Pre-checks", holds the design.
 
-The folder holds no result yet. An evaluation run writes one result folder,
-`<UTC time>-run/`.
+An evaluation run writes one result folder, `<UTC time>-run/`.
+
+| Result folder | What it holds |
+| --- | --- |
+| `20261213T203544Z-run/` | One play of `n1`, `n5` and `n10` on each store |
+| `20261213T222420Z-run/` | One play of `n20` on Oxigraph |
+
+`docs/EVALS.md`, section 4.2, holds the results.
 
 The tool is `tools/eval_databases.py`, and the stores are in
 `tools/ac/stores.py`.
@@ -50,8 +56,8 @@ another graph. `rdflib+split` is right on every version.
 ## The dataset
 
 Each world is the scope of one domain ontology under the criteria of the
-world (`docs/TERMINOLOGY.md`). `WORLDS` of `tools/gen_world.py` holds the
-sizes of each criteria. `worlds` writes the domain ontology to
+world. The docstring of `tools/gen_world.py` defines both words, and its
+`WORLDS` holds the sizes of each criteria. `worlds` writes the domain ontology to
 `worlds/domain/`, with the criteria of each world, and each world to
 `worlds/<world>/`.
 
@@ -87,8 +93,7 @@ The world `worst` has the size of the biggest recorded RSC audit:
 each control claim and 50 issues. 16 of the 50 issues are claim issues.
 Each of them adds one evidence file, which the play delivers in the second
 round. So the world has 1,216 evidence files, and 16 control claims have 4.
-`docs/FINDINGS.md`, "The data", holds the estimate of its size and of its
-time. Only Quant2 plays it, and
+`docs/FINDINGS.md`, "The data", holds its size and its time. Only Quant2 plays it, and
 only when a call names it (`python tools/eval_audit.py run --worlds worst`).
 The pre-check of the databases does not play it. Like each other world, it is an RSC audit:
 it has the load and play reads of `world/process/` and the process of the hub.

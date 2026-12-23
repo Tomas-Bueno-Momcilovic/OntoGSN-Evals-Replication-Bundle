@@ -1,7 +1,7 @@
 # world: what each world shares
 
 A world is the part of the domain ontology of an organization that one audit
-cycle needs (`docs/TERMINOLOGY.md`). `tools/gen_world.py` writes a world as a
+cycle needs. `tools/gen_world.py` writes a world as a
 root that a run can load and play. This folder holds the files that each
 world takes as they are.
 
@@ -14,8 +14,9 @@ world takes as they are.
 
 The generator copies `process/load.json` and the reads into the root of each
 world. The change impact analysis reads the schemas of `nf/` and `ado/`
-(`process/impact/cia/cia.json`, `domain`). `docs/QUERY-COMMENTS.md` holds the
-notes on the reads, because no SPARQL file holds a comment.
+(`process/impact/cia/cia.json`, `domain`). No SPARQL file holds a comment. The
+hub repository holds the notes on the reads in its file of query comments,
+which the replication bundle leaves out.
 
 The public example of the same audit, with its data, its evidence files and
 its recording, is in the OntoGSN Workbench (`data/examples/rsc/` there).

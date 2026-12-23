@@ -218,8 +218,7 @@ for top in ('process', 'vendor', 'world'):
                     if any(line.lstrip().startswith('#') and not re.match(r'#\s+(name|expect):\s', line)
                            for line in fh):
                         commented.append(os.path.relpath(path, ROOT).replace(os.sep, '/'))
-ok(not commented, 'no query holds a comment but the # name: and # expect: lines of OntoGSN '
-   '(docs/QUERY-COMMENTS.md keeps them)'
+ok(not commented, 'no query holds a comment but the # name: and # expect: lines of OntoGSN'
    + (': %s' % ', '.join(commented[:5]) if commented else ''))
 
 print('\nThe terms outside OntoGSN')
@@ -266,8 +265,8 @@ ok(ALLOWED and not foreign, 'every term outside gsn: and gsnaug: that a query of
    % len(ALLOWED) + (': %s' % ', '.join(sorted(set(foreign))[:8]) if foreign else ''))
 
 print('\nThe registries')
-# `docs/QUERY-COMMENTS.md` states it: the file name of a query is its ID, and
-# each registry has one row per query of its folders. Outside vendor/ and
+# The file name of a query is its ID, and each registry has one row per query
+# of its folders. Outside vendor/ and
 # process/ontogsn/ the scope is RSC or CM.
 HUB_ID = re.compile(r'^(RQ|WQ|RL)-(RSC|CM)-[a-z0-9]+(?:_[a-z0-9]+)*$')
 COLUMNS = ['id', 'file', 'text', 'parameters', 'role', 'origin', 'group', 'order', 'replaces']

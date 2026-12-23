@@ -26,7 +26,7 @@ RQ-AUG-who_answers_for_element,RQ-AUG-who_answers_for_element,,,
 RQ-AUG-who_holds_the_ask,RQ-AUG-who_holds_the_ask,,,
 RQ-AUG-who_retrieves_evidence,RQ-AUG-who_retrieves_evidence,,,
 RQ-CM-artefact_data_reference_attached_to,RQ-AUG-instantiated_elements,,,
-RQ-CM-artefact_mechanisms,RQ-AUG-term_impact RQ-AUG-inspectable_mechanisms,,Augmentation,"The read names no term. Its caller binds `?prop` to one of `gsnaug:retrievableWith`, `gsnaug:retrievedWith`, `gsnaug:checkableWith`, `gsnaug:checkedWith`, `gsnaug:generableWith` and `gsnaug:generatedWith` (`docs/QUERY-COMMENTS.md`), so it needs the Augmentation"
+RQ-CM-artefact_mechanisms,RQ-AUG-term_impact RQ-AUG-inspectable_mechanisms,,Augmentation,"The read names no term. Its caller binds `?prop` to one of `gsnaug:retrievableWith`, `gsnaug:retrievedWith`, `gsnaug:checkableWith`, `gsnaug:checkedWith`, `gsnaug:generableWith` and `gsnaug:generatedWith`, so it needs the Augmentation"
 RQ-CM-artefact_referred_by,RQ-GSN-goals_resting_on_artefact,,,
 RQ-CM-artefacts_below,RQ-GSN-evidence_supporting_goal,,,
 RQ-CM-candidate_artefacts,,,,

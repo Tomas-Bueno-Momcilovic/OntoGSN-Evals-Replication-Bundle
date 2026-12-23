@@ -5,8 +5,14 @@ the worlds under the two versions of the audit process. `docs/EVALS.md`,
 "Quantitative Evaluation 2", holds the design. The tool is
 `tools/eval_audit.py`, and its description holds the rules of the measurement.
 
-The folder holds no result yet. An evaluation run writes one result folder,
-`<UTC time>-run/`.
+An evaluation run writes one result folder, `<UTC time>-run/`.
+
+| Result folder | What it holds |
+| --- | --- |
+| `20261213T222733Z-run/` | The plays of `n1`, `n5`, `n10` and `n20`: 3 plays for each version |
+| `20261214T055735Z-run/` | The play of `worst`: 1 play for each version |
+
+`docs/EVALS.md`, section 4.5, holds the results.
 
 ## The versions
 
