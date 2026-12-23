@@ -4,6 +4,7 @@ eval_all.py -- every call of the evaluations, one after the other, with one comm
 
     python tools/eval_all.py run                  run the calls, or go on in the run that did not end
     python tools/eval_all.py run --stop-graphdb   also end GraphDB Desktop by force before Quant3
+    python tools/eval_all.py run --graphdb-pid F  before Quant3, end the GraphDB server of the process id in F
     python tools/eval_all.py run --no-graphdb     take the form without GraphDB of each call
     python tools/eval_all.py run --only 5,6       only the calls of steps 5 and 6
     python tools/eval_all.py run --skip hermit    all calls but those of HermiT, which stay for a later start
@@ -76,6 +77,7 @@ import argparse
 import glob
 import json
 import os
+import signal
 import subprocess
 import sys
 import tempfile
@@ -170,8 +172,10 @@ class Run:
     """The folder of a run and its state. Without a folder, the run is dry:
     it names a result folder by the id of its call."""
 
-    def __init__(self, folder=None, graphdb=True, worst=True, stop_graphdb=False):
+    def __init__(self, folder=None, graphdb=True, worst=True, stop_graphdb=False, graphdb_pid=None):
         self.folder, self.graphdb, self.worst, self.stop_graphdb = folder, graphdb, worst, stop_graphdb
+        #: The file with the process id of a GraphDB server that the caller started, or None.
+        self.graphdb_pid = graphdb_pid
         self.state = {'calls': {}, 'starts': []}
         if folder and os.path.isfile(os.path.join(folder, STATE)):
             with open(os.path.join(folder, STATE), encoding='utf-8') as fh:
@@ -295,19 +299,8 @@ def answers():
         return False
 
 
-def _close_graphdb(run, say):
-    """GraphDB is closed before Quant3. With `--stop-graphdb`, the call ends
-    GraphDB Desktop by force: the program does not close on a request."""
-    if not answers():
-        say('GraphDB does not answer at %s' % GRAPHDB)
-        return 0
-    if not run.stop_graphdb:
-        say('GraphDB answers at %s, and step 9 runs with GraphDB Desktop closed. Close it, and give the same '
-            'command again. With --stop-graphdb, this call ends the program by force.' % GRAPHDB)
-        return 1
-    done = subprocess.run(['taskkill', '/F', '/T', '/IM', GRAPHDB_PROGRAM], capture_output=True, encoding='utf-8',
-                          errors='replace')
-    say((done.stdout + done.stderr).strip())
+def _gone(say):
+    """Wait until GraphDB does not answer any more. Returns an exit code."""
     for _second in range(60):
         if not answers():
             say('GraphDB does not answer any more')
@@ -315,6 +308,70 @@ def _close_graphdb(run, say):
         time.sleep(1)
     say('GraphDB still answers after 60 seconds')
     return 1
+
+
+def _java_program(pid):
+    """Whether the process with this id is a Java program."""
+    try:
+        if os.name == 'nt':
+            out = subprocess.run(['tasklist', '/FI', 'PID eq %d' % pid, '/FO', 'CSV', '/NH'], capture_output=True,
+                                 encoding='utf-8', errors='replace', timeout=60).stdout
+            name = out.strip().split('","')[0].strip('"')
+        else:
+            out = subprocess.run(['ps', '-p', str(pid), '-o', 'comm='], capture_output=True, encoding='utf-8',
+                                 errors='replace', timeout=60).stdout
+            name = os.path.basename(out.strip())
+    except (OSError, subprocess.SubprocessError):
+        return False
+    return name.lower().startswith('java')
+
+
+def end_server(path, say):
+    """End the GraphDB server whose process id the file `path` holds: the
+    server that `replicate.py` of the replication bundle started. Windows
+    ends it by force, and GraphDB then does not close its repositories
+    itself. Returns an exit code."""
+    try:
+        with open(path, encoding='utf-8') as fh:
+            pid = int(fh.read().strip())
+    except (OSError, ValueError):
+        say('%s holds no process id' % path)
+        return 1
+    if not _java_program(pid):
+        # The server ended before, and another program can have its id now.
+        say('the process %d of %s is no Java program, so this call ends nothing' % (pid, path))
+        os.remove(path)
+        return 0 if not answers() else 1
+    if os.name == 'nt':
+        done = subprocess.run(['taskkill', '/F', '/T', '/PID', str(pid)], capture_output=True, encoding='utf-8',
+                              errors='replace')
+        say((done.stdout + done.stderr).strip())
+    else:
+        os.kill(pid, signal.SIGTERM)
+        say('the process %d got the signal to end' % pid)
+    code = _gone(say)
+    if code == 0:
+        os.remove(path)
+    return code
+
+
+def _close_graphdb(run, say):
+    """GraphDB is closed before Quant3. With `--graphdb-pid`, the call ends
+    the server of that file. With `--stop-graphdb`, the call ends GraphDB
+    Desktop by force: the program does not close on a request."""
+    if not answers():
+        say('GraphDB does not answer at %s' % GRAPHDB)
+        return 0
+    if run.graphdb_pid and os.path.isfile(run.graphdb_pid):
+        return end_server(run.graphdb_pid, say)
+    if not run.stop_graphdb:
+        say('GraphDB answers at %s, and step 9 runs with GraphDB Desktop closed. Close it, and give the same '
+            'command again. With --stop-graphdb, this call ends the program by force.' % GRAPHDB)
+        return 1
+    done = subprocess.run(['taskkill', '/F', '/T', '/IM', GRAPHDB_PROGRAM], capture_output=True, encoding='utf-8',
+                          errors='replace')
+    say((done.stdout + done.stderr).strip())
+    return _gone(say)
 
 
 def plan():
@@ -642,7 +699,7 @@ def preflight(run, calls):
         else:
             faults.append('GraphDB does not answer at %s, and the calls %s use it. Start GraphDB Desktop, or '
                           'pass --no-graphdb' % (GRAPHDB, ', '.join(wanted)))
-    if any(c.id == '9a' for c in calls) and not run.stop_graphdb and run.graphdb and wanted:
+    if any(c.id == '9a' for c in calls) and not (run.stop_graphdb or run.graphdb_pid) and run.graphdb and wanted:
         log('NOTE: step 9 runs with GraphDB Desktop closed. Without --stop-graphdb, the run stops before step 9 '
             'while GraphDB answers.')
     open_programs = sorted(_programs() & set(LOAD))
@@ -680,12 +737,14 @@ def start(args):
     chosen = select(calls, args.only, args.first, args.last, args.skip)
     redo = [c.id for c in select(calls, args.redo)] if args.redo else []
     folder = None if args.new else newest()
-    run = Run(folder, not args.no_graphdb, not args.no_worst, args.stop_graphdb) if folder else None
+    run = None
+    if folder:
+        run = Run(folder, not args.no_graphdb, not args.no_worst, args.stop_graphdb, args.graphdb_pid)
     if run is None or not (run.open_calls(calls) or redo):
         if redo:
             sys.exit('--redo needs a run, and --new starts one')
         folder = os.path.join(RESULTS, stamp() + '-run')
-        run = Run(folder, not args.no_graphdb, not args.no_worst, args.stop_graphdb)
+        run = Run(folder, not args.no_graphdb, not args.no_worst, args.stop_graphdb, args.graphdb_pid)
         log('a new run: %s' % relative(folder))
     else:
         log('the run goes on: %s' % relative(folder))
@@ -872,6 +931,8 @@ def main(argv=None):
     choice(p)
     p.add_argument('--stop-graphdb', action='store_true',
                    help='before step 9, end GraphDB Desktop by force. GraphDB then does not close its repositories')
+    p.add_argument('--graphdb-pid', metavar='FILE',
+                   help='before step 9, end the GraphDB server whose process id this file holds')
     p.add_argument('--redo', type=lambda text: text.split(','),
                    help='also start these calls or steps again, although they ended')
     p.add_argument('--new', action='store_true', help='start a new run, although one did not end')

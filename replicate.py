@@ -6,6 +6,7 @@ replicate.py -- check the bundle, run a reduced evaluation, and compare it with 
     python replicate.py all --level 2       install, then level 1 and level 2
     python replicate.py all --to 10c        level 3 up to the call 10c: all but the change impact analysis
     python replicate.py install             the Python packages, and a JDK when the machine has none
+    python replicate.py install --graphdb   also GraphDB 10.5.0, into .graphdb/
     python replicate.py unpack              unpack the three archives of the inputs
     python replicate.py check               the self-tests, the checks of the documents and of the inputs, and each report
     python replicate.py n1                  a reduced evaluation over the world n1, into replicated/, and the comparison
@@ -30,6 +31,14 @@ again, unless `--again` says so. After a break, the same command goes on.
   commit, and it makes two commits there. Without options, it leaves out
   three parts: the lines of GraphDB, the play of the world `worst` and the
   two calls of HermiT. `--graphdb`, `--worst` and `--hermit` add them.
+* With `--graphdb`, the tool takes the GraphDB that answers at
+  `http://127.0.0.1:7200`. If none answers, it gets the server of GraphDB
+  10.5.0 from the Maven repository of Ontotext into `.graphdb/`, compares
+  its checksum, and starts it. The start needs `--accept-graphdb-license`:
+  the use of GraphDB is the acceptance of the license agreement of
+  Ontotext, which is in the folder `doc/` of the server. The tool ends a
+  server that it started: before the change impact analysis, which runs
+  with GraphDB closed, and at the end of level 3.
   `--to` names the last call or step. After level 3, `compare` also reads
   the result folders of that run.
 
@@ -98,6 +107,17 @@ MIN_JAVA, JAVA = 11, 18
 #: The list of the JDK packages of Eclipse Temurin: the Java version, the processor, the system.
 TEMURIN = ('https://api.adoptium.net/v3/assets/latest/%d/hotspot?architecture=%s&image_type=jdk&os=%s'
            '&vendor=eclipse')
+#: Where `--graphdb` puts the server of GraphDB. The `.gitignore` of the bundle names the folder.
+GRAPHDB = os.path.join(ROOT, '.graphdb')
+#: The GraphDB of the evaluation runs, its archive at Ontotext, and the SHA-256 of that archive.
+GRAPHDB_VERSION = '10.5.0'
+GRAPHDB_ARCHIVE = ('https://maven.ontotext.com/repository/owlim-releases/com/ontotext/graphdb/graphdb/'
+                   '%s/graphdb-%s-dist.zip' % (GRAPHDB_VERSION, GRAPHDB_VERSION))
+GRAPHDB_SHA256 = '384ee448aa0c3a4faf86101540dcc9f19d885c1772da47d82419db8431529e06'
+#: The address of GraphDB, as the tools have it.
+GRAPHDB_URL = 'http://127.0.0.1:7200'
+#: The file with the process id of a server that this tool started, from the root of the bundle.
+GRAPHDB_PID = '.graphdb/server.pid'
 #: The record of `all`: the levels that passed.
 DONE = os.path.join(OUT, 'all.json')
 #: The statuses of a call of level 3 that ended.
@@ -494,6 +514,27 @@ def _use_jdk():
     return 0
 
 
+def _ask(address):
+    # A service refuses the client name of urllib.
+    return urllib.request.urlopen(urllib.request.Request(address, headers={'User-Agent': 'replicate.py'}), timeout=60)
+
+
+def _download(address, path):
+    """Write the file of an address, with a line for each 50 MB. Returns its SHA-256."""
+    digest, got = hashlib.sha256(), 0
+    with _ask(address) as reply, open(path, 'wb') as file:
+        while True:
+            block = reply.read(1 << 20)
+            if not block:
+                break
+            file.write(block)
+            digest.update(block)
+            if got // 50000000 != (got + len(block)) // 50000000:
+                log('               %d MB' % ((got + len(block)) // 1000000))
+            got += len(block)
+    return digest.hexdigest()
+
+
 def _fetch_jdk():
     """Get the JDK of Eclipse Temurin into `.jdk/`, and compare its checksum."""
     system = {'win32': 'windows', 'linux': 'linux', 'darwin': 'mac'}.get(sys.platform)
@@ -502,31 +543,17 @@ def _fetch_jdk():
     if not system or not machine:
         log('FAILED         no JDK of Eclipse Temurin for %s on %s' % (sys.platform, platform.machine()))
         return False
-    def ask(address):
-        # The service refuses the client name of urllib.
-        return urllib.request.urlopen(urllib.request.Request(address, headers={'User-Agent': 'replicate.py'}),
-                                      timeout=60)
-
     try:
-        with ask(TEMURIN % (JAVA, machine, system)) as reply:
+        with _ask(TEMURIN % (JAVA, machine, system)) as reply:
             package = json.load(reply)[0]['binary']['package']
         os.makedirs(JDK, exist_ok=True)
-        path, digest, got = os.path.join(JDK, package['name']), hashlib.sha256(), 0
+        path = os.path.join(JDK, package['name'])
         log('               a JDK %d: %s, %d MB' % (JAVA, package['name'], package['size'] // 1000000))
-        with ask(package['link']) as reply, open(path, 'wb') as file:
-            while True:
-                block = reply.read(1 << 20)
-                if not block:
-                    break
-                file.write(block)
-                digest.update(block)
-                if got // 50000000 != (got + len(block)) // 50000000:
-                    log('               %d MB' % ((got + len(block)) // 1000000))
-                got += len(block)
+        digest = _download(package['link'], path)
     except (OSError, ValueError, LookupError) as error:
         log('FAILED         the JDK did not arrive: %s' % error)
         return False
-    if digest.hexdigest() != package['checksum']:
+    if digest != package['checksum']:
         os.remove(path)
         log('FAILED         the checksum of %s is not the one that Eclipse Temurin names' % package['name'])
         return False
@@ -543,6 +570,112 @@ def _fetch_jdk():
     return True
 
 
+def _graphdb_version():
+    """The version of the GraphDB that answers, or None."""
+    try:
+        with urllib.request.urlopen(GRAPHDB_URL + '/rest/info/version', timeout=5) as reply:
+            return json.load(reply).get('productVersion') or '?'
+    except (OSError, ValueError):
+        return None
+
+
+def _graphdb_home():
+    """The folder of the server under `.graphdb/`, or None."""
+    home = os.path.join(GRAPHDB, 'graphdb-' + GRAPHDB_VERSION)
+    return home if os.path.isdir(os.path.join(home, 'lib')) else None
+
+
+def _fetch_graphdb():
+    """Get the server of GraphDB into `.graphdb/`, and compare its checksum."""
+    os.makedirs(GRAPHDB, exist_ok=True)
+    path = os.path.join(GRAPHDB, os.path.basename(GRAPHDB_ARCHIVE))
+    log('               GraphDB %s: %s, about 270 MB' % (GRAPHDB_VERSION, GRAPHDB_ARCHIVE))
+    try:
+        digest = _download(GRAPHDB_ARCHIVE, path)
+    except (OSError, ValueError) as error:
+        log('FAILED         GraphDB did not arrive: %s' % error)
+        return False
+    if digest != GRAPHDB_SHA256:
+        os.remove(path)
+        log('FAILED         the checksum of %s is not the one of GRAPHDB_SHA256 in replicate.py'
+            % os.path.basename(path))
+        return False
+    with zipfile.ZipFile(path) as archive:
+        archive.extractall(GRAPHDB)
+    os.remove(path)
+    return True
+
+
+def graphdb_ready(accepted):
+    """Make sure that level 3 can use GraphDB: one answers, or the server is
+    in `.graphdb/` and its license agreement is accepted. Starts nothing."""
+    version = _graphdb_version()
+    if version:
+        log('ok             GraphDB %s answers at %s' % (version, GRAPHDB_URL))
+        if version != GRAPHDB_VERSION:
+            log('NOTE           the evaluation runs used GraphDB %s' % GRAPHDB_VERSION)
+        return True
+    if not _graphdb_home() and not _fetch_graphdb():
+        return False
+    home = _graphdb_home()
+    log('ok             GraphDB %s: %s' % (GRAPHDB_VERSION, home))
+    if not accepted:
+        log('FAILED         the use of GraphDB is the acceptance of the license agreement of Ontotext. Read %s, '
+            'and pass --accept-graphdb-license' % os.path.join(home, 'doc', 'ONTOTEXT_LICENSE_AGREEMENT.txt'))
+        return False
+    return True
+
+
+def _start_graphdb():
+    """Start the server of `.graphdb/`, and wait until it answers. Its
+    process id goes to GRAPHDB_PID.
+
+    The call is the one of the script `bin/graphdb` of the server, with its
+    Java options. It starts Java itself, in the folder of the server and with
+    relative paths: the script for Windows finds no class when the path of
+    the bundle holds a letter outside the code page. The server gets no heap
+    option. As GraphDB Desktop in the evaluation runs, it starts with 1 GB,
+    and Java sets the limit: a quarter of the memory of the machine."""
+    home, pid = _graphdb_home(), os.path.join(ROOT, *GRAPHDB_PID.split('/'))
+    if os.path.isfile(pid):
+        os.remove(pid)
+    options = ['--add-exports', 'jdk.management.agent/jdk.internal.agent=ALL-UNNAMED',
+               '--add-opens', 'java.base/java.lang=ALL-UNNAMED', '-XX:MaxDirectMemorySize=128G']
+    options += ['--illegal-access=warn'] if _java_version() < 17 else []
+    options += ['-Xms1g', '-Djava.awt.headless=true', '-Dfile.encoding=UTF-8', '-XX:-OmitStackTraceInFastThrow']
+    options += [] if os.name == 'nt' else ['-XX:OnOutOfMemoryError=kill -9 %p']
+    call = [_tool('java')] + options + ['-Dgraphdb.dist=.', '-cp', os.path.join('lib', '*'),
+                                        '-Dgraphdb.foreground=yes', 'com.ontotext.graphdb.server.GraphDBWorkbench']
+    with open(os.path.join(GRAPHDB, 'server.log'), 'wb') as file:
+        process = subprocess.Popen(call, cwd=home, stdin=subprocess.DEVNULL, stdout=file, stderr=subprocess.STDOUT,
+                                   start_new_session=os.name != 'nt')
+    with open(pid, 'w', encoding='utf-8', newline='\n') as file:
+        file.write('%d\n' % process.pid)
+    began = time.time()
+    while time.time() - began < 180:
+        version = _graphdb_version()
+        if version:
+            log('ok       %3d s  GraphDB %s started, and it answers at %s'
+                % (time.time() - began, version, GRAPHDB_URL))
+            return True
+        if process.poll() is not None:
+            break
+        time.sleep(2)
+    log('FAILED         the server of GraphDB does not answer at %s. Read .graphdb/server.log' % GRAPHDB_URL)
+    return False
+
+
+def _end_graphdb():
+    """End the server that this tool started, if it still runs."""
+    pid = os.path.join(ROOT, *GRAPHDB_PID.split('/'))
+    if not os.path.isfile(pid):
+        return
+    if TOOLS not in sys.path:
+        sys.path.insert(0, TOOLS)
+    import eval_all
+    eval_all.end_server(pid, lambda text: log('               ' + text))
+
+
 def _python():
     """The Python that runs the tools: this one inside a virtual environment,
     and the one of `.venv/` otherwise."""
@@ -557,9 +690,10 @@ def _python():
     return python
 
 
-def install():
-    """Install the packages and make sure of a JDK. Returns the Python that
-    runs the tools, or None when a part is missing."""
+def install(graphdb=False):
+    """Install the packages and make sure of a JDK. With `graphdb`, also get
+    the server of GraphDB when none answers. Returns the Python that runs the
+    tools, or None when a part is missing."""
     if sys.version_info[:2] != (3, 12):
         log('NOTE           this is Python %d.%d, and the evaluation runs used Python 3.12' % sys.version_info[:2])
     python, good = _python(), False
@@ -583,6 +717,8 @@ def install():
     else:
         log('FAILED         no JDK %d or newer. Install one, for example from https://adoptium.net, and put it on '
             'the PATH or set JAVA_HOME' % MIN_JAVA)
+    if graphdb and not _graphdb_version() and not _graphdb_home() and not _fetch_graphdb():
+        good = False
     return python if good and version else None
 
 
@@ -623,6 +759,18 @@ def full(args):
     arguments = ['eval_all.py', 'run'] + ([] if folder else ['--new'])
     arguments += ([] if args.graphdb else ['--no-graphdb']) + ([] if args.worst else ['--no-worst'])
     arguments += ([] if args.hermit else ['--skip', 'hermit']) + (['--to', args.to] if args.to else [])
+    # The call 9a closes GraphDB, and each call with GraphDB comes before it. After it, no server starts.
+    if args.graphdb and calls.get('9a', {}).get('status') != 'ok':
+        if not graphdb_ready(args.accept_graphdb_license):
+            return 1
+        if not _graphdb_version() and not _start_graphdb():
+            _end_graphdb()
+            return 1
+    pid = os.path.join(ROOT, *GRAPHDB_PID.split('/'))
+    if os.path.isfile(pid) and not _graphdb_version():
+        os.remove(pid)  # the file of a server that ended without this tool
+    if os.path.isfile(pid):
+        arguments += ['--graphdb-pid', GRAPHDB_PID]
     env = dict(os.environ, PYTHONUNBUFFERED='1', PYTHONIOENCODING='utf-8')
     # Git writes the name in UTF-8. The default decoder of Windows fails on a name outside its code page.
     named = subprocess.run(['git', '-C', ROOT, 'config', 'user.name'], capture_output=True, text=True,
@@ -632,7 +780,10 @@ def full(args):
         env.update(GIT_AUTHOR_NAME='replication', GIT_AUTHOR_EMAIL='replication@localhost',
                    GIT_COMMITTER_NAME='replication', GIT_COMMITTER_EMAIL='replication@localhost')
     log('python tools/%s' % ' '.join(arguments))
-    code = _stream(arguments, env)
+    try:
+        code = _stream(arguments, env)
+    finally:
+        _end_graphdb()
     folder, calls = _run_state()
     bad = sorted(id for id, call in calls.items() if call.get('status') == 'bad')
     log('level 3 ended with the exit code %d, in %s%s' % (code, folder, '. Calls with a bad outcome: %s'
@@ -649,12 +800,16 @@ def _awake(on):
 
 def everything(args):
     if not args.no_install:
-        python = install()
+        python = install(args.graphdb and args.level == 3)
         if python is None:
             return 1
         if os.path.normcase(os.path.realpath(python)) != os.path.normcase(os.path.realpath(sys.executable)):
             # The packages are in the virtual environment, so its Python runs the levels.
             return subprocess.call([python, os.path.abspath(__file__)] + sys.argv[1:] + ['--no-install'], cwd=ROOT)
+    if args.graphdb and args.level == 3 and _run_state()[1].get('9a', {}).get('status') != 'ok':
+        # Before the hours of level 1 and level 2, and not after them.
+        if not graphdb_ready(args.accept_graphdb_license):
+            return 1
     os.makedirs(OUT, exist_ok=True)
     done = {}
     if os.path.isfile(DONE) and not args.again:
@@ -708,13 +863,17 @@ def main(argv=None):
     p = verbs.add_parser('all', help='install, then level 1, level 2 and level 3, one after the other')
     p.add_argument('--level', type=int, choices=(1, 2, 3), default=3, help='the last level (default: %(default)s)')
     p.add_argument('--to', help='level 3: the last call or step, as python tools/eval_all.py run --to takes it')
-    p.add_argument('--graphdb', action='store_true', help='level 3: also the lines of GraphDB, which must answer')
+    p.add_argument('--graphdb', action='store_true',
+                   help='level 3: also the lines of GraphDB. If no GraphDB answers, get the server and start it')
+    p.add_argument('--accept-graphdb-license', action='store_true',
+                   help='you accept the license agreement of Ontotext, so that --graphdb can start the server')
     p.add_argument('--worst', action='store_true', help='level 3: also the play of the world worst')
     p.add_argument('--hermit', action='store_true', help='level 3: also the two calls of HermiT')
     p.add_argument('--lines', default=LINES, help='level 2: the lines of the reasoners (default: %(default)s)')
     p.add_argument('--again', action='store_true', help='run a level again that passed before')
     p.add_argument('--no-install', action='store_true', help='leave the installation out')
-    verbs.add_parser('install', help='the Python packages, and a JDK when the machine has none')
+    p = verbs.add_parser('install', help='the Python packages, and a JDK when the machine has none')
+    p.add_argument('--graphdb', action='store_true', help='also GraphDB %s, into .graphdb/' % GRAPHDB_VERSION)
     verbs.add_parser('unpack', help='unpack the three archives of the inputs')
     verbs.add_parser('check', help='the self-tests, the checks of the documents and of the inputs, and each report')
     p = verbs.add_parser('n1', help='a reduced evaluation over the world n1, and the comparison')
@@ -723,7 +882,7 @@ def main(argv=None):
     verbs.add_parser('compare', help='compare the folders of replicated/ with the shipped results')
     args = ap.parse_args(argv)
     if args.verb == 'install':
-        return 0 if install() else 1
+        return 0 if install(args.graphdb) else 1
     _use_jdk()
     if args.verb == 'all':
         return everything(args)

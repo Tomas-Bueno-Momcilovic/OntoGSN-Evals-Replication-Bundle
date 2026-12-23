@@ -27,8 +27,8 @@ After a break, the same command goes on, and a level that passed does not run ag
 
 Level 3 leaves out the lines of GraphDB, the play of the world `worst` and the two calls of HermiT.
 The options `--graphdb`, `--worst` and `--hermit` add them. The times are from a run with the lines
-of GraphDB, so a run without them is shorter. On Linux and macOS, turn off the sleep of the machine
-first.
+of GraphDB, so a run without them is shorter. Section 5 says what `--graphdb` needs. On Linux and
+macOS, turn off the sleep of the machine first.
 
 ## 1. What you can compare
 
@@ -48,7 +48,7 @@ The evaluation runs are from one laptop: Windows 11, an Intel Core i7-1165G7 wit
 | --- | --- |
 | 1. Read and check the results | Python 3.12, and the packages of `requirements-lock.txt`. A JDK is not necessary |
 | 2. Run a reduced evaluation | Also a JDK 11 or newer, and a network for the first use: the reasoner modules get their Java libraries from Maven Central |
-| 3. Run each evaluation | Also a quiet machine with 16 GB of memory. GraphDB 10.5.0 is necessary only for the lines of GraphDB. Download it from Ontotext: the bundle cannot ship it |
+| 3. Run each evaluation | Also a quiet machine with 16 GB of memory. GraphDB 10.5.0 is necessary only for the lines of GraphDB. The bundle cannot ship it: with `--graphdb`, the tool downloads it from Ontotext (section 5) |
 
 Install the packages from the root of the bundle:
 
@@ -149,6 +149,31 @@ them, and step 9 took 12 hours.
 The tools record the commit of the repository in each result folder, and `eval_all.py` makes a
 commit of its own in step 4. So run level 3 in a clone of the bundle.
 
+### The lines of GraphDB
+
+Level 3 runs the lines of GraphDB only with the option `--graphdb`:
+
+```bash
+python replicate.py all --graphdb --accept-graphdb-license
+```
+
+The evaluation runs used the free edition of GraphDB 10.5.0. GraphDB is software of Ontotext, and
+the bundle does not ship it.
+
+| Topic | What the tool does, and what you do |
+| --- | --- |
+| The download | If a GraphDB answers at `http://127.0.0.1:7200`, the tool takes it. If none answers, the tool downloads the server of GraphDB 10.5.0 into `.graphdb/`, about 270 MB, and compares the SHA-256 of the archive. The archive comes from the Maven repository of Ontotext: `GRAPHDB_ARCHIVE` of `replicate.py` holds the address |
+| The license | The free edition needs no license file. The use of GraphDB is the acceptance of the license agreement of Ontotext. After the download, the agreement is in `.graphdb/graphdb-10.5.0/doc/ONTOTEXT_LICENSE_AGREEMENT.txt`. Read it. The option `--accept-graphdb-license` says that you accept it, and the tool starts no server without it. `python replicate.py install --graphdb` only downloads the server, so that you can read the agreement first |
+| Java | The server runs on the JDK that the tools use: Java 11 or newer. You install no second JDK |
+| The repositories | The tools create their repositories in GraphDB themselves. You set up nothing |
+| The start and the end | The tool starts the server before the calls of level 3, and the output of the server goes to `.graphdb/server.log`. Step 9 runs with GraphDB closed. So the tool ends the server before step 9, and at the end of level 3. On Windows, it ends the server by force |
+| The memory | The server gets no heap option. It starts with 1 GB, and Java sets the limit: a quarter of the memory of the machine. GraphDB Desktop had the same two values in the evaluation runs |
+| Your own GraphDB | Start it before the command. The tool does not end a GraphDB that it did not start. The run then stops before step 9: close GraphDB, and give the same command again |
+
+The evaluation runs used GraphDB Desktop 10.5.0, which brings Java 17.0.9. The server of the
+archive is the same version of GraphDB, and it runs on the JDK of the machine. An exact value does
+not depend on that difference. A time can.
+
 ## 6. The limits of this version
 
 | Limit | Detail |
@@ -159,6 +184,7 @@ commit of its own in step 4. So run level 3 in a clone of the bundle.
 | The calls ran at four commits | `state.json` names the commit of each call. Between these commits, only `tools/eval_all.py`, `tools/eval_audit.py`, documents, the records of the three proofs and two manifests of inputs changed. The folder of the play of `worst` names the commit of its first start, and the play went on at a later commit |
 | Two logs differ from their first form | In `7c.log` and `7d.log`, `<hub>` stands for the folder of the repository and `<home>` for the home folder of the user. `PACKAGE.json` names both files |
 | The two tools of the paper stop | `tools/plot_paper.py` draws the figures of the paper, and `tools/tables_paper.py` writes the tables of its supplement. Until step 11 of `docs/EVALS.md`, the first one names no result folder, and the second one expects the counts of an earlier revision of OntoGSN. So each one ends with a message and the exit code 1. Give each one a folder with `-o`: without it, the tool writes into a folder beside the bundle. The plot tool of each evaluation (`tools/plot_reasoners.py`, `tools/plot_databases.py`, `tools/plot_audit.py`, `tools/plot_cia.py`) works |
+| The server of GraphDB is not tested in a run | On the machine of the evaluation runs, the download, the checksum, the start and the end of the server pass on a test port, also in a folder with a blank and a letter outside ASCII. No run of level 3 used that server yet, and no test ran on Linux or macOS |
 | Level 3 is not tested from the bundle | Levels 1 and 2 pass in the bundle on the machine of the evaluation runs, and level 1 passes in a new clone there. The installation of `python replicate.py all` is tested on Windows only. No call ran on a second machine |
 
 ## 7. License

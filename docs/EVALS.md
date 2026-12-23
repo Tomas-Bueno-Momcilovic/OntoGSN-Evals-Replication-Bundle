@@ -416,6 +416,7 @@ A run has a folder, `evaluation/all/<UTC time>-run/`, with `state.json` and one 
 | Option of `run` | What it does |
 | --- | --- |
 | `--stop-graphdb` | End GraphDB Desktop by force before step 9 |
+| `--graphdb-pid <file>` | Before step 9, end the GraphDB server whose process ID the file holds. `replicate.py` of the replication bundle gives the option for a server that it started |
 | `--no-graphdb` | Take the form without GraphDB of each call. The lines of GraphDB are then missing |
 | `--no-worst` | Leave the play of `worst` out |
 | `--only`, `--from`, `--to` | Take only some calls. A name is the id of a call (`7a`), the number of a step (`7`), or `hermit` for the two calls of HermiT |

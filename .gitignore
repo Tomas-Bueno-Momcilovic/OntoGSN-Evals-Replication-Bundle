@@ -21,3 +21,6 @@ replicated/
 # What python replicate.py install makes: the Python packages, and a JDK when the machine has none.
 .venv/
 .jdk/
+
+# What --graphdb makes: the server of GraphDB, its data and its log.
+.graphdb/
