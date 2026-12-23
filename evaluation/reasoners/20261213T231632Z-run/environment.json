@@ -44,7 +44,8 @@
    "openllet",
    "swrlapi",
    "graphdb",
-   "graphdb-load"
+   "graphdb-load",
+   "hermit"
   ],
   "profiles": [
    "rules"
@@ -325,6 +326,27 @@
     "changed_files": 0
    },
    "graphdb": "10.5.0"
+  },
+  {
+   "utc": "2026-12-22T21:26:41Z",
+   "lines": [
+    "hermit"
+   ],
+   "rule_inputs": [
+    "own-k1",
+    "own-k10",
+    "own-k100",
+    "own-k1000"
+   ],
+   "resume": true,
+   "redo": [],
+   "cells": 332,
+   "cells_again": 0,
+   "git": {
+    "commit": "a231bef2aadbfd083da5afe3db9385e37ca24718",
+    "changed_files": 0
+   },
+   "graphdb": ""
   }
  ]
 }

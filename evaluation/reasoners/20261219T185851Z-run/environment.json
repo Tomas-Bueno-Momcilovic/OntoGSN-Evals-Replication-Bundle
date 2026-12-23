@@ -44,7 +44,8 @@
    "openllet",
    "graphdb",
    "graphdb-load",
-   "sparql"
+   "sparql",
+   "hermit"
   ],
   "profiles": [
    "rules"
@@ -144,6 +145,22 @@
     "changed_files": 0
    },
    "graphdb": "10.5.0"
+  },
+  {
+   "utc": "2026-12-23T03:11:10Z",
+   "lines": [
+    "hermit"
+   ],
+   "rule_inputs": [],
+   "resume": true,
+   "redo": [],
+   "cells": 5,
+   "cells_again": 0,
+   "git": {
+    "commit": "a231bef2aadbfd083da5afe3db9385e37ca24718",
+    "changed_files": 0
+   },
+   "graphdb": ""
   }
  ]
 }

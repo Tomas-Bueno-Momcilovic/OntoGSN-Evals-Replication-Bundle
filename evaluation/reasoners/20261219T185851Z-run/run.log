@@ -44,3 +44,9 @@
 [43/45, 14 min] warm   sparql       -     A world-worst 5 passes, median 6148 ms, 2159 rule triples
 [44/45, 14 min] warm   graphdb      rules A world-worst 5 passes, median 4979 ms, 2553 rule triples
 [45/45, 15 min] warm   swrlapi      rules A world-worst 5 passes, median 8541 ms, 2553 rule triples
+2026-12-23T03:11:13Z: resume with 5 cells of the lines hermit in evaluation/reasoners/20261219T185851Z-run
+[1/5, 0 min] warm   hermit       rules B world-n1    5 passes, median 2119 ms, 58 rule triples
+[2/5, 0 min] warm   hermit       rules B world-n5    5 passes, median 8311 ms, 109 rule triples
+[3/5, 1 min] warm   hermit       rules B world-n10   3 passes of a slow cell, median 63980 ms, 259 rule triples
+[4/5, 5 min] warm   hermit       rules B world-n20   3 passes of a slow cell, median 384944 ms, 511 rule triples
+[5/5, 31 min] warm   hermit       rules B world-worst timeout: hermit did not finish in 600 seconds

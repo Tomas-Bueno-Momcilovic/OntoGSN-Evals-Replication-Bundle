@@ -1,0 +1,348 @@
+# 2026-12-22T21:26:38Z  python tools/eval_reasoners.py run --resume evaluation/reasoners/20261213T231632Z-run --lines hermit
+2026-12-22T21:26:43Z: resume with 332 cells of the lines hermit in evaluation/reasoners/20261213T231632Z-run
+[1/332, 0 min] rules  hermit       rules rule:RL-GSN-challenge_closure rule-RL-GSN-challenge_closure-k1 5 passes, median 18 ms, 1 rule triples, all 1 expected triples
+[2/332, 0 min] rules  hermit       rules rule:RL-GSN-challenge_cycle_invalidation rule-RL-GSN-challenge_cycle_invalidation-k1 5 passes, median 21 ms, 1 rule triples, all 1 expected triples
+[3/332, 0 min] rules  hermit       rules rule:RL-GSN-support_closure rule-RL-GSN-support_closure-k1 5 passes, median 19 ms, 1 rule triples, all 1 expected triples
+[4/332, 0 min] rules  hermit       rules rule:RL-GSN-defeater_declaration rule-RL-GSN-defeater_declaration-k1 5 passes, median 14 ms, 1 rule triples, all 1 expected triples
+[5/332, 0 min] rules  hermit       rules rule:RL-GSN-support_cycle_invalidation rule-RL-GSN-support_cycle_invalidation-k1 5 passes, median 14 ms, 1 rule triples, all 1 expected triples
+[6/332, 0 min] rules  hermit       rules rule:RL-GSN-defeated_invalidation rule-RL-GSN-defeated_invalidation-k1 5 passes, median 14 ms, 1 rule triples, all 1 expected triples
+[7/332, 0 min] rules  hermit       rules rule:RL-GSN-module_context_cycle_invalidation rule-RL-GSN-module_context_cycle_invalidation-k1 5 passes, median 13 ms, 1 rule triples, all 1 expected triples
+[8/332, 0 min] rules  hermit       rules rule:RL-AUG-invalid_context rule-RL-AUG-invalid_context-k1 skipped: the engine does not run the rule
+[9/332, 0 min] rules  hermit       rules rule:RL-GSN-goal_top_flag_challenge rule-RL-GSN-goal_top_flag_challenge-k1 5 passes, median 16 ms, 1 rule triples, all 1 expected triples
+[10/332, 0 min] rules  hermit       rules rule:RL-GSN-goal_top_flag rule-RL-GSN-goal_top_flag-k1 5 passes, median 14 ms, 1 rule triples, all 1 expected triples
+[11/332, 0 min] rules  hermit       rules rule:RL-GSN-context_scope rule-RL-GSN-context_scope-k1 5 passes, median 20 ms, 1 rule triples, all 1 expected triples
+[12/332, 0 min] rules  hermit       rules rule:RL-AUG-uninstantiated_invalid rule-RL-AUG-uninstantiated_invalid-k1 5 passes, median 16 ms, 1 rule triples, all 1 expected triples
+[13/332, 0 min] rules  hermit       rules rule:RL-AUG-invalid_support rule-RL-AUG-invalid_support-k1 skipped: the engine does not run the rule
+[14/332, 0 min] rules  hermit       rules rule:RL-GSN-context_scope_inheritance rule-RL-GSN-context_scope_inheritance-k1 5 passes, median 23 ms, 1 rule triples, all 1 expected triples
+[15/332, 0 min] rules  hermit       rules rule:RL-GSN-challenge_relation_creation rule-RL-GSN-challenge_relation_creation-k1 skipped: the engine does not run the rule
+[16/332, 0 min] rules  hermit       rules rule:RL-GSN-solution_propagation_false rule-RL-GSN-solution_propagation_false-k1 skipped: the engine does not run the rule
+[17/332, 0 min] rules  hermit       rules rule:RL-GSN-public_contract_invalidation rule-RL-GSN-public_contract_invalidation-k1 5 passes, median 15 ms, 1 rule triples, all 1 expected triples
+[18/332, 0 min] rules  hermit       rules rule:RL-GSN-support_relation_creation rule-RL-GSN-support_relation_creation-k1 skipped: the engine does not run the rule
+[19/332, 0 min] rules  hermit       rules rule:RL-AUG-issue_goal_statement rule-RL-AUG-issue_goal_statement-k1 5 passes, median 15 ms, 1 rule triples, all 1 expected triples
+[20/332, 0 min] rules  hermit       rules rule:RL-GSN-challenge_defeat rule-RL-GSN-challenge_defeat-k1 5 passes, median 16 ms, 1 rule triples, all 1 expected triples
+[21/332, 0 min] rules  hermit       rules rule:RL-GSN-assumption_invalidation rule-RL-GSN-assumption_invalidation-k1 skipped: the engine does not run the rule
+[22/332, 0 min] rules  hermit       rules rule:RL-GSN-public_context_propagation rule-RL-GSN-public_context_propagation-k1 skipped: the engine does not run the rule
+[23/332, 0 min] rules  hermit       rules rule:RL-GSN-module_context_closure rule-RL-GSN-module_context_closure-k1 5 passes, median 27 ms, 1 rule triples, all 1 expected triples
+[24/332, 0 min] rules  hermit       rules rule:RL-GSN-challenge_doubt rule-RL-GSN-challenge_doubt-k1 5 passes, median 29 ms, 1 rule triples, all 1 expected triples
+[25/332, 0 min] rules  hermit       rules rule:RL-GSN-confidence_relation_creation rule-RL-GSN-confidence_relation_creation-k1 skipped: the engine does not run the rule
+[26/332, 0 min] rules  hermit       rules rule:RL-GSN-contextual_relation rule-RL-GSN-contextual_relation-k1 5 passes, median 21 ms, 1 rule triples, all 1 expected triples
+[27/332, 0 min] rules  hermit       rules rule:RL-GSN-assumption_false_propagation rule-RL-GSN-assumption_false_propagation-k1 skipped: the engine does not run the rule
+[28/332, 0 min] rules  hermit       rules rule:RL-GSN-solution_propagation_true rule-RL-GSN-solution_propagation_true-k1 skipped: the engine does not run the rule
+[29/332, 0 min] rules  hermit       rules rule:RL-GSN-context_relation_creation rule-RL-GSN-context_relation_creation-k1 skipped: the engine does not run the rule
+[30/332, 0 min] rules  hermit       rules rule:RL-AUG-revise_issue_challenges_goal rule-RL-AUG-revise_issue_challenges_goal-k1 5 passes, median 28 ms, 3 rule triples, all 3 expected triples
+[31/332, 0 min] rules  hermit       rules rule:RL-GSN-duplicate_acp_identifier_invalidation rule-RL-GSN-duplicate_acp_identifier_invalidation-k1 5 passes, median 21 ms, 2 rule triples, all 2 expected triples
+[32/332, 0 min] rules  hermit       rules rule:RL-GSN-nested_module_membership rule-RL-GSN-nested_module_membership-k1 5 passes, median 29 ms, 1 rule triples, all 1 expected triples
+[33/332, 0 min] rules  hermit       rules rule:RL-GSN-undeveloped_defeat rule-RL-GSN-undeveloped_defeat-k1 5 passes, median 25 ms, 1 rule triples, all 1 expected triples
+[34/332, 0 min] rules  hermit       rules rule:RL-AUG-resolve_issue_defeats_solution rule-RL-AUG-resolve_issue_defeats_solution-k1 5 passes, median 37 ms, 3 rule triples, all 3 expected triples
+[35/332, 1 min] rules  hermit       rules rule:RL-GSN-template_undeveloped_invalidation_a rule-RL-GSN-template_undeveloped_invalidation_a-k1 5 passes, median 30 ms, 2 rule triples, all 2 expected triples
+[36/332, 1 min] rules  hermit       rules rule:RL-GSN-inferential_relation rule-RL-GSN-inferential_relation-k1 5 passes, median 22 ms, 1 rule triples, all 1 expected triples
+[37/332, 1 min] rules  hermit       rules rule:RL-GSN-contract_support_invalidation rule-RL-GSN-contract_support_invalidation-k1 5 passes, median 19 ms, 1 rule triples, all 1 expected triples
+[38/332, 1 min] rules  hermit       rules rule:RL-GSN-inferential_relation_goal rule-RL-GSN-inferential_relation_goal-k1 5 passes, median 19 ms, 1 rule triples, all 1 expected triples
+[39/332, 1 min] rules  hermit       rules rule:RL-AUG-part_inherits_checkable_with rule-RL-AUG-part_inherits_checkable_with-k1 5 passes, median 29 ms, 1 rule triples, all 1 expected triples
+[40/332, 1 min] rules  hermit       rules rule:RL-GSN-mixed_support_invalidation rule-RL-GSN-mixed_support_invalidation-k1 skipped: the engine does not run the rule
+[41/332, 1 min] rules  hermit       rules rule:RL-GSN-contradictory_goal_truth rule-RL-GSN-contradictory_goal_truth-k1 5 passes, median 24 ms, 1 rule triples, all 1 expected triples
+[42/332, 1 min] rules  hermit       rules rule:RL-GSN-evidential_relation rule-RL-GSN-evidential_relation-k1 5 passes, median 23 ms, 1 rule triples, all 1 expected triples
+[43/332, 1 min] rules  hermit       rules rule:RL-AUG-resolve_issue_defeats_goal rule-RL-AUG-resolve_issue_defeats_goal-k1 5 passes, median 36 ms, 3 rule triples, all 3 expected triples
+[44/332, 1 min] rules  hermit       rules rule:RL-AUG-revise_issue_challenges_solution rule-RL-AUG-revise_issue_challenges_solution-k1 5 passes, median 38 ms, 3 rule triples, all 3 expected triples
+[45/332, 1 min] rules  hermit       rules rule:RL-GSN-context_inheritance rule-RL-GSN-context_inheritance-k1 5 passes, median 30 ms, 1 rule triples, all 1 expected triples
+[46/332, 1 min] rules  hermit       rules rule:RL-GSN-cross_module_support rule-RL-GSN-cross_module_support-k1 5 passes, median 31 ms, 1 rule triples, all 1 expected triples
+[47/332, 1 min] rules  hermit       rules rule:RL-GSN-duplicate_identifier_invalidation rule-RL-GSN-duplicate_identifier_invalidation-k1 5 passes, median 28 ms, 2 rule triples, all 2 expected triples
+[48/332, 1 min] rules  hermit       rules rule:RL-GSN-context_doubt_propagation rule-RL-GSN-context_doubt_propagation-k1 skipped: the engine does not run the rule
+[49/332, 1 min] rules  hermit       rules rule:RL-GSN-final_pattern_invalidation rule-RL-GSN-final_pattern_invalidation-k1 5 passes, median 22 ms, 1 rule triples, all 1 expected triples
+[50/332, 1 min] rules  hermit       rules rule:RL-GSN-template_undeveloped_invalidation_b rule-RL-GSN-template_undeveloped_invalidation_b-k1 5 passes, median 24 ms, 2 rule triples, all 2 expected triples
+[51/332, 1 min] rules  hermit       rules rule:RL-GSN-challenge_cycle_relationship_invalidation rule-RL-GSN-challenge_cycle_relationship_invalidation-k1 5 passes, median 20 ms, 1 rule triples, all 1 expected triples
+[52/332, 1 min] rules  hermit       rules rule:RL-GSN-cross_module_away_support rule-RL-GSN-cross_module_away_support-k1 5 passes, median 24 ms, 1 rule triples, all 1 expected triples
+[53/332, 1 min] rules  hermit       rules rule:RL-GSN-module_context_propagation rule-RL-GSN-module_context_propagation-k1 5 passes, median 27 ms, 1 rule triples, all 1 expected triples
+[54/332, 1 min] rules  hermit       rules rule:RL-GSN-module_membership rule-RL-GSN-module_membership-k1 5 passes, median 25 ms, 1 rule triples, all 1 expected triples
+[55/332, 1 min] rules  hermit       rules rule:RL-GSN-module_support_propagation rule-RL-GSN-module_support_propagation-k1 5 passes, median 31 ms, 1 rule triples, all 1 expected triples
+[56/332, 1 min] rules  hermit       rules rule:RL-GSN-support_doubt_propagation rule-RL-GSN-support_doubt_propagation-k1 skipped: the engine does not run the rule
+[57/332, 1 min] rules  hermit       rules rule:RL-AUG-issue_goal_context rule-RL-AUG-issue_goal_context-k1 5 passes, median 28 ms, 1 rule triples, all 1 expected triples
+[58/332, 1 min] rules  hermit       rules rule:RL-GSN-relation_false_propagation rule-RL-GSN-relation_false_propagation-k1 skipped: the engine does not run the rule
+[59/332, 1 min] rules  hermit       rules rule:RL-GSN-cross_module_away_context rule-RL-GSN-cross_module_away_context-k1 5 passes, median 24 ms, 1 rule triples, all 1 expected triples
+[60/332, 1 min] rules  hermit       rules rule:RL-GSN-support_cycle_relationship_invalidation rule-RL-GSN-support_cycle_relationship_invalidation-k1 5 passes, median 21 ms, 1 rule triples, all 1 expected triples
+[61/332, 1 min] rules  hermit       rules rule:RL-GSN-module_context_cycle_relationship_invalidation rule-RL-GSN-module_context_cycle_relationship_invalidation-k1 5 passes, median 18 ms, 1 rule triples, all 1 expected triples
+[62/332, 1 min] rules  hermit       rules rule:RL-AUG-issue_goal_context_from_solution rule-RL-AUG-issue_goal_context_from_solution-k1 5 passes, median 30 ms, 1 rule triples, all 1 expected triples
+[63/332, 2 min] rules  hermit       rules rule:RL-GSN-contract_violation_relation rule-RL-GSN-contract_violation_relation-k1 5 passes, median 21 ms, 1 rule triples, all 1 expected triples
+[64/332, 2 min] rules  hermit       rules rule:RL-GSN-contract_relation_invalidation rule-RL-GSN-contract_relation_invalidation-k1 5 passes, median 26 ms, 1 rule triples, all 1 expected triples
+[65/332, 2 min] rules  hermit       rules rule:RL-GSN-context_contract_invalidation rule-RL-GSN-context_contract_invalidation-k1 5 passes, median 22 ms, 1 rule triples, all 1 expected triples
+[66/332, 2 min] rules  hermit       rules rule:RL-GSN-context_consistency rule-RL-GSN-context_consistency-k1 5 passes, median 31 ms, 1 rule triples, all 1 expected triples
+[67/332, 2 min] rules  hermit       rules rule:RL-GSN-substitution_invalidation rule-RL-GSN-substitution_invalidation-k1 5 passes, median 23 ms, 1 rule triples, all 1 expected triples
+[68/332, 2 min] rules  hermit       rules rule:RL-GSN-contract_activation rule-RL-GSN-contract_activation-k1 5 passes, median 22 ms, 1 rule triples, all 1 expected triples
+[69/332, 2 min] rules  hermit       rules rule:RL-GSN-away_goal_invalidation rule-RL-GSN-away_goal_invalidation-k1 5 passes, median 26 ms, 1 rule triples, all 1 expected triples
+[70/332, 2 min] rules  hermit       rules rule:RL-GSN-challenge_chain_invalidation rule-RL-GSN-challenge_chain_invalidation-k1 skipped: the engine does not run the rule
+[71/332, 2 min] rules  hermit       rules rule:RL-AUG-failing_report_invalidates_solution rule-RL-AUG-failing_report_invalidates_solution-k1 5 passes, median 22 ms, 1 rule triples, all 1 expected triples
+[72/332, 2 min] rules  hermit       rules rule:RL-GSN-challenge_closure rule-RL-GSN-challenge_closure-k10 5 passes, median 34 ms, 10 rule triples, all 10 expected triples
+[73/332, 2 min] rules  hermit       rules rule:RL-GSN-support_closure rule-RL-GSN-support_closure-k10 5 passes, median 32 ms, 10 rule triples, all 10 expected triples
+[74/332, 2 min] rules  hermit       rules rule:RL-GSN-defeated_invalidation rule-RL-GSN-defeated_invalidation-k10 5 passes, median 29 ms, 10 rule triples, all 10 expected triples
+[75/332, 2 min] rules  hermit       rules rule:RL-GSN-module_context_cycle_invalidation rule-RL-GSN-module_context_cycle_invalidation-k10 5 passes, median 22 ms, 10 rule triples, all 10 expected triples
+[76/332, 2 min] rules  hermit       rules rule:RL-GSN-challenge_cycle_invalidation rule-RL-GSN-challenge_cycle_invalidation-k10 5 passes, median 23 ms, 10 rule triples, all 10 expected triples
+[77/332, 2 min] rules  hermit       rules rule:RL-AUG-failing_report_refutes_solution rule-RL-AUG-failing_report_refutes_solution-k1 5 passes, median 23 ms, 1 rule triples, all 1 expected triples
+[78/332, 2 min] rules  hermit       rules rule:RL-GSN-defeater_declaration rule-RL-GSN-defeater_declaration-k10 5 passes, median 23 ms, 10 rule triples, all 10 expected triples
+[79/332, 2 min] rules  hermit       rules rule:RL-AUG-conforming_report_validates_solution rule-RL-AUG-conforming_report_validates_solution-k1 5 passes, median 24 ms, 1 rule triples, all 1 expected triples
+[80/332, 2 min] rules  hermit       rules rule:RL-AUG-conforming_report_confirms_solution rule-RL-AUG-conforming_report_confirms_solution-k1 5 passes, median 23 ms, 1 rule triples, all 1 expected triples
+[81/332, 2 min] rules  hermit       rules rule:RL-GSN-support_cycle_invalidation rule-RL-GSN-support_cycle_invalidation-k10 5 passes, median 25 ms, 10 rule triples, all 10 expected triples
+[82/332, 2 min] rules  hermit       rules rule:RL-AUG-conforming_part_report_validates_solution rule-RL-AUG-conforming_part_report_validates_solution-k1 5 passes, median 24 ms, 1 rule triples, all 1 expected triples
+[83/332, 2 min] rules  hermit       rules rule:RL-GSN-goal_strategy_confidence rule-RL-GSN-goal_strategy_confidence-k1 skipped: the engine does not run the rule
+[84/332, 2 min] rules  hermit       rules rule:RL-AUG-conforming_part_report_confirms_solution rule-RL-AUG-conforming_part_report_confirms_solution-k1 5 passes, median 24 ms, 1 rule triples, all 1 expected triples
+[85/332, 2 min] rules  hermit       rules rule:RL-GSN-solution_confidence_relation rule-RL-GSN-solution_confidence_relation-k1 skipped: the engine does not run the rule
+[86/332, 2 min] rules  hermit       rules rule:RL-GSN-strategy_confidence_relation rule-RL-GSN-strategy_confidence_relation-k1 skipped: the engine does not run the rule
+[87/332, 2 min] rules  hermit       rules rule:RL-AUG-failing_part_report_invalidates_solution rule-RL-AUG-failing_part_report_invalidates_solution-k1 5 passes, median 23 ms, 1 rule triples, all 1 expected triples
+[88/332, 2 min] rules  hermit       rules rule:RL-GSN-goal_confidence_relation rule-RL-GSN-goal_confidence_relation-k1 skipped: the engine does not run the rule
+[89/332, 2 min] rules  hermit       rules rule:RL-AUG-failing_part_report_refutes_solution rule-RL-AUG-failing_part_report_refutes_solution-k1 5 passes, median 23 ms, 1 rule triples, all 1 expected triples
+[90/332, 2 min] rules  hermit       rules rule:RL-GSN-goal_top_flag_challenge rule-RL-GSN-goal_top_flag_challenge-k10 5 passes, median 30 ms, 10 rule triples, all 10 expected triples
+[91/332, 2 min] rules  hermit       rules rule:RL-AUG-uninstantiated_invalid rule-RL-AUG-uninstantiated_invalid-k10 5 passes, median 37 ms, 10 rule triples, all 10 expected triples
+[92/332, 2 min] rules  hermit       rules rule:RL-GSN-context_scope rule-RL-GSN-context_scope-k10 5 passes, median 32 ms, 10 rule triples, all 10 expected triples
+[93/332, 2 min] rules  hermit       rules rule:RL-AUG-invalid_context rule-RL-AUG-invalid_context-k10 skipped: the engine does not run the rule
+[94/332, 3 min] rules  hermit       rules rule:RL-GSN-goal_top_flag rule-RL-GSN-goal_top_flag-k10 5 passes, median 25 ms, 10 rule triples, all 10 expected triples
+[95/332, 3 min] rules  hermit       rules rule:RL-AUG-invalid_support rule-RL-AUG-invalid_support-k10 skipped: the engine does not run the rule
+[96/332, 3 min] rules  hermit       rules rule:RL-GSN-context_scope_inheritance rule-RL-GSN-context_scope_inheritance-k10 5 passes, median 34 ms, 10 rule triples, all 10 expected triples
+[97/332, 3 min] rules  hermit       rules rule:RL-GSN-challenge_doubt rule-RL-GSN-challenge_doubt-k10 5 passes, median 36 ms, 10 rule triples, all 10 expected triples
+[98/332, 3 min] rules  hermit       rules rule:RL-AUG-issue_goal_statement rule-RL-AUG-issue_goal_statement-k10 5 passes, median 71 ms, 10 rule triples, all 10 expected triples
+[99/332, 3 min] rules  hermit       rules rule:RL-GSN-assumption_false_propagation rule-RL-GSN-assumption_false_propagation-k10 skipped: the engine does not run the rule
+[100/332, 3 min] rules  hermit       rules rule:RL-GSN-solution_propagation_false rule-RL-GSN-solution_propagation_false-k10 skipped: the engine does not run the rule
+[101/332, 3 min] rules  hermit       rules rule:RL-GSN-challenge_defeat rule-RL-GSN-challenge_defeat-k10 5 passes, median 35 ms, 10 rule triples, all 10 expected triples
+[102/332, 3 min] rules  hermit       rules rule:RL-GSN-contextual_relation rule-RL-GSN-contextual_relation-k10 5 passes, median 46 ms, 10 rule triples, all 10 expected triples
+[103/332, 3 min] rules  hermit       rules rule:RL-GSN-context_relation_creation rule-RL-GSN-context_relation_creation-k10 skipped: the engine does not run the rule
+[104/332, 3 min] rules  hermit       rules rule:RL-GSN-support_relation_creation rule-RL-GSN-support_relation_creation-k10 skipped: the engine does not run the rule
+[105/332, 3 min] rules  hermit       rules rule:RL-GSN-confidence_relation_creation rule-RL-GSN-confidence_relation_creation-k10 skipped: the engine does not run the rule
+[106/332, 3 min] rules  hermit       rules rule:RL-GSN-public_context_propagation rule-RL-GSN-public_context_propagation-k10 skipped: the engine does not run the rule
+[107/332, 3 min] rules  hermit       rules rule:RL-GSN-solution_propagation_true rule-RL-GSN-solution_propagation_true-k10 skipped: the engine does not run the rule
+[108/332, 3 min] rules  hermit       rules rule:RL-GSN-challenge_relation_creation rule-RL-GSN-challenge_relation_creation-k10 skipped: the engine does not run the rule
+[109/332, 3 min] rules  hermit       rules rule:RL-GSN-public_contract_invalidation rule-RL-GSN-public_contract_invalidation-k10 5 passes, median 40 ms, 10 rule triples, all 10 expected triples
+[110/332, 3 min] rules  hermit       rules rule:RL-GSN-assumption_invalidation rule-RL-GSN-assumption_invalidation-k10 skipped: the engine does not run the rule
+[111/332, 3 min] rules  hermit       rules rule:RL-GSN-module_context_closure rule-RL-GSN-module_context_closure-k10 5 passes, median 31 ms, 10 rule triples, all 10 expected triples
+[112/332, 3 min] rules  hermit       rules rule:RL-GSN-template_undeveloped_invalidation_a rule-RL-GSN-template_undeveloped_invalidation_a-k10 5 passes, median 54 ms, 20 rule triples, all 20 expected triples
+[113/332, 3 min] rules  hermit       rules rule:RL-GSN-undeveloped_defeat rule-RL-GSN-undeveloped_defeat-k10 5 passes, median 45 ms, 10 rule triples, all 10 expected triples
+[114/332, 3 min] rules  hermit       rules rule:RL-AUG-resolve_issue_defeats_goal rule-RL-AUG-resolve_issue_defeats_goal-k10 5 passes, median 64 ms, 30 rule triples, all 30 expected triples
+[115/332, 3 min] rules  hermit       rules rule:RL-GSN-nested_module_membership rule-RL-GSN-nested_module_membership-k10 5 passes, median 32 ms, 10 rule triples, all 10 expected triples
+[116/332, 3 min] rules  hermit       rules rule:RL-AUG-resolve_issue_defeats_solution rule-RL-AUG-resolve_issue_defeats_solution-k10 5 passes, median 58 ms, 30 rule triples, all 30 expected triples
+[117/332, 3 min] rules  hermit       rules rule:RL-GSN-mixed_support_invalidation rule-RL-GSN-mixed_support_invalidation-k10 skipped: the engine does not run the rule
+[118/332, 3 min] rules  hermit       rules rule:RL-GSN-evidential_relation rule-RL-GSN-evidential_relation-k10 5 passes, median 50 ms, 10 rule triples, all 10 expected triples
+[119/332, 3 min] rules  hermit       rules rule:RL-GSN-context_inheritance rule-RL-GSN-context_inheritance-k10 5 passes, median 34 ms, 10 rule triples, all 10 expected triples
+[120/332, 3 min] rules  hermit       rules rule:RL-GSN-contradictory_goal_truth rule-RL-GSN-contradictory_goal_truth-k10 5 passes, median 43 ms, 10 rule triples, all 10 expected triples
+[121/332, 3 min] rules  hermit       rules rule:RL-GSN-duplicate_acp_identifier_invalidation rule-RL-GSN-duplicate_acp_identifier_invalidation-k10 5 passes, median 148 ms, 20 rule triples, all 20 expected triples
+[122/332, 3 min] rules  hermit       rules rule:RL-GSN-cross_module_support rule-RL-GSN-cross_module_support-k10 5 passes, median 55 ms, 10 rule triples, all 10 expected triples
+[123/332, 3 min] rules  hermit       rules rule:RL-AUG-part_inherits_checkable_with rule-RL-AUG-part_inherits_checkable_with-k10 5 passes, median 34 ms, 10 rule triples, all 10 expected triples
+[124/332, 4 min] rules  hermit       rules rule:RL-GSN-contract_support_invalidation rule-RL-GSN-contract_support_invalidation-k10 5 passes, median 44 ms, 10 rule triples, all 10 expected triples
+[125/332, 4 min] rules  hermit       rules rule:RL-AUG-revise_issue_challenges_solution rule-RL-AUG-revise_issue_challenges_solution-k10 5 passes, median 56 ms, 30 rule triples, all 30 expected triples
+[126/332, 4 min] rules  hermit       rules rule:RL-GSN-inferential_relation_goal rule-RL-GSN-inferential_relation_goal-k10 5 passes, median 42 ms, 10 rule triples, all 10 expected triples
+[127/332, 4 min] rules  hermit       rules rule:RL-GSN-inferential_relation rule-RL-GSN-inferential_relation-k10 5 passes, median 48 ms, 10 rule triples, all 10 expected triples
+[128/332, 4 min] rules  hermit       rules rule:RL-AUG-revise_issue_challenges_goal rule-RL-AUG-revise_issue_challenges_goal-k10 5 passes, median 58 ms, 30 rule triples, all 30 expected triples
+[129/332, 4 min] rules  hermit       rules rule:RL-GSN-template_undeveloped_invalidation_b rule-RL-GSN-template_undeveloped_invalidation_b-k10 5 passes, median 60 ms, 20 rule triples, all 20 expected triples
+[130/332, 4 min] rules  hermit       rules rule:RL-GSN-cross_module_away_support rule-RL-GSN-cross_module_away_support-k10 5 passes, median 104 ms, 10 rule triples, all 10 expected triples
+[131/332, 4 min] rules  hermit       rules rule:RL-GSN-module_context_cycle_relationship_invalidation rule-RL-GSN-module_context_cycle_relationship_invalidation-k10 5 passes, median 40 ms, 10 rule triples, all 10 expected triples
+[132/332, 4 min] rules  hermit       rules rule:RL-GSN-cross_module_away_context rule-RL-GSN-cross_module_away_context-k10 5 passes, median 103 ms, 10 rule triples, all 10 expected triples
+[133/332, 4 min] rules  hermit       rules rule:RL-GSN-module_context_propagation rule-RL-GSN-module_context_propagation-k10 5 passes, median 62 ms, 10 rule triples, all 10 expected triples
+[134/332, 4 min] rules  hermit       rules rule:RL-GSN-final_pattern_invalidation rule-RL-GSN-final_pattern_invalidation-k10 5 passes, median 58 ms, 10 rule triples, all 10 expected triples
+[135/332, 4 min] rules  hermit       rules rule:RL-GSN-relation_false_propagation rule-RL-GSN-relation_false_propagation-k10 skipped: the engine does not run the rule
+[136/332, 4 min] rules  hermit       rules rule:RL-AUG-issue_goal_context rule-RL-AUG-issue_goal_context-k10 5 passes, median 37 ms, 10 rule triples, all 10 expected triples
+[137/332, 4 min] rules  hermit       rules rule:RL-GSN-module_support_propagation rule-RL-GSN-module_support_propagation-k10 5 passes, median 66 ms, 10 rule triples, all 10 expected triples
+[138/332, 4 min] rules  hermit       rules rule:RL-GSN-duplicate_identifier_invalidation rule-RL-GSN-duplicate_identifier_invalidation-k10 5 passes, median 122 ms, 20 rule triples, all 20 expected triples
+[139/332, 4 min] rules  hermit       rules rule:RL-GSN-support_cycle_relationship_invalidation rule-RL-GSN-support_cycle_relationship_invalidation-k10 5 passes, median 42 ms, 10 rule triples, all 10 expected triples
+[140/332, 4 min] rules  hermit       rules rule:RL-GSN-support_doubt_propagation rule-RL-GSN-support_doubt_propagation-k10 skipped: the engine does not run the rule
+[141/332, 4 min] rules  hermit       rules rule:RL-GSN-module_membership rule-RL-GSN-module_membership-k10 5 passes, median 36 ms, 10 rule triples, all 10 expected triples
+[142/332, 4 min] rules  hermit       rules rule:RL-GSN-context_doubt_propagation rule-RL-GSN-context_doubt_propagation-k10 skipped: the engine does not run the rule
+[143/332, 4 min] rules  hermit       rules rule:RL-GSN-challenge_cycle_relationship_invalidation rule-RL-GSN-challenge_cycle_relationship_invalidation-k10 5 passes, median 37 ms, 10 rule triples, all 10 expected triples
+[144/332, 4 min] rules  hermit       rules rule:RL-AUG-issue_goal_context_from_solution rule-RL-AUG-issue_goal_context_from_solution-k10 5 passes, median 36 ms, 10 rule triples, all 10 expected triples
+[145/332, 4 min] rules  hermit       rules rule:RL-GSN-substitution_invalidation rule-RL-GSN-substitution_invalidation-k10 5 passes, median 66 ms, 10 rule triples, all 10 expected triples
+[146/332, 4 min] rules  hermit       rules rule:RL-GSN-context_contract_invalidation rule-RL-GSN-context_contract_invalidation-k10 5 passes, median 60 ms, 10 rule triples, all 10 expected triples
+[147/332, 4 min] rules  hermit       rules rule:RL-GSN-context_consistency rule-RL-GSN-context_consistency-k10 5 passes, median 55 ms, 10 rule triples, all 10 expected triples
+[148/332, 4 min] rules  hermit       rules rule:RL-GSN-contract_violation_relation rule-RL-GSN-contract_violation_relation-k10 5 passes, median 59 ms, 10 rule triples, all 10 expected triples
+[149/332, 4 min] rules  hermit       rules rule:RL-GSN-contract_activation rule-RL-GSN-contract_activation-k10 5 passes, median 67 ms, 10 rule triples, all 10 expected triples
+[150/332, 5 min] rules  hermit       rules rule:RL-GSN-contract_relation_invalidation rule-RL-GSN-contract_relation_invalidation-k10 5 passes, median 71 ms, 10 rule triples, all 10 expected triples
+[151/332, 5 min] rules  hermit       rules rule:RL-GSN-challenge_chain_invalidation rule-RL-GSN-challenge_chain_invalidation-k10 skipped: the engine does not run the rule
+[152/332, 5 min] rules  hermit       rules rule:RL-GSN-away_goal_invalidation rule-RL-GSN-away_goal_invalidation-k10 5 passes, median 96 ms, 10 rule triples, all 10 expected triples
+[153/332, 5 min] rules  hermit       rules rule:RL-GSN-support_cycle_invalidation rule-RL-GSN-support_cycle_invalidation-k100 5 passes, median 117 ms, 100 rule triples, all 100 expected triples
+[154/332, 5 min] rules  hermit       rules rule:RL-GSN-defeater_declaration rule-RL-GSN-defeater_declaration-k100 5 passes, median 40 ms, 100 rule triples, all 100 expected triples
+[155/332, 5 min] rules  hermit       rules rule:RL-AUG-failing_report_invalidates_solution rule-RL-AUG-failing_report_invalidates_solution-k10 5 passes, median 43 ms, 10 rule triples, all 10 expected triples
+[156/332, 5 min] rules  hermit       rules rule:RL-AUG-conforming_report_confirms_solution rule-RL-AUG-conforming_report_confirms_solution-k10 5 passes, median 45 ms, 10 rule triples, all 10 expected triples
+[157/332, 5 min] rules  hermit       rules rule:RL-GSN-defeated_invalidation rule-RL-GSN-defeated_invalidation-k100 5 passes, median 109 ms, 100 rule triples, all 100 expected triples
+[158/332, 5 min] rules  hermit       rules rule:RL-GSN-module_context_cycle_invalidation rule-RL-GSN-module_context_cycle_invalidation-k100 5 passes, median 107 ms, 100 rule triples, all 100 expected triples
+[159/332, 5 min] rules  hermit       rules rule:RL-GSN-challenge_cycle_invalidation rule-RL-GSN-challenge_cycle_invalidation-k100 5 passes, median 119 ms, 100 rule triples, all 100 expected triples
+[160/332, 5 min] rules  hermit       rules rule:RL-GSN-support_closure rule-RL-GSN-support_closure-k100 5 passes, median 58 ms, 100 rule triples, all 100 expected triples
+[161/332, 5 min] rules  hermit       rules rule:RL-GSN-challenge_closure rule-RL-GSN-challenge_closure-k100 5 passes, median 60 ms, 100 rule triples, all 100 expected triples
+[162/332, 5 min] rules  hermit       rules rule:RL-AUG-conforming_report_validates_solution rule-RL-AUG-conforming_report_validates_solution-k10 5 passes, median 53 ms, 10 rule triples, all 10 expected triples
+[163/332, 5 min] rules  hermit       rules rule:RL-AUG-failing_report_refutes_solution rule-RL-AUG-failing_report_refutes_solution-k10 5 passes, median 45 ms, 10 rule triples, all 10 expected triples
+[164/332, 5 min] rules  hermit       rules rule:RL-GSN-goal_strategy_confidence rule-RL-GSN-goal_strategy_confidence-k10 skipped: the engine does not run the rule
+[165/332, 5 min] rules  hermit       rules rule:RL-GSN-goal_confidence_relation rule-RL-GSN-goal_confidence_relation-k10 skipped: the engine does not run the rule
+[166/332, 5 min] rules  hermit       rules rule:RL-AUG-conforming_part_report_confirms_solution rule-RL-AUG-conforming_part_report_confirms_solution-k10 5 passes, median 57 ms, 10 rule triples, all 10 expected triples
+[167/332, 5 min] rules  hermit       rules rule:RL-AUG-failing_part_report_refutes_solution rule-RL-AUG-failing_part_report_refutes_solution-k10 5 passes, median 46 ms, 10 rule triples, all 10 expected triples
+[168/332, 5 min] rules  hermit       rules rule:RL-GSN-solution_confidence_relation rule-RL-GSN-solution_confidence_relation-k10 skipped: the engine does not run the rule
+[169/332, 5 min] rules  hermit       rules rule:RL-GSN-strategy_confidence_relation rule-RL-GSN-strategy_confidence_relation-k10 skipped: the engine does not run the rule
+[170/332, 5 min] rules  hermit       rules rule:RL-AUG-conforming_part_report_validates_solution rule-RL-AUG-conforming_part_report_validates_solution-k10 5 passes, median 53 ms, 10 rule triples, all 10 expected triples
+[171/332, 5 min] rules  hermit       rules rule:RL-AUG-failing_part_report_invalidates_solution rule-RL-AUG-failing_part_report_invalidates_solution-k10 5 passes, median 49 ms, 10 rule triples, all 10 expected triples
+[172/332, 5 min] rules  hermit       rules rule:RL-GSN-context_scope_inheritance rule-RL-GSN-context_scope_inheritance-k100 5 passes, median 68 ms, 100 rule triples, all 100 expected triples
+[173/332, 5 min] rules  hermit       rules rule:RL-GSN-goal_top_flag rule-RL-GSN-goal_top_flag-k100 5 passes, median 164 ms, 100 rule triples, all 100 expected triples
+[174/332, 5 min] rules  hermit       rules rule:RL-GSN-goal_top_flag_challenge rule-RL-GSN-goal_top_flag_challenge-k100 5 passes, median 147 ms, 100 rule triples, all 100 expected triples
+[175/332, 6 min] rules  hermit       rules rule:RL-AUG-invalid_context rule-RL-AUG-invalid_context-k100 skipped: the engine does not run the rule
+[176/332, 6 min] rules  hermit       rules rule:RL-AUG-uninstantiated_invalid rule-RL-AUG-uninstantiated_invalid-k100 5 passes, median 298 ms, 100 rule triples, all 100 expected triples
+[177/332, 6 min] rules  hermit       rules rule:RL-GSN-context_scope rule-RL-GSN-context_scope-k100 5 passes, median 57 ms, 100 rule triples, all 100 expected triples
+[178/332, 6 min] rules  hermit       rules rule:RL-AUG-invalid_support rule-RL-AUG-invalid_support-k100 skipped: the engine does not run the rule
+[179/332, 6 min] rules  hermit       rules rule:RL-GSN-confidence_relation_creation rule-RL-GSN-confidence_relation_creation-k100 skipped: the engine does not run the rule
+[180/332, 6 min] rules  hermit       rules rule:RL-GSN-public_contract_invalidation rule-RL-GSN-public_contract_invalidation-k100 5 passes, median 335 ms, 100 rule triples, all 100 expected triples
+[181/332, 6 min] rules  hermit       rules rule:RL-GSN-solution_propagation_true rule-RL-GSN-solution_propagation_true-k100 skipped: the engine does not run the rule
+[182/332, 6 min] rules  hermit       rules rule:RL-GSN-context_relation_creation rule-RL-GSN-context_relation_creation-k100 skipped: the engine does not run the rule
+[183/332, 6 min] rules  hermit       rules rule:RL-GSN-assumption_invalidation rule-RL-GSN-assumption_invalidation-k100 skipped: the engine does not run the rule
+[184/332, 6 min] rules  hermit       rules rule:RL-AUG-issue_goal_statement rule-RL-AUG-issue_goal_statement-k100 5 passes, median 5795 ms, 100 rule triples, all 100 expected triples
+[185/332, 7 min] rules  hermit       rules rule:RL-GSN-challenge_defeat rule-RL-GSN-challenge_defeat-k100 5 passes, median 322 ms, 100 rule triples, all 100 expected triples
+[186/332, 7 min] rules  hermit       rules rule:RL-GSN-module_context_closure rule-RL-GSN-module_context_closure-k100 5 passes, median 48 ms, 100 rule triples, all 100 expected triples
+[187/332, 7 min] rules  hermit       rules rule:RL-GSN-challenge_doubt rule-RL-GSN-challenge_doubt-k100 5 passes, median 252 ms, 100 rule triples, all 100 expected triples
+[188/332, 7 min] rules  hermit       rules rule:RL-GSN-public_context_propagation rule-RL-GSN-public_context_propagation-k100 skipped: the engine does not run the rule
+[189/332, 7 min] rules  hermit       rules rule:RL-GSN-solution_propagation_false rule-RL-GSN-solution_propagation_false-k100 skipped: the engine does not run the rule
+[190/332, 7 min] rules  hermit       rules rule:RL-GSN-challenge_relation_creation rule-RL-GSN-challenge_relation_creation-k100 skipped: the engine does not run the rule
+[191/332, 7 min] rules  hermit       rules rule:RL-GSN-assumption_false_propagation rule-RL-GSN-assumption_false_propagation-k100 skipped: the engine does not run the rule
+[192/332, 7 min] rules  hermit       rules rule:RL-GSN-support_relation_creation rule-RL-GSN-support_relation_creation-k100 skipped: the engine does not run the rule
+[193/332, 7 min] rules  hermit       rules rule:RL-GSN-contextual_relation rule-RL-GSN-contextual_relation-k100 5 passes, median 396 ms, 100 rule triples, all 100 expected triples
+[194/332, 7 min] rules  hermit       rules rule:RL-GSN-contradictory_goal_truth rule-RL-GSN-contradictory_goal_truth-k100 5 passes, median 338 ms, 100 rule triples, all 100 expected triples
+[195/332, 7 min] rules  hermit       rules rule:RL-AUG-resolve_issue_defeats_goal rule-RL-AUG-resolve_issue_defeats_goal-k100 5 passes, median 707 ms, 300 rule triples, all 300 expected triples
+[196/332, 7 min] rules  hermit       rules rule:RL-GSN-duplicate_acp_identifier_invalidation rule-RL-GSN-duplicate_acp_identifier_invalidation-k100 3 passes of a slow cell, median 65847 ms, 200 rule triples, all 200 expected triples
+[197/332, 12 min] rules  hermit       rules rule:RL-GSN-evidential_relation rule-RL-GSN-evidential_relation-k100 5 passes, median 413 ms, 100 rule triples, all 100 expected triples
+[198/332, 12 min] rules  hermit       rules rule:RL-AUG-revise_issue_challenges_goal rule-RL-AUG-revise_issue_challenges_goal-k100 5 passes, median 316 ms, 300 rule triples, all 300 expected triples
+[199/332, 12 min] rules  hermit       rules rule:RL-GSN-context_inheritance rule-RL-GSN-context_inheritance-k100 5 passes, median 49 ms, 100 rule triples, all 100 expected triples
+[200/332, 12 min] rules  hermit       rules rule:RL-GSN-mixed_support_invalidation rule-RL-GSN-mixed_support_invalidation-k100 skipped: the engine does not run the rule
+[201/332, 12 min] rules  hermit       rules rule:RL-GSN-inferential_relation_goal rule-RL-GSN-inferential_relation_goal-k100 5 passes, median 420 ms, 100 rule triples, all 100 expected triples
+[202/332, 12 min] rules  hermit       rules rule:RL-GSN-contract_support_invalidation rule-RL-GSN-contract_support_invalidation-k100 5 passes, median 309 ms, 100 rule triples, all 100 expected triples
+[203/332, 12 min] rules  hermit       rules rule:RL-GSN-undeveloped_defeat rule-RL-GSN-undeveloped_defeat-k100 5 passes, median 289 ms, 100 rule triples, all 100 expected triples
+[204/332, 12 min] rules  hermit       rules rule:RL-AUG-resolve_issue_defeats_solution rule-RL-AUG-resolve_issue_defeats_solution-k100 5 passes, median 326 ms, 300 rule triples, all 300 expected triples
+[205/332, 12 min] rules  hermit       rules rule:RL-GSN-cross_module_support rule-RL-GSN-cross_module_support-k100 5 passes, median 3012 ms, 100 rule triples, all 100 expected triples
+[206/332, 13 min] rules  hermit       rules rule:RL-GSN-template_undeveloped_invalidation_a rule-RL-GSN-template_undeveloped_invalidation_a-k100 5 passes, median 362 ms, 200 rule triples, all 200 expected triples
+[207/332, 13 min] rules  hermit       rules rule:RL-GSN-nested_module_membership rule-RL-GSN-nested_module_membership-k100 5 passes, median 51 ms, 100 rule triples, all 100 expected triples
+[208/332, 13 min] rules  hermit       rules rule:RL-AUG-revise_issue_challenges_solution rule-RL-AUG-revise_issue_challenges_solution-k100 5 passes, median 323 ms, 300 rule triples, all 300 expected triples
+[209/332, 13 min] rules  hermit       rules rule:RL-AUG-part_inherits_checkable_with rule-RL-AUG-part_inherits_checkable_with-k100 5 passes, median 51 ms, 100 rule triples, all 100 expected triples
+[210/332, 13 min] rules  hermit       rules rule:RL-GSN-inferential_relation rule-RL-GSN-inferential_relation-k100 5 passes, median 438 ms, 100 rule triples, all 100 expected triples
+[211/332, 13 min] rules  hermit       rules all rules-k1    3 passes of a slow cell, median 50764 ms, 174 rule triples, all 65 expected triples
+[212/332, 16 min] rules  hermit       rules rule:RL-GSN-challenge_cycle_relationship_invalidation rule-RL-GSN-challenge_cycle_relationship_invalidation-k100 5 passes, median 197 ms, 100 rule triples, all 100 expected triples
+[213/332, 16 min] rules  hermit       rules rule:RL-GSN-module_membership rule-RL-GSN-module_membership-k100 5 passes, median 56 ms, 100 rule triples, all 100 expected triples
+[214/332, 16 min] rules  hermit       rules rule:RL-GSN-support_cycle_relationship_invalidation rule-RL-GSN-support_cycle_relationship_invalidation-k100 5 passes, median 197 ms, 100 rule triples, all 100 expected triples
+[215/332, 16 min] rules  hermit       rules rule:RL-GSN-module_context_propagation rule-RL-GSN-module_context_propagation-k100 5 passes, median 5077 ms, 100 rule triples, all 100 expected triples
+[216/332, 17 min] rules  hermit       rules rule:RL-GSN-support_doubt_propagation rule-RL-GSN-support_doubt_propagation-k100 skipped: the engine does not run the rule
+[217/332, 17 min] rules  hermit       rules rule:RL-GSN-duplicate_identifier_invalidation rule-RL-GSN-duplicate_identifier_invalidation-k100 5 passes, median 10805 ms, 200 rule triples, all 200 expected triples
+[218/332, 18 min] rules  hermit       rules rule:RL-GSN-cross_module_away_support rule-RL-GSN-cross_module_away_support-k100 5 passes, median 20748 ms, 100 rule triples, all 100 expected triples
+[219/332, 21 min] rules  hermit       rules rule:RL-GSN-template_undeveloped_invalidation_b rule-RL-GSN-template_undeveloped_invalidation_b-k100 5 passes, median 1015 ms, 200 rule triples, all 200 expected triples
+[220/332, 21 min] rules  hermit       rules rule:RL-GSN-final_pattern_invalidation rule-RL-GSN-final_pattern_invalidation-k100 5 passes, median 764 ms, 100 rule triples, all 100 expected triples
+[221/332, 21 min] rules  hermit       rules rule:RL-GSN-relation_false_propagation rule-RL-GSN-relation_false_propagation-k100 skipped: the engine does not run the rule
+[222/332, 21 min] rules  hermit       rules rule:RL-AUG-issue_goal_context rule-RL-AUG-issue_goal_context-k100 5 passes, median 52 ms, 100 rule triples, all 100 expected triples
+[223/332, 21 min] rules  hermit       rules rule:RL-GSN-cross_module_away_context rule-RL-GSN-cross_module_away_context-k100 5 passes, median 20438 ms, 100 rule triples, all 100 expected triples
+[224/332, 24 min] rules  hermit       rules rule:RL-GSN-context_doubt_propagation rule-RL-GSN-context_doubt_propagation-k100 skipped: the engine does not run the rule
+[225/332, 24 min] rules  hermit       rules rule:RL-GSN-module_context_cycle_relationship_invalidation rule-RL-GSN-module_context_cycle_relationship_invalidation-k100 5 passes, median 218 ms, 100 rule triples, all 100 expected triples
+[226/332, 24 min] rules  hermit       rules rule:RL-GSN-module_support_propagation rule-RL-GSN-module_support_propagation-k100 5 passes, median 5181 ms, 100 rule triples, all 100 expected triples
+[227/332, 24 min] rules  hermit       rules rule:RL-AUG-issue_goal_context_from_solution rule-RL-AUG-issue_goal_context_from_solution-k100 5 passes, median 57 ms, 100 rule triples, all 100 expected triples
+[228/332, 25 min] rules  hermit       rules rule:RL-GSN-context_consistency rule-RL-GSN-context_consistency-k100 5 passes, median 310 ms, 100 rule triples, all 100 expected triples
+[229/332, 25 min] rules  hermit       rules rule:RL-GSN-substitution_invalidation rule-RL-GSN-substitution_invalidation-k100 5 passes, median 9935 ms, 100 rule triples, all 100 expected triples
+[230/332, 26 min] rules  hermit       rules rule:RL-GSN-context_contract_invalidation rule-RL-GSN-context_contract_invalidation-k100 5 passes, median 1679 ms, 100 rule triples, all 100 expected triples
+[231/332, 26 min] rules  hermit       rules rule:RL-GSN-contract_activation rule-RL-GSN-contract_activation-k100 5 passes, median 10510 ms, 100 rule triples, all 100 expected triples
+[232/332, 27 min] rules  hermit       rules rule:RL-GSN-contract_violation_relation rule-RL-GSN-contract_violation_relation-k100 5 passes, median 1363 ms, 100 rule triples, all 100 expected triples
+[233/332, 28 min] rules  hermit       rules rule:RL-GSN-contract_relation_invalidation rule-RL-GSN-contract_relation_invalidation-k100 5 passes, median 1330 ms, 100 rule triples, all 100 expected triples
+[234/332, 28 min] rules  hermit       rules rule:RL-GSN-away_goal_invalidation rule-RL-GSN-away_goal_invalidation-k100 5 passes, median 2295 ms, 100 rule triples, all 100 expected triples
+[235/332, 28 min] rules  hermit       rules rule:RL-GSN-challenge_chain_invalidation rule-RL-GSN-challenge_chain_invalidation-k100 skipped: the engine does not run the rule
+[236/332, 28 min] rules  hermit       rules rule:RL-AUG-failing_report_invalidates_solution rule-RL-AUG-failing_report_invalidates_solution-k100 5 passes, median 490 ms, 100 rule triples, all 100 expected triples
+[237/332, 28 min] rules  hermit       rules rule:RL-GSN-challenge_cycle_invalidation rule-RL-GSN-challenge_cycle_invalidation-k1000 5 passes, median 3924 ms, 1000 rule triples, all 1000 expected triples
+[238/332, 29 min] rules  hermit       rules rule:RL-AUG-conforming_report_confirms_solution rule-RL-AUG-conforming_report_confirms_solution-k100 5 passes, median 479 ms, 100 rule triples, all 100 expected triples
+[239/332, 29 min] rules  hermit       rules rule:RL-GSN-module_context_cycle_invalidation rule-RL-GSN-module_context_cycle_invalidation-k1000 5 passes, median 3991 ms, 1000 rule triples, all 1000 expected triples
+[240/332, 29 min] rules  hermit       rules rule:RL-GSN-defeated_invalidation rule-RL-GSN-defeated_invalidation-k1000 5 passes, median 8816 ms, 1000 rule triples, all 1000 expected triples
+[241/332, 30 min] rules  hermit       rules rule:RL-GSN-support_cycle_invalidation rule-RL-GSN-support_cycle_invalidation-k1000 5 passes, median 3931 ms, 1000 rule triples, all 1000 expected triples
+[242/332, 31 min] rules  hermit       rules rule:RL-AUG-failing_report_refutes_solution rule-RL-AUG-failing_report_refutes_solution-k100 5 passes, median 557 ms, 100 rule triples, all 100 expected triples
+[243/332, 31 min] rules  hermit       rules rule:RL-GSN-support_closure rule-RL-GSN-support_closure-k1000 5 passes, median 135 ms, 1000 rule triples, all 1000 expected triples
+[244/332, 31 min] rules  hermit       rules rule:RL-AUG-conforming_report_validates_solution rule-RL-AUG-conforming_report_validates_solution-k100 5 passes, median 470 ms, 100 rule triples, all 100 expected triples
+[245/332, 31 min] rules  hermit       rules rule:RL-GSN-challenge_closure rule-RL-GSN-challenge_closure-k1000 5 passes, median 156 ms, 1000 rule triples, all 1000 expected triples
+[246/332, 31 min] rules  hermit       rules rule:RL-GSN-defeater_declaration rule-RL-GSN-defeater_declaration-k1000 5 passes, median 137 ms, 1000 rule triples, all 1000 expected triples
+[247/332, 31 min] rules  hermit       rules rule:RL-AUG-conforming_part_report_confirms_solution rule-RL-AUG-conforming_part_report_confirms_solution-k100 5 passes, median 724 ms, 100 rule triples, all 100 expected triples
+[248/332, 31 min] rules  hermit       rules rule:RL-AUG-conforming_part_report_validates_solution rule-RL-AUG-conforming_part_report_validates_solution-k100 5 passes, median 798 ms, 100 rule triples, all 100 expected triples
+[249/332, 31 min] rules  hermit       rules rule:RL-GSN-solution_confidence_relation rule-RL-GSN-solution_confidence_relation-k100 skipped: the engine does not run the rule
+[250/332, 31 min] rules  hermit       rules rule:RL-GSN-strategy_confidence_relation rule-RL-GSN-strategy_confidence_relation-k100 skipped: the engine does not run the rule
+[251/332, 31 min] rules  hermit       rules rule:RL-AUG-failing_part_report_refutes_solution rule-RL-AUG-failing_part_report_refutes_solution-k100 5 passes, median 934 ms, 100 rule triples, all 100 expected triples
+[252/332, 32 min] rules  hermit       rules rule:RL-GSN-goal_confidence_relation rule-RL-GSN-goal_confidence_relation-k100 skipped: the engine does not run the rule
+[253/332, 32 min] rules  hermit       rules rule:RL-GSN-goal_strategy_confidence rule-RL-GSN-goal_strategy_confidence-k100 skipped: the engine does not run the rule
+[254/332, 32 min] rules  hermit       rules rule:RL-AUG-failing_part_report_invalidates_solution rule-RL-AUG-failing_part_report_invalidates_solution-k100 5 passes, median 668 ms, 100 rule triples, all 100 expected triples
+[255/332, 32 min] rules  hermit       rules rule:RL-AUG-invalid_support rule-RL-AUG-invalid_support-k1000 skipped: the engine does not run the rule
+[256/332, 32 min] rules  hermit       rules rule:RL-AUG-invalid_context rule-RL-AUG-invalid_context-k1000 skipped: the engine does not run the rule
+[257/332, 32 min] rules  hermit       rules rule:RL-GSN-goal_top_flag_challenge rule-RL-GSN-goal_top_flag_challenge-k1000 5 passes, median 6598 ms, 1000 rule triples, all 1000 expected triples
+[258/332, 33 min] rules  hermit       rules rule:RL-GSN-context_scope_inheritance rule-RL-GSN-context_scope_inheritance-k1000 5 passes, median 208 ms, 1000 rule triples, all 1000 expected triples
+[259/332, 33 min] rules  hermit       rules rule:RL-GSN-goal_top_flag rule-RL-GSN-goal_top_flag-k1000 5 passes, median 6886 ms, 1000 rule triples, all 1000 expected triples
+[260/332, 34 min] rules  hermit       rules rule:RL-GSN-context_scope rule-RL-GSN-context_scope-k1000 5 passes, median 168 ms, 1000 rule triples, all 1000 expected triples
+[261/332, 34 min] rules  hermit       rules rule:RL-AUG-uninstantiated_invalid rule-RL-AUG-uninstantiated_invalid-k1000 3 passes of a slow cell, median 43638 ms, 1000 rule triples, all 1000 expected triples
+[262/332, 37 min] rules  hermit       rules rule:RL-GSN-solution_propagation_true rule-RL-GSN-solution_propagation_true-k1000 skipped: the engine does not run the rule
+[263/332, 37 min] rules  hermit       rules rule:RL-GSN-challenge_doubt rule-RL-GSN-challenge_doubt-k1000 3 passes of a slow cell, median 46040 ms, 1000 rule triples, all 1000 expected triples
+[264/332, 40 min] rules  hermit       rules rule:RL-GSN-challenge_defeat rule-RL-GSN-challenge_defeat-k1000 3 passes of a slow cell, median 47376 ms, 1000 rule triples, all 1000 expected triples
+[265/332, 43 min] rules  hermit       rules rule:RL-GSN-solution_propagation_false rule-RL-GSN-solution_propagation_false-k1000 skipped: the engine does not run the rule
+[266/332, 43 min] rules  hermit       rules rule:RL-GSN-support_relation_creation rule-RL-GSN-support_relation_creation-k1000 skipped: the engine does not run the rule
+[267/332, 43 min] rules  hermit       rules rule:RL-GSN-context_relation_creation rule-RL-GSN-context_relation_creation-k1000 skipped: the engine does not run the rule
+[268/332, 43 min] rules  hermit       rules rule:RL-GSN-module_context_closure rule-RL-GSN-module_context_closure-k1000 5 passes, median 171 ms, 1000 rule triples, all 1000 expected triples
+[269/332, 43 min] rules  hermit       rules rule:RL-GSN-contextual_relation rule-RL-GSN-contextual_relation-k1000 3 passes of a slow cell, median 43929 ms, 1000 rule triples, all 1000 expected triples
+[270/332, 46 min] rules  hermit       rules rule:RL-GSN-public_context_propagation rule-RL-GSN-public_context_propagation-k1000 skipped: the engine does not run the rule
+[271/332, 46 min] rules  hermit       rules rule:RL-GSN-public_contract_invalidation rule-RL-GSN-public_contract_invalidation-k1000 3 passes of a slow cell, median 49285 ms, 1000 rule triples, all 1000 expected triples
+[272/332, 49 min] rules  hermit       rules rule:RL-GSN-assumption_invalidation rule-RL-GSN-assumption_invalidation-k1000 skipped: the engine does not run the rule
+[273/332, 49 min] rules  hermit       rules rule:RL-GSN-challenge_relation_creation rule-RL-GSN-challenge_relation_creation-k1000 skipped: the engine does not run the rule
+[274/332, 49 min] rules  hermit       rules rule:RL-GSN-confidence_relation_creation rule-RL-GSN-confidence_relation_creation-k1000 skipped: the engine does not run the rule
+[275/332, 49 min] rules  hermit       rules rule:RL-GSN-assumption_false_propagation rule-RL-GSN-assumption_false_propagation-k1000 skipped: the engine does not run the rule
+[276/332, 49 min] rules  hermit       rules rule:RL-AUG-issue_goal_statement rule-RL-AUG-issue_goal_statement-k1000 timeout: hermit did not finish in 600 seconds
+[277/332, 59 min] rules  hermit       rules rule:RL-GSN-inferential_relation_goal rule-RL-GSN-inferential_relation_goal-k1000 3 passes of a slow cell, median 49181 ms, 1000 rule triples, all 1000 expected triples
+[278/332, 63 min] rules  hermit       rules rule:RL-GSN-contradictory_goal_truth rule-RL-GSN-contradictory_goal_truth-k1000 3 passes of a slow cell, median 52796 ms, 1000 rule triples, all 1000 expected triples
+[279/332, 66 min] rules  hermit       rules rule:RL-AUG-resolve_issue_defeats_goal rule-RL-AUG-resolve_issue_defeats_goal-k1000 3 passes of a slow cell, median 59882 ms, 3000 rule triples, all 3000 expected triples
+[280/332, 70 min] rules  hermit       rules rule:RL-GSN-cross_module_support rule-RL-GSN-cross_module_support-k1000 timeout: hermit did not finish in 600 seconds
+[281/332, 80 min] rules  hermit       rules rule:RL-AUG-resolve_issue_defeats_solution rule-RL-AUG-resolve_issue_defeats_solution-k1000 5 passes, median 27745 ms, 3000 rule triples, all 3000 expected triples
+[282/332, 84 min] rules  hermit       rules rule:RL-GSN-template_undeveloped_invalidation_a rule-RL-GSN-template_undeveloped_invalidation_a-k1000 3 passes of a slow cell, median 71682 ms, 2000 rule triples, all 2000 expected triples
+[283/332, 89 min] rules  hermit       rules rule:RL-AUG-part_inherits_checkable_with rule-RL-AUG-part_inherits_checkable_with-k1000 5 passes, median 278 ms, 1000 rule triples, all 1000 expected triples
+[284/332, 89 min] rules  hermit       rules rule:RL-GSN-nested_module_membership rule-RL-GSN-nested_module_membership-k1000 5 passes, median 265 ms, 1000 rule triples, all 1000 expected triples
+[285/332, 89 min] rules  hermit       rules rule:RL-GSN-mixed_support_invalidation rule-RL-GSN-mixed_support_invalidation-k1000 skipped: the engine does not run the rule
+[286/332, 89 min] rules  hermit       rules rule:RL-GSN-context_inheritance rule-RL-GSN-context_inheritance-k1000 5 passes, median 298 ms, 1000 rule triples, all 1000 expected triples
+[287/332, 89 min] rules  hermit       rules rule:RL-GSN-undeveloped_defeat rule-RL-GSN-undeveloped_defeat-k1000 3 passes of a slow cell, median 53067 ms, 1000 rule triples, all 1000 expected triples
+[288/332, 92 min] rules  hermit       rules rule:RL-AUG-revise_issue_challenges_goal rule-RL-AUG-revise_issue_challenges_goal-k1000 5 passes, median 29479 ms, 3000 rule triples, all 3000 expected triples
+[289/332, 96 min] rules  hermit       rules rule:RL-GSN-duplicate_acp_identifier_invalidation rule-RL-GSN-duplicate_acp_identifier_invalidation-k1000 timeout: hermit did not finish in 600 seconds
+[290/332, 106 min] rules  hermit       rules rule:RL-AUG-revise_issue_challenges_solution rule-RL-AUG-revise_issue_challenges_solution-k1000 5 passes, median 25815 ms, 3000 rule triples, all 3000 expected triples
+[291/332, 109 min] rules  hermit       rules rule:RL-GSN-evidential_relation rule-RL-GSN-evidential_relation-k1000 3 passes of a slow cell, median 52311 ms, 1000 rule triples, all 1000 expected triples
+[292/332, 112 min] rules  hermit       rules rule:RL-GSN-inferential_relation rule-RL-GSN-inferential_relation-k1000 3 passes of a slow cell, median 49311 ms, 1000 rule triples, all 1000 expected triples
+[293/332, 116 min] rules  hermit       rules rule:RL-GSN-contract_support_invalidation rule-RL-GSN-contract_support_invalidation-k1000 3 passes of a slow cell, median 52970 ms, 1000 rule triples, all 1000 expected triples
+[294/332, 119 min] rules  hermit       rules all rules-k10   timeout: hermit did not finish in 600 seconds
+[295/332, 129 min] rules  hermit       rules rule:RL-GSN-context_doubt_propagation rule-RL-GSN-context_doubt_propagation-k1000 skipped: the engine does not run the rule
+[296/332, 129 min] rules  hermit       rules rule:RL-GSN-support_doubt_propagation rule-RL-GSN-support_doubt_propagation-k1000 skipped: the engine does not run the rule
+[297/332, 129 min] rules  hermit       rules rule:RL-GSN-cross_module_away_support rule-RL-GSN-cross_module_away_support-k1000 timeout: hermit did not finish in 600 seconds
+[298/332, 139 min] rules  hermit       rules rule:RL-GSN-support_cycle_relationship_invalidation rule-RL-GSN-support_cycle_relationship_invalidation-k1000 5 passes, median 16960 ms, 1000 rule triples, all 1000 expected triples
+[299/332, 141 min] rules  hermit       rules rule:RL-GSN-final_pattern_invalidation rule-RL-GSN-final_pattern_invalidation-k1000 3 passes of a slow cell, median 125364 ms, 1000 rule triples, all 1000 expected triples
+[300/332, 150 min] rules  hermit       rules rule:RL-GSN-challenge_cycle_relationship_invalidation rule-RL-GSN-challenge_cycle_relationship_invalidation-k1000 5 passes, median 16815 ms, 1000 rule triples, all 1000 expected triples
+[301/332, 152 min] rules  hermit       rules rule:RL-GSN-module_context_propagation rule-RL-GSN-module_context_propagation-k1000 timeout: hermit did not finish in 600 seconds
+[302/332, 162 min] rules  hermit       rules rule:RL-GSN-relation_false_propagation rule-RL-GSN-relation_false_propagation-k1000 skipped: the engine does not run the rule
+[303/332, 162 min] rules  hermit       rules rule:RL-GSN-module_membership rule-RL-GSN-module_membership-k1000 5 passes, median 340 ms, 1000 rule triples, all 1000 expected triples
+[304/332, 162 min] rules  hermit       rules rule:RL-GSN-cross_module_away_context rule-RL-GSN-cross_module_away_context-k1000 timeout: hermit did not finish in 600 seconds
+[305/332, 172 min] rules  hermit       rules rule:RL-GSN-module_context_cycle_relationship_invalidation rule-RL-GSN-module_context_cycle_relationship_invalidation-k1000 5 passes, median 16512 ms, 1000 rule triples, all 1000 expected triples
+[306/332, 174 min] rules  hermit       rules rule:RL-GSN-module_support_propagation rule-RL-GSN-module_support_propagation-k1000 timeout: hermit did not finish in 600 seconds
+[307/332, 184 min] rules  hermit       rules rule:RL-GSN-template_undeveloped_invalidation_b rule-RL-GSN-template_undeveloped_invalidation_b-k1000 3 passes of a slow cell, median 191462 ms, 2000 rule triples, all 2000 expected triples
+[308/332, 197 min] rules  hermit       rules rule:RL-GSN-duplicate_identifier_invalidation rule-RL-GSN-duplicate_identifier_invalidation-k1000 timeout: hermit did not finish in 600 seconds
+[309/332, 207 min] rules  hermit       rules rule:RL-AUG-issue_goal_context rule-RL-AUG-issue_goal_context-k1000 5 passes, median 326 ms, 1000 rule triples, all 1000 expected triples
+[310/332, 207 min] rules  hermit       rules rule:RL-AUG-issue_goal_context_from_solution rule-RL-AUG-issue_goal_context_from_solution-k1000 5 passes, median 462 ms, 1000 rule triples, all 1000 expected triples
+[311/332, 207 min] rules  hermit       rules rule:RL-GSN-contract_violation_relation rule-RL-GSN-contract_violation_relation-k1000 3 passes of a slow cell, median 243072 ms, 1000 rule triples, all 1000 expected triples
+[312/332, 224 min] rules  hermit       rules rule:RL-GSN-substitution_invalidation rule-RL-GSN-substitution_invalidation-k1000 timeout: hermit did not finish in 600 seconds
+[313/332, 234 min] rules  hermit       rules rule:RL-GSN-contract_activation rule-RL-GSN-contract_activation-k1000 timeout: hermit did not finish in 600 seconds
+[314/332, 244 min] rules  hermit       rules rule:RL-GSN-context_consistency rule-RL-GSN-context_consistency-k1000 3 passes of a slow cell, median 33260 ms, 1000 rule triples, all 1000 expected triples
+[315/332, 246 min] rules  hermit       rules rule:RL-GSN-context_contract_invalidation rule-RL-GSN-context_contract_invalidation-k1000 3 passes of a slow cell, median 241227 ms, 1000 rule triples, all 1000 expected triples
+[316/332, 262 min] rules  hermit       rules rule:RL-GSN-contract_relation_invalidation rule-RL-GSN-contract_relation_invalidation-k1000 3 passes of a slow cell, median 236789 ms, 1000 rule triples, all 1000 expected triples
+[317/332, 278 min] rules  hermit       rules rule:RL-GSN-away_goal_invalidation rule-RL-GSN-away_goal_invalidation-k1000 3 passes of a slow cell, median 417365 ms, 1000 rule triples, all 1000 expected triples
+[318/332, 306 min] rules  hermit       rules rule:RL-GSN-challenge_chain_invalidation rule-RL-GSN-challenge_chain_invalidation-k1000 skipped: the engine does not run the rule
+[319/332, 306 min] rules  hermit       rules rule:RL-AUG-conforming_report_confirms_solution rule-RL-AUG-conforming_report_confirms_solution-k1000 3 passes of a slow cell, median 58829 ms, 1000 rule triples, all 1000 expected triples
+[320/332, 310 min] rules  hermit       rules rule:RL-AUG-failing_report_refutes_solution rule-RL-AUG-failing_report_refutes_solution-k1000 3 passes of a slow cell, median 60398 ms, 1000 rule triples, all 1000 expected triples
+[321/332, 314 min] rules  hermit       rules rule:RL-AUG-failing_report_invalidates_solution rule-RL-AUG-failing_report_invalidates_solution-k1000 3 passes of a slow cell, median 59770 ms, 1000 rule triples, all 1000 expected triples
+[322/332, 318 min] rules  hermit       rules rule:RL-AUG-conforming_report_validates_solution rule-RL-AUG-conforming_report_validates_solution-k1000 3 passes of a slow cell, median 60834 ms, 1000 rule triples, all 1000 expected triples
+[323/332, 322 min] rules  hermit       rules rule:RL-AUG-failing_part_report_invalidates_solution rule-RL-AUG-failing_part_report_invalidates_solution-k1000 3 passes of a slow cell, median 79279 ms, 1000 rule triples, all 1000 expected triples
+[324/332, 328 min] rules  hermit       rules rule:RL-AUG-conforming_part_report_validates_solution rule-RL-AUG-conforming_part_report_validates_solution-k1000 3 passes of a slow cell, median 79025 ms, 1000 rule triples, all 1000 expected triples
+[325/332, 333 min] rules  hermit       rules rule:RL-GSN-goal_strategy_confidence rule-RL-GSN-goal_strategy_confidence-k1000 skipped: the engine does not run the rule
+[326/332, 333 min] rules  hermit       rules rule:RL-AUG-failing_part_report_refutes_solution rule-RL-AUG-failing_part_report_refutes_solution-k1000 3 passes of a slow cell, median 81010 ms, 1000 rule triples, all 1000 expected triples
+[327/332, 338 min] rules  hermit       rules rule:RL-GSN-goal_confidence_relation rule-RL-GSN-goal_confidence_relation-k1000 skipped: the engine does not run the rule
+[328/332, 338 min] rules  hermit       rules rule:RL-GSN-solution_confidence_relation rule-RL-GSN-solution_confidence_relation-k1000 skipped: the engine does not run the rule
+[329/332, 338 min] rules  hermit       rules rule:RL-GSN-strategy_confidence_relation rule-RL-GSN-strategy_confidence_relation-k1000 skipped: the engine does not run the rule
+[330/332, 338 min] rules  hermit       rules rule:RL-AUG-conforming_part_report_confirms_solution rule-RL-AUG-conforming_part_report_confirms_solution-k1000 3 passes of a slow cell, median 80341 ms, 1000 rule triples, all 1000 expected triples
+[331/332, 344 min] rules  hermit       rules all rules-k100  skipped: rules-k10 did not finish
+[332/332, 344 min] rules  hermit       rules all rules-k1000 skipped: rules-k10 did not finish
+the result folder is evaluation/reasoners/20261213T231632Z-run
+Result folder: evaluation/reasoners/20261213T231632Z-run
+| line         | cells | done | slow | timeout | error | skipped | broken | left | minutes measured |
+| ------------ | ----- | ---- | ---- | ------- | ----- | ------- | ------ | ---- | ---------------- |
+| sparql       | 332   | 331  | 0    | 1       | 0     | 0       | 0      | 0    | 19               |
+| openllet     | 332   | 294  | 0    | 0       | 1     | 37      | 0      | 0    | 22               |
+| swrlapi      | 332   | 319  | 3    | 0       | 11    | 2       | 0      | 0    | 158              |
+| graphdb      | 332   | 332  | 1    | 0       | 0     | 0       | 0      | 0    | 69               |
+| graphdb-load | 332   | 332  | 0    | 0       | 0     | 0       | 0      | 0    | 20               |
+| hermit       | 332   | 239  | 30   | 11      | 0     | 82      | 0      | 0    | 342              |
+"slow" is a cell of "done" whose records say `slow`: its first pass took more than 30 seconds, so it had 1 pass not counted, then 3 measured.
+"broken" is a cell in which an evaluation run stopped. It is part of "left", and a resume runs it again.
+The last call: finished, 332 of 332 cells, updated 2026-12-23T03:11:05Z. 
+# 2026-12-23T03:11:07Z  exit code 0

@@ -1327,6 +1327,338 @@ all,all rules in one pass (rule set all),openllet,rules,own-k1000,rules-k1000,41
 all,all rules in one pass (rule set all),swrlapi,rules,own-k1000,rules-k1000,411000,0,1,skipped,,,,,,,,,,
 all,all rules in one pass (rule set all),sparql,,own-k1000,rules-k1000,411000,0,1,timeout,,,,,,,,,,
 all,all rules in one pass (rule set all),graphdb,rules,own-k1000,rules-k1000,411000,3,0,ok,721830.9,719776.3,735047.2,711369.9,15270.9,703506.3,3250.6,560000,110006,0
+RL-GSN-challenge_closure,Challenge Closure,hermit,rules,own-k1,rule-RL-GSN-challenge_closure-k1,1,5,0,ok,18.2,16.6,26.1,12.1,,16.3,1180.8,1,1,0
+RL-GSN-challenge_cycle_invalidation,Challenge Cycle Invalidation,hermit,rules,own-k1,rule-RL-GSN-challenge_cycle_invalidation-k1,1,5,0,ok,20.7,16.3,24.9,12.9,,18.3,1753.0,1,1,0
+RL-GSN-support_closure,Support Closure,hermit,rules,own-k1,rule-RL-GSN-support_closure-k1,1,5,0,ok,18.9,15.4,23.8,13.3,,17.1,1254.0,1,1,0
+RL-GSN-defeater_declaration,Defeater Declaration,hermit,rules,own-k1,rule-RL-GSN-defeater_declaration-k1,1,5,0,ok,14.0,12.7,15.5,8.2,,12.3,1203.0,1,1,0
+RL-GSN-support_cycle_invalidation,Support Cycle Invalidation,hermit,rules,own-k1,rule-RL-GSN-support_cycle_invalidation-k1,1,5,0,ok,13.9,11.1,16.1,7.9,,12.1,1318.3,1,1,0
+RL-GSN-defeated_invalidation,Defeated Invalidation,hermit,rules,own-k1,rule-RL-GSN-defeated_invalidation-k1,1,5,0,ok,14.3,13.4,14.7,8.8,,12.1,1251.5,1,1,0
+RL-GSN-module_context_cycle_invalidation,Module Context Cycle Invalidation,hermit,rules,own-k1,rule-RL-GSN-module_context_cycle_invalidation-k1,1,5,0,ok,13.4,11.0,17.6,8.4,,11.8,1335.9,1,1,0
+RL-AUG-invalid_context,Invalid Context,hermit,rules,own-k1,rule-RL-AUG-invalid_context-k1,2,0,1,skipped,,,,,,,,,,
+RL-GSN-goal_top_flag_challenge,Goal Top Flag (Challenge),hermit,rules,own-k1,rule-RL-GSN-goal_top_flag_challenge-k1,2,5,0,ok,16.1,11.8,16.7,10.2,,14.3,1461.5,1,1,0
+RL-GSN-goal_top_flag,Goal Top Flag,hermit,rules,own-k1,rule-RL-GSN-goal_top_flag-k1,2,5,0,ok,14.2,12.1,16.5,7.9,,12.0,1453.8,1,1,0
+RL-GSN-context_scope,Context Scope,hermit,rules,own-k1,rule-RL-GSN-context_scope-k1,2,5,0,ok,19.9,17.1,29.1,13.5,,17.9,1384.3,1,1,0
+RL-AUG-uninstantiated_invalid,Uninstantiated Invalid,hermit,rules,own-k1,rule-RL-AUG-uninstantiated_invalid-k1,2,5,0,ok,16.0,12.7,20.8,10.2,,14.3,1511.5,1,1,0
+RL-AUG-invalid_support,Invalid Support,hermit,rules,own-k1,rule-RL-AUG-invalid_support-k1,2,0,1,skipped,,,,,,,,,,
+RL-GSN-context_scope_inheritance,Context Scope Inheritance,hermit,rules,own-k1,rule-RL-GSN-context_scope_inheritance-k1,2,5,0,ok,22.8,15.7,27.4,16.9,,20.7,1406.8,1,1,0
+RL-GSN-challenge_relation_creation,Challenge Relation Creation,hermit,rules,own-k1,rule-RL-GSN-challenge_relation_creation-k1,3,0,1,skipped,,,,,,,,,,
+RL-GSN-solution_propagation_false,Solution Propagation (False),hermit,rules,own-k1,rule-RL-GSN-solution_propagation_false-k1,3,0,1,skipped,,,,,,,,,,
+RL-GSN-public_contract_invalidation,Public Contract Invalidation,hermit,rules,own-k1,rule-RL-GSN-public_contract_invalidation-k1,3,5,0,ok,15.0,12.7,17.4,9.3,,13.0,1342.4,1,1,0
+RL-GSN-support_relation_creation,Support Relation Creation,hermit,rules,own-k1,rule-RL-GSN-support_relation_creation-k1,3,0,1,skipped,,,,,,,,,,
+RL-AUG-issue_goal_statement,Issue Goal Statement,hermit,rules,own-k1,rule-RL-AUG-issue_goal_statement-k1,3,5,0,ok,15.3,11.4,15.5,9.7,,13.4,1165.1,1,1,0
+RL-GSN-challenge_defeat,Challenge Defeat,hermit,rules,own-k1,rule-RL-GSN-challenge_defeat-k1,3,5,0,ok,16.5,13.1,18.5,10.3,,14.7,2309.4,1,1,0
+RL-GSN-assumption_invalidation,Assumption Invalidation,hermit,rules,own-k1,rule-RL-GSN-assumption_invalidation-k1,3,0,1,skipped,,,,,,,,,,
+RL-GSN-public_context_propagation,Public Context Propagation,hermit,rules,own-k1,rule-RL-GSN-public_context_propagation-k1,3,0,1,skipped,,,,,,,,,,
+RL-GSN-module_context_closure,Module Context Closure,hermit,rules,own-k1,rule-RL-GSN-module_context_closure-k1,3,5,0,ok,27.3,22.8,98.7,19.6,,24.8,2108.2,1,1,0
+RL-GSN-challenge_doubt,Challenge Doubt,hermit,rules,own-k1,rule-RL-GSN-challenge_doubt-k1,3,5,0,ok,28.6,23.0,30.8,17.9,,25.5,2033.7,1,1,0
+RL-GSN-confidence_relation_creation,Confidence Relation Creation,hermit,rules,own-k1,rule-RL-GSN-confidence_relation_creation-k1,3,0,1,skipped,,,,,,,,,,
+RL-GSN-contextual_relation,Contextual Relation,hermit,rules,own-k1,rule-RL-GSN-contextual_relation-k1,3,5,0,ok,21.2,19.9,23.7,13.8,,19.0,2047.0,1,1,0
+RL-GSN-assumption_false_propagation,Assumption False Propagation,hermit,rules,own-k1,rule-RL-GSN-assumption_false_propagation-k1,3,0,1,skipped,,,,,,,,,,
+RL-GSN-solution_propagation_true,Solution Propagation (True),hermit,rules,own-k1,rule-RL-GSN-solution_propagation_true-k1,3,0,1,skipped,,,,,,,,,,
+RL-GSN-context_relation_creation,Context Relation Creation,hermit,rules,own-k1,rule-RL-GSN-context_relation_creation-k1,3,0,1,skipped,,,,,,,,,,
+RL-AUG-revise_issue_challenges_goal,Revise Issue Challenges Goal,hermit,rules,own-k1,rule-RL-AUG-revise_issue_challenges_goal-k1,4,5,0,ok,27.9,25.6,35.6,19.9,,25.5,1668.8,3,3,0
+RL-GSN-duplicate_acp_identifier_invalidation,Duplicate ACP Identifier Invalidation,hermit,rules,own-k1,rule-RL-GSN-duplicate_acp_identifier_invalidation-k1,4,5,0,ok,20.9,18.0,24.1,13.2,,18.6,1611.1,2,2,0
+RL-GSN-nested_module_membership,Nested Module Membership,hermit,rules,own-k1,rule-RL-GSN-nested_module_membership-k1,4,5,0,ok,29.0,24.6,41.5,21.3,,26.3,1688.8,1,1,0
+RL-GSN-undeveloped_defeat,Undeveloped Defeat,hermit,rules,own-k1,rule-RL-GSN-undeveloped_defeat-k1,4,5,0,ok,25.0,19.2,25.8,16.5,,22.7,1878.4,1,1,0
+RL-AUG-resolve_issue_defeats_solution,Resolve Issue Defeats Solution,hermit,rules,own-k1,rule-RL-AUG-resolve_issue_defeats_solution-k1,4,5,0,ok,36.8,33.5,39.8,28.5,,34.0,1885.0,3,3,0
+RL-GSN-template_undeveloped_invalidation_a,Template Undeveloped Invalidation (A),hermit,rules,own-k1,rule-RL-GSN-template_undeveloped_invalidation_a-k1,4,5,0,ok,30.1,22.1,35.1,19.0,,26.4,4057.6,2,2,0
+RL-GSN-inferential_relation,Inferential Relation,hermit,rules,own-k1,rule-RL-GSN-inferential_relation-k1,4,5,0,ok,21.7,17.5,26.1,13.2,,19.3,2558.2,1,1,0
+RL-GSN-contract_support_invalidation,Contract Support Invalidation,hermit,rules,own-k1,rule-RL-GSN-contract_support_invalidation-k1,4,5,0,ok,19.3,17.0,22.6,12.7,,17.1,1966.8,1,1,0
+RL-GSN-inferential_relation_goal,Inferential Relation (Goal),hermit,rules,own-k1,rule-RL-GSN-inferential_relation_goal-k1,4,5,0,ok,18.6,17.9,21.8,11.8,,16.5,1808.7,1,1,0
+RL-AUG-part_inherits_checkable_with,Part Inherits Checkable With,hermit,rules,own-k1,rule-RL-AUG-part_inherits_checkable_with-k1,4,5,0,ok,29.3,25.8,35.8,20.8,,26.7,1567.0,1,1,0
+RL-GSN-mixed_support_invalidation,Mixed Support Invalidation,hermit,rules,own-k1,rule-RL-GSN-mixed_support_invalidation-k1,4,0,1,skipped,,,,,,,,,,
+RL-GSN-contradictory_goal_truth,Contradictory Goal Truth,hermit,rules,own-k1,rule-RL-GSN-contradictory_goal_truth-k1,4,5,0,ok,24.4,20.0,27.2,15.1,,21.9,2097.6,1,1,0
+RL-GSN-evidential_relation,Evidential Relation,hermit,rules,own-k1,rule-RL-GSN-evidential_relation-k1,4,5,0,ok,23.4,23.1,25.9,15.0,,21.1,1981.8,1,1,0
+RL-AUG-resolve_issue_defeats_goal,Resolve Issue Defeats Goal,hermit,rules,own-k1,rule-RL-AUG-resolve_issue_defeats_goal-k1,4,5,0,ok,36.0,34.5,41.9,26.5,,33.0,1762.0,3,3,0
+RL-AUG-revise_issue_challenges_solution,Revise Issue Challenges Solution,hermit,rules,own-k1,rule-RL-AUG-revise_issue_challenges_solution-k1,4,5,0,ok,37.9,30.6,42.2,29.2,,35.2,1768.3,3,3,0
+RL-GSN-context_inheritance,Context Inheritance,hermit,rules,own-k1,rule-RL-GSN-context_inheritance-k1,4,5,0,ok,30.4,24.4,35.7,21.2,,27.3,1583.9,1,1,0
+RL-GSN-cross_module_support,Cross-Module Support,hermit,rules,own-k1,rule-RL-GSN-cross_module_support-k1,4,5,0,ok,31.4,25.9,42.1,21.9,,28.6,1521.2,1,1,0
+RL-GSN-duplicate_identifier_invalidation,Duplicate Identifier Invalidation,hermit,rules,own-k1,rule-RL-GSN-duplicate_identifier_invalidation-k1,5,5,0,ok,28.1,21.3,29.1,18.0,,24.4,1906.8,2,2,0
+RL-GSN-context_doubt_propagation,Context Doubt Propagation,hermit,rules,own-k1,rule-RL-GSN-context_doubt_propagation-k1,5,0,1,skipped,,,,,,,,,,
+RL-GSN-final_pattern_invalidation,Final Pattern Invalidation,hermit,rules,own-k1,rule-RL-GSN-final_pattern_invalidation-k1,5,5,0,ok,21.7,17.7,26.4,14.1,,19.2,1884.1,1,1,0
+RL-GSN-template_undeveloped_invalidation_b,Template Undeveloped Invalidation (B),hermit,rules,own-k1,rule-RL-GSN-template_undeveloped_invalidation_b-k1,5,5,0,ok,24.0,17.0,26.4,16.0,,21.5,1809.8,2,2,0
+RL-GSN-challenge_cycle_relationship_invalidation,Challenge Cycle Relationship Invalidation,hermit,rules,own-k1,rule-RL-GSN-challenge_cycle_relationship_invalidation-k1,5,5,0,ok,20.2,14.4,22.3,12.8,,18.1,1781.3,1,1,0
+RL-GSN-cross_module_away_support,Cross-Module Away Support,hermit,rules,own-k1,rule-RL-GSN-cross_module_away_support-k1,5,5,0,ok,24.0,17.5,114.4,16.2,,21.3,1616.1,1,1,0
+RL-GSN-module_context_propagation,Module Context Propagation,hermit,rules,own-k1,rule-RL-GSN-module_context_propagation-k1,5,5,0,ok,26.8,23.9,37.5,18.5,,24.3,1491.6,1,1,0
+RL-GSN-module_membership,Module Membership,hermit,rules,own-k1,rule-RL-GSN-module_membership-k1,5,5,0,ok,25.1,24.1,40.7,17.2,,22.8,1612.2,1,1,0
+RL-GSN-module_support_propagation,Module Support Propagation,hermit,rules,own-k1,rule-RL-GSN-module_support_propagation-k1,5,5,0,ok,30.6,25.4,43.0,22.3,,28.0,1642.2,1,1,0
+RL-GSN-support_doubt_propagation,Support Doubt Propagation,hermit,rules,own-k1,rule-RL-GSN-support_doubt_propagation-k1,5,0,1,skipped,,,,,,,,,,
+RL-AUG-issue_goal_context,Issue Goal Context,hermit,rules,own-k1,rule-RL-AUG-issue_goal_context-k1,5,5,0,ok,28.3,22.5,42.1,19.2,,25.4,1574.6,1,1,0
+RL-GSN-relation_false_propagation,Relation False Propagation,hermit,rules,own-k1,rule-RL-GSN-relation_false_propagation-k1,5,0,1,skipped,,,,,,,,,,
+RL-GSN-cross_module_away_context,Cross-Module Away Context,hermit,rules,own-k1,rule-RL-GSN-cross_module_away_context-k1,5,5,0,ok,24.0,21.2,26.6,15.4,,21.8,1651.8,1,1,0
+RL-GSN-support_cycle_relationship_invalidation,Support Cycle Relationship Invalidation,hermit,rules,own-k1,rule-RL-GSN-support_cycle_relationship_invalidation-k1,5,5,0,ok,21.1,17.2,23.8,13.7,,18.8,1833.3,1,1,0
+RL-GSN-module_context_cycle_relationship_invalidation,Module Context Cycle Relationship Invalidation,hermit,rules,own-k1,rule-RL-GSN-module_context_cycle_relationship_invalidation-k1,5,5,0,ok,18.3,13.9,23.2,11.6,,16.1,1838.1,1,1,0
+RL-AUG-issue_goal_context_from_solution,Issue Goal Context From Solution,hermit,rules,own-k1,rule-RL-AUG-issue_goal_context_from_solution-k1,6,5,0,ok,30.2,26.6,38.3,20.5,,27.5,1546.2,1,1,0
+RL-GSN-contract_violation_relation,Contract Violation Relation,hermit,rules,own-k1,rule-RL-GSN-contract_violation_relation-k1,7,5,0,ok,20.6,17.5,23.4,13.7,,18.4,1694.1,1,1,0
+RL-GSN-contract_relation_invalidation,Contract Relation Invalidation,hermit,rules,own-k1,rule-RL-GSN-contract_relation_invalidation-k1,7,5,0,ok,26.2,20.0,27.7,17.2,,24.2,1900.4,1,1,0
+RL-GSN-context_contract_invalidation,Context Contract Invalidation,hermit,rules,own-k1,rule-RL-GSN-context_contract_invalidation-k1,7,5,0,ok,22.4,17.9,25.5,15.6,,20.3,1797.6,1,1,0
+RL-GSN-context_consistency,Context Consistency,hermit,rules,own-k1,rule-RL-GSN-context_consistency-k1,7,5,0,ok,30.7,29.2,48.2,21.3,,28.0,1642.8,1,1,0
+RL-GSN-substitution_invalidation,Substitution Invalidation,hermit,rules,own-k1,rule-RL-GSN-substitution_invalidation-k1,7,5,0,ok,23.0,15.8,25.1,14.7,,20.8,1746.0,1,1,0
+RL-GSN-contract_activation,Contract Activation,hermit,rules,own-k1,rule-RL-GSN-contract_activation-k1,7,5,0,ok,22.3,18.6,26.8,14.4,,20.0,1664.8,1,1,0
+RL-GSN-away_goal_invalidation,Away Goal Invalidation,hermit,rules,own-k1,rule-RL-GSN-away_goal_invalidation-k1,9,5,0,ok,25.6,18.5,28.9,17.7,,23.3,1747.6,1,1,0
+RL-GSN-challenge_chain_invalidation,Challenge Chain Invalidation,hermit,rules,own-k1,rule-RL-GSN-challenge_chain_invalidation-k1,9,0,1,skipped,,,,,,,,,,
+RL-AUG-failing_report_invalidates_solution,Failing Report Invalidates Solution,hermit,rules,own-k1,rule-RL-AUG-failing_report_invalidates_solution-k1,10,5,0,ok,22.3,16.4,28.2,14.4,,19.8,1637.1,1,1,0
+RL-GSN-challenge_closure,Challenge Closure,hermit,rules,own-k10,rule-RL-GSN-challenge_closure-k10,10,5,0,ok,33.6,26.0,43.0,22.7,,30.2,1652.6,10,10,0
+RL-GSN-support_closure,Support Closure,hermit,rules,own-k10,rule-RL-GSN-support_closure-k10,10,5,0,ok,32.2,27.5,42.4,21.3,,29.3,1648.6,10,10,0
+RL-GSN-defeated_invalidation,Defeated Invalidation,hermit,rules,own-k10,rule-RL-GSN-defeated_invalidation-k10,10,5,0,ok,28.6,25.9,32.5,19.3,,25.2,1708.6,10,10,0
+RL-GSN-module_context_cycle_invalidation,Module Context Cycle Invalidation,hermit,rules,own-k10,rule-RL-GSN-module_context_cycle_invalidation-k10,10,5,0,ok,22.5,21.1,30.0,14.5,,19.6,1894.3,10,10,0
+RL-GSN-challenge_cycle_invalidation,Challenge Cycle Invalidation,hermit,rules,own-k10,rule-RL-GSN-challenge_cycle_invalidation-k10,10,5,0,ok,22.6,22.1,35.5,14.1,,20.0,1838.5,10,10,0
+RL-AUG-failing_report_refutes_solution,Failing Report Refutes Solution,hermit,rules,own-k1,rule-RL-AUG-failing_report_refutes_solution-k1,10,5,0,ok,22.7,18.8,25.4,14.9,,20.4,1834.9,1,1,0
+RL-GSN-defeater_declaration,Defeater Declaration,hermit,rules,own-k10,rule-RL-GSN-defeater_declaration-k10,10,5,0,ok,22.8,18.2,25.0,13.5,,20.3,1622.1,10,10,0
+RL-AUG-conforming_report_validates_solution,Conforming Report Validates Solution,hermit,rules,own-k1,rule-RL-AUG-conforming_report_validates_solution-k1,10,5,0,ok,23.5,16.2,25.9,14.6,,21.0,1879.8,1,1,0
+RL-AUG-conforming_report_confirms_solution,Conforming Report Confirms Solution,hermit,rules,own-k1,rule-RL-AUG-conforming_report_confirms_solution-k1,10,5,0,ok,23.4,16.5,24.3,14.6,,21.2,1599.8,1,1,0
+RL-GSN-support_cycle_invalidation,Support Cycle Invalidation,hermit,rules,own-k10,rule-RL-GSN-support_cycle_invalidation-k10,10,5,0,ok,24.7,20.3,29.9,16.3,,21.8,1722.2,10,10,0
+RL-AUG-conforming_part_report_validates_solution,Conforming Part Report Validates Solution,hermit,rules,own-k1,rule-RL-AUG-conforming_part_report_validates_solution-k1,12,5,0,ok,23.8,18.6,24.4,15.2,,21.5,1764.0,1,1,0
+RL-GSN-goal_strategy_confidence,Goal-Strategy Confidence,hermit,rules,own-k1,rule-RL-GSN-goal_strategy_confidence-k1,12,0,1,skipped,,,,,,,,,,
+RL-AUG-conforming_part_report_confirms_solution,Conforming Part Report Confirms Solution,hermit,rules,own-k1,rule-RL-AUG-conforming_part_report_confirms_solution-k1,12,5,0,ok,23.5,17.9,24.6,14.9,,21.6,1691.1,1,1,0
+RL-GSN-solution_confidence_relation,Solution Confidence Relation,hermit,rules,own-k1,rule-RL-GSN-solution_confidence_relation-k1,12,0,1,skipped,,,,,,,,,,
+RL-GSN-strategy_confidence_relation,Strategy Confidence Relation,hermit,rules,own-k1,rule-RL-GSN-strategy_confidence_relation-k1,12,0,1,skipped,,,,,,,,,,
+RL-AUG-failing_part_report_invalidates_solution,Failing Part Report Invalidates Solution,hermit,rules,own-k1,rule-RL-AUG-failing_part_report_invalidates_solution-k1,12,5,0,ok,23.0,17.8,23.8,14.0,,20.9,1646.5,1,1,0
+RL-GSN-goal_confidence_relation,Goal Confidence Relation,hermit,rules,own-k1,rule-RL-GSN-goal_confidence_relation-k1,12,0,1,skipped,,,,,,,,,,
+RL-AUG-failing_part_report_refutes_solution,Failing Part Report Refutes Solution,hermit,rules,own-k1,rule-RL-AUG-failing_part_report_refutes_solution-k1,12,5,0,ok,23.4,20.8,24.3,14.6,,20.6,1667.0,1,1,0
+RL-GSN-goal_top_flag_challenge,Goal Top Flag (Challenge),hermit,rules,own-k10,rule-RL-GSN-goal_top_flag_challenge-k10,20,5,0,ok,29.8,27.4,36.3,18.5,,26.3,1703.0,10,10,0
+RL-AUG-uninstantiated_invalid,Uninstantiated Invalid,hermit,rules,own-k10,rule-RL-AUG-uninstantiated_invalid-k10,20,5,0,ok,37.3,34.7,49.4,26.1,,34.0,1717.5,10,10,0
+RL-GSN-context_scope,Context Scope,hermit,rules,own-k10,rule-RL-GSN-context_scope-k10,20,5,0,ok,31.7,26.7,43.8,21.0,,28.6,1593.7,10,10,0
+RL-AUG-invalid_context,Invalid Context,hermit,rules,own-k10,rule-RL-AUG-invalid_context-k10,20,0,1,skipped,,,,,,,,,,
+RL-GSN-goal_top_flag,Goal Top Flag,hermit,rules,own-k10,rule-RL-GSN-goal_top_flag-k10,20,5,0,ok,25.0,24.5,36.5,15.1,,22.1,1654.1,10,10,0
+RL-AUG-invalid_support,Invalid Support,hermit,rules,own-k10,rule-RL-AUG-invalid_support-k10,20,0,1,skipped,,,,,,,,,,
+RL-GSN-context_scope_inheritance,Context Scope Inheritance,hermit,rules,own-k10,rule-RL-GSN-context_scope_inheritance-k10,20,5,0,ok,33.7,29.4,47.1,22.2,,30.5,1424.0,10,10,0
+RL-GSN-challenge_doubt,Challenge Doubt,hermit,rules,own-k10,rule-RL-GSN-challenge_doubt-k10,30,5,0,ok,36.0,32.3,49.9,23.6,,32.5,1829.0,10,10,0
+RL-AUG-issue_goal_statement,Issue Goal Statement,hermit,rules,own-k10,rule-RL-AUG-issue_goal_statement-k10,30,5,0,ok,71.3,60.3,82.4,58.9,,68.0,1649.4,10,10,0
+RL-GSN-assumption_false_propagation,Assumption False Propagation,hermit,rules,own-k10,rule-RL-GSN-assumption_false_propagation-k10,30,0,1,skipped,,,,,,,,,,
+RL-GSN-solution_propagation_false,Solution Propagation (False),hermit,rules,own-k10,rule-RL-GSN-solution_propagation_false-k10,30,0,1,skipped,,,,,,,,,,
+RL-GSN-challenge_defeat,Challenge Defeat,hermit,rules,own-k10,rule-RL-GSN-challenge_defeat-k10,30,5,0,ok,35.2,30.7,47.7,23.0,,31.4,1709.3,10,10,0
+RL-GSN-contextual_relation,Contextual Relation,hermit,rules,own-k10,rule-RL-GSN-contextual_relation-k10,30,5,0,ok,46.2,36.2,57.4,33.9,,42.9,1730.5,10,10,0
+RL-GSN-context_relation_creation,Context Relation Creation,hermit,rules,own-k10,rule-RL-GSN-context_relation_creation-k10,30,0,1,skipped,,,,,,,,,,
+RL-GSN-support_relation_creation,Support Relation Creation,hermit,rules,own-k10,rule-RL-GSN-support_relation_creation-k10,30,0,1,skipped,,,,,,,,,,
+RL-GSN-confidence_relation_creation,Confidence Relation Creation,hermit,rules,own-k10,rule-RL-GSN-confidence_relation_creation-k10,30,0,1,skipped,,,,,,,,,,
+RL-GSN-public_context_propagation,Public Context Propagation,hermit,rules,own-k10,rule-RL-GSN-public_context_propagation-k10,30,0,1,skipped,,,,,,,,,,
+RL-GSN-solution_propagation_true,Solution Propagation (True),hermit,rules,own-k10,rule-RL-GSN-solution_propagation_true-k10,30,0,1,skipped,,,,,,,,,,
+RL-GSN-challenge_relation_creation,Challenge Relation Creation,hermit,rules,own-k10,rule-RL-GSN-challenge_relation_creation-k10,30,0,1,skipped,,,,,,,,,,
+RL-GSN-public_contract_invalidation,Public Contract Invalidation,hermit,rules,own-k10,rule-RL-GSN-public_contract_invalidation-k10,30,5,0,ok,39.6,36.3,64.5,28.0,,36.1,1742.5,10,10,0
+RL-GSN-assumption_invalidation,Assumption Invalidation,hermit,rules,own-k10,rule-RL-GSN-assumption_invalidation-k10,30,0,1,skipped,,,,,,,,,,
+RL-GSN-module_context_closure,Module Context Closure,hermit,rules,own-k10,rule-RL-GSN-module_context_closure-k10,30,5,0,ok,31.0,26.9,42.7,20.3,,27.8,1482.4,10,10,0
+RL-GSN-template_undeveloped_invalidation_a,Template Undeveloped Invalidation (A),hermit,rules,own-k10,rule-RL-GSN-template_undeveloped_invalidation_a-k10,40,5,0,ok,53.7,46.4,68.5,37.3,,48.3,1873.8,20,20,0
+RL-GSN-undeveloped_defeat,Undeveloped Defeat,hermit,rules,own-k10,rule-RL-GSN-undeveloped_defeat-k10,40,5,0,ok,44.7,41.4,59.0,30.3,,40.9,1985.5,10,10,0
+RL-AUG-resolve_issue_defeats_goal,Resolve Issue Defeats Goal,hermit,rules,own-k10,rule-RL-AUG-resolve_issue_defeats_goal-k10,40,5,0,ok,64.0,56.4,73.9,49.8,,59.5,1972.6,30,30,0
+RL-GSN-nested_module_membership,Nested Module Membership,hermit,rules,own-k10,rule-RL-GSN-nested_module_membership-k10,40,5,0,ok,31.5,31.5,44.8,20.1,,27.9,1724.8,10,10,0
+RL-AUG-resolve_issue_defeats_solution,Resolve Issue Defeats Solution,hermit,rules,own-k10,rule-RL-AUG-resolve_issue_defeats_solution-k10,40,5,0,ok,57.9,51.9,61.5,43.6,,53.2,1708.8,30,30,0
+RL-GSN-mixed_support_invalidation,Mixed Support Invalidation,hermit,rules,own-k10,rule-RL-GSN-mixed_support_invalidation-k10,40,0,1,skipped,,,,,,,,,,
+RL-GSN-evidential_relation,Evidential Relation,hermit,rules,own-k10,rule-RL-GSN-evidential_relation-k10,40,5,0,ok,49.7,40.1,60.2,35.8,,45.4,1816.8,10,10,0
+RL-GSN-context_inheritance,Context Inheritance,hermit,rules,own-k10,rule-RL-GSN-context_inheritance-k10,40,5,0,ok,34.1,30.5,46.8,20.7,,29.4,1642.1,10,10,0
+RL-GSN-contradictory_goal_truth,Contradictory Goal Truth,hermit,rules,own-k10,rule-RL-GSN-contradictory_goal_truth-k10,40,5,0,ok,43.1,37.1,59.6,29.9,,39.5,1806.9,10,10,0
+RL-GSN-duplicate_acp_identifier_invalidation,Duplicate ACP Identifier Invalidation,hermit,rules,own-k10,rule-RL-GSN-duplicate_acp_identifier_invalidation-k10,40,5,0,ok,147.8,133.8,175.0,132.1,,143.1,1762.4,20,20,0
+RL-GSN-cross_module_support,Cross-Module Support,hermit,rules,own-k10,rule-RL-GSN-cross_module_support-k10,40,5,0,ok,55.0,47.7,72.1,40.0,,50.7,1683.0,10,10,0
+RL-AUG-part_inherits_checkable_with,Part Inherits Checkable With,hermit,rules,own-k10,rule-RL-AUG-part_inherits_checkable_with-k10,40,5,0,ok,33.9,30.5,45.7,21.6,,30.5,1668.2,10,10,0
+RL-GSN-contract_support_invalidation,Contract Support Invalidation,hermit,rules,own-k10,rule-RL-GSN-contract_support_invalidation-k10,40,5,0,ok,43.6,35.6,60.5,29.8,,39.8,1676.0,10,10,0
+RL-AUG-revise_issue_challenges_solution,Revise Issue Challenges Solution,hermit,rules,own-k10,rule-RL-AUG-revise_issue_challenges_solution-k10,40,5,0,ok,56.3,50.9,62.1,42.9,,52.1,1828.4,30,30,0
+RL-GSN-inferential_relation_goal,Inferential Relation (Goal),hermit,rules,own-k10,rule-RL-GSN-inferential_relation_goal-k10,40,5,0,ok,41.8,40.0,60.8,28.3,,37.9,1860.5,10,10,0
+RL-GSN-inferential_relation,Inferential Relation,hermit,rules,own-k10,rule-RL-GSN-inferential_relation-k10,40,5,0,ok,48.2,40.0,58.5,34.5,,44.4,1735.4,10,10,0
+RL-AUG-revise_issue_challenges_goal,Revise Issue Challenges Goal,hermit,rules,own-k10,rule-RL-AUG-revise_issue_challenges_goal-k10,40,5,0,ok,57.9,50.1,60.7,44.3,,53.6,1939.5,30,30,0
+RL-GSN-template_undeveloped_invalidation_b,Template Undeveloped Invalidation (B),hermit,rules,own-k10,rule-RL-GSN-template_undeveloped_invalidation_b-k10,50,5,0,ok,60.1,56.7,72.8,44.0,,55.7,1832.1,20,20,0
+RL-GSN-cross_module_away_support,Cross-Module Away Support,hermit,rules,own-k10,rule-RL-GSN-cross_module_away_support-k10,50,5,0,ok,104.5,92.9,110.6,86.7,,98.8,1677.4,10,10,0
+RL-GSN-module_context_cycle_relationship_invalidation,Module Context Cycle Relationship Invalidation,hermit,rules,own-k10,rule-RL-GSN-module_context_cycle_relationship_invalidation-k10,50,5,0,ok,40.0,36.6,49.0,24.7,,35.8,1933.3,10,10,0
+RL-GSN-cross_module_away_context,Cross-Module Away Context,hermit,rules,own-k10,rule-RL-GSN-cross_module_away_context-k10,50,5,0,ok,102.7,90.1,108.9,85.0,,97.9,1822.6,10,10,0
+RL-GSN-module_context_propagation,Module Context Propagation,hermit,rules,own-k10,rule-RL-GSN-module_context_propagation-k10,50,5,0,ok,61.8,57.4,96.9,43.6,,57.0,1510.0,10,10,0
+RL-GSN-final_pattern_invalidation,Final Pattern Invalidation,hermit,rules,own-k10,rule-RL-GSN-final_pattern_invalidation-k10,50,5,0,ok,57.7,46.5,70.5,42.7,,53.7,1848.4,10,10,0
+RL-GSN-relation_false_propagation,Relation False Propagation,hermit,rules,own-k10,rule-RL-GSN-relation_false_propagation-k10,50,0,1,skipped,,,,,,,,,,
+RL-AUG-issue_goal_context,Issue Goal Context,hermit,rules,own-k10,rule-RL-AUG-issue_goal_context-k10,50,5,0,ok,37.3,34.7,48.2,22.6,,33.1,1613.9,10,10,0
+RL-GSN-module_support_propagation,Module Support Propagation,hermit,rules,own-k10,rule-RL-GSN-module_support_propagation-k10,50,5,0,ok,66.1,59.5,84.4,48.6,,60.8,1802.7,10,10,0
+RL-GSN-duplicate_identifier_invalidation,Duplicate Identifier Invalidation,hermit,rules,own-k10,rule-RL-GSN-duplicate_identifier_invalidation-k10,50,5,0,ok,121.8,113.4,126.8,101.6,,115.5,1964.6,20,20,0
+RL-GSN-support_cycle_relationship_invalidation,Support Cycle Relationship Invalidation,hermit,rules,own-k10,rule-RL-GSN-support_cycle_relationship_invalidation-k10,50,5,0,ok,41.6,35.8,51.4,25.4,,37.2,1997.2,10,10,0
+RL-GSN-support_doubt_propagation,Support Doubt Propagation,hermit,rules,own-k10,rule-RL-GSN-support_doubt_propagation-k10,50,0,1,skipped,,,,,,,,,,
+RL-GSN-module_membership,Module Membership,hermit,rules,own-k10,rule-RL-GSN-module_membership-k10,50,5,0,ok,36.5,32.6,51.1,22.9,,32.1,1628.4,10,10,0
+RL-GSN-context_doubt_propagation,Context Doubt Propagation,hermit,rules,own-k10,rule-RL-GSN-context_doubt_propagation-k10,50,0,1,skipped,,,,,,,,,,
+RL-GSN-challenge_cycle_relationship_invalidation,Challenge Cycle Relationship Invalidation,hermit,rules,own-k10,rule-RL-GSN-challenge_cycle_relationship_invalidation-k10,50,5,0,ok,37.0,30.5,44.7,22.8,,33.1,1781.4,10,10,0
+RL-AUG-issue_goal_context_from_solution,Issue Goal Context From Solution,hermit,rules,own-k10,rule-RL-AUG-issue_goal_context_from_solution-k10,60,5,0,ok,35.9,32.3,52.6,21.3,,31.8,1716.1,10,10,0
+RL-GSN-substitution_invalidation,Substitution Invalidation,hermit,rules,own-k10,rule-RL-GSN-substitution_invalidation-k10,70,5,0,ok,65.6,60.2,77.3,46.5,,60.1,1887.7,10,10,0
+RL-GSN-context_contract_invalidation,Context Contract Invalidation,hermit,rules,own-k10,rule-RL-GSN-context_contract_invalidation-k10,70,5,0,ok,59.7,55.8,67.7,45.3,,55.0,1748.0,10,10,0
+RL-GSN-context_consistency,Context Consistency,hermit,rules,own-k10,rule-RL-GSN-context_consistency-k10,70,5,0,ok,55.2,53.5,62.2,36.9,,50.7,1700.8,10,10,0
+RL-GSN-contract_violation_relation,Contract Violation Relation,hermit,rules,own-k10,rule-RL-GSN-contract_violation_relation-k10,70,5,0,ok,59.2,50.8,76.2,43.8,,55.4,1886.9,10,10,0
+RL-GSN-contract_activation,Contract Activation,hermit,rules,own-k10,rule-RL-GSN-contract_activation-k10,70,5,0,ok,67.3,60.7,90.1,51.3,,62.6,1601.7,10,10,0
+RL-GSN-contract_relation_invalidation,Contract Relation Invalidation,hermit,rules,own-k10,rule-RL-GSN-contract_relation_invalidation-k10,70,5,0,ok,71.4,62.5,81.1,54.2,,66.3,1741.2,10,10,0
+RL-GSN-challenge_chain_invalidation,Challenge Chain Invalidation,hermit,rules,own-k10,rule-RL-GSN-challenge_chain_invalidation-k10,90,0,1,skipped,,,,,,,,,,
+RL-GSN-away_goal_invalidation,Away Goal Invalidation,hermit,rules,own-k10,rule-RL-GSN-away_goal_invalidation-k10,90,5,0,ok,95.8,87.2,102.4,77.8,,90.6,1690.7,10,10,0
+RL-GSN-support_cycle_invalidation,Support Cycle Invalidation,hermit,rules,own-k100,rule-RL-GSN-support_cycle_invalidation-k100,100,5,0,ok,117.4,86.9,203.9,96.5,,109.4,1788.2,100,100,0
+RL-GSN-defeater_declaration,Defeater Declaration,hermit,rules,own-k100,rule-RL-GSN-defeater_declaration-k100,100,5,0,ok,39.7,37.1,52.8,15.9,,31.9,1663.1,100,100,0
+RL-AUG-failing_report_invalidates_solution,Failing Report Invalidates Solution,hermit,rules,own-k10,rule-RL-AUG-failing_report_invalidates_solution-k10,100,5,0,ok,43.2,35.7,54.5,27.5,,38.9,1789.8,10,10,0
+RL-AUG-conforming_report_confirms_solution,Conforming Report Confirms Solution,hermit,rules,own-k10,rule-RL-AUG-conforming_report_confirms_solution-k10,100,5,0,ok,45.3,41.3,50.9,29.4,,41.1,1575.1,10,10,0
+RL-GSN-defeated_invalidation,Defeated Invalidation,hermit,rules,own-k100,rule-RL-GSN-defeated_invalidation-k100,100,5,0,ok,109.2,95.1,149.9,87.8,,99.9,1727.3,100,100,0
+RL-GSN-module_context_cycle_invalidation,Module Context Cycle Invalidation,hermit,rules,own-k100,rule-RL-GSN-module_context_cycle_invalidation-k100,100,5,0,ok,106.7,99.8,133.2,87.7,,98.6,1636.7,100,100,0
+RL-GSN-challenge_cycle_invalidation,Challenge Cycle Invalidation,hermit,rules,own-k100,rule-RL-GSN-challenge_cycle_invalidation-k100,100,5,0,ok,119.4,99.6,135.3,97.9,,110.0,1667.0,100,100,0
+RL-GSN-support_closure,Support Closure,hermit,rules,own-k100,rule-RL-GSN-support_closure-k100,100,5,0,ok,58.1,50.6,75.3,33.0,,49.0,1764.4,100,100,0
+RL-GSN-challenge_closure,Challenge Closure,hermit,rules,own-k100,rule-RL-GSN-challenge_closure-k100,100,5,0,ok,60.0,57.0,82.2,33.3,,50.3,1695.7,100,100,0
+RL-AUG-conforming_report_validates_solution,Conforming Report Validates Solution,hermit,rules,own-k10,rule-RL-AUG-conforming_report_validates_solution-k10,100,5,0,ok,52.8,42.9,57.4,34.5,,47.9,2018.7,10,10,0
+RL-AUG-failing_report_refutes_solution,Failing Report Refutes Solution,hermit,rules,own-k10,rule-RL-AUG-failing_report_refutes_solution-k10,100,5,0,ok,45.0,41.4,52.2,29.4,,41.0,1760.2,10,10,0
+RL-GSN-goal_strategy_confidence,Goal-Strategy Confidence,hermit,rules,own-k10,rule-RL-GSN-goal_strategy_confidence-k10,120,0,1,skipped,,,,,,,,,,
+RL-GSN-goal_confidence_relation,Goal Confidence Relation,hermit,rules,own-k10,rule-RL-GSN-goal_confidence_relation-k10,120,0,1,skipped,,,,,,,,,,
+RL-AUG-conforming_part_report_confirms_solution,Conforming Part Report Confirms Solution,hermit,rules,own-k10,rule-RL-AUG-conforming_part_report_confirms_solution-k10,120,5,0,ok,56.6,49.3,70.6,36.8,,50.8,1869.9,10,10,0
+RL-AUG-failing_part_report_refutes_solution,Failing Part Report Refutes Solution,hermit,rules,own-k10,rule-RL-AUG-failing_part_report_refutes_solution-k10,120,5,0,ok,46.2,40.3,61.8,30.0,,41.4,1908.9,10,10,0
+RL-GSN-solution_confidence_relation,Solution Confidence Relation,hermit,rules,own-k10,rule-RL-GSN-solution_confidence_relation-k10,120,0,1,skipped,,,,,,,,,,
+RL-GSN-strategy_confidence_relation,Strategy Confidence Relation,hermit,rules,own-k10,rule-RL-GSN-strategy_confidence_relation-k10,120,0,1,skipped,,,,,,,,,,
+RL-AUG-conforming_part_report_validates_solution,Conforming Part Report Validates Solution,hermit,rules,own-k10,rule-RL-AUG-conforming_part_report_validates_solution-k10,120,5,0,ok,52.6,38.4,63.3,35.4,,47.6,1681.0,10,10,0
+RL-AUG-failing_part_report_invalidates_solution,Failing Part Report Invalidates Solution,hermit,rules,own-k10,rule-RL-AUG-failing_part_report_invalidates_solution-k10,120,5,0,ok,49.3,41.7,60.9,31.7,,44.4,1782.4,10,10,0
+RL-GSN-context_scope_inheritance,Context Scope Inheritance,hermit,rules,own-k100,rule-RL-GSN-context_scope_inheritance-k100,200,5,0,ok,67.6,61.9,74.3,39.1,,56.3,1489.7,100,100,0
+RL-GSN-goal_top_flag,Goal Top Flag,hermit,rules,own-k100,rule-RL-GSN-goal_top_flag-k100,200,5,0,ok,164.4,128.3,235.3,138.6,,154.8,1599.4,100,100,0
+RL-GSN-goal_top_flag_challenge,Goal Top Flag (Challenge),hermit,rules,own-k100,rule-RL-GSN-goal_top_flag_challenge-k100,200,5,0,ok,147.2,132.2,189.8,120.8,,137.1,1684.4,100,100,0
+RL-AUG-invalid_context,Invalid Context,hermit,rules,own-k100,rule-RL-AUG-invalid_context-k100,200,0,1,skipped,,,,,,,,,,
+RL-AUG-uninstantiated_invalid,Uninstantiated Invalid,hermit,rules,own-k100,rule-RL-AUG-uninstantiated_invalid-k100,200,5,0,ok,298.5,269.8,366.7,273.8,,290.0,1612.1,100,100,0
+RL-GSN-context_scope,Context Scope,hermit,rules,own-k100,rule-RL-GSN-context_scope-k100,200,5,0,ok,56.7,50.1,66.0,30.5,,46.8,1551.3,100,100,0
+RL-AUG-invalid_support,Invalid Support,hermit,rules,own-k100,rule-RL-AUG-invalid_support-k100,200,0,1,skipped,,,,,,,,,,
+RL-GSN-confidence_relation_creation,Confidence Relation Creation,hermit,rules,own-k100,rule-RL-GSN-confidence_relation_creation-k100,300,0,1,skipped,,,,,,,,,,
+RL-GSN-public_contract_invalidation,Public Contract Invalidation,hermit,rules,own-k100,rule-RL-GSN-public_contract_invalidation-k100,300,5,0,ok,334.7,310.7,353.6,307.5,,322.8,1515.0,100,100,0
+RL-GSN-solution_propagation_true,Solution Propagation (True),hermit,rules,own-k100,rule-RL-GSN-solution_propagation_true-k100,300,0,1,skipped,,,,,,,,,,
+RL-GSN-context_relation_creation,Context Relation Creation,hermit,rules,own-k100,rule-RL-GSN-context_relation_creation-k100,300,0,1,skipped,,,,,,,,,,
+RL-GSN-assumption_invalidation,Assumption Invalidation,hermit,rules,own-k100,rule-RL-GSN-assumption_invalidation-k100,300,0,1,skipped,,,,,,,,,,
+RL-AUG-issue_goal_statement,Issue Goal Statement,hermit,rules,own-k100,rule-RL-AUG-issue_goal_statement-k100,300,5,0,ok,5794.9,5504.1,6116.2,5771.4,,5784.6,1599.6,100,100,0
+RL-GSN-challenge_defeat,Challenge Defeat,hermit,rules,own-k100,rule-RL-GSN-challenge_defeat-k100,300,5,0,ok,322.0,268.8,347.6,296.5,,313.8,1384.6,100,100,0
+RL-GSN-module_context_closure,Module Context Closure,hermit,rules,own-k100,rule-RL-GSN-module_context_closure-k100,300,5,0,ok,48.2,40.3,68.0,25.7,,40.2,1531.1,100,100,0
+RL-GSN-challenge_doubt,Challenge Doubt,hermit,rules,own-k100,rule-RL-GSN-challenge_doubt-k100,300,5,0,ok,252.4,241.1,355.8,230.9,,244.8,1352.8,100,100,0
+RL-GSN-public_context_propagation,Public Context Propagation,hermit,rules,own-k100,rule-RL-GSN-public_context_propagation-k100,300,0,1,skipped,,,,,,,,,,
+RL-GSN-solution_propagation_false,Solution Propagation (False),hermit,rules,own-k100,rule-RL-GSN-solution_propagation_false-k100,300,0,1,skipped,,,,,,,,,,
+RL-GSN-challenge_relation_creation,Challenge Relation Creation,hermit,rules,own-k100,rule-RL-GSN-challenge_relation_creation-k100,300,0,1,skipped,,,,,,,,,,
+RL-GSN-assumption_false_propagation,Assumption False Propagation,hermit,rules,own-k100,rule-RL-GSN-assumption_false_propagation-k100,300,0,1,skipped,,,,,,,,,,
+RL-GSN-support_relation_creation,Support Relation Creation,hermit,rules,own-k100,rule-RL-GSN-support_relation_creation-k100,300,0,1,skipped,,,,,,,,,,
+RL-GSN-contextual_relation,Contextual Relation,hermit,rules,own-k100,rule-RL-GSN-contextual_relation-k100,300,5,0,ok,395.8,355.8,432.8,373.0,,385.7,1371.1,100,100,0
+RL-GSN-contradictory_goal_truth,Contradictory Goal Truth,hermit,rules,own-k100,rule-RL-GSN-contradictory_goal_truth-k100,400,5,0,ok,338.3,333.1,359.5,309.9,,327.5,1408.0,100,100,0
+RL-AUG-resolve_issue_defeats_goal,Resolve Issue Defeats Goal,hermit,rules,own-k100,rule-RL-AUG-resolve_issue_defeats_goal-k100,400,5,0,ok,706.7,633.7,782.5,681.0,,696.1,1402.5,300,300,0
+RL-GSN-duplicate_acp_identifier_invalidation,Duplicate ACP Identifier Invalidation,hermit,rules,own-k100,rule-RL-GSN-duplicate_acp_identifier_invalidation-k100,400,3,0,ok,65846.9,61939.1,68205.4,65806.8,,65827.4,1410.2,200,200,0
+RL-GSN-evidential_relation,Evidential Relation,hermit,rules,own-k100,rule-RL-GSN-evidential_relation-k100,400,5,0,ok,413.3,395.9,519.1,389.0,,403.5,1496.7,100,100,0
+RL-AUG-revise_issue_challenges_goal,Revise Issue Challenges Goal,hermit,rules,own-k100,rule-RL-AUG-revise_issue_challenges_goal-k100,400,5,0,ok,316.1,307.6,388.8,292.7,,304.5,1293.1,300,300,0
+RL-GSN-context_inheritance,Context Inheritance,hermit,rules,own-k100,rule-RL-GSN-context_inheritance-k100,400,5,0,ok,49.3,45.6,55.5,25.2,,40.5,1179.0,100,100,0
+RL-GSN-mixed_support_invalidation,Mixed Support Invalidation,hermit,rules,own-k100,rule-RL-GSN-mixed_support_invalidation-k100,400,0,1,skipped,,,,,,,,,,
+RL-GSN-inferential_relation_goal,Inferential Relation (Goal),hermit,rules,own-k100,rule-RL-GSN-inferential_relation_goal-k100,400,5,0,ok,419.8,396.9,484.4,399.5,,412.1,1376.2,100,100,0
+RL-GSN-contract_support_invalidation,Contract Support Invalidation,hermit,rules,own-k100,rule-RL-GSN-contract_support_invalidation-k100,400,5,0,ok,308.7,279.4,357.3,263.2,,277.6,1317.6,100,100,0
+RL-GSN-undeveloped_defeat,Undeveloped Defeat,hermit,rules,own-k100,rule-RL-GSN-undeveloped_defeat-k100,400,5,0,ok,289.0,279.0,323.5,267.3,,282.1,1267.1,100,100,0
+RL-AUG-resolve_issue_defeats_solution,Resolve Issue Defeats Solution,hermit,rules,own-k100,rule-RL-AUG-resolve_issue_defeats_solution-k100,400,5,0,ok,325.6,320.4,345.9,297.6,,314.9,1360.1,300,300,0
+RL-GSN-cross_module_support,Cross-Module Support,hermit,rules,own-k100,rule-RL-GSN-cross_module_support-k100,400,5,0,ok,3012.4,2862.8,3177.1,2966.8,,2993.3,1256.8,100,100,0
+RL-GSN-template_undeveloped_invalidation_a,Template Undeveloped Invalidation (A),hermit,rules,own-k100,rule-RL-GSN-template_undeveloped_invalidation_a-k100,400,5,0,ok,361.8,332.5,414.9,334.7,,349.5,1338.9,200,200,0
+RL-GSN-nested_module_membership,Nested Module Membership,hermit,rules,own-k100,rule-RL-GSN-nested_module_membership-k100,400,5,0,ok,50.9,42.6,132.0,25.7,,43.5,1183.5,100,100,0
+RL-AUG-revise_issue_challenges_solution,Revise Issue Challenges Solution,hermit,rules,own-k100,rule-RL-AUG-revise_issue_challenges_solution-k100,400,5,0,ok,322.8,313.4,345.7,299.8,,312.8,1343.4,300,300,0
+RL-AUG-part_inherits_checkable_with,Part Inherits Checkable With,hermit,rules,own-k100,rule-RL-AUG-part_inherits_checkable_with-k100,400,5,0,ok,50.8,45.0,65.1,25.2,,42.8,1230.6,100,100,0
+RL-GSN-inferential_relation,Inferential Relation,hermit,rules,own-k100,rule-RL-GSN-inferential_relation-k100,400,5,0,ok,438.2,410.4,475.8,412.6,,431.1,1358.8,100,100,0
+all,all rules in one pass (rule set all),hermit,rules,own-k1,rules-k1,411,3,0,ok,50764.5,49740.3,54399.3,50728.0,,50753.3,1520.6,174,65,0
+RL-GSN-challenge_cycle_relationship_invalidation,Challenge Cycle Relationship Invalidation,hermit,rules,own-k100,rule-RL-GSN-challenge_cycle_relationship_invalidation-k100,500,5,0,ok,196.6,181.1,210.8,172.7,,186.5,1344.1,100,100,0
+RL-GSN-module_membership,Module Membership,hermit,rules,own-k100,rule-RL-GSN-module_membership-k100,500,5,0,ok,55.6,50.8,176.2,27.9,,46.8,1286.6,100,100,0
+RL-GSN-support_cycle_relationship_invalidation,Support Cycle Relationship Invalidation,hermit,rules,own-k100,rule-RL-GSN-support_cycle_relationship_invalidation-k100,500,5,0,ok,197.1,191.8,228.5,172.1,,185.3,1337.0,100,100,0
+RL-GSN-module_context_propagation,Module Context Propagation,hermit,rules,own-k100,rule-RL-GSN-module_context_propagation-k100,500,5,0,ok,5076.6,5001.8,5102.3,5021.1,,5054.3,1465.1,100,100,0
+RL-GSN-support_doubt_propagation,Support Doubt Propagation,hermit,rules,own-k100,rule-RL-GSN-support_doubt_propagation-k100,500,0,1,skipped,,,,,,,,,,
+RL-GSN-duplicate_identifier_invalidation,Duplicate Identifier Invalidation,hermit,rules,own-k100,rule-RL-GSN-duplicate_identifier_invalidation-k100,500,5,0,ok,10804.7,10346.4,11021.3,10752.6,,10783.2,1288.9,200,200,0
+RL-GSN-cross_module_away_support,Cross-Module Away Support,hermit,rules,own-k100,rule-RL-GSN-cross_module_away_support-k100,500,5,0,ok,20748.0,20249.2,23593.5,20709.4,,20733.3,1284.5,100,100,0
+RL-GSN-template_undeveloped_invalidation_b,Template Undeveloped Invalidation (B),hermit,rules,own-k100,rule-RL-GSN-template_undeveloped_invalidation_b-k100,500,5,0,ok,1015.0,982.8,1106.6,977.9,,999.8,1508.4,200,200,0
+RL-GSN-final_pattern_invalidation,Final Pattern Invalidation,hermit,rules,own-k100,rule-RL-GSN-final_pattern_invalidation-k100,500,5,0,ok,763.6,615.3,778.9,732.1,,753.0,1588.4,100,100,0
+RL-GSN-relation_false_propagation,Relation False Propagation,hermit,rules,own-k100,rule-RL-GSN-relation_false_propagation-k100,500,0,1,skipped,,,,,,,,,,
+RL-AUG-issue_goal_context,Issue Goal Context,hermit,rules,own-k100,rule-RL-AUG-issue_goal_context-k100,500,5,0,ok,52.5,46.6,64.7,26.6,,43.5,1249.3,100,100,0
+RL-GSN-cross_module_away_context,Cross-Module Away Context,hermit,rules,own-k100,rule-RL-GSN-cross_module_away_context-k100,500,5,0,ok,20437.5,20289.8,22481.4,20398.7,,20423.1,1275.9,100,100,0
+RL-GSN-context_doubt_propagation,Context Doubt Propagation,hermit,rules,own-k100,rule-RL-GSN-context_doubt_propagation-k100,500,0,1,skipped,,,,,,,,,,
+RL-GSN-module_context_cycle_relationship_invalidation,Module Context Cycle Relationship Invalidation,hermit,rules,own-k100,rule-RL-GSN-module_context_cycle_relationship_invalidation-k100,500,5,0,ok,217.5,194.7,228.5,187.8,,205.9,1330.7,100,100,0
+RL-GSN-module_support_propagation,Module Support Propagation,hermit,rules,own-k100,rule-RL-GSN-module_support_propagation-k100,500,5,0,ok,5180.7,5052.4,5317.3,5130.5,,5161.9,1500.5,100,100,0
+RL-AUG-issue_goal_context_from_solution,Issue Goal Context From Solution,hermit,rules,own-k100,rule-RL-AUG-issue_goal_context_from_solution-k100,600,5,0,ok,56.8,51.9,67.7,25.7,,45.7,1184.5,100,100,0
+RL-GSN-context_consistency,Context Consistency,hermit,rules,own-k100,rule-RL-GSN-context_consistency-k100,700,5,0,ok,310.0,293.2,390.1,275.7,,298.4,1329.4,100,100,0
+RL-GSN-substitution_invalidation,Substitution Invalidation,hermit,rules,own-k100,rule-RL-GSN-substitution_invalidation-k100,700,5,0,ok,9935.4,9655.5,12675.7,9875.8,,9910.2,1328.7,100,100,0
+RL-GSN-context_contract_invalidation,Context Contract Invalidation,hermit,rules,own-k100,rule-RL-GSN-context_contract_invalidation-k100,700,5,0,ok,1679.4,1376.7,1862.9,1643.2,,1666.4,1355.4,100,100,0
+RL-GSN-contract_activation,Contract Activation,hermit,rules,own-k100,rule-RL-GSN-contract_activation-k100,700,5,0,ok,10510.1,10439.4,10636.9,10459.9,,10491.6,1813.3,100,100,0
+RL-GSN-contract_violation_relation,Contract Violation Relation,hermit,rules,own-k100,rule-RL-GSN-contract_violation_relation-k100,700,5,0,ok,1363.3,1228.1,1667.2,1317.7,,1346.1,1361.7,100,100,0
+RL-GSN-contract_relation_invalidation,Contract Relation Invalidation,hermit,rules,own-k100,rule-RL-GSN-contract_relation_invalidation-k100,700,5,0,ok,1330.3,1239.9,1535.5,1292.2,,1314.2,1271.2,100,100,0
+RL-GSN-away_goal_invalidation,Away Goal Invalidation,hermit,rules,own-k100,rule-RL-GSN-away_goal_invalidation-k100,900,5,0,ok,2294.8,2137.1,2506.3,2259.0,,2283.9,1355.8,100,100,0
+RL-GSN-challenge_chain_invalidation,Challenge Chain Invalidation,hermit,rules,own-k100,rule-RL-GSN-challenge_chain_invalidation-k100,900,0,1,skipped,,,,,,,,,,
+RL-AUG-failing_report_invalidates_solution,Failing Report Invalidates Solution,hermit,rules,own-k100,rule-RL-AUG-failing_report_invalidates_solution-k100,1000,5,0,ok,490.0,448.6,671.3,446.4,,472.1,1341.5,100,100,0
+RL-GSN-challenge_cycle_invalidation,Challenge Cycle Invalidation,hermit,rules,own-k1000,rule-RL-GSN-challenge_cycle_invalidation-k1000,1000,5,0,ok,3924.1,3710.0,4354.2,3844.4,,3880.6,1289.2,1000,1000,0
+RL-AUG-conforming_report_confirms_solution,Conforming Report Confirms Solution,hermit,rules,own-k100,rule-RL-AUG-conforming_report_confirms_solution-k100,1000,5,0,ok,479.1,466.8,622.0,430.9,,458.8,1344.9,100,100,0
+RL-GSN-module_context_cycle_invalidation,Module Context Cycle Invalidation,hermit,rules,own-k1000,rule-RL-GSN-module_context_cycle_invalidation-k1000,1000,5,0,ok,3990.6,3744.8,4064.8,3936.5,,3960.2,1383.7,1000,1000,0
+RL-GSN-defeated_invalidation,Defeated Invalidation,hermit,rules,own-k1000,rule-RL-GSN-defeated_invalidation-k1000,1000,5,0,ok,8815.7,8591.5,9109.8,8749.3,,8777.7,1353.7,1000,1000,0
+RL-GSN-support_cycle_invalidation,Support Cycle Invalidation,hermit,rules,own-k1000,rule-RL-GSN-support_cycle_invalidation-k1000,1000,5,0,ok,3930.9,3832.9,4581.5,3850.4,,3887.3,1274.8,1000,1000,0
+RL-AUG-failing_report_refutes_solution,Failing Report Refutes Solution,hermit,rules,own-k100,rule-RL-AUG-failing_report_refutes_solution-k100,1000,5,0,ok,556.9,498.5,655.6,508.5,,537.1,1542.4,100,100,0
+RL-GSN-support_closure,Support Closure,hermit,rules,own-k1000,rule-RL-GSN-support_closure-k1000,1000,5,0,ok,134.9,119.9,218.1,53.8,,90.6,1226.2,1000,1000,0
+RL-AUG-conforming_report_validates_solution,Conforming Report Validates Solution,hermit,rules,own-k100,rule-RL-AUG-conforming_report_validates_solution-k100,1000,5,0,ok,470.1,447.2,533.4,435.7,,458.4,1443.8,100,100,0
+RL-GSN-challenge_closure,Challenge Closure,hermit,rules,own-k1000,rule-RL-GSN-challenge_closure-k1000,1000,5,0,ok,155.6,121.7,199.4,54.3,,101.5,1168.8,1000,1000,0
+RL-GSN-defeater_declaration,Defeater Declaration,hermit,rules,own-k1000,rule-RL-GSN-defeater_declaration-k1000,1000,5,0,ok,136.7,126.7,156.8,50.2,,95.2,1175.9,1000,1000,0
+RL-AUG-conforming_part_report_confirms_solution,Conforming Part Report Confirms Solution,hermit,rules,own-k100,rule-RL-AUG-conforming_part_report_confirms_solution-k100,1200,5,0,ok,723.5,626.1,828.3,679.5,,706.8,1366.1,100,100,0
+RL-AUG-conforming_part_report_validates_solution,Conforming Part Report Validates Solution,hermit,rules,own-k100,rule-RL-AUG-conforming_part_report_validates_solution-k100,1200,5,0,ok,798.0,629.4,896.3,744.7,,772.4,1377.2,100,100,0
+RL-GSN-solution_confidence_relation,Solution Confidence Relation,hermit,rules,own-k100,rule-RL-GSN-solution_confidence_relation-k100,1200,0,1,skipped,,,,,,,,,,
+RL-GSN-strategy_confidence_relation,Strategy Confidence Relation,hermit,rules,own-k100,rule-RL-GSN-strategy_confidence_relation-k100,1200,0,1,skipped,,,,,,,,,,
+RL-AUG-failing_part_report_refutes_solution,Failing Part Report Refutes Solution,hermit,rules,own-k100,rule-RL-AUG-failing_part_report_refutes_solution-k100,1200,5,0,ok,934.2,888.9,1018.3,884.4,,913.0,1716.6,100,100,0
+RL-GSN-goal_confidence_relation,Goal Confidence Relation,hermit,rules,own-k100,rule-RL-GSN-goal_confidence_relation-k100,1200,0,1,skipped,,,,,,,,,,
+RL-GSN-goal_strategy_confidence,Goal-Strategy Confidence,hermit,rules,own-k100,rule-RL-GSN-goal_strategy_confidence-k100,1200,0,1,skipped,,,,,,,,,,
+RL-AUG-failing_part_report_invalidates_solution,Failing Part Report Invalidates Solution,hermit,rules,own-k100,rule-RL-AUG-failing_part_report_invalidates_solution-k100,1200,5,0,ok,668.1,629.7,684.2,620.4,,652.6,1391.2,100,100,0
+RL-AUG-invalid_support,Invalid Support,hermit,rules,own-k1000,rule-RL-AUG-invalid_support-k1000,2000,0,1,skipped,,,,,,,,,,
+RL-AUG-invalid_context,Invalid Context,hermit,rules,own-k1000,rule-RL-AUG-invalid_context-k1000,2000,0,1,skipped,,,,,,,,,,
+RL-GSN-goal_top_flag_challenge,Goal Top Flag (Challenge),hermit,rules,own-k1000,rule-RL-GSN-goal_top_flag_challenge-k1000,2000,5,0,ok,6598.2,6342.7,6847.2,6494.7,,6557.5,1418.3,1000,1000,0
+RL-GSN-context_scope_inheritance,Context Scope Inheritance,hermit,rules,own-k1000,rule-RL-GSN-context_scope_inheritance-k1000,2000,5,0,ok,208.4,181.9,294.6,84.1,,161.5,1218.7,1000,1000,0
+RL-GSN-goal_top_flag,Goal Top Flag,hermit,rules,own-k1000,rule-RL-GSN-goal_top_flag-k1000,2000,5,0,ok,6886.5,6498.1,7150.0,6779.9,,6845.5,1330.1,1000,1000,0
+RL-GSN-context_scope,Context Scope,hermit,rules,own-k1000,rule-RL-GSN-context_scope-k1000,2000,5,0,ok,168.3,141.9,253.3,61.6,,109.0,1222.6,1000,1000,0
+RL-AUG-uninstantiated_invalid,Uninstantiated Invalid,hermit,rules,own-k1000,rule-RL-AUG-uninstantiated_invalid-k1000,2000,3,0,ok,43637.8,42914.7,45369.7,43495.7,,43579.6,1331.0,1000,1000,0
+RL-GSN-solution_propagation_true,Solution Propagation (True),hermit,rules,own-k1000,rule-RL-GSN-solution_propagation_true-k1000,3000,0,1,skipped,,,,,,,,,,
+RL-GSN-challenge_doubt,Challenge Doubt,hermit,rules,own-k1000,rule-RL-GSN-challenge_doubt-k1000,3000,3,0,ok,46040.0,44983.1,47727.8,45863.0,,45960.0,1344.1,1000,1000,0
+RL-GSN-challenge_defeat,Challenge Defeat,hermit,rules,own-k1000,rule-RL-GSN-challenge_defeat-k1000,3000,3,0,ok,47375.9,46799.4,48877.2,47120.5,,47231.9,1325.8,1000,1000,0
+RL-GSN-solution_propagation_false,Solution Propagation (False),hermit,rules,own-k1000,rule-RL-GSN-solution_propagation_false-k1000,3000,0,1,skipped,,,,,,,,,,
+RL-GSN-support_relation_creation,Support Relation Creation,hermit,rules,own-k1000,rule-RL-GSN-support_relation_creation-k1000,3000,0,1,skipped,,,,,,,,,,
+RL-GSN-context_relation_creation,Context Relation Creation,hermit,rules,own-k1000,rule-RL-GSN-context_relation_creation-k1000,3000,0,1,skipped,,,,,,,,,,
+RL-GSN-module_context_closure,Module Context Closure,hermit,rules,own-k1000,rule-RL-GSN-module_context_closure-k1000,3000,5,0,ok,171.4,157.8,249.1,56.0,,121.9,1170.3,1000,1000,0
+RL-GSN-contextual_relation,Contextual Relation,hermit,rules,own-k1000,rule-RL-GSN-contextual_relation-k1000,3000,3,0,ok,43929.2,41836.7,45451.0,43778.6,,43870.0,1348.5,1000,1000,0
+RL-GSN-public_context_propagation,Public Context Propagation,hermit,rules,own-k1000,rule-RL-GSN-public_context_propagation-k1000,3000,0,1,skipped,,,,,,,,,,
+RL-GSN-public_contract_invalidation,Public Contract Invalidation,hermit,rules,own-k1000,rule-RL-GSN-public_contract_invalidation-k1000,3000,3,0,ok,49284.9,46773.0,51044.3,49136.7,,49228.9,1351.1,1000,1000,0
+RL-GSN-assumption_invalidation,Assumption Invalidation,hermit,rules,own-k1000,rule-RL-GSN-assumption_invalidation-k1000,3000,0,1,skipped,,,,,,,,,,
+RL-GSN-challenge_relation_creation,Challenge Relation Creation,hermit,rules,own-k1000,rule-RL-GSN-challenge_relation_creation-k1000,3000,0,1,skipped,,,,,,,,,,
+RL-GSN-confidence_relation_creation,Confidence Relation Creation,hermit,rules,own-k1000,rule-RL-GSN-confidence_relation_creation-k1000,3000,0,1,skipped,,,,,,,,,,
+RL-GSN-assumption_false_propagation,Assumption False Propagation,hermit,rules,own-k1000,rule-RL-GSN-assumption_false_propagation-k1000,3000,0,1,skipped,,,,,,,,,,
+RL-AUG-issue_goal_statement,Issue Goal Statement,hermit,rules,own-k1000,rule-RL-AUG-issue_goal_statement-k1000,3000,0,1,timeout,,,,,,,,,,
+RL-GSN-inferential_relation_goal,Inferential Relation (Goal),hermit,rules,own-k1000,rule-RL-GSN-inferential_relation_goal-k1000,4000,3,0,ok,49181.0,47323.1,50718.4,48884.0,,49037.5,1568.0,1000,1000,0
+RL-GSN-contradictory_goal_truth,Contradictory Goal Truth,hermit,rules,own-k1000,rule-RL-GSN-contradictory_goal_truth-k1000,4000,3,0,ok,52796.1,51657.0,54608.4,52592.9,,52708.4,1294.2,1000,1000,0
+RL-AUG-resolve_issue_defeats_goal,Resolve Issue Defeats Goal,hermit,rules,own-k1000,rule-RL-AUG-resolve_issue_defeats_goal-k1000,4000,3,0,ok,59882.0,57111.2,64411.9,59655.2,,59763.6,1349.7,3000,3000,0
+RL-GSN-cross_module_support,Cross-Module Support,hermit,rules,own-k1000,rule-RL-GSN-cross_module_support-k1000,4000,0,1,timeout,,,,,,,,,,
+RL-AUG-resolve_issue_defeats_solution,Resolve Issue Defeats Solution,hermit,rules,own-k1000,rule-RL-AUG-resolve_issue_defeats_solution-k1000,4000,5,0,ok,27744.9,25556.2,32328.3,27509.3,,27596.6,1584.4,3000,3000,0
+RL-GSN-template_undeveloped_invalidation_a,Template Undeveloped Invalidation (A),hermit,rules,own-k1000,rule-RL-GSN-template_undeveloped_invalidation_a-k1000,4000,3,0,ok,71682.2,70415.4,71786.9,71453.5,,71580.7,1305.5,2000,2000,0
+RL-AUG-part_inherits_checkable_with,Part Inherits Checkable With,hermit,rules,own-k1000,rule-RL-AUG-part_inherits_checkable_with-k1000,4000,5,0,ok,277.6,231.2,314.8,89.5,,192.3,1159.7,1000,1000,0
+RL-GSN-nested_module_membership,Nested Module Membership,hermit,rules,own-k1000,rule-RL-GSN-nested_module_membership-k1000,4000,5,0,ok,265.0,233.5,387.5,103.3,,203.3,1234.1,1000,1000,0
+RL-GSN-mixed_support_invalidation,Mixed Support Invalidation,hermit,rules,own-k1000,rule-RL-GSN-mixed_support_invalidation-k1000,4000,0,1,skipped,,,,,,,,,,
+RL-GSN-context_inheritance,Context Inheritance,hermit,rules,own-k1000,rule-RL-GSN-context_inheritance-k1000,4000,5,0,ok,298.1,254.5,325.2,114.7,,214.1,1255.6,1000,1000,0
+RL-GSN-undeveloped_defeat,Undeveloped Defeat,hermit,rules,own-k1000,rule-RL-GSN-undeveloped_defeat-k1000,4000,3,0,ok,53066.6,50265.0,53082.5,52872.0,,52989.6,1279.8,1000,1000,0
+RL-AUG-revise_issue_challenges_goal,Revise Issue Challenges Goal,hermit,rules,own-k1000,rule-RL-AUG-revise_issue_challenges_goal-k1000,4000,5,0,ok,29479.3,26025.1,30927.0,29248.6,,29333.5,1348.4,3000,3000,0
+RL-GSN-duplicate_acp_identifier_invalidation,Duplicate ACP Identifier Invalidation,hermit,rules,own-k1000,rule-RL-GSN-duplicate_acp_identifier_invalidation-k1000,4000,0,1,timeout,,,,,,,,,,
+RL-AUG-revise_issue_challenges_solution,Revise Issue Challenges Solution,hermit,rules,own-k1000,rule-RL-AUG-revise_issue_challenges_solution-k1000,4000,5,0,ok,25815.0,25416.6,28036.0,25652.9,,25739.1,1637.7,3000,3000,0
+RL-GSN-evidential_relation,Evidential Relation,hermit,rules,own-k1000,rule-RL-GSN-evidential_relation-k1000,4000,3,0,ok,52311.1,51155.0,53788.6,52086.9,,52221.7,1354.4,1000,1000,0
+RL-GSN-inferential_relation,Inferential Relation,hermit,rules,own-k1000,rule-RL-GSN-inferential_relation-k1000,4000,3,0,ok,49311.3,48029.7,50968.4,49021.0,,49152.9,1367.0,1000,1000,0
+RL-GSN-contract_support_invalidation,Contract Support Invalidation,hermit,rules,own-k1000,rule-RL-GSN-contract_support_invalidation-k1000,4000,3,0,ok,52970.3,50606.9,53230.6,52783.0,,52894.6,1297.8,1000,1000,0
+all,all rules in one pass (rule set all),hermit,rules,own-k10,rules-k10,4110,0,1,timeout,,,,,,,,,,
+RL-GSN-context_doubt_propagation,Context Doubt Propagation,hermit,rules,own-k1000,rule-RL-GSN-context_doubt_propagation-k1000,5000,0,1,skipped,,,,,,,,,,
+RL-GSN-support_doubt_propagation,Support Doubt Propagation,hermit,rules,own-k1000,rule-RL-GSN-support_doubt_propagation-k1000,5000,0,1,skipped,,,,,,,,,,
+RL-GSN-cross_module_away_support,Cross-Module Away Support,hermit,rules,own-k1000,rule-RL-GSN-cross_module_away_support-k1000,5000,0,1,timeout,,,,,,,,,,
+RL-GSN-support_cycle_relationship_invalidation,Support Cycle Relationship Invalidation,hermit,rules,own-k1000,rule-RL-GSN-support_cycle_relationship_invalidation-k1000,5000,5,0,ok,16960.1,16676.7,19589.2,16773.2,,16895.9,1646.9,1000,1000,0
+RL-GSN-final_pattern_invalidation,Final Pattern Invalidation,hermit,rules,own-k1000,rule-RL-GSN-final_pattern_invalidation-k1000,5000,3,0,ok,125364.0,124832.8,128243.3,125176.9,,125298.4,1293.8,1000,1000,0
+RL-GSN-challenge_cycle_relationship_invalidation,Challenge Cycle Relationship Invalidation,hermit,rules,own-k1000,rule-RL-GSN-challenge_cycle_relationship_invalidation-k1000,5000,5,0,ok,16815.2,16077.7,19197.3,16617.0,,16744.7,1350.3,1000,1000,0
+RL-GSN-module_context_propagation,Module Context Propagation,hermit,rules,own-k1000,rule-RL-GSN-module_context_propagation-k1000,5000,0,1,timeout,,,,,,,,,,
+RL-GSN-relation_false_propagation,Relation False Propagation,hermit,rules,own-k1000,rule-RL-GSN-relation_false_propagation-k1000,5000,0,1,skipped,,,,,,,,,,
+RL-GSN-module_membership,Module Membership,hermit,rules,own-k1000,rule-RL-GSN-module_membership-k1000,5000,5,0,ok,340.1,304.6,391.0,137.7,,247.9,1192.1,1000,1000,0
+RL-GSN-cross_module_away_context,Cross-Module Away Context,hermit,rules,own-k1000,rule-RL-GSN-cross_module_away_context-k1000,5000,0,1,timeout,,,,,,,,,,
+RL-GSN-module_context_cycle_relationship_invalidation,Module Context Cycle Relationship Invalidation,hermit,rules,own-k1000,rule-RL-GSN-module_context_cycle_relationship_invalidation-k1000,5000,5,0,ok,16512.2,16082.2,22430.1,16280.2,,16446.3,1616.3,1000,1000,0
+RL-GSN-module_support_propagation,Module Support Propagation,hermit,rules,own-k1000,rule-RL-GSN-module_support_propagation-k1000,5000,0,1,timeout,,,,,,,,,,
+RL-GSN-template_undeveloped_invalidation_b,Template Undeveloped Invalidation (B),hermit,rules,own-k1000,rule-RL-GSN-template_undeveloped_invalidation_b-k1000,5000,3,0,ok,191462.2,185938.4,192376.8,191244.2,,191376.0,1679.6,2000,2000,0
+RL-GSN-duplicate_identifier_invalidation,Duplicate Identifier Invalidation,hermit,rules,own-k1000,rule-RL-GSN-duplicate_identifier_invalidation-k1000,5000,0,1,timeout,,,,,,,,,,
+RL-AUG-issue_goal_context,Issue Goal Context,hermit,rules,own-k1000,rule-RL-AUG-issue_goal_context-k1000,5000,5,0,ok,326.2,272.9,401.4,102.1,,223.5,1460.7,1000,1000,0
+RL-AUG-issue_goal_context_from_solution,Issue Goal Context From Solution,hermit,rules,own-k1000,rule-RL-AUG-issue_goal_context_from_solution-k1000,6000,5,0,ok,462.5,412.7,487.5,175.5,,347.1,1279.0,1000,1000,0
+RL-GSN-contract_violation_relation,Contract Violation Relation,hermit,rules,own-k1000,rule-RL-GSN-contract_violation_relation-k1000,7000,3,0,ok,243071.8,239940.2,246888.0,242743.7,,242944.4,1382.0,1000,1000,0
+RL-GSN-substitution_invalidation,Substitution Invalidation,hermit,rules,own-k1000,rule-RL-GSN-substitution_invalidation-k1000,7000,0,1,timeout,,,,,,,,,,
+RL-GSN-contract_activation,Contract Activation,hermit,rules,own-k1000,rule-RL-GSN-contract_activation-k1000,7000,0,1,timeout,,,,,,,,,,
+RL-GSN-context_consistency,Context Consistency,hermit,rules,own-k1000,rule-RL-GSN-context_consistency-k1000,7000,3,0,ok,33260.5,32509.2,34337.0,32821.5,,33063.2,1543.8,1000,1000,0
+RL-GSN-context_contract_invalidation,Context Contract Invalidation,hermit,rules,own-k1000,rule-RL-GSN-context_contract_invalidation-k1000,7000,3,0,ok,241226.9,234688.5,242068.6,240845.6,,241116.0,1567.4,1000,1000,0
+RL-GSN-contract_relation_invalidation,Contract Relation Invalidation,hermit,rules,own-k1000,rule-RL-GSN-contract_relation_invalidation-k1000,7000,3,0,ok,236788.6,235829.6,237651.3,236415.0,,236655.4,1650.1,1000,1000,0
+RL-GSN-away_goal_invalidation,Away Goal Invalidation,hermit,rules,own-k1000,rule-RL-GSN-away_goal_invalidation-k1000,9000,3,0,ok,417365.2,415091.3,441836.8,416973.3,,417249.4,1381.3,1000,1000,0
+RL-GSN-challenge_chain_invalidation,Challenge Chain Invalidation,hermit,rules,own-k1000,rule-RL-GSN-challenge_chain_invalidation-k1000,9000,0,1,skipped,,,,,,,,,,
+RL-AUG-conforming_report_confirms_solution,Conforming Report Confirms Solution,hermit,rules,own-k1000,rule-RL-AUG-conforming_report_confirms_solution-k1000,10000,3,0,ok,58829.3,56105.6,59295.7,58418.6,,58658.7,1427.7,1000,1000,0
+RL-AUG-failing_report_refutes_solution,Failing Report Refutes Solution,hermit,rules,own-k1000,rule-RL-AUG-failing_report_refutes_solution-k1000,10000,3,0,ok,60398.0,55723.9,61176.4,59862.9,,60181.2,1281.2,1000,1000,0
+RL-AUG-failing_report_invalidates_solution,Failing Report Invalidates Solution,hermit,rules,own-k1000,rule-RL-AUG-failing_report_invalidates_solution-k1000,10000,3,0,ok,59769.9,56027.6,64057.5,59339.0,,59641.8,1456.7,1000,1000,0
+RL-AUG-conforming_report_validates_solution,Conforming Report Validates Solution,hermit,rules,own-k1000,rule-RL-AUG-conforming_report_validates_solution-k1000,10000,3,0,ok,60834.2,58665.7,68447.4,60396.8,,60637.0,1315.3,1000,1000,0
+RL-AUG-failing_part_report_invalidates_solution,Failing Part Report Invalidates Solution,hermit,rules,own-k1000,rule-RL-AUG-failing_part_report_invalidates_solution-k1000,12000,3,0,ok,79279.1,79218.2,82337.8,78771.4,,79154.3,1370.3,1000,1000,0
+RL-AUG-conforming_part_report_validates_solution,Conforming Part Report Validates Solution,hermit,rules,own-k1000,rule-RL-AUG-conforming_part_report_validates_solution-k1000,12000,3,0,ok,79024.6,76883.6,83935.2,78522.4,,78901.4,1330.3,1000,1000,0
+RL-GSN-goal_strategy_confidence,Goal-Strategy Confidence,hermit,rules,own-k1000,rule-RL-GSN-goal_strategy_confidence-k1000,12000,0,1,skipped,,,,,,,,,,
+RL-AUG-failing_part_report_refutes_solution,Failing Part Report Refutes Solution,hermit,rules,own-k1000,rule-RL-AUG-failing_part_report_refutes_solution-k1000,12000,3,0,ok,81010.0,77674.2,81067.4,80535.8,,80818.1,1366.9,1000,1000,0
+RL-GSN-goal_confidence_relation,Goal Confidence Relation,hermit,rules,own-k1000,rule-RL-GSN-goal_confidence_relation-k1000,12000,0,1,skipped,,,,,,,,,,
+RL-GSN-solution_confidence_relation,Solution Confidence Relation,hermit,rules,own-k1000,rule-RL-GSN-solution_confidence_relation-k1000,12000,0,1,skipped,,,,,,,,,,
+RL-GSN-strategy_confidence_relation,Strategy Confidence Relation,hermit,rules,own-k1000,rule-RL-GSN-strategy_confidence_relation-k1000,12000,0,1,skipped,,,,,,,,,,
+RL-AUG-conforming_part_report_confirms_solution,Conforming Part Report Confirms Solution,hermit,rules,own-k1000,rule-RL-AUG-conforming_part_report_confirms_solution-k1000,12000,3,0,ok,80341.0,77368.6,82816.4,79746.7,,80141.9,1286.7,1000,1000,0
+all,all rules in one pass (rule set all),hermit,rules,own-k100,rules-k100,41100,0,1,skipped,,,,,,,,,,
+all,all rules in one pass (rule set all),hermit,rules,own-k1000,rules-k1000,411000,0,1,skipped,,,,,,,,,,
 sum,the sum of the single rules that finished,swrlapi,rules,own-k1,,411,82,0,,105751.5,,,1172.9,,,,126,126,0
 sum,the sum of the single rules that finished,graphdb,rules,own-k1,,411,82,0,,29427.3,,,411.3,13350.9,,,126,126,0
 sum,the sum of the single rules that finished,sparql,,own-k1,,411,82,0,,66.3,,,41.8,,,,126,126,0
@@ -1343,3 +1675,7 @@ sum,the sum of the single rules that finished,swrlapi,rules,own-k1000,,335000,72
 sum,the sum of the single rules that finished,sparql,,own-k1000,,411000,82,0,,30987.3,,,21353.1,,,,126000,110016,0
 sum,the sum of the single rules that finished,graphdb,rules,own-k1000,,411000,82,0,,60640.6,,,22591.8,20203.8,,,126000,110016,0
 sum,the sum of the single rules that finished,openllet,rules,own-k1000,,342000,73,0,,97325.1,,,75143.0,,,,85000,85000,0
+sum,the sum of the single rules that finished,hermit,rules,own-k1,,304,62,0,,1447.2,,,964.0,,,,74,74,0
+sum,the sum of the single rules that finished,hermit,rules,own-k10,,3040,62,0,,3135.2,,,2255.7,,,,740,740,0
+sum,the sum of the single rules that finished,hermit,rules,own-k100,,30400,62,0,,179088.9,,,177066.0,,,,7400,7400,0
+sum,the sum of the single rules that finished,hermit,rules,own-k1000,,254000,52,0,,2889911.2,,,2877376.0,,,,62000,62000,0

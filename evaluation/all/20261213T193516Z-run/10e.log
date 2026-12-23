@@ -1,0 +1,21 @@
+# 2026-12-23T03:11:07Z  python tools/eval_reasoners.py run --resume evaluation/reasoners/20261219T185851Z-run --lines hermit
+2026-12-23T03:11:13Z: resume with 5 cells of the lines hermit in evaluation/reasoners/20261219T185851Z-run
+[1/5, 0 min] warm   hermit       rules B world-n1    5 passes, median 2119 ms, 58 rule triples
+[2/5, 0 min] warm   hermit       rules B world-n5    5 passes, median 8311 ms, 109 rule triples
+[3/5, 1 min] warm   hermit       rules B world-n10   3 passes of a slow cell, median 63980 ms, 259 rule triples
+[4/5, 5 min] warm   hermit       rules B world-n20   3 passes of a slow cell, median 384944 ms, 511 rule triples
+[5/5, 31 min] warm   hermit       rules B world-worst timeout: hermit did not finish in 600 seconds
+the result folder is evaluation/reasoners/20261219T185851Z-run
+Result folder: evaluation/reasoners/20261219T185851Z-run
+| line         | cells | done | slow | timeout | error | skipped | broken | left | minutes measured |
+| ------------ | ----- | ---- | ---- | ------- | ----- | ------- | ------ | ---- | ---------------- |
+| swrlapi      | 10    | 10   | 0    | 0       | 0     | 0       | 0      | 0    | 5                |
+| openllet     | 10    | 10   | 0    | 0       | 0     | 0       | 0      | 0    | 2                |
+| graphdb      | 10    | 10   | 0    | 0       | 0     | 0       | 0      | 0    | 8                |
+| graphdb-load | 5     | 5    | 0    | 0       | 0     | 0       | 0      | 0    | 1                |
+| sparql       | 10    | 10   | 0    | 0       | 0     | 0       | 0      | 0    | 1                |
+| hermit       | 5     | 4    | 2    | 1       | 0     | 0       | 0      | 0    | 41               |
+"slow" is a cell of "done" whose records say `slow`: its first pass took more than 30 seconds, so it had 1 pass not counted, then 3 measured.
+"broken" is a cell in which an evaluation run stopped. It is part of "left", and a resume runs it again.
+The last call: finished, 5 of 5 cells, updated 2026-12-23T03:52:39Z. 
+# 2026-12-23T03:52:41Z  exit code 0

@@ -528,6 +528,34 @@
    "end": "2026-12-20T07:25:34Z",
    "seconds": 16077,
    "code": 0
+  },
+  "10d": {
+   "what": "Step 10: Quant1, HermiT over the rule data",
+   "status": "ok",
+   "start": "2026-12-22T21:26:38Z",
+   "starts": 1,
+   "command": "python tools/eval_reasoners.py run --resume evaluation/reasoners/20261213T231632Z-run --lines hermit",
+   "git": {
+    "commit": "a231bef2aadbfd083da5afe3db9385e37ca24718",
+    "changed_files": 0
+   },
+   "end": "2026-12-23T03:11:07Z",
+   "seconds": 20669,
+   "code": 0
+  },
+  "10e": {
+   "what": "Step 10: Quant1, HermiT over the worlds",
+   "status": "ok",
+   "start": "2026-12-23T03:11:07Z",
+   "starts": 1,
+   "command": "python tools/eval_reasoners.py run --resume evaluation/reasoners/20261219T185851Z-run --lines hermit",
+   "git": {
+    "commit": "a231bef2aadbfd083da5afe3db9385e37ca24718",
+    "changed_files": 0
+   },
+   "end": "2026-12-23T03:52:41Z",
+   "seconds": 2493,
+   "code": 0
   }
  },
  "starts": [
@@ -579,6 +607,18 @@
    ],
    "git": {
     "commit": "7bb01e755d0170dba5d2e1fef092f5cf7b1d7930",
+    "changed_files": 0
+   }
+  },
+  {
+   "utc": "2026-12-22T21:26:38Z",
+   "arguments": [
+    "run",
+    "--only",
+    "hermit"
+   ],
+   "git": {
+    "commit": "a231bef2aadbfd083da5afe3db9385e37ca24718",
     "changed_files": 0
    }
   }

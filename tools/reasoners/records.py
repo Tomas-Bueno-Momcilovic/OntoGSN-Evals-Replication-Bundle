@@ -377,7 +377,7 @@ def read_summary(folder):
 
 def _run(cmd):
     try:
-        out = subprocess.run(cmd, capture_output=True, text=True, timeout=30)
+        out = subprocess.run(cmd, capture_output=True, text=True, errors='replace', timeout=30)
         return (out.stdout + out.stderr).strip()
     except (OSError, subprocess.SubprocessError):
         return ''

@@ -1,17 +1,13 @@
 {
  "state": "finished",
- "pid": 14768,
- "started_utc": "2026-12-19T18:58:54Z",
+ "pid": 4884,
+ "started_utc": "2026-12-23T03:11:13Z",
  "lines": [
-  "swrlapi",
-  "openllet",
-  "graphdb",
-  "graphdb-load",
-  "sparql"
+  "hermit"
  ],
- "cells": 45,
- "cells_done": 45,
- "minutes": 16.6,
+ "cells": 5,
+ "cells_done": 5,
+ "minutes": 41.4,
  "last": "",
- "updated_utc": "2026-12-19T19:15:31Z"
+ "updated_utc": "2026-12-23T03:52:39Z"
 }

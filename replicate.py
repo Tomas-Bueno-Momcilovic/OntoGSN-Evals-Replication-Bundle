@@ -464,7 +464,9 @@ def _java_version():
     java, javac = _tool('java'), _tool('javac')
     if not java or not javac:
         return 0
-    out = subprocess.run([java, '-version'], capture_output=True, text=True)
+    # Java writes in the encoding of the system, so the default decoder is right.
+    # errors='replace': a byte outside that encoding must not stop the run.
+    out = subprocess.run([java, '-version'], capture_output=True, text=True, errors='replace')
     found = re.search(r'version "(\d+)(?:\.(\d+))?', out.stderr + out.stdout)
     major = int(found.group(1)) if found else 0
     return int(found.group(2)) if major == 1 and found.group(2) else major
@@ -622,7 +624,9 @@ def full(args):
     arguments += ([] if args.graphdb else ['--no-graphdb']) + ([] if args.worst else ['--no-worst'])
     arguments += ([] if args.hermit else ['--skip', 'hermit']) + (['--to', args.to] if args.to else [])
     env = dict(os.environ, PYTHONUNBUFFERED='1', PYTHONIOENCODING='utf-8')
-    named = subprocess.run(['git', '-C', ROOT, 'config', 'user.name'], capture_output=True, text=True)
+    # Git writes the name in UTF-8. The default decoder of Windows fails on a name outside its code page.
+    named = subprocess.run(['git', '-C', ROOT, 'config', 'user.name'], capture_output=True, text=True,
+                           encoding='utf-8', errors='replace')
     if not named.stdout.strip():
         # The two commits of the tool stay in this clone, and they need a name.
         env.update(GIT_AUTHOR_NAME='replication', GIT_AUTHOR_EMAIL='replication@localhost',

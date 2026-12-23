@@ -67,7 +67,9 @@ def jdk():
                 'this reasoner needs a Java Development Kit %d or newer (java and javac). '
                 'Install one, for example from https://adoptium.net, and put it on the PATH '
                 'or set JAVA_HOME.' % MIN_JAVA)
-        out = subprocess.run([java, '-version'], capture_output=True, text=True)
+        # Java, javac and Maven write in the encoding of the system, so the default decoder is right.
+        # errors='replace': a byte outside that encoding must not stop the run.
+        out = subprocess.run([java, '-version'], capture_output=True, text=True, errors='replace')
         found = re.search(r'version "(\d+)(?:\.(\d+))?', out.stderr + out.stdout)
         major = int(found.group(1)) if found else 0
         if major == 1 and found.group(2):
@@ -148,7 +150,7 @@ def libraries(name):
         out = subprocess.run(
             [maven(), '-q', '-B', '-f', pom, 'dependency:copy-dependencies',
              '-DincludeScope=runtime', '-DoutputDirectory=' + lib],
-            capture_output=True, text=True, env=env)
+            capture_output=True, text=True, errors='replace', env=env)
         if out.returncode != 0 or not any(f.endswith('.jar') for f in os.listdir(lib)):
             raise ReasonerError('Maven did not fetch the libraries of %s:\n%s'
                                 % (name, (out.stdout + out.stderr)[-3000:]))
@@ -160,7 +162,8 @@ def _java_home(java):
     """The folder of the JDK, which Maven needs as JAVA_HOME. On Windows the
     PATH can hold a launcher stub (Oracle's javapath) outside the JDK folder,
     so ask Java."""
-    out = subprocess.run([java, '-XshowSettings:properties', '-version'], capture_output=True, text=True)
+    out = subprocess.run([java, '-XshowSettings:properties', '-version'], capture_output=True, text=True,
+                         errors='replace')
     found = re.search(r'java\.home = (.+)', out.stderr + out.stdout)
     return found.group(1).strip() if found else os.path.dirname(os.path.dirname(java))
 
@@ -179,7 +182,7 @@ def classes(name, sources):
             shutil.rmtree(out_dir)
         os.makedirs(out_dir)
         out = subprocess.run([javac, '-nowarn', '-encoding', 'UTF-8', '-cp', os.path.join(lib, '*'),
-                              '-d', out_dir] + paths, capture_output=True, text=True)
+                              '-d', out_dir] + paths, capture_output=True, text=True, errors='replace')
         if out.returncode != 0:
             raise ReasonerError('the bridge of %s does not compile:\n%s' % (name, out.stderr[-3000:]))
         _mark(stamp, digest)
