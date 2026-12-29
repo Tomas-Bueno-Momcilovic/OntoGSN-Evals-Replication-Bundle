@@ -117,7 +117,7 @@ SECTION_OF = {label: section for section, labels in RULE_SECTIONS.items() for la
 #: What the paper states: the tool stops at another count.
 EXPECT = {"main reads": 34, "main writes": 16, "audit reads": 59, "audit reads main": 29,
           "operations": 82, "operations main": 36, "audit writes": 125, "main rules": 63, "aug rules": 19,
-          "change reads": 22, "change writes": 13, "other reads": 3}
+          "change reads": 24, "change writes": 15, "other reads": 3}
 
 
 def expect(name, found):

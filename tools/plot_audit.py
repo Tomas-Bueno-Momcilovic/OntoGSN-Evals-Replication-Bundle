@@ -1,16 +1,17 @@
 """Plot the time of a play against the size of the graph, per version.
 
-Reads `cells.jsonl` of a result folder of `tools/eval_audit.py` and starts
-nothing. Four panels with the same axes: the whole play, its queries, its
+Reads `cells.jsonl` of one or more result folders of `tools/eval_audit.py`
+and starts nothing. Four panels with the same axes: the whole play, its queries, its
 rules, and the work of the runner. A point is the median of the plays of
 one world that ended, at the number of triples at the end of the play. A
 line joins the worlds. Both axes are log scales.
 
     python tools/plot_audit.py                 # the newest run folder
-    python tools/plot_audit.py <folder> [-o <out folder>]
+    python tools/plot_audit.py <folder> [<folder> ...] [-o <out folder>]
 
-The image `time-vs-triples.png` goes to the result folder unless `-o` names
-another folder.
+Name the folder of the play of `worst` beside the folder of the other
+plays, and the image holds each world. The image `time-vs-triples.png` goes
+to the first result folder unless `-o` names another folder.
 """
 import argparse
 import json
@@ -42,20 +43,21 @@ def newest_run():
     return runs[-1]
 
 
-def read(folder):
-    """{(world, version): the cells that ended}."""
+def read(*folders):
+    """{(world, version): the cells that ended}, from one or more result folders."""
     cells = {}
-    with open(folder / "cells.jsonl", encoding="utf-8") as f:
-        for line in f:
-            if line.strip():
-                c = json.loads(line)
-                if c["status"] == "ok":
-                    cells.setdefault((c["world"], c["version"]), []).append(c)
+    for folder in folders:
+        with open(folder / "cells.jsonl", encoding="utf-8") as f:
+            for line in f:
+                if line.strip():
+                    c = json.loads(line)
+                    if c["status"] == "ok":
+                        cells.setdefault((c["world"], c["version"]), []).append(c)
     return cells
 
 
-def plot(folder, out):
-    cells = read(folder)
+def plot(folders, out):
+    cells = read(*folders)
     setup()
     fig, axes = plt.subplots(1, len(PANELS), figsize=(16, 5.2), facecolor=SURF, sharex=True, sharey=True)
     plays = set()
@@ -90,7 +92,7 @@ def plot(folder, out):
     notes = [f"A point is the median of {count} plays of one world. A line joins the worlds.",
              "The time of the runner is the time of the actions that is neither a query nor a rule: "
              "the store compares the graph once per round of the rules, and the runner does its own steps. "
-             f"Run {folder.name}."]
+             f"Run {', '.join(folder.name for folder in folders)}."]
     fig.text(0.01, 0.005, "\n".join(notes), fontsize=8, color=INK2, va="bottom")
     fig.tight_layout(rect=(0, 0.07, 1, 1))
     fig.savefig(out, dpi=150, facecolor=SURF)
@@ -99,12 +101,13 @@ def plot(folder, out):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("folder", nargs="?", type=Path, help="a result folder (default: the newest run)")
-    ap.add_argument("-o", "--out-dir", type=Path, help="the folder of the image (default: <folder>)")
+    ap.add_argument("folders", nargs="*", type=Path, metavar="folder",
+                    help="the result folders (default: the newest run)")
+    ap.add_argument("-o", "--out-dir", type=Path, help="the folder of the image (default: the first folder)")
     a = ap.parse_args()
-    folder = (a.folder or newest_run()).resolve()
-    out = a.out_dir or folder
-    print(plot(folder, out / "time-vs-triples.png"))
+    folders = [folder.resolve() for folder in a.folders or [newest_run()]]
+    out = a.out_dir or folders[0]
+    print(plot(folders, out / "time-vs-triples.png"))
 
 
 if __name__ == "__main__":

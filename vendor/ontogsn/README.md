@@ -7,7 +7,8 @@ there.
 | Field | Value |
 |---|---|
 | Upstream | `OntoGSN_fortiss` |
-| Revision | `4ef8ade`, on the branch `release/2026.12.0` of OntoGSN 2026.12.0, which has no tag yet: OntoGSN-Main 1.5.0, shapes 1.4.0, OntoGSN-Augmentation 0.8.0 |
+| Revision | `4ef8ade`: OntoGSN-Main 1.5.0, shapes 1.4.0, OntoGSN-Augmentation 0.8.0 |
+| Release | OntoGSN 2026.12.0, the tag `ontogsn-2026.12.0`. Each rule, query and shape there is the file here, byte for byte. The two ontologies differ in annotations only: the dates `dcterms:issued` and `dcterms:modified` of both, and `schema:includedInDataCatalog` of the Augmentation, which this copy does not have |
 | Vendored | All files of the table below, at `4ef8ade`. Each one is the upstream file, byte for byte. Only this README is a file of the hub |
 | Read by | `tools/ac/rules.py` runs the rules that the process selects, as SPARQL or as SWRL, after each box of a run. `tools/eval_reasoners.py` and `tools/eval_cia.py` run all 82 rules through it. `tools/ac/checks.py` loads the shapes for `tools/selftest_runner.py` and for the builder of the OntoGSN Workbench. No evaluation tool reads the shapes. `tools/gen_cq_audit.py` and `tools/tables_paper.py` read the registries and the two ontologies. `tools/reasoners/smoke.py --ontogsn` reads the two ontologies. Each runner applies the rules in the order of the registries |
 

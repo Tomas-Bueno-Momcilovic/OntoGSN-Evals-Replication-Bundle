@@ -50,7 +50,7 @@ play, in an evaluation run of its own.
 | `python tools/eval_audit.py run --out <folder>` | Goes on in a result folder: the cells that it lacks, and a play from its checkpoint |
 | `python tools/eval_audit.py pause` | Ends the play in the newest result folder after its action under way, with a checkpoint. A break with Ctrl+C also ends the Java reasoners, and the play loses what it did after its last checkpoint |
 | `python tools/eval_audit.py report <folder>` | Prints the tables of a result folder. It starts nothing |
-| `python tools/plot_audit.py <folder>` | Draws the time against the triples |
+| `python tools/plot_audit.py <folder> [<folder> ...]` | Draws the time against the triples. With both folders, the image holds each world |
 
 Before an evaluation run: close other heavy programs, and do not edit the code
 under `tools/` while it goes. No GraphDB is needed.

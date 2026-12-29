@@ -1,0 +1,32 @@
+cff-version: 1.2.0
+message: "If you use this replication bundle, please cite it with the metadata of this file."
+type: dataset
+title: "OntoGSN evaluations: replication bundle"
+abstract: >-
+  The evaluations of the OntoGSN framework: the tools, the inputs, and the results of the
+  evaluation runs. The evaluations cover three areas: the operations of the Goal Structuring
+  Notation (GSN), software audits, and change impact analysis. The bundle holds the version of
+  OntoGSN that the evaluations measured, OntoGSN 2026.12.0.
+authors:
+  - family-names: "Bueno Momčilović"
+    given-names: "Tomas"
+    affiliation: "fortiss GmbH"
+version: "1.0.0"
+license: CC-BY-4.0
+keywords:
+  - assurance case
+  - Goal Structuring Notation
+  - ontology
+  - SWRL
+  - SPARQL
+  - change impact analysis
+  - replication package
+references:
+  - type: software
+    title: "OntoGSN"
+    authors:
+      - family-names: "Bueno Momčilović"
+        given-names: "Tomas"
+    version: "2026.12.0"
+    doi: "10.5281/zenodo.17808330"
+    url: "https://w3id.org/OntoGSN/"

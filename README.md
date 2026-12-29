@@ -107,6 +107,55 @@ The qualitative evaluations are three documents, each with the record of its pro
 | Qual2: software audits | `docs/CQ-AUDIT.md` | `docs/cq-audit-proof.json` |
 | Qual3: change impact analysis | `docs/CQ-CIA.md` | `docs/cq-cia-proof.json` |
 
+### Each number and its command
+
+`docs/EVALS.md`, section 4, holds the numbers of the evaluations. This table names, for each part of
+that section, the result folder and the command that made it. `<folder>` is the path of the result
+folder. The commands are those of `state.json`, and the log of a call is `<call>.log` beside it.
+
+| Section, and its numbers | Call | Result folder or record | Command |
+| --- | --- | --- | --- |
+| 4.1, the rules that each reasoner takes in one set | `5a` | The log | `python tools/reasoners/smoke.py --ontogsn --verbose` |
+| 4.1, each rule alone | `5b` | `reasoners/20261213T200011Z-expect` | `python tools/eval_reasoners.py expect` |
+| 4.1, the vote | `5c` | `vote.csv` of `reasoners/20261213T201808Z-vote`, and the log | `python tools/eval_reasoners.py agree --vote --only-together` |
+| 4.1, the rule triples over six states of `n5` | `5d` | `agreement.csv` of `reasoners/20261213T202013Z-agree`, and the log | `python tools/eval_reasoners.py agree` |
+| 4.2, the same graph in each store | `6a` | The log | `python tools/eval_databases.py check` |
+| 4.2, the time of a play, `n1` to `n10` | `6b` | `databases/20261213T203544Z-run` | `python tools/eval_databases.py run --out <folder>` |
+| 4.2, the time of a play, `n20` | `6c` | `databases/20261213T222420Z-run` | `python tools/eval_databases.py run --stores oxigraph --worlds n20 --out <folder>` |
+| 4.3, Qual1 | `3a` | `docs/cq-gsn-proof.json` | `python tools/eval_catalog.py proof` |
+| 4.3, Qual2 | `3c` | `docs/cq-audit-proof.json` | `python tools/gen_cq_audit.py --proof` |
+| 4.3, Qual3 | `3e` | `docs/cq-cia-proof.json` | `python tools/gen_cq_cia.py --proof` |
+| 4.4, each rule alone, and all rules in one pass | `8a` | `reasoners/20261213T231632Z-run` | `python tools/eval_reasoners.py run --mode rules --profiles rules --lines sparql,openllet,swrlapi,graphdb,graphdb-load --out <folder>` |
+| 4.4, the same for HermiT | `10d` | The same folder | `python tools/eval_reasoners.py run --resume <folder> --lines hermit` |
+| 4.4, the rule sets `A` and `B` over the worlds | `10c` | `reasoners/20261219T185851Z-run` | `python tools/eval_reasoners.py run --mode warm --lines swrlapi,openllet,graphdb,graphdb-load,sparql --profiles rules --rule-sets A,B --inputs world-n1,world-n5,world-n10,world-n20,world-worst --out <folder>` |
+| 4.4, the rule set `B` for HermiT | `10e` | The same folder | `python tools/eval_reasoners.py run --resume <folder> --lines hermit` |
+| 4.4, the reads and the writes of the catalog | `8b` | `reasoners/20261219T180932Z-catalog` | `python tools/eval_catalog.py run --out <folder>` |
+| 4.5, `n1` to `n20` | `7a` | `audit/20261213T222733Z-run` | `python tools/eval_audit.py run --out <folder>` |
+| 4.5, `worst` | `7d` | `audit/20261214T055735Z-run` | `python tools/eval_audit.py run --worlds worst --repeat 1 --limit 2400 --out <folder>` |
+| 4.6, the times and the impact | `9h` | `cia/20261219T194113Z-run` | `python tools/eval_cia.py run --out <folder>` |
+| 4.6, the rules that carry a change | `9i` | `cia/20261220T025737Z-run` | `python tools/eval_cia.py run --versions sparql --repeat 1 --counts --out <folder>` |
+| 4.7, the cells that did not end | `8a`, `10c` to `10e`, `9h` | The folders of these calls | The commands of these calls |
+
+### The figures and the tables of the paper
+
+Two tools make the figures of the evaluations and the tables of the supplement. Each one takes a few
+seconds, and it starts no evaluation. Give each one a folder with `-o`: without it, the tool writes
+into a folder beside the bundle.
+
+```bash
+python tools/plot_paper.py -o <folder>
+python tools/tables_paper.py -o <folder>
+```
+
+| File | Where the paper shows it | What it reads |
+| --- | --- | --- |
+| `fincomp_eval_time_by_size.png` | The article | The rule set `A` over the worlds, both folders of Quant2, and the three series of Quant3 |
+| `fincomp_eval1_rules_by_k.png`, `fincomp_eval1_common_rules_by_k.png` | The supplement | Quant1: the rules over the rule data |
+| `fincomp_eval3_cia_by_changes.png` | The supplement | The three series of Quant3, over the world `n10` |
+| `supp_competency_questions.tex`, `supp_operations.tex`, `supp_swrl_rules.tex` | The supplement | `vendor/ontogsn/`, `registry.csv` and `docs/CQ-AUDIT.md` |
+
+`tools/plot_paper.py` also draws figures that the paper does not show.
+
 ## 4. Level 2: run a reduced evaluation
 
 ```bash
@@ -180,13 +229,14 @@ not depend on that difference. A time can.
 | 78 cells of Quant3 do not end | Under the version `swrl` with the rule setting `all`, the SWRLAPI fills its heap of 8 GB in each of the 39 cells over `n20`, and Openllet has a `StackOverflowError` in each of the 39 cells over `worst`. Each `sparql` cell ends. These cells are results. A call that holds one ends with the exit code 1 |
 | The calls ran at four commits | `state.json` names the commit of each call. Between these commits, only `tools/eval_all.py`, `tools/eval_audit.py`, documents, the records of the three proofs and two manifests of inputs changed. The folder of the play of `worst` names the commit of its first start, and the play went on at a later commit |
 | Two logs differ from their first form | In `7c.log` and `7d.log`, `<hub>` stands for the folder of the repository and `<home>` for the home folder of the user. `PACKAGE.json` names both files |
-| The two tools of the paper stop | `tools/plot_paper.py` draws the figures of the paper, and `tools/tables_paper.py` writes the tables of its supplement. Until step 11 of `docs/EVALS.md`, the first one names no result folder, and the second one expects the counts of an earlier revision of OntoGSN. So each one ends with a message and the exit code 1. Give each one a folder with `-o`: without it, the tool writes into a folder beside the bundle. The plot tool of each evaluation (`tools/plot_reasoners.py`, `tools/plot_databases.py`, `tools/plot_audit.py`, `tools/plot_cia.py`) works |
 | The proof of Qual1 can differ in one number | The read `RQ-GSN-goals_resting_on_artefact` takes the first artefact in use by its ID, and a play gives each artefact a random ID. The count of its rows is 4 in most runs, and it was 1 in one run of `python replicate.py n1`. Level 2 then prints `FAILED` for Qual1, and a second run passes. The pick is `artefact_in_use` in `evaluation/reasoners/catalog-values.json` |
 | The hash of the input of a world can differ | The call `10c` takes the graphs that the plays of `n1` to `n20` leave in step 7, and each play gives random IDs. After new plays, `input_hash` differs in the 36 cells of `10c` over these four worlds. `python replicate.py compare` then prints `differ` for each one, and it ends with the exit code 1. On the second machine, each other exact value of these cells was the same |
 | The server of GraphDB is tested on Windows only | Level 3 used the server that the tool downloads on a second machine with Windows. The calls of steps 5, 6 and 8 that use GraphDB passed there. No test ran on Linux or macOS |
 | The test on a second machine leaves out three calls | Levels 1 and 2 passed on a second machine with Windows. Level 3 ran there from the bundle, without the play of `worst` (`7d`) and the two calls of HermiT (`10d` and `10e`). The calls `9f`, `9g` and `9h` ended with the exit code 1, as in the evaluation runs. Of 3920 cells, 3883 have the same exact values. The other 37 are the 36 cells of `10c` and one cell of the read `RQ-GSN-goals_resting_on_artefact` over `n20`, and the rows above explain both. No call ran on Linux or macOS |
 
-## 7. License
+## 7. Citation and license
+
+`CITATION.cff` holds the citation of the bundle.
 
 `LICENSE` holds the license of the bundle: Creative Commons Attribution 4.0 International, the
 license of OntoGSN. `vendor/ontogsn/` holds a copy of OntoGSN, and its README names the revision.

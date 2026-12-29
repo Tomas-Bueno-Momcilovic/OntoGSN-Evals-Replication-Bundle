@@ -32,14 +32,18 @@ width of one column: the name of the figure with `_a` or `_b`
 `fincomp_eval_time_by_size` are `fincomp_eval1_audit_rules_by_size`,
 `fincomp_eval2_audit_by_size_a` and `fincomp_eval3_cia_by_size_a`.
 
-`RUN_CIA` is the run of the change impact analysis. A point is the median
-over the scenarios, and over the numbers of changes where the axis is the
-size.
+`RUN_AUDIT` names two folders: the plays of `n1` to `n20`, with 3 plays of
+each version, and the play of `worst`, with 1 play of each version.
 
-The four constants name no folder until the evaluations ran: name the
-result folders in them first. A figure whose constant names no folder is
-left out, and the tool says so. The load-only line `graphdb-load` is left
-out.
+`RUN_CIA` is the run of the change impact analysis. The figures show the
+cells that run all rules: with the rules of the analysis alone, the impact
+is not complete. A point is the median over the scenarios, each the median
+of its passes. Where the axis is the size, each analysis has one change. The
+mixed scenario is in no figure, because it has no cell with one change over
+a world larger than `n1`.
+
+A figure whose constant names no folder is left out, and the tool says so.
+The load-only line `graphdb-load` is left out.
 """
 import argparse
 import json
@@ -60,12 +64,16 @@ import plot_audit
 from plot_reasoners import LINES, K, common_rules, k_of, read, rule_cells, seconds
 
 ROOT = Path(__file__).resolve().parent.parent
-# The result folders of the figures, each as a path: for example
-# ROOT / "evaluation" / "reasoners" / "<UTC time>-run".
-RUN_RULES = None   # Quant1, the mode rules: each rule alone, and all rules in one pass
-RUN_SIZES = None   # Quant1, the mode warm: the rules of the audit, by world size (the rule sets A and B)
-RUN_AUDIT = None   # Quant2
-RUN_CIA = None     # Quant3
+RESULTS = ROOT / "evaluation"
+# The result folders of the figures.
+# Quant1, the mode rules: each rule alone, and all rules in one pass.
+RUN_RULES = RESULTS / "reasoners" / "20261213T231632Z-run"
+# Quant1, the mode warm: the rules of the audit, by world size (the rule sets A and B).
+RUN_SIZES = RESULTS / "reasoners" / "20261219T185851Z-run"
+# Quant2: the plays of n1 to n20, and the play of worst.
+RUN_AUDIT = (RESULTS / "audit" / "20261213T222733Z-run", RESULTS / "audit" / "20261214T055735Z-run")
+# Quant3: the three series.
+RUN_CIA = RESULTS / "cia" / "20261219T194113Z-run"
 CIA_WORLD = "n10"   # the world of the figure by changes: the largest one in which both versions end
 PAPER = ROOT.parent / "ontogsn_jws_paper" / "figures"
 
@@ -366,7 +374,7 @@ def tint(col, keep):
 def plays():
     """(the median of a field of the plays of a world under a version, the
     worlds from the smallest to the largest), from `RUN_AUDIT`."""
-    cells = plot_audit.read(RUN_AUDIT)
+    cells = plot_audit.read(*RUN_AUDIT)
 
     def median(world, key, field):
         return statistics.median(c[field] for c in cells[(world, key)])
@@ -463,12 +471,13 @@ CIA_PARTS = [("rules_ms", "Rules", 1.0), ("rest_ms", "Rest", 0.3)]
 
 
 def cia_cells():
-    """The cells of `RUN_CIA` that ended, as flat rows."""
+    """The cells of `RUN_CIA` that ended, as flat rows: the cells of one
+    scenario that run all rules."""
     rows = []
     with open(RUN_CIA / "cells.jsonl", encoding="utf-8") as fh:
         for line in fh:
             c = json.loads(line)
-            if c.get("status") != "ok":
+            if c["status"] != "ok" or c["setting"] != "all" or c["scenario"] == "mixed":
                 continue
             wall, rules = c["analysis"]["wall_ms"], c["analysis"]["rules_ms"]
             rows.append({"world": c["world"], "version": c["version"], "scenario": c["scenario"],
@@ -478,13 +487,22 @@ def cia_cells():
     return rows
 
 
+def per_scenario(rows, field):
+    """The median of the passes of each scenario in `rows`."""
+    found = {}
+    for r in rows:
+        found.setdefault(r["scenario"], []).append(r[field])
+    return [statistics.median(values) for values in found.values()]
+
+
 def analyses():
-    """(the median of a field of the cells of a world under a version, or
-    None, and the worlds from the smallest to the largest), from `RUN_CIA`."""
-    rows = cia_cells()
+    """(the median of a field over the scenarios with one change, for a world
+    and a version, or None, and the worlds from the smallest to the largest),
+    from `RUN_CIA`."""
+    rows = [r for r in cia_cells() if r["changes"] == 1]
 
     def median(world, key, field):
-        found = [r[field] for r in rows if r["world"] == world and r["version"] == key]
+        found = per_scenario([r for r in rows if r["world"] == world and r["version"] == key], field)
         return statistics.median(found) if found else None
 
     return median, sorted({r["world"] for r in rows},
@@ -535,19 +553,22 @@ def fig_cia_by_size(out, name):
 
 
 def changes():
-    """(the values of a field of the cells of `CIA_WORLD` under a version
-    with a number of changes, the numbers of changes)."""
+    """(the values of a field over the scenarios of `CIA_WORLD`, for a version
+    and a number of changes, the numbers of changes)."""
     rows = [r for r in cia_cells() if r["world"] == CIA_WORLD]
     if not rows:
         raise Lacking(f"{RUN_CIA.name} holds no cell of the world {CIA_WORLD}")
 
     def values(key, n, field):
-        return [r[field] for r in rows if r["version"] == key and r["changes"] == n]
+        return per_scenario([r for r in rows if r["version"] == key and r["changes"] == n], field)
 
     return values, sorted({r["changes"] for r in rows})
 
 
 def changes_ticks(ax, levels):
+    """The ticks of both axes of a panel by changes. The values span few
+    decades, so each decade has two ticks."""
+    ax.yaxis.set_major_locator(LogLocator(base=10, subs=(1, 3)))
     ax.set_xticks(levels)
     ax.xaxis.set_major_formatter(FuncFormatter(lambda v, _pos=None: f"{v:g}"))
     ax.xaxis.set_minor_locator(NullLocator())
@@ -555,7 +576,7 @@ def changes_ticks(ax, levels):
 
 
 def panel_changes_time(ax, tag=None):
-    """The time of an analysis. The band holds the five scenarios."""
+    """The time of an analysis. The band holds the six scenarios."""
     values, levels = changes()
     for key, name, col, mk in plot_audit.VERSIONS:
         found = [(n, values(key, n, "wall_ms")) for n in levels]
@@ -565,8 +586,6 @@ def panel_changes_time(ax, tag=None):
                         color=tint(col, 0.18), lw=0, zorder=2)
         draw(ax, xs, [statistics.median(vs) for _, vs in found], col, mk)
     style(ax, "Changes before one analysis", "Time of an analysis (s)")
-    ax.set_yticks([5, 10, 20, 50])
-    ax.yaxis.set_minor_locator(NullLocator())
     title(ax, tag, "Time")
     changes_ticks(ax, levels)
     return cia_names()
@@ -631,11 +650,11 @@ def key(ax, handles, notes=False, top=False):
     return leg
 
 
-def versions_panel(ax, points, shares, names):
+def versions_panel(ax, points, shares, names, top=False):
     """The whole time of the two versions against the triples. `points` is
     {version: [(triples, seconds, world)]}, and `shares` {version: the share
     of the rules per world}. The caller sets the limits of the time axis,
-    which the panels share."""
+    which the panels share. `top` goes to `key`."""
     marks = {key_: (col, mk) for key_, _, col, mk in plot_audit.VERSIONS}
     handles = []
     for version, name in names:
@@ -645,7 +664,7 @@ def versions_panel(ax, points, shares, names):
         handles.append(handle(col, mk, name))
         handles.append(Line2D([], [], ls="", label=share_words(shares[version])))
     style(ax)
-    key(ax, handles, notes=True)
+    key(ax, handles, notes=True, top=top)
     return [y for pts in points.values() for _, y, _ in pts]
 
 
@@ -665,12 +684,12 @@ def fig_time_by_size(out, name):
         draw(a1, [p[0] for p in pts], [p[1] for p in pts], col, mk)
     times = [seconds(r) for r in rows if any(r["reasoner"] == l[0] for l in shown)]
     style(a1, "Triples of the input", "Time (s)")
-    triples_ticks(a1, [1000, 10000, 100000])
+    triples_ticks(a1, [2000, 10000, 100000])
     key(a1, [handle(c, m, n) for _, n, c, m in shown], top=True)
     title(a1, "(a)", "The 18 rules of the audit")
 
     # (b) A whole play, per version.
-    cells = plot_audit.read(RUN_AUDIT)
+    cells = plot_audit.read(*RUN_AUDIT)
 
     def play(world, version, field):
         return statistics.median(c[field] for c in cells[(world, version)])
@@ -683,18 +702,12 @@ def fig_time_by_size(out, name):
         shares[version] = [100 * p[0] / sum(p) for p in parts]
     times += versions_panel(a2, points, shares, SIZE_NAMES["audit"])
     a2.set_xlabel("Triples at the end of the audit")
-    triples_ticks(a2, [1000, 2000, 5000, 10000])
+    triples_ticks(a2, [2000, 10000, 100000])
     title(a2, "(b)", "A whole audit")
 
     # (c) One analysis of a change, per version. A world in which no cell of a
     # version ended has no point of that version.
-    found = cia_cells()
-
-    def analysis(world, version, field):
-        values = [r[field] for r in found if r["world"] == world and r["version"] == version]
-        return statistics.median(values) if values else None
-
-    worlds = sorted({r["world"] for r in found}, key=lambda w: analysis(w, "sparql", "triples"))
+    analysis, worlds = analyses()
     points, shares = {}, {}
     for version, _ in SIZE_NAMES["cia"]:
         ended = [w for w in worlds if analysis(w, version, "wall_ms") is not None]
@@ -703,9 +716,9 @@ def fig_time_by_size(out, name):
         shares[version] = [100 * analysis(w, version, "rules_ms")
                            / (analysis(w, version, "rules_ms") + analysis(w, version, "rest_ms"))
                            for w in ended]
-    times += versions_panel(a3, points, shares, SIZE_NAMES["cia"])
+    times += versions_panel(a3, points, shares, SIZE_NAMES["cia"], top=True)
     a3.set_xlabel("Triples at the start of the analysis")
-    triples_ticks(a3, [2000, 5000, 10000, 20000])
+    triples_ticks(a3, [2000, 10000, 100000])
     title(a3, "(c)", "One change impact analysis")
 
     a1.set_ylim(min(times) * 0.7, max(times) * 1.6)

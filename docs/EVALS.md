@@ -121,7 +121,7 @@ The evaluations cover three thematic areas. Each area has a qualitative evaluati
 - **Machine**: One laptop with Windows 11, an Intel Core i7-1165G7 with 8 logical CPUs, and 15.7 GB of memory.
 - **Software**: Python 3.12.2, Java 18.0.2.1.
 - **Heap of Java**: A heap of at most 8 GB for each Java reasoner, in the pre-check of the reasoners and in Quant1 to Quant3.
-- **Ontology**: OntoGSN-Main v1.5.0 with shapes v1.4.0 and OntoGSN-Augmentation v0.8.0 (`4ef8ade`).
+- **Ontology**: OntoGSN-Main v1.5.0 with shapes v1.4.0 and OntoGSN-Augmentation v0.8.0 (`4ef8ade`), the version of the release OntoGSN 2026.12.0.
 - **Process pattern**: The Regulatory Software Controls (RSC) audit template.
 - **Ruleset**: 82 rules (63 OntoGSN-Main, 19 Augmentation).
 - **Process spec**: The RSC audit process.
@@ -224,7 +224,7 @@ The qualitative evaluations come before the commit, because each proof writes tr
 
 | Point | Decision |
 | --- | --- |
-| The release of OntoGSN | The evaluations ran on the vendored copy of the next row. Each cell that did not end shows a limit of an engine (section 4.7), and no fix of OntoGSN. So that version is the cited version, and step 11 names its tag |
+| The release of OntoGSN | The evaluations ran on the vendored copy of the next row. Each cell that did not end shows a limit of an engine (section 4.7), and no fix of OntoGSN. So that version is the cited version: the release OntoGSN 2026.12.0, with the tag `ontogsn-2026.12.0`. `vendor/ontogsn/README.md` names the annotations in which the release differs |
 | The version | OntoGSN-Main 1.5.0, shapes 1.4.0 and OntoGSN-Augmentation 0.8.0, in `vendor/ontogsn/`: the commit `4ef8ade` of the branch `release/2026.12.0`. OntoGSN-Alignments and OntoGSN-Design are not evaluated in the hub |
 | A later change of OntoGSN | If it changes a rule, a query or a shape constraint, the evaluations run again. If it changes only annotations, the hub vendors it and says so |
 | A task that changes what an evaluation run reads | Such a task changes a rule, a query, an input or the code of a tool. It ends before the commit of step 4, or it waits until the last evaluation run ended. After step 10, no evaluation runs again |
@@ -328,13 +328,12 @@ No other evaluation reads the results of these calls, so they can run at any lat
 
 | Task | What to do |
 | --- | --- |
-| The old names | `git grep --untracked --no-exclude-standard -l -E "n-financials/world\|kg/world" -- ":!docs/EVALS.md"` prints no line. The search reads the ignored input folders too. It leaves this document out, because this row holds the two names |
-| The worst case in the figures | The figures and the report of Quant2 take `worst` from the folder of its play beside the folder of the other plays. `tools/plot_paper.py` reads one folder of the audit (`RUN_AUDIT`), and so do `tools/plot_audit.py` and `eval_audit.py report`. Then each figure of the audit has a point of `worst`, and says that it has 1 play |
-| The figures | Name the result folders in the four constants at the top of `tools/plot_paper.py`: `RUN_RULES` (step 8), `RUN_SIZES` (step 10), `RUN_AUDIT` (step 7) and `RUN_CIA` (step 9). Make sure that `CIA_WORLD` names the largest world in which both versions end. Then run `python tools/plot_paper.py`. It leaves out a figure whose constant names no folder, and it says so. Each graph of a figure with panels is also a figure of its own. Run `python tools/plot_databases.py <folder of the first call of step 6> <folder of the second call>`, and copy the two charts to `docs/evaluation/databases/` of OntoGSN |
-| The figures of Quant3 | Put the figures into the paper repository. Each number of the text is in the result folder. The table below holds the notes for the text |
-| The commit of the results | The result folders are committed (`c9af6f5`). Commit the plots |
-| The cited version | Name the tag of the release of OntoGSN in `vendor/ontogsn/README.md`. Compare each vendored file with the tag by hash. `EXPECT` of `tools/tables_paper.py` says 22 change reads, so the tables of the paper change at this step. The sentence of `../ontogsn_jws_paper/contents/discussion.tex` on what SWRL can state changes to 61, 4 and 17 of 82 rules. `python tools/tables_paper.py` writes the versions into two captions of the supplement of the paper |
-| The worlds in the paper | In `contents/eval.tex` and `contents/eval_supplement.tex` of `../ontogsn_jws_paper`, the caption of `fig:time-by-size` names a dashed line for the example, the text gives the time of the example audit, and the scale axis says "the example audit and the four synthetic audits". The supplement gives the triples of the example audit at the start of an analysis. The worlds become `n1` to `n20` and `worst`, and the text names the three thematic areas. Tomas decides the words |
+| The worst case in the figures | `RUN_AUDIT` of `tools/plot_paper.py` names the folder of the plays of `n1` to `n20` and the folder of the play of `worst`, and `tools/plot_audit.py` takes more than one folder. A point of `worst` has 1 play, and the caption in the paper says so. `eval_audit.py report` prints one folder, so give the command one time for each of the two folders |
+| The figures | `python tools/plot_paper.py` draws the figures of the paper from the result folders that its constants name. The figures of Quant3 take the cells with the rule setting `all`, without the mixed scenario, and `CIA_WORLD` names `n10`, the largest world in which both versions end. Each graph of a figure with panels is also a figure of its own. The two charts of the pre-check of the databases are left: run `python tools/plot_databases.py <folder of the first call of step 6> <folder of the second call>`, and copy them to `docs/evaluation/databases/` of OntoGSN |
+| The text of Quant3 | Each number of the text is in the result folder. The table below holds the notes for the text |
+| The commit of the results | The result folders are committed (`c9af6f5`). The figures and the tables are in the repository of the paper |
+| The cited version | The release OntoGSN 2026.12.0. `python tools/tables_paper.py` writes the tables of the supplement of the paper, with the versions in two captions. It stops when a count differs from `EXPECT` |
+| The worlds in the paper | In `contents/eval.tex` and `supplements/s1_evaluation.tex` of `../ontogsn_jws_paper`, the text gives the time of the example audit, and the scale axis says "the example audit and the four synthetic audits". The supplement gives the triples of the example audit at the start of an analysis. The worlds become `n1` to `n20` and `worst`, and the text names the three thematic areas. Tomas decides the words |
 | The page of the pipeline | The artifact "OntoGSN evaluation pipeline", outside the repository, marks the parts that wait for a run and the open points of the terminology. Publish it again with the results, and when an open point closes |
 
 | Note for the text | Detail |
