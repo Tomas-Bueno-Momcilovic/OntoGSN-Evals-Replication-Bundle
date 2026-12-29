@@ -236,7 +236,9 @@ not depend on that difference. A time can.
 
 ## 7. Citation and license
 
-`CITATION.cff` holds the citation of the bundle.
+`CITATION.cff` holds the citation of the bundle. Zenodo holds the archive of version 1.0.0, with the DOI
+[10.5281/zenodo.25764647](https://doi.org/10.5281/zenodo.25764647).
 
-`LICENSE` holds the license of the bundle: Creative Commons Attribution 4.0 International, the
-license of OntoGSN. `vendor/ontogsn/` holds a copy of OntoGSN, and its README names the revision.
+`LICENSE` holds the license of the bundle: the Apache License, Version 2.0. The copy of OntoGSN in
+`vendor/ontogsn/` keeps its own license, Creative Commons Attribution 4.0 International, in
+`vendor/ontogsn/LICENSE`. The README there names the revision of the copy.

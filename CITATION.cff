@@ -12,7 +12,8 @@ authors:
     given-names: "Tomas"
     affiliation: "fortiss GmbH"
 version: "1.0.0"
-license: CC-BY-4.0
+doi: "10.5281/zenodo.25764647"
+license: Apache-2.0
 keywords:
   - assurance case
   - Goal Structuring Notation
@@ -28,5 +29,6 @@ references:
       - family-names: "Bueno Momčilović"
         given-names: "Tomas"
     version: "2026.12.0"
-    doi: "10.5281/zenodo.17808330"
+    doi: "10.5281/zenodo.24982535"
+    license: CC-BY-4.0
     url: "https://w3id.org/OntoGSN/"

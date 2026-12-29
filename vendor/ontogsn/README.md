@@ -14,7 +14,7 @@ there.
 
 ## Files
 
-The folder holds 184 files: 170 queries and rules, 2 registries, 2 ontologies, 2 shape files and 8 texts, with this README.
+The folder holds 185 files: 170 queries and rules, 2 registries, 2 ontologies, 2 shape files and 9 texts, with this README.
 
 | Path | What it is |
 |---|---|
@@ -29,6 +29,7 @@ The folder holds 184 files: 170 queries and rules, 2 registries, 2 ontologies, 2
 | `augmentation/queries/rules/RL-AUG-*.rq`, `augmentation/queries/rules/README.md` | Its rules as SPARQL updates, 19 in all, and their catalogue. A revise issue becomes a challenge (group `revise_issue_challenges`). A resolve issue becomes a defeat (`resolve_issue_defeats`). A part inherits what checks its artefact (`RL-AUG-part_inherits_checkable_with`). The newest report of a mechanism that decides truth sets the truth value of the solution (`truth_from_report`), and the newest report of one that decides validity sets its validity (`validity_from_report`). The goal that an issue becomes takes the description of the issue as its statement and the contexts of what it challenges, when it has none (`issue_goal`). An element that is not valid makes the elements that depend on it not valid (`validity_propagation`) |
 | `augmentation/queries/derivations/RL-AUG-*.rq`, `augmentation/queries/derivations/README.md` | The 4 derivations, and their catalogue. Three are of the group `mechanism_terms`: what a mechanism reads and writes, derived from the SHACL shape or the SWRL rule that implements it (`gsnaug:implements`). `RL-AUG-current_report` sets the pointer `gsnaug:currentReport` from the reports. Nothing in the hub runs them |
 | `augmentation/queries/registry.csv` | One row per query, rule or derivation of the Augmentation, 57 in all, with the same columns |
+| `LICENSE` | The license of OntoGSN, which this copy keeps: Creative Commons Attribution 4.0 International |
 | `augmentation/README.md`, `augmentation/HOW-TO.md` | The upstream description and manual of the Augmentation. Nothing reads them |
 
 The vendored queries (`*.rq`) are the upstream files, byte for byte. The
